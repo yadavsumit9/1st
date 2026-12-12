@@ -1,0 +1,1277 @@
+# HAPPIME — PROJECT CHROMATIC
+## Award-Winning Brand Colour Transformation
+### Phase 01 | Ultra-Premium Art Direction | Adaptive Dual-Product Experience
+
+---
+
+## 01 — EXECUTIVE CREATIVE DIRECTIVE
+
+Act as an internationally recognized, award-winning independent creative design and development agency consisting of:
+
+- Executive creative directors.
+- Senior professional graphic designers.
+- Brand identity specialists.
+- Award-winning UI/UX designers.
+- Creative frontend engineers.
+- Three.js and WebGL specialists.
+- Professional product advertising art directors.
+- Motion design specialists.
+- Accessibility and performance engineers.
+
+Your responsibility is to transform the existing website into a visually exceptional, sophisticated, modern and memorable HappiMe digital flagship.
+
+The existing website already has a successful product animation system, but its yellow, mustard, burgundy and beverage-inspired colour identity is completely unsuitable for HappiMe.
+
+The new visual experience must communicate happiness, contemporary wellness, warmth, quality and premium chocolate-product branding.
+
+Do not deliver another generic AI-generated colour treatment.
+
+Approach the website as a professional human creative director establishing an intentional, commercially sophisticated brand colour system.
+
+The final result must feel like a custom-designed international consumer brand website.
+
+---
+
+## 02 — ABSOLUTE PROJECT SCOPE
+
+This task is exclusively:
+
+PHASE 01 — COMPLETE BRAND COLOUR TRANSFORMATION.
+
+The existing website is our foundation.
+
+Preserve:
+
+- Existing website layout and section order.
+- Existing typography families and hierarchy.
+- Existing components.
+- Existing travelling bottle animation.
+- Existing WebGL canvas.
+- Existing product rotation.
+- Existing scroll-linked animation.
+- Existing product switching.
+- Existing animation timing and easing.
+- Existing responsive layouts.
+- Existing cart functionality.
+- Existing bundle functionality.
+- Existing navigation.
+- Existing business logic.
+
+Redesign:
+
+- All website colour tokens.
+- Section backgrounds.
+- Typography colours.
+- Button colours.
+- Decorative graphics.
+- Section dividers.
+- Borders.
+- Icons.
+- Hover states.
+- Active states.
+- Focus states.
+- Product-stage atmospheric lighting.
+- Background glows.
+- Shadows.
+- Navigation colours.
+- Product-card colour environments.
+- Cart and bundle colour treatments.
+
+Only make minor visual adjustments necessary to correct colour contrast, accessibility or visual consistency.
+
+Do not perform a structural redesign.
+
+Do not rebuild the website from scratch.
+
+Do not unnecessarily refactor working components.
+
+Do not replace the existing 3D models.
+
+The temporary bottle models must remain available during this development phase.
+
+The actual HappiMe 3D jars will be implemented separately in Phase 02.
+
+---
+
+## 03 — ACTUAL BRAND IDENTITY
+
+Brand name: HappiMe.
+
+The uploaded original product photographs are the authoritative visual references for the new colour direction.
+
+### Product 01 — Happy Calm Bites
+
+Packaging characteristics:
+
+- Deep royal-blue label.
+- Bright cyan typography.
+- White brand elements.
+- Transparent cylindrical jar.
+- Transparent lid.
+- Silver packaging details.
+- Contemporary, fresh visual personality.
+
+Creative direction:
+
+- Fresh.
+- Confident.
+- Relaxed.
+- Refined.
+- Modern.
+- Premium.
+
+### Product 02 — Happy Period Bites
+
+Packaging characteristics:
+
+- Vibrant pink label.
+- Deep rose typography.
+- White brand elements.
+- Transparent cylindrical jar.
+- Transparent lid.
+- Pink packaging accents.
+- Warm and expressive visual personality.
+
+Creative direction:
+
+- Confident.
+- Warm.
+- Comforting.
+- Sophisticated.
+- Expressive.
+- Premium.
+
+Treat these as two distinct HappiMe products.
+
+Do not assume they are simply different flavours of the same formulation.
+
+Do not invent product benefits, medical claims, ingredients, prices or manufacturing information.
+
+The new website colour system must originate from these actual product packages rather than the temporary beverage assets.
+
+---
+
+## 04 — THE CREATIVE CONCEPT
+
+### ONE BRAND. TWO COLOUR WORLDS.
+
+Create two immersive, individually recognizable visual worlds.
+
+WORLD 01 — THE BLUE WORLD
+
+Happy Calm Bites.
+
+WORLD 02 — THE PINK WORLD
+
+Happy Period Bites.
+
+Both experiences must share one unified HappiMe design identity.
+
+The blue world should communicate a fresh, contemporary visual atmosphere.
+
+The pink world should communicate warmth and expressive confidence.
+
+The experience should feel like two premium product advertising campaigns inside one coherent website.
+
+Extract inspiration from the original STRIDE, KUMO and HIVEN design references:
+
+- STRIDE: dynamic product-specific colour environments.
+- KUMO: immersive, seamless visual atmosphere.
+- HIVEN: sophisticated studio lighting and controlled visual restraint.
+
+Use the creative principles only.
+
+Never copy their product identities, colour palettes or assets.
+
+---
+
+## 05 — MASTER COLOUR PALETTE
+
+Use the following brand-derived palette as the implementation foundation.
+
+These colours are intentional design tokens, not permission to randomly mix colours.
+
+### CALM BITES — BLUE DESIGN SYSTEM
+
+Brand primary: #003D99
+
+Primary hover: #00327F
+
+Deep navy: #07254E
+
+Electric cyan: #38D6F5
+
+Mid-tone studio blue: #2879D7
+
+Soft sky blue: #A8DFFF
+
+Ice-blue background: #EAF5FF
+
+White: #FFFFFF
+
+### PERIOD BITES — PINK DESIGN SYSTEM
+
+Brand primary: #FF77AB
+
+Primary hover: #F45D99
+
+Deep rose: #9C1835
+
+Deep plum: #58152F
+
+Rose studio tone: #D94D80
+
+Soft blush: #FFC6DC
+
+Light pink background: #FFF0F5
+
+White: #FFFFFF
+
+### UNIVERSAL HAPPIME NEUTRALS
+
+Pure white: #FFFFFF
+
+Soft white: #F7F9FC
+
+Primary text: #111827
+
+Secondary text: #475569
+
+Neutral border: #E2E8F0
+
+Universal dark surface: #07254E
+
+Use the product-specific dark tones instead of generic black wherever appropriate.
+
+Do not introduce unrelated purple, yellow, orange, green or gold decorative colours.
+
+Do not introduce unnecessary additional accent colours.
+
+Actual photographs and temporary product textures are exempt from this restriction.
+
+---
+
+## 06 — PROFESSIONAL COLOUR DISTRIBUTION
+
+Do not make the entire website excessively blue or excessively pink.
+
+Premium design requires visual balance.
+
+For the complete website, excluding original photographic and product assets, aim for the following approximate visual distribution:
+
+- 50% white and soft neutral surfaces.
+- 30% expressive product-specific colour environments.
+- 15% sophisticated dark studio environments.
+- 5% decorative accent colours.
+
+This is a visual-balance guideline, not a rigid pixel-count requirement.
+
+The hero and selected immersive sections can use stronger saturated colours.
+
+Supporting content sections must provide visual breathing space.
+
+Create a deliberate visual progression:
+
+IMMERSIVE COLOUR → WHITE SPACE → PRODUCT COLOUR → DARK STUDIO → DUAL-COLOUR COLLECTION → CINEMATIC FINALE.
+
+Use contrast between sections to establish visual rhythm.
+
+Do not use the same colour intensity for every section.
+
+Avoid repetitive pastel backgrounds.
+
+The finished website should feel art-directed rather than simply recoloured.
+
+---
+
+## 07 — CENTRALIZED THEME ARCHITECTURE
+
+Inspect the existing codebase before implementation.
+
+Identify the current active-product state, existing theme configuration, animation colour values and all related components.
+
+Reuse the existing active-product state as the single source of truth.
+
+Map the existing first product slot to the Calm colour world and the second product slot to the Period colour world.
+
+Do not change existing commerce identifiers, SKUs or product records during this phase.
+
+Apply theme changes through the existing application architecture using a root data attribute, theme provider or equivalent mechanism.
+
+Example:
+
+data-theme="calm"
+
+data-theme="period"
+
+Create centralized semantic tokens:
+
+- --brand-primary
+- --brand-secondary
+- --brand-accent
+- --brand-dark
+- --page-background
+- --surface-background
+- --hero-background
+- --hero-text
+- --hero-muted-text
+- --section-background
+- --section-text
+- --studio-background
+- --studio-glow
+- --studio-text
+- --button-background
+- --button-text
+- --button-hover
+- --button-border
+- --border-colour
+- --focus-ring
+- --shadow-colour
+- --decorative-accent
+
+All relevant components must consume semantic tokens.
+
+Avoid scattering hardcoded colour values across individual components.
+
+Do not introduce a second independent product-selection state.
+
+The hero, product story, ingredients, product explorer and other adaptive sections must always reflect the same active product.
+
+The shopping cards must retain their individual product identities regardless of the global theme.
+
+---
+
+## 08 — HERO SECTION: SIGNATURE COLOUR EXPERIENCE
+
+Preserve the existing hero structure, bottle composition and movement.
+
+Completely transform its colour atmosphere.
+
+### Calm hero
+
+Use a rich royal-blue stage based on #003D99.
+
+Introduce a controlled studio illumination using #2879D7 behind the main product.
+
+Use #38D6F5 only for selected graphic details and accents.
+
+The hero should feature:
+
+- Pure-white primary typography.
+- Ice-white supporting text.
+- Subtle cyan decorative typography.
+- White or cyan purchase controls with deep navy text.
+- Refined blue orbital lines.
+- A controlled atmospheric glow.
+- Sophisticated blue-toned shadows.
+
+The existing oversized background lettering should become a subtle graphic element rather than competing with the product.
+
+Keep its opacity restrained.
+
+Do not create a generic blue-to-purple technology gradient.
+
+The result should feel like premium consumer-product advertising, not a software landing page.
+
+### Period hero
+
+Use a confident signature-pink stage based on #FF77AB.
+
+Introduce a controlled soft-blush studio illumination using #FFC6DC.
+
+Use deep plum #58152F for primary text.
+
+Use deep rose #9C1835 for filled CTA buttons, selected graphic accents and decorative details.
+
+The hero should feature:
+
+- Deep-plum primary typography.
+- Deep-plum supporting text.
+- Restrained rose decorative elements.
+- Deep-rose CTA buttons with white text.
+- Soft-pink orbital details.
+- Beautiful tonal shadows.
+
+Do not use white normal-sized text directly on the bright pink background.
+
+Avoid cheap cosmetic-template styling.
+
+Avoid childish, overly decorative or stereotypically feminine design treatments.
+
+The pink experience should feel equally sophisticated and confident as the blue experience.
+
+---
+
+## 09 — STUDIO LIGHTING AND BACKGROUND DEPTH
+
+Create premium product-stage lighting through controlled tonal differences.
+
+Use a solid brand-specific stage colour as the foundation.
+
+Add a single restrained radial studio glow behind the active product where appropriate.
+
+The glow must:
+
+- Support product visibility.
+- Create subtle depth.
+- Integrate naturally with the existing canvas.
+- Remain soft at its edges.
+- Avoid visible gradient banding.
+- Avoid neon-like brightness.
+
+Do not stack multiple competing gradients.
+
+Do not use random background blobs.
+
+Do not use generic glassmorphism.
+
+Do not add unnecessary glass cards.
+
+Do not use excessive blur.
+
+Do not alter the temporary product model's materials, geometry, textures or label colours.
+
+Where changes to WebGL lighting would distort the existing packaging, use background illumination outside the model renderer instead.
+
+The product must remain visually authentic.
+
+---
+
+## 10 — SEAMLESS DYNAMIC COLOUR SWITCHING
+
+Preserve the existing product-switching interaction.
+
+Use the existing background reveal system if available.
+
+When the visitor changes the selected product:
+
+1. The currently visible product begins its existing transition.
+2. The next product enters using the existing movement.
+3. The new colour environment expands from behind the selected product.
+4. Background typography updates.
+5. Decorative accents update.
+6. The relevant button and navigation colours update.
+7. Studio atmosphere changes.
+8. All adaptive downstream sections inherit the new colour system.
+
+Use a smooth radial reveal or equivalent existing transition mechanism.
+
+Recommended colour-transition duration:
+
+500–750 milliseconds.
+
+Recommended easing:
+
+cubic-bezier(0.22, 1, 0.36, 1)
+
+Preserve the current successful product motion timings.
+
+Do not add competing animations.
+
+Use one coordinated transition lifecycle.
+
+If the visitor switches products rapidly:
+
+- Cancel or retarget the incomplete colour transition.
+- Start the next transition from the current visual state.
+- Ensure the final theme matches the latest selected product.
+- Prevent outdated callbacks from restoring an incorrect theme.
+
+Do not trigger a full application remount.
+
+Do not reload the website.
+
+Do not reset the scroll position.
+
+Do not recreate the WebGL renderer when switching colours.
+
+Do not reset the cart or bundle state.
+
+Prevent white flashes, temporary black backgrounds and mismatched colour states.
+
+For reduced-motion users, apply a simple crossfade or immediate colour change.
+
+---
+
+## 11 — HEADER AND ANNOUNCEMENT BAR
+
+Preserve the existing navigation structure.
+
+Update its entire colour treatment.
+
+### Over Calm hero
+
+- Navigation text: white.
+- Authentic light logo variant, if available.
+- White or cyan shopping CTA.
+- Deep navy CTA text.
+- Subtle translucent dividers.
+
+### Over Period hero
+
+- Navigation text: deep plum.
+- Authentic brand logo with sufficient contrast.
+- Deep-rose CTA.
+- White CTA text.
+- Restrained rose dividers.
+
+### Over neutral sections
+
+- White navigation surface.
+- Deep navy typography.
+- Active-product accent for selected states.
+
+### Over dark studio sections
+
+- White navigation typography.
+- Accessible active-product accents.
+- High-contrast shopping controls.
+
+Ensure the sticky header updates its text and surface colours according to the section actually beneath it.
+
+Do not determine header contrast only from the global active-product theme.
+
+Update:
+
+- Announcement bar.
+- Mobile navigation drawer.
+- Shopping bag icon.
+- Cart badge.
+- Menu icon.
+- Dropdown states.
+- Hover states.
+- Focus states.
+- Active navigation states.
+
+Preserve the original logo artwork.
+
+If an authentic reversed logo is unavailable, use a contrasting logo container rather than applying an inaccurate colour filter.
+
+---
+
+## 12 — GRAPHIC MARQUEE AND SECTION TRANSITIONS
+
+Replace all legacy yellow and gold styling within the current marquee.
+
+Calm treatment:
+
+- Background: #07254E.
+- Main text: #FFFFFF.
+- Decorative accents: #38D6F5.
+
+Period treatment:
+
+- Background: #58152F.
+- Main text: #FFFFFF.
+- Decorative accents: #FFC6DC.
+
+Maintain the existing marquee animation, dimensions and positioning.
+
+Update all adjacent section-divider colours.
+
+Ensure smooth visual continuity when transitioning from the hero into the product-story section.
+
+Do not change existing marquee copy during this phase.
+
+Any temporary beverage wording remains development-only placeholder content.
+
+---
+
+## 13 — PRODUCT STORY SECTION
+
+This section should provide a sophisticated visual break after the expressive hero.
+
+Use predominantly white or soft neutral backgrounds.
+
+### Calm treatment
+
+- Main surface: #FFFFFF.
+- Secondary surface: #EAF5FF.
+- Graphic colour block: #A8DFFF or #003D99.
+- Headline: #07254E.
+- Supporting text: #475569.
+- Decorative accent: #38D6F5.
+
+### Period treatment
+
+- Main surface: #FFFFFF.
+- Secondary surface: #FFF0F5.
+- Graphic colour block: #FFC6DC or #FF77AB.
+- Headline: #58152F.
+- Supporting text: #475569.
+- Decorative accent: #9C1835.
+
+Preserve the current product positioning and travelling animation.
+
+Update the existing graphic block behind the product to match the active colour world.
+
+The product should remain prominent against its background.
+
+Do not turn the entire story section into another saturated hero.
+
+Maintain premium editorial contrast between the visual product area and the content area.
+
+---
+
+## 14 — INGREDIENTS SECTION
+
+Transform the existing yellow ingredient environment into a HappiMe-themed immersive visual experience.
+
+Calm:
+
+- Primary stage: #003D99.
+- Secondary stage accents: #A8DFFF.
+- Typography: white.
+- Graphic lines: cyan.
+- Atmospheric illumination: studio blue.
+
+Period:
+
+- Primary stage: #FF77AB.
+- Secondary stage accents: #FFC6DC.
+- Typography: deep plum.
+- Graphic lines: deep rose where sufficiently visible.
+- Atmospheric illumination: soft blush.
+
+Preserve:
+
+- Existing ingredient positions.
+- Existing ingredient animations.
+- Existing section layout.
+- Existing product motion.
+- Existing interactive controls.
+
+Update all graphic markers, ingredient labels, connecting lines, decorative numbers and outlines.
+
+The temporary beverage ingredient imagery and copy must not be represented as verified HappiMe ingredients.
+
+Keep such content only for development preview purposes until the approved product information is supplied.
+
+Do not invent or imply medicinal or wellness benefits.
+
+---
+
+## 15 — INTERACTIVE PRODUCT EXPLORER
+
+This section should become the most sophisticated dark studio moment on the website.
+
+Remove all existing yellow and golden lighting.
+
+### Calm explorer
+
+- Main background: #07254E.
+- Controlled central glow: #003D99.
+- Accent illumination: restrained cyan.
+- Primary typography: #FFFFFF.
+- Secondary typography: readable ice-blue tones.
+- Controls: white, navy and cyan.
+
+### Period explorer
+
+- Main background: #58152F.
+- Controlled central glow: #9C1835.
+- Accent illumination: soft pink.
+- Primary typography: #FFFFFF.
+- Secondary typography: readable blush tones.
+- Controls: white, plum and rose.
+
+Preserve the existing 3D rendering, product rotation, interaction handles, inspection controls and scroll-driven motion.
+
+Do not recreate the product viewer.
+
+Do not rebuild its camera or geometry.
+
+Keep all existing rotation controls functional.
+
+Make the surrounding atmosphere feel like a professional commercial product photography studio.
+
+Avoid a neon nightclub appearance.
+
+---
+
+## 16 — PRODUCT COLLECTION
+
+The product collection must display both colour worlds simultaneously.
+
+Use a predominantly pure-white section background.
+
+Do not allow the currently selected global theme to recolour both product cards.
+
+### Product card 01
+
+Permanent Calm identity.
+
+- Primary background: #003D99.
+- Supporting environment: #EAF5FF or #A8DFFF.
+- Typography: white or deep navy according to the surface.
+- Decorative accent: #38D6F5.
+- Purchase CTA: white with navy text, or navy with white text.
+
+### Product card 02
+
+Permanent Period identity.
+
+- Primary background: #FF77AB.
+- Supporting environment: #FFF0F5 or #FFC6DC.
+- Typography: deep plum.
+- Decorative accent: #9C1835.
+- Purchase CTA: deep rose with white text.
+
+Maintain the existing product-card dimensions and structural design.
+
+Both product panels must have equal visual importance.
+
+Preserve product-image landing anchors and the existing animation that moves the travelling product into its shopping card.
+
+Update:
+
+- Product name colours.
+- Prices.
+- Quantity controls.
+- Button borders.
+- Selected states.
+- Product-card shadows.
+- Hover states.
+- Disabled states.
+
+Do not modify actual prices or product records.
+
+The final collection should feel like two distinct premium advertising campaigns presented side by side.
+
+---
+
+## 17 — BUNDLE AND CART INTERFACE
+
+Create a refined neutral shopping environment.
+
+Use:
+
+- White or soft-white surfaces.
+- Deep navy primary text.
+- Neutral borders.
+- Blue indicators for the Calm product slot.
+- Pink indicators for the Period product slot.
+
+Use a consistent deep-navy primary purchase CTA.
+
+Keep the bundle and cart interface predominantly neutral so both products remain visually distinct.
+
+Avoid making the complete cart pink or blue merely because one product is selected.
+
+Update the existing:
+
+- Quantity controls.
+- Product thumbnails' surrounding surfaces.
+- Cart drawer.
+- Subtotal styling.
+- Cart badges.
+- Empty cart presentation.
+- Checkout CTA.
+- Remove-item controls.
+- Hover and focus feedback.
+
+Preserve every existing cart and bundle operation.
+
+Do not modify pricing calculations, checkout integrations, discounts or inventory logic.
+
+---
+
+## 18 — CINEMATIC FINALE
+
+Create a sophisticated dual-brand studio atmosphere.
+
+Use a deep navy or dark neutral foundation.
+
+Introduce:
+
+- Refined blue directional illumination from the left.
+- Refined pink directional illumination from the right.
+- Controlled white highlights.
+- Subtle atmospheric depth.
+- White editorial typography.
+- High-contrast purchase controls.
+
+The two colour environments should coexist naturally.
+
+Do not create a generic full-screen blue-and-pink gradient.
+
+Do not create purple as the dominant blending colour.
+
+Do not oversaturate the lighting.
+
+The final section should resemble an expensive professional advertising campaign featuring two complementary products.
+
+Preserve the existing pedestal, product composition and animation.
+
+The final scene should remain consistent regardless of which product was selected earlier.
+
+---
+
+## 19 — BRAND STORY AND CRAFTSMANSHIP
+
+Use a premium white editorial environment.
+
+Replace existing yellow borders, gold annotations and mustard decorative blocks.
+
+Use:
+
+- Deep navy headings.
+- Neutral supporting typography.
+- Soft blue graphic accents.
+- Restrained blush details.
+- Clean neutral dividers.
+
+Maintain the existing image placement and text composition.
+
+Do not recolour original photographs.
+
+Do not modify imagery using indiscriminate hue filters.
+
+Do not fabricate brand history or manufacturing details.
+
+Keep all temporary beverage-specific content confined to the development preview until separately replaced with approved HappiMe content.
+
+---
+
+## 20 — FOOTER COLOUR SYSTEM
+
+Use a consistent deep navy foundation:
+
+#07254E.
+
+Primary typography:
+
+#FFFFFF.
+
+Secondary typography:
+
+A sufficiently contrasting light blue-grey.
+
+Decorative accents:
+
+#38D6F5 and #FF77AB.
+
+Use both product colours in a controlled and minimal manner.
+
+Preserve the existing footer layout, oversized wordmark treatment, links and functionality.
+
+Do not invent contact information or policy links.
+
+Do not publish temporary beverage contact information under the HappiMe brand.
+
+Do not make the footer depend unnecessarily on the active product theme.
+
+It should represent the unified HappiMe identity.
+
+---
+
+## 21 — VERIFIED COLOUR CONTRAST REQUIREMENTS
+
+Maintain WCAG AA colour-contrast targets.
+
+Minimum contrast:
+
+- Normal text: 4.5:1.
+- Large text: 3:1.
+- Essential UI boundaries and interactive graphics: 3:1 against adjacent colours where applicable.
+
+Use the following verified starting combinations:
+
+White on #003D99: approximately 9.87:1.
+
+Cyan #38D6F5 on #003D99: approximately 5.69:1.
+
+Deep plum #58152F on #FF77AB: approximately 5.42:1.
+
+White on #9C1835: approximately 8.09:1.
+
+Deep navy #07254E on #EAF5FF: approximately 13.73:1.
+
+Deep rose #9C1835 on #FFF0F5: approximately 7.33:1.
+
+Avoid:
+
+- White normal text directly on #FF77AB.
+- Deep rose normal text directly on #FF77AB.
+- Cyan normal text on white.
+- Pale grey text on white.
+- Low-opacity text on saturated backgrounds.
+- Invisible focus indicators.
+- Controls that rely exclusively on colour to communicate selection.
+
+Check actual rendered text contrast over gradients, translucent surfaces, hover states and animation transitions.
+
+Do not assume a colour combination is accessible merely because the base tokens are accessible.
+
+---
+
+## 22 — COMPLETE LEGACY COLOUR CLEANUP
+
+Inspect the entire existing codebase.
+
+Find and replace obsolete website colour values within:
+
+- Global CSS.
+- Component styles.
+- CSS variables.
+- Tailwind configuration.
+- Utility classes.
+- Inline style objects.
+- Theme configuration files.
+- Product visual configurations.
+- SVG fills.
+- SVG strokes.
+- Icon colours.
+- Canvas-related background settings.
+- WebGL atmospheric lighting.
+- Gradient definitions.
+- Animation timelines.
+- Navigation state styles.
+- Mobile menu styles.
+- Cart styles.
+- Bundle styles.
+- Hover states.
+- Active states.
+- Focus rings.
+- Disabled states.
+- Loading states.
+- Error and success states.
+
+Remove all remaining decorative mustard, gold and yellow beverage branding.
+
+Preserve functional status colours where they are necessary to communicate errors, warnings or successful actions.
+
+Do not perform a blind global colour replacement.
+
+Some colour values may belong to product textures, photographs, model materials or functional UI states.
+
+Inspect their purpose before changing them.
+
+Preserve original asset files and authentic product textures.
+
+---
+
+## 23 — RESPONSIVE DESIGN PROTECTION
+
+Do not redesign or break the existing responsive layouts.
+
+Test both colour worlds independently across:
+
+- 320 × 568.
+- 360 × 800.
+- 390 × 844.
+- 430 × 932.
+- 768 × 1024.
+- 1024 × 768.
+- 1280 × 720.
+- 1440 × 900.
+- 1920 × 1080.
+- 2560 × 1440.
+
+Verify mobile landscape orientation as well.
+
+Confirm:
+
+- Header contrast is correct.
+- Mobile menus use the correct colours.
+- CTA buttons remain visible.
+- Product controls remain readable.
+- Cart and bundle controls remain accessible.
+- No unintended horizontal overflow appears.
+- No typography becomes invisible.
+- No old yellow decorative styling survives at any breakpoint.
+- Existing animation anchors remain unchanged.
+- Existing product movement works smoothly.
+
+Do not introduce new layout shifts during colour switching.
+
+---
+
+## 24 — PERFORMANCE AND ANIMATION PROTECTION
+
+The existing animation system is an approved feature.
+
+Protect it throughout implementation.
+
+Do not modify:
+
+- Product geometry.
+- Texture mapping.
+- Model-loading architecture.
+- Camera settings.
+- Scroll-animation anchors.
+- Product movement paths.
+- Existing animation timing.
+- Existing rotation behaviour.
+- Existing rendering lifecycle.
+
+Only modify animation parameters specifically responsible for colour, background illumination or decorative colour transitions.
+
+Avoid unnecessary application re-renders.
+
+Do not recreate expensive WebGL resources when switching themes.
+
+Do not install additional animation libraries.
+
+Use the existing animation architecture.
+
+Respect prefers-reduced-motion.
+
+Ensure both theme modes remain lightweight.
+
+The colour redesign must not introduce unnecessary performance degradation.
+
+---
+
+## 25 — PHASE 02 READINESS
+
+Prepare the colour architecture for the future HappiMe jar implementation without implementing the models now.
+
+The two themes must operate independently of the specific 3D model currently being rendered.
+
+Do not hardcode the new theme to the temporary bottle geometry.
+
+Do not base future colour selection on texture filenames.
+
+Use stable product-to-theme mappings.
+
+Keep the new palette independent of:
+
+- Model dimensions.
+- Geometry.
+- Material configuration.
+- Texture URLs.
+- Product shape.
+
+When the actual HappiMe jars are supplied in Phase 02, they should be replaceable without requiring another complete colour-system rewrite.
+
+Do not generate 3D models from the uploaded photographs during this phase.
+
+Do not replace the existing model with a fake jar.
+
+Do not add incorrect packaging.
+
+Stop at the completion of Phase 01.
+
+---
+
+## 26 — STRICT ANTI-GENERIC DESIGN RULES
+
+The following visual treatments are prohibited:
+
+- Generic blue-purple website gradients.
+- Cheap neon effects.
+- Excessive pink saturation throughout the complete page.
+- Overly medical-looking blue environments.
+- Random rainbow accents.
+- Unnecessary glassmorphism.
+- Excessive shadow effects.
+- Gradient-filled typography.
+- Generic gradient buttons.
+- Decorative blobs.
+- Excessive pastel backgrounds.
+- Repetitive flat colour blocks.
+- Poorly contrasted controls.
+- Unnecessary new visual components.
+- Unapproved logo modifications.
+- Arbitrary changes to existing typography.
+- Artificial product recolouring.
+
+Do not confuse premium aesthetics with excessive visual effects.
+
+Make the colour system confident, disciplined and intentional.
+
+Every colour must serve a clear role.
+
+---
+
+## 27 — IMPLEMENTATION WORKFLOW
+
+Follow this exact order.
+
+STEP 01 — Inspect the existing project and identify its current colour architecture.
+
+STEP 02 — Inspect the uploaded HappiMe product photographs and confirm the two visual identities.
+
+STEP 03 — Establish the centralized Calm, Period and universal neutral tokens.
+
+STEP 04 — Replace the legacy colour system across shared components.
+
+STEP 05 — Apply the new hero colour worlds.
+
+STEP 06 — Connect the new palette to the existing product-switching system.
+
+STEP 07 — Update every adaptive section.
+
+STEP 08 — Apply permanent individual themes to the shopping cards.
+
+STEP 09 — Redesign the shared cart, bundle, footer and finale colour environments.
+
+STEP 10 — Perform a complete legacy-colour audit.
+
+STEP 11 — Verify accessibility, animation preservation and responsive consistency.
+
+STEP 12 — Inspect both rendered themes and correct visual weaknesses.
+
+STEP 13 — Deliver the completed Phase 01 implementation.
+
+Do not return only a plan.
+
+Implement the actual modifications directly inside the existing project.
+
+---
+
+## 28 — MANDATORY ACCEPTANCE CHECKLIST
+
+The task is complete only when the following requirements are satisfied or any unverified items are clearly reported.
+
+### Brand identity
+
+- The Calm world uses HappiMe blue and cyan.
+- The Period world uses HappiMe pink and rose.
+- The two colour worlds remain visually distinct.
+- Shared sections feel unified.
+- No obsolete beverage-inspired decorative colours remain.
+
+### Theme switching
+
+- Selecting the first product activates the blue world.
+- Selecting the second product activates the pink world.
+- Both directions transition correctly.
+- Rapid switching leaves the correct final theme.
+- Navigation colours remain synchronized.
+- No page reload occurs.
+- No scroll reset occurs.
+- No cart reset occurs.
+- No WebGL remount is introduced.
+
+### Shopping experience
+
+- First product card permanently retains its blue identity.
+- Second product card permanently retains its pink identity.
+- Cart functionality remains unchanged.
+- Bundle functionality remains unchanged.
+- Existing prices and business logic remain unchanged.
+
+### Visual quality
+
+- Hero has beautiful tonal depth.
+- White sections create intentional visual breathing space.
+- Dark sections feel sophisticated.
+- The colour system does not look generic.
+- Typography contrast is correct.
+- The finale combines blue and pink elegantly.
+- Mobile and desktop colour treatments are consistent.
+
+### Technical protection
+
+- Existing product models remain unchanged.
+- Existing travelling animation remains unchanged.
+- Existing interaction logic remains functional.
+- No unnecessary dependencies are added.
+- No new console errors are introduced.
+- No new layout shifts are introduced.
+
+### Development safety
+
+- Temporary beverage models and product information are identified as preview placeholders.
+- The website is not represented as a finished, verified HappiMe storefront.
+- Do not publish or enable live sales of temporary products under HappiMe branding.
+
+---
+
+## 29 — MANDATORY TWO-PASS CREATIVE DIRECTOR AUDIT
+
+After implementation, conduct the first review of the actual rendered website.
+
+Evaluate the following categories:
+
+1. HappiMe brand identity accuracy — 10 points.
+2. Blue colour-world quality — 10 points.
+3. Pink colour-world quality — 10 points.
+4. Overall colour harmony — 10 points.
+5. Premium visual atmosphere — 10 points.
+6. Dynamic theme consistency — 10 points.
+7. Accessibility and contrast — 10 points.
+8. Responsive visual consistency — 10 points.
+9. Animation preservation — 10 points.
+10. Functional and technical preservation — 10 points.
+
+Total target: 100/100.
+
+Do not award automatic full marks.
+
+Identify every genuine weakness.
+
+If the blue world looks generic, refine its tonal hierarchy.
+
+If the pink world looks childish, refine its contrast and saturation.
+
+If the website looks excessively colourful, improve its neutral balance.
+
+If sections feel visually disconnected, correct their transitions.
+
+If the typography becomes difficult to read, correct its foreground and background pairing.
+
+If the animation has changed unexpectedly, restore the approved behaviour.
+
+Implement corrections before conducting the second review.
+
+Review both desktop and mobile previews again.
+
+Report verified results honestly.
+
+Do not claim that visual inspections, performance tests or browser checks were completed unless the available environment actually performed them.
+
+---
+
+## 30 — FINAL DELIVERY REQUIREMENTS
+
+Deliver the completed HappiMe brand colour transformation inside the current website.
+
+The result should feel like:
+
+- An international premium chocolate wellness brand.
+- A sophisticated consumer-product flagship.
+- A professionally art-directed product campaign.
+- A modern interactive shopping experience.
+- A distinctive and memorable dual-colour brand identity.
+
+Preserve the existing layout and successful travelling product animation.
+
+Transform only the required visual colour system.
+
+The final implementation must communicate:
+
+HAPPI ME — ONE UNIFIED BRAND.
+
+HAPPY CALM BITES — THE SIGNATURE BLUE WORLD.
+
+HAPPY PERIOD BITES — THE SIGNATURE PINK WORLD.
+
+Do not proceed to actual 3D jar replacement.
+
+Do not proceed to unapproved product-content generation.
+
+Provide a concise implementation summary identifying:
+
+- Updated components.
+- Centralized colour configuration.
+- Verified theme-switching behaviour.
+- Preserved functionality.
+- Tests actually performed.
+- Remaining temporary content or limitations.
+
+Do not merely describe the proposed design.
+
+Implement it.
+
+Review it.
+
+Refine it.
+
+Correct it.
+
+Deliver the highest-quality Phase 01 colour transformation achievable in the existing project.
+
+BEGIN THE COMPLETE HAPPIME BRAND COLOUR TRANSFORMATION NOW.

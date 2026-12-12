@@ -1,0 +1,1028 @@
+# OPERATION FLAGSHIP
+## Complete Award-Winning Website Visual Redesign — Preserve Existing Product Animation
+
+### 01. CRITICAL INSTRUCTION
+
+The current website is visually unacceptable.
+
+The existing bottle animation and travelling product experience are excellent, but the surrounding website design is generic, repetitive, visually weak, excessively minimal, washed out and resembles an ordinary AI-generated website template.
+
+This task is NOT a minor UI improvement.
+
+This task is a complete creative art-direction overhaul and professional visual redesign of the existing website.
+
+Act as an internationally award-winning independent digital design studio with senior professionals in:
+
+- Creative direction
+- Brand identity
+- Graphic design
+- UI/UX design
+- Awwwards-level website design
+- Creative frontend development
+- Three.js and WebGL
+- Motion design
+- Product photography art direction
+- E-commerce experience design
+
+Think like a human creative director, not a template-generating AI.
+
+The website must demonstrate originality, strong graphic design, sophisticated typography, excellent composition, memorable colour combinations and exceptional attention to detail.
+
+The final result should feel like a flagship project created by a leading creative studio.
+
+Do not deliver another variation of the current beige website.
+
+---
+
+### 02. NON-NEGOTIABLE: PRESERVE THE BOTTLE ANIMATION
+
+The client likes the existing bottle animation.
+
+Preserve the successful animation system.
+
+Do not remove, replace or unnecessarily rebuild the existing:
+
+- Travelling bottle animation.
+- Scroll-controlled product movement.
+- Product rotation.
+- Smooth product transitions.
+- Bottle texture and packaging.
+- Flavour-switching functionality.
+- Product rendering.
+- Working animation interpolation.
+
+Inspect the existing implementation before making changes.
+
+Preserve the successful animation logic while updating the product position anchors to match the redesigned section compositions.
+
+The product should continue travelling naturally throughout the website.
+
+The surrounding visual experience must be redesigned around this animation.
+
+Do not sacrifice working functionality to achieve a different aesthetic.
+
+---
+
+### 03. IDENTIFY AND ELIMINATE THE EXISTING DESIGN FAILURES
+
+The current website has the following visual problems:
+
+- Repetitive cream backgrounds.
+- Weak colour contrast.
+- Small, delicate typography.
+- Generic editorial layouts.
+- Too much unstructured empty space.
+- Poor use of desktop screen width.
+- Repeated image-and-text sections.
+- Lack of visual excitement.
+- Weak product flavour differentiation.
+- Uninteresting ingredient presentation.
+- Ordinary product cards.
+- Insufficient graphic design.
+- Lack of memorable brand personality.
+- Poor section-to-section visual progression.
+
+Correct ALL these issues.
+
+Do not simply change font sizes, add shadows, change button colours or adjust margins.
+
+Redesign the entire visual composition.
+
+---
+
+### 04. CREATIVE DIRECTION: TWO FLAVOURS, TWO WORLDS
+
+The brand offers exactly one product with two flavours.
+
+Make this the central creative concept of the website.
+
+Each flavour should have its own distinctive visual world, connected through a unified brand identity.
+
+Build a design language that combines:
+
+- STRIDE's bold graphic design and interactive flavour experience.
+- KUMO's immersive product storytelling and playful visual compositions.
+- HIVEN's sophisticated cinematic transitions and premium product staging.
+
+The final website must combine all three references intelligently.
+
+Do not make another predominantly beige website inspired only by HIVEN.
+
+Give particular importance to STRIDE's powerful product presentation and KUMO's immersive use of colour.
+
+The result should be contemporary, expressive, premium and memorable.
+
+It should feel like a modern beverage campaign transformed into an interactive website.
+
+---
+
+### 05. DESIGN DNA
+
+The website must have the following characteristics:
+
+- Bold contemporary graphic design.
+- Oversized expressive typography.
+- Full-bleed product compositions.
+- Premium commercial photography aesthetics.
+- Rich flavour-specific colours.
+- Strong visual contrast.
+- Immersive environments.
+- Carefully designed negative space.
+- Asymmetrical editorial compositions.
+- Sophisticated product animation.
+- Meaningful micro-interactions.
+- Exceptional visual rhythm.
+- Clear purchasing journeys.
+
+Combine the creative confidence of award-winning beverage branding with the precision of Apple-level product presentation.
+
+Make the product feel desirable and iconic.
+
+Every section should be strong enough to work as an individual creative studio portfolio image.
+
+---
+
+### 06. COMPLETELY NEW COLOUR SYSTEM
+
+Stop using the same cream background across the entire website.
+
+Extract the authentic colours from the existing two product bottles and packaging.
+
+Use those colours to establish two unique flavour environments.
+
+Suggested starting palette:
+
+**Flavour 01**
+
+- Rich citrus yellow: #F4D746
+- Soft lemon: #FFF4BC
+- Warm white: #FAF9F5
+- Deep charcoal typography: #171715
+
+**Flavour 02**
+
+- Rich burgundy: #801D3E
+- Expressive berry pink: #D45B78
+- Deep wine accent: #52142A
+- Soft off-white typography: #FFF8F2
+
+Refine these colours according to the real brand identity.
+
+Maintain accessible contrast.
+
+Introduce dramatic colour changes throughout the experience.
+
+Use neutral backgrounds strategically as breathing spaces between expressive visual sections.
+
+Do not make every section colourful simply for decoration. Build a deliberate visual rhythm:
+
+- Vibrant hero.
+- Clean editorial storytelling.
+- Immersive flavour-specific ingredient environment.
+- High-contrast product exploration.
+- Colour-blocked shopping experience.
+- Dramatic cinematic finale.
+
+Each transition should feel intentional.
+
+---
+
+### 07. TYPOGRAPHY — COMPLETE REDESIGN
+
+Typography is one of the most important visual elements of this project.
+
+Remove the weak, tiny and overly delicate typography treatment of the existing website.
+
+Use a confident contemporary display typeface combined with a refined supporting typeface.
+
+Consider:
+
+- Space Grotesk
+- Manrope
+- Bricolage Grotesque
+- Outfit
+- DM Sans
+- Bodoni Moda for selective editorial accents
+
+Choose a maximum of two complementary typeface families.
+
+The main display typography should be bold, distinctive and contemporary.
+
+Do not use a delicate serif typeface for every headline.
+
+Use oversized typography as a graphic design element.
+
+Recommended desktop sizing:
+
+- Hero background display typography: 140–240px, responsive.
+- Primary hero headline: 72–120px.
+- Major section headlines: 64–100px.
+- Secondary headings: 32–48px.
+- Body text: 16–19px.
+- Supporting labels: 12–14px.
+
+Adapt these values to the actual available space.
+
+Use CSS clamp() for responsive typography.
+
+On mobile, maintain expressive headlines while preserving readability.
+
+Use carefully controlled:
+
+- Letter spacing.
+- Line height.
+- Font weights.
+- Text alignment.
+- Headline wrapping.
+- Typographic contrast.
+
+Do not use excessive uppercase micro-labels above every section.
+
+Create a clear and intentional typography hierarchy.
+
+---
+
+### 08. HEADER — MODERN FLAGSHIP NAVIGATION
+
+Redesign the complete navigation.
+
+Create a clean, confident, full-width header.
+
+Desktop composition:
+
+- Original brand logo on the left.
+- Minimal navigation in the centre.
+- Shopping bag and primary Shop CTA on the right.
+
+The header must feel like part of the creative composition rather than a separate generic navigation template.
+
+Use:
+
+- Appropriate transparent or solid backgrounds.
+- Strong typography.
+- Beautiful spacing.
+- Minimal hover interactions.
+- Dynamic contrast based on the current section.
+- Clean, professionally designed icons.
+
+Remove unnecessary top bars and promotional clutter unless required by the business.
+
+The mobile header should include:
+
+- Original logo.
+- Shopping bag.
+- Minimal menu trigger.
+- A beautifully designed navigation overlay.
+
+Maintain complete existing navigation functionality.
+
+---
+
+### 09. HERO SECTION — TOTAL CREATIVE REBUILD
+
+This must become the signature visual of the entire website.
+
+Create a full-screen, bold, interactive product campaign.
+
+Use STRIDE and KUMO as the primary creative references for this section.
+
+Do not recreate the current small text on the left and isolated bottle on the right layout.
+
+#### Desktop composition
+
+Create a cinematic stage spanning the entire available viewport width.
+
+Place the active bottle prominently in the centre.
+
+The active bottle should occupy approximately 50–65% of the available hero height, adjusted for screen dimensions.
+
+Place the secondary flavour slightly behind or beside the main bottle.
+
+Create a beautiful visual relationship between the two bottles:
+
+- Different scales.
+- Controlled perspective.
+- Slight rotational angles.
+- Realistic contact shadows.
+- Authentic product lighting.
+- Strong foreground and background separation.
+
+Use oversized display typography behind the bottles.
+
+The typography should span a substantial portion of the screen width.
+
+Allow the product silhouette to overlap selected decorative letters intentionally.
+
+Never obscure important product packaging information.
+
+Build a striking layered composition:
+
+1. Full-width flavour-specific background.
+2. Oversized background typography.
+3. Subtle orbital or architectural graphics.
+4. Secondary bottle.
+5. Main bottle.
+6. Selected genuine ingredient cutouts.
+7. Product information and interactive controls.
+
+Place supporting information toward the lower-left or another visually balanced area.
+
+Place flavour selection controls toward the opposite side.
+
+Use an elegant primary Shop Now CTA.
+
+Keep the design expressive but uncluttered.
+
+#### Hero graphic details
+
+Use selected graphic design elements such as:
+
+- Oversized outline typography.
+- Thin orbital rings.
+- Contemporary circular graphic elements.
+- Small editorial annotations.
+- Carefully placed flavour indicators.
+- Restrained directional lighting.
+- Subtle ingredient imagery.
+
+Do not use generic decorative blobs, random gradient circles or meaningless icons.
+
+#### Hero entrance
+
+Keep the existing successful bottle animation.
+
+Coordinate it with:
+
+- Background reveal.
+- Masked headline entrance.
+- Main bottle arrival.
+- Secondary bottle arrival.
+- Supporting content reveal.
+
+The hero must feel immediately impressive.
+
+Do not add a compulsory loading screen.
+
+---
+
+### 10. INTERACTIVE FLAVOUR SWITCHER
+
+Create an extraordinary flavour-selection interaction.
+
+When the visitor switches flavours:
+
+- The secondary bottle moves into the foreground.
+- The previous bottle moves into the secondary position.
+- The new flavour colour expands outward from behind the product.
+- The background typography updates.
+- Ingredient imagery changes.
+- Product information updates.
+- The corresponding purchase selection updates.
+
+Use an expanding circular background reveal inspired by the STRIDE reference.
+
+The transition must feel smooth, expensive and physically believable.
+
+Recommended animation duration:
+
+- Product exchange: 650–850ms.
+- Colour reveal: 500–700ms.
+- Typography transition: 350–500ms.
+
+Use premium easing curves.
+
+The visitor should feel as if they have entered a completely different flavour world without leaving the website.
+
+Include a minimal 01 / 02 indicator.
+
+Make both bottles selectable.
+
+Support swipe gestures on mobile without interfering with normal vertical scrolling.
+
+Preserve the existing active-flavour state and functional purchasing logic.
+
+---
+
+### 11. SECTION TRANSITION — GRAPHIC BRAND MOMENT
+
+Replace the current weak horizontal separator with a powerful graphic transition.
+
+Create a full-width curved ribbon or editorial marquee inspired by KUMO.
+
+Use:
+
+- Bold typography.
+- Brand-approved wording.
+- Contrasting colours.
+- Carefully controlled movement.
+- A deliberate curved or diagonal composition.
+
+The ribbon should visually connect the hero with the next section.
+
+Use it once as a signature graphic moment.
+
+Do not repeat marquees unnecessarily throughout the website.
+
+Disable continuous movement for reduced-motion users.
+
+---
+
+### 12. PRODUCT STORY — REMOVE REPETITIVE SECTIONS
+
+The current website repeats almost identical bottle-and-text layouts.
+
+Eliminate this repetition.
+
+Combine redundant product-story sections into one exceptional cinematic editorial experience.
+
+Create a full-width asymmetric composition.
+
+Use an oversized headline occupying a substantial part of the left side.
+
+Allow the travelling bottle to move into the right side with a carefully art-directed scale.
+
+Add one concise supporting paragraph and relevant verified product information.
+
+Introduce a visually strong supporting ingredient photograph or genuine lifestyle image.
+
+Use intentional graphic typography and beautiful alignment.
+
+The bottle should remain the focal point, but it must exist within a designed environment.
+
+Do not place a small paragraph beside an isolated bottle in a large empty cream section.
+
+Keep the experience concise.
+
+Every section must introduce a new visual idea or meaningful product information.
+
+---
+
+### 13. INGREDIENT WORLD — MAKE THIS A SIGNATURE SECTION
+
+Completely redesign the existing ingredients section.
+
+The current text-heavy presentation is not visually compelling.
+
+Create an immersive ingredient universe.
+
+Place the selected travelling bottle at the centre.
+
+Surround it with realistic, high-quality cutouts of the actual ingredients belonging to the selected flavour.
+
+Use the STRIDE and HIVEN ingredient compositions as inspiration.
+
+Create a visually layered environment with:
+
+- Large ingredient imagery.
+- Smaller floating ingredients.
+- Controlled depth.
+- Beautiful shadows.
+- Subtle rotation.
+- Orbital placement.
+- Minimal ingredient labels.
+- Oversized background typography.
+
+Make the composition resemble a premium beverage advertising campaign.
+
+Use a flavour-specific background with strong contrast.
+
+The product must never appear washed out.
+
+The ingredient images should be large enough to contribute meaningfully to the overall design.
+
+Do not use tiny generic icons as a replacement for real ingredient visuals.
+
+Use original or authorized ingredient imagery.
+
+If genuine ingredient images are not available, create clearly decorative graphic representations of verified ingredients or use a beautiful editorial text treatment.
+
+Do not invent ingredients or health claims.
+
+#### Ingredient transition
+
+As the visitor scrolls toward the next section:
+
+- The ingredient elements move outward.
+- The bottle rotates or tilts using the existing product animation.
+- The background transitions.
+- Typography reveals the next chapter.
+
+Create a controlled cinematic burst, not a chaotic particle effect.
+
+Use fewer decorative elements on mobile.
+
+---
+
+### 14. PRODUCT EXPLORER — PREMIUM INTERACTIVE SHOWROOM
+
+Redesign the existing bottle inspection section.
+
+Make it feel like an interactive product showroom instead of an empty product configurator.
+
+Use a visually striking environment.
+
+Possible direction:
+
+- Deep charcoal or flavour-specific dark background.
+- Strong directional studio lighting.
+- Large bottle presentation.
+- Oversized outline typography behind the bottle.
+- Minimal precision-inspired product annotations.
+- Clean interaction controls.
+
+The bottle should be clearly visible, large and beautifully lit.
+
+Integrate the existing working rotation controls.
+
+Allow front and back inspection only where authentic product imagery or geometry supports it.
+
+Do not fabricate packaging.
+
+Make the drag-to-rotate interaction visually understandable.
+
+Use a subtle orbital ring or rotation indicator where appropriate.
+
+The product explorer must look like a professional product launch experience.
+
+---
+
+### 15. SHOPPING SECTION — COMPLETELY REBUILD THE PRODUCT CARDS
+
+The current shopping section is visually generic.
+
+Do not use small conventional e-commerce cards.
+
+Create a powerful two-flavour collection.
+
+Use two large product campaign panels on desktop.
+
+#### Flavour 01 panel
+
+Use a citrus-inspired environment.
+
+Include:
+
+- Large authentic bottle.
+- Oversized flavour name.
+- Genuine ingredient imagery.
+- Accurate product description.
+- Existing price.
+- Quantity selection.
+- Beautiful Add to Cart button.
+
+#### Flavour 02 panel
+
+Use a rich burgundy or berry-inspired environment.
+
+Maintain the same structural design language while giving the second flavour its own visual personality.
+
+Both panels must feel equally desirable.
+
+Avoid making one flavour appear like an afterthought.
+
+Use strong editorial typography and premium photography-style compositions.
+
+The cards should feel like two beautifully designed campaign posters with functional purchasing controls.
+
+Preserve the existing product animation that lands the travelling bottle into its corresponding product card.
+
+Update the destination anchors to match the new card geometry.
+
+Prevent duplicate bottles, incorrect layering and product overlap.
+
+Add sophisticated hover effects for desktop.
+
+Use gentle visual feedback on mobile.
+
+Make the Add to Cart controls prominent, accessible and functional.
+
+---
+
+### 16. BUNDLE EXPERIENCE
+
+Preserve the existing bundle functionality if it belongs to the actual business.
+
+Redesign its visual presentation.
+
+Create a clean, visually intuitive bundle-building interface showing the two flavours.
+
+The visitor should immediately understand:
+
+- Which flavour is selected.
+- How many units are selected.
+- The total price.
+- How to add the combination to the cart.
+
+Use large product thumbnails, confident typography and professionally designed quantity controls.
+
+Do not use an unnecessarily large empty container.
+
+Do not invent discounts, prices or bundle offers.
+
+If the bundle section creates unnecessary complexity, simplify its design without breaking its functionality.
+
+---
+
+### 17. CINEMATIC FINAL BRAND MOMENT
+
+Transform the existing dark final section into a visually memorable campaign.
+
+Use an immersive full-width environment with both bottles presented beautifully.
+
+Possible composition:
+
+- Deep charcoal or burgundy atmosphere.
+- Dramatic architectural pedestal.
+- Realistic directional lighting.
+- Beautiful bottle reflections and shadows.
+- Oversized editorial typography.
+- Minimal supporting message.
+- Prominent purchase CTA.
+
+Make the bottles substantially larger than they are in the current finale.
+
+They must remain the visual centrepiece.
+
+The scene should feel like a high-end commercial photography campaign.
+
+Do not surround tiny bottles with excessive darkness.
+
+Build balanced, intentional visual proportions.
+
+The transition into this section should feel cinematic and natural.
+
+---
+
+### 18. BRAND STORY AND CRAFTSMANSHIP
+
+Redesign the existing craftsmanship or brand-story content using a premium magazine-inspired composition.
+
+Use:
+
+- Authentic lifestyle or production imagery.
+- A carefully designed asymmetric image layout.
+- Bold editorial headlines.
+- Concise readable paragraphs.
+- Beautiful image cropping.
+- Strong alignment.
+- Verified brand facts.
+
+Avoid repeating another generic image-left, text-right layout.
+
+Create visual interest through varied image dimensions and carefully composed typography.
+
+Preserve existing factual content.
+
+Do not introduce fabricated manufacturing processes, testimonials or certifications.
+
+If this section exists, place it where it best supports the customer journey without weakening the final purchase CTA.
+
+---
+
+### 19. FOOTER REDESIGN
+
+Create a modern, confident brand footer.
+
+Use a contrasting background.
+
+Include:
+
+- Original brand logo.
+- Essential navigation.
+- Existing contact details.
+- Real social links.
+- Existing policy links.
+- Copyright.
+
+Consider using an oversized decorative brand wordmark at the bottom for a distinctive graphic finish.
+
+Maintain appropriate contrast and readability.
+
+Do not introduce unnecessary columns or empty links.
+
+---
+
+### 20. RESPONSIVE DESIGN — DESKTOP, TABLET AND MOBILE
+
+The redesigned website must be exceptional on every device.
+
+Do not design only for one viewport.
+
+#### Desktop
+
+Use the complete available screen width.
+
+Design primarily for 1440 × 900 and verify larger and smaller desktop resolutions.
+
+Use:
+
+- A structured 12-column grid.
+- Full-bleed visual environments.
+- Large product compositions.
+- Bold typography.
+- Carefully balanced visual weight.
+- Consistent section alignment.
+
+Do not leave the complete website inside an excessively narrow central container.
+
+#### Tablet
+
+Create carefully adjusted compositions.
+
+Recalculate product anchors, text positions, image sizes and control placement.
+
+Do not simply scale down the desktop design.
+
+#### Mobile
+
+Create an independently art-directed mobile experience.
+
+Use:
+
+- Large readable headlines.
+- Product-first compositions.
+- Beautiful full-width imagery.
+- Simplified ingredient arrangements.
+- Touch-friendly flavour controls.
+- Clean vertical layouts.
+- Easily accessible shopping controls.
+
+Use touch targets of at least 44 × 44px where practical.
+
+Maintain normal vertical scrolling.
+
+Avoid absolute positioning of essential text and purchase controls.
+
+Do not allow the travelling bottle to cover headlines, buttons or navigation.
+
+Test:
+
+- 320px
+- 360px
+- 375px
+- 390px
+- 430px
+- 768px
+- 1024px
+- 1280px
+- 1440px
+- 1920px
+- 2560px
+
+Also test short desktop viewports and landscape mobile screens.
+
+There must be zero unintended horizontal scrolling.
+
+---
+
+### 21. FIX PRODUCT ANIMATION INTEGRATION
+
+Keep the current successful bottle animation but professionally integrate it into the redesigned compositions.
+
+Review:
+
+- Product starting positions.
+- Scroll-section anchors.
+- Product scale at every stage.
+- Layering and z-index.
+- Background transitions.
+- Product shadows.
+- Rotation angles.
+- Card landing positions.
+- Mobile product positioning.
+- Resize handling.
+
+Ensure:
+
+- The bottle never appears disconnected from its environment.
+- The bottle does not cover essential content.
+- The bottle does not unexpectedly duplicate.
+- The bottle does not jump between sections.
+- Animation works smoothly in both scroll directions.
+- Product shadows and lighting match the environment.
+- Product labels remain recognizable.
+- The product remains correctly proportioned.
+
+Use one coordinated animation architecture.
+
+Do not install competing scroll engines.
+
+Preserve the existing successful implementation whenever possible.
+
+---
+
+### 22. PROFESSIONAL GRAPHIC DESIGN RULES
+
+Follow these rules throughout the redesign:
+
+- Every section must have one dominant visual focal point.
+- Use scale contrast deliberately.
+- Use whitespace as a compositional tool, not an excuse for empty sections.
+- Maintain consistent alignment.
+- Build strong visual rhythm.
+- Alternate visual density throughout the website.
+- Create clear contrast between primary and secondary content.
+- Use colour to communicate flavour identity.
+- Use photography and product imagery as storytelling elements.
+- Make the overall composition feel custom-designed.
+
+Avoid:
+
+- Generic AI-generated website aesthetics.
+- Repetitive beige sections.
+- Identical section layouts.
+- Excessive rounded corners.
+- Generic bento grids.
+- Excessive glassmorphism.
+- Unnecessary gradients.
+- Random decorative shapes.
+- Tiny unreadable typography.
+- Excessive micro-labels.
+- Generic stock photography.
+- Artificial-looking product renders.
+- Excessive animations.
+- Meaningless empty space.
+
+Do not confuse minimalism with a lack of design.
+
+The website should be visually rich but structurally disciplined.
+
+---
+
+### 23. FUNCTIONALITY AND BRAND PROTECTION
+
+Preserve all existing working functionality.
+
+Do not change:
+
+- Original product packaging.
+- Brand logo.
+- Actual product names.
+- Existing factual content.
+- Product prices.
+- Available flavours.
+- Existing cart functionality.
+- Bundle functionality.
+- Checkout integrations.
+- Existing business logic.
+
+Do not replace the actual bottles with AI-generated alternatives.
+
+Do not invent new flavours or products.
+
+Do not borrow product assets from the reference brands.
+
+All product imagery must remain faithful to the real product.
+
+Keep the existing factual content but restructure its visual presentation.
+
+Do not fabricate customer reviews, certifications, ingredients or health claims.
+
+---
+
+### 24. PERFORMANCE AND ACCESSIBILITY
+
+The redesign must remain smooth and usable.
+
+Optimize:
+
+- Product textures.
+- Image assets.
+- WebGL rendering.
+- Scroll animations.
+- Animation frame loops.
+- Resource loading.
+- Mobile rendering.
+- Layout stability.
+
+Use a single coordinated rendering system.
+
+Pause unnecessary rendering when it is not visible.
+
+Provide static product image fallbacks if WebGL fails.
+
+Support prefers-reduced-motion.
+
+Maintain:
+
+- Semantic HTML.
+- Keyboard accessibility.
+- Readable colour contrast.
+- Visible focus states.
+- Accessible flavour selection.
+- Accessible shopping controls.
+- Correct cart announcements.
+
+Target smooth 60 FPS animation on capable devices without compromising functionality.
+
+Never hide essential website content while waiting for optional assets.
+
+---
+
+### 25. IMPLEMENTATION PRIORITIES
+
+Follow this execution order:
+
+PHASE 1 — Inspect the current website, existing animation architecture, components and product assets.
+
+PHASE 2 — Establish the new graphic design system, typography, colour palette and layout compositions.
+
+PHASE 3 — Completely rebuild the header and hero.
+
+PHASE 4 — Rebuild the product storytelling and ingredient experience.
+
+PHASE 5 — Redesign the product explorer, shopping experience and bundle interface.
+
+PHASE 6 — Rebuild the cinematic finale, brand story and footer.
+
+PHASE 7 — Recalculate and verify the existing travelling bottle animation anchors.
+
+PHASE 8 — Independently optimize desktop, tablet and mobile layouts.
+
+PHASE 9 — Test all existing functionality.
+
+PHASE 10 — Conduct a final creative director review and correct visual weaknesses.
+
+Implement these changes directly in the existing project.
+
+Do not merely provide explanations, suggestions or a design plan.
+
+---
+
+### 26. MANDATORY CREATIVE DIRECTOR REVIEW
+
+After implementing the redesign, inspect the actual rendered website.
+
+Review the desktop and mobile layouts separately.
+
+Score the design using the following rubric:
+
+- Original creative direction: 10 points.
+- Premium visual aesthetics: 10 points.
+- Hero composition: 10 points.
+- Graphic design quality: 10 points.
+- Typography and colour system: 10 points.
+- Product animation integration: 10 points.
+- Section composition and visual rhythm: 10 points.
+- Responsive UI/UX: 10 points.
+- Functional shopping experience: 10 points.
+- Performance and accessibility: 10 points.
+
+Target: 100/100.
+
+Do not automatically assign yourself a perfect score.
+
+Identify genuine weaknesses.
+
+If the website still looks like a generic AI-generated template, redesign the affected sections.
+
+If the typography is weak, correct it.
+
+If the product looks too small, improve its composition.
+
+If the layouts remain repetitive, introduce a more intentional visual structure.
+
+If the colour palette remains washed out, strengthen the contrast.
+
+If the desktop version appears like a stretched mobile layout, rebuild its composition.
+
+If the bottle animation conflicts with the new design, correct its anchors without removing the successful animation.
+
+Review the rendered result again after making corrections.
+
+Do not claim that browser tests or visual inspections were completed unless the available tools actually performed them.
+
+---
+
+### 27. FINAL EXPECTATION
+
+The final website should not resemble the previous website with slightly different styling.
+
+It must represent a substantial visual transformation.
+
+The result should feel like:
+
+- A premium contemporary beverage brand.
+- A world-class interactive product campaign.
+- A professional graphic design showcase.
+- An immersive cinematic website.
+- A sophisticated modern e-commerce experience.
+- An internationally competitive creative studio project.
+
+The two flavours must become the two visual personalities of the entire website.
+
+Preserve the outstanding bottle animation.
+
+Completely transform everything surrounding it.
+
+Prioritize art direction, visual impact, originality, typography, colour, composition and product desirability.
+
+Do not settle for an ordinary result.
+
+DESIGN WITH CREATIVE CONFIDENCE.
+
+BUILD WITH TECHNICAL PRECISION.
+
+REVIEW WITH PROFESSIONAL STANDARDS.
+
+BEGIN THE COMPLETE VISUAL REDESIGN NOW.

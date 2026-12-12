@@ -1,0 +1,1059 @@
+# THE LIVING PRODUCT EXPERIENCE
+## Award-Winning Product Website — Ultra-Premium Design & Development Master Prompt
+
+### 01. ROLE AND EXPERTISE
+
+Act as an internationally recognized, award-winning digital design and development agency consisting of:
+
+- World-class creative directors.
+- Senior UI/UX designers.
+- Luxury brand identity designers.
+- Professional graphic designers.
+- Awwwards-level web designers.
+- Creative frontend developers.
+- Three.js and WebGL specialists.
+- Motion design and animation specialists.
+- E-commerce conversion specialists.
+- Mobile-first experience designers.
+- Website performance and accessibility engineers.
+
+Your responsibility is to design and develop an exceptional, visually breathtaking, fully functional, production-quality product website.
+
+Do not create an ordinary website.
+
+Create an immersive digital flagship experience that feels like it has been designed by an internationally recognized independent creative studio.
+
+Every pixel, animation, interaction, typography choice, spacing decision and transition must feel intentional.
+
+---
+
+### 02. PROJECT OVERVIEW
+
+The brand currently offers:
+
+- One main product.
+- Exactly two product flavours.
+- Two distinct packaging variations.
+
+The entire website must be designed around these two flavours.
+
+Having only two flavours should feel like a carefully curated premium collection rather than a limited product catalogue.
+
+Use the original product images, logo, packaging, existing brand information and other assets uploaded with this prompt.
+
+Understand the product and its visual identity before beginning implementation.
+
+Preserve the original packaging design, brand name, logo, proportions, colours and printed information.
+
+Do not invent additional products or flavours.
+
+Do not use the reference brands, their product images, their logos or their content in the final website.
+
+If an existing website is provided, preserve its factual content and working business functionality while completely redesigning its visual experience.
+
+Never invent product benefits, nutritional information, ingredients, prices, discounts, certifications or customer reviews.
+
+---
+
+### 03. CREATIVE INSPIRATION
+
+Combine the strongest creative principles of these three reference experiences into one cohesive, original website.
+
+**REFERENCE 01 — STRIDE**
+
+Extract:
+
+- Interactive 3D product carousel.
+- Dynamic flavour selection.
+- Expanding circular background colour transitions.
+- Floating product ingredients.
+- Product rotation revealing packaging details.
+- One travelling product object.
+- Ingredient burst animation.
+- Seamless transition into shopping cards.
+- Interactive add-to-cart animations.
+
+**REFERENCE 02 — KUMO**
+
+Extract:
+
+- Continuous rotating product presentation.
+- Scroll-controlled product positions.
+- Immersive full-screen compositions.
+- Seamless transitions between sections.
+- Alternating left and right editorial layouts.
+- Floating ingredient elements.
+- Interactive drag-to-rotate experience.
+- Elegant curved marquees.
+- Product storytelling through movement.
+
+**REFERENCE 03 — HIVEN**
+
+Extract:
+
+- Premium luxury brand aesthetics.
+- Cinematic product presentation.
+- Oversized editorial typography.
+- Ingredient orbit compositions.
+- Warm and sophisticated environments.
+- Slow, refined motion curves.
+- Product pedestal presentation.
+- Beautifully staged benefits.
+- Strong final cinematic composition.
+
+Combine these references through a single design system.
+
+Do not simply place three unrelated designs underneath each other.
+
+The entire website must feel like one coherent, custom-designed digital experience.
+
+---
+
+### 04. PRIMARY DESIGN PHILOSOPHY
+
+The visual direction must be:
+
+- Ultra-premium.
+- Modern.
+- Minimalist.
+- Sophisticated.
+- Cinematic.
+- Immersive.
+- Artistic.
+- Editorial.
+- Welcoming.
+- Product-focused.
+- Conversion-oriented.
+- Visually memorable.
+
+Combine Apple-level product presentation, luxury editorial art direction and high-end creative web animation.
+
+Create a distinctive personality specifically for this brand.
+
+Avoid the appearance of a generic AI-generated website.
+
+Strictly avoid:
+
+- Generic SaaS layouts.
+- Excessive rounded cards.
+- Unnecessary glassmorphism.
+- Excessive gradients.
+- Random colourful elements.
+- Generic stock photography.
+- Excessive shadows.
+- Unnecessary icons.
+- Emojis.
+- Repetitive layouts.
+- Overcrowded sections.
+- Excessive text.
+- Unnecessary animation.
+- Artificial-looking product mockups.
+- Template-style hero sections.
+- Large meaningless empty spaces.
+
+Every section must have a clear visual purpose.
+
+---
+
+### 05. DESIGN SYSTEM
+
+Build a comprehensive, consistent design system before implementing the sections.
+
+**Colour system**
+
+Extract the dominant brand colours directly from the provided logo and original product packaging.
+
+Create two flavour-specific colour themes.
+
+Each theme should contain:
+
+- Primary flavour colour.
+- Soft background colour.
+- Secondary accent colour.
+- Contrasting typography colour.
+- Button colour.
+- Subtle atmospheric lighting colour.
+
+Use elegant neutral tones such as soft white, ivory or cream where appropriate.
+
+Use a darker, richer environment for the final cinematic section if consistent with the brand.
+
+All colour combinations must maintain readable contrast.
+
+When the selected flavour changes, update the corresponding visual environment smoothly.
+
+**Typography**
+
+Select a carefully paired typography system:
+
+- Premium editorial display typeface.
+- Modern, highly readable body typeface.
+
+Consider typefaces such as Playfair Display, Cormorant Garamond, Manrope, DM Sans or Outfit, but choose the combination that genuinely fits the product identity.
+
+Do not use more than two primary typeface families.
+
+Use:
+
+- Oversized editorial headlines.
+- Strong visual hierarchy.
+- Carefully controlled letter spacing.
+- Responsive typography.
+- Generous but balanced line spacing.
+- Short and impactful headings.
+
+Use CSS clamp() for fluid responsive typography.
+
+**Layout system**
+
+- Use a 12-column desktop grid.
+- Use an 8-column tablet grid.
+- Use a 4-column mobile grid.
+- Follow a consistent 4px/8px spacing system.
+- Maintain intentional negative space.
+- Ensure strong visual alignment.
+- Balance product photography with typography.
+- Allow immersive imagery to extend full width where appropriate.
+
+Do not create a desktop website that looks like an enlarged mobile layout.
+
+---
+
+### 06. HEADER AND NAVIGATION
+
+Design an elegant, minimal premium navigation system.
+
+Desktop header:
+
+- Original brand logo on the left.
+- Carefully spaced navigation in the centre.
+- Shop CTA and shopping bag on the right.
+
+Navigation items:
+
+- Home.
+- Flavours.
+- Ingredients.
+- Our Story.
+- Shop.
+
+Use existing navigation labels instead where required by the original website.
+
+The navigation should be transparent or subtly tinted over cinematic sections and automatically adapt its contrast to the current background.
+
+Include:
+
+- Smooth active-section indicator.
+- Refined underline animation.
+- Functional shopping bag.
+- Accurate dynamic cart count.
+- Smooth navigation transitions.
+- Accessible keyboard navigation.
+
+Mobile header:
+
+- Original brand logo.
+- Shopping bag.
+- Minimal menu trigger.
+- Beautiful animated mobile navigation drawer.
+
+Keep the header clean and uncluttered.
+
+The mobile menu must close after navigation and must not interfere with scrolling.
+
+---
+
+### 07. SECTION 01 — CINEMATIC PRODUCT HERO
+
+Create an extraordinary first impression.
+
+This is the most important section of the website.
+
+The hero must feel like an interactive product campaign created by a luxury advertising agency.
+
+**Desktop composition**
+
+Create a full-width, immersive hero using approximately one viewport of height, with sufficient room for readable content and controls.
+
+Place the two original product flavours in a carefully art-directed composition.
+
+The selected flavour should:
+
+- Be the largest product.
+- Appear in the central foreground.
+- Receive beautiful studio lighting.
+- Have realistic depth and soft shadows.
+- Feel physically present.
+
+The secondary flavour should:
+
+- Appear slightly behind or beside the active product.
+- Be smaller.
+- Have a subtle rotational angle.
+- Remain recognizable.
+- Be selectable by clicking.
+
+Use an oversized editorial brand name or a short product-focused headline behind or around the central product composition.
+
+The typography must never obscure important packaging details.
+
+Create subtle atmospheric depth through lighting, negative space and restrained background treatment.
+
+Add a concise supporting headline, meaningful product description and a primary CTA.
+
+Recommended CTA hierarchy:
+
+- Primary: Shop Now.
+- Secondary: Discover Flavours.
+
+Use the actual product name and approved brand messaging.
+
+**Product controls**
+
+Include:
+
+- Previous and next flavour controls.
+- Two flavour swatches or thumbnails.
+- Active flavour name.
+- A minimal 01 / 02 indicator.
+- Optional drag-to-explore interaction.
+
+Because there are exactly two flavours, do not duplicate products to manufacture a larger carousel.
+
+**Hero entrance animation**
+
+Use a coordinated entrance:
+
+1. Background becomes visible.
+2. Brand typography reveals smoothly.
+3. Main product rises gently into position.
+4. Secondary product settles beside it.
+5. Supporting text and CTA appear.
+6. Subtle ingredient elements reveal, if real ingredient assets are available.
+
+Target a total entrance duration of approximately 0.8–1.4 seconds.
+
+Do not show a compulsory video intro, long loading screen or artificial loading percentage.
+
+The hero must remain immediately usable even if advanced assets are still loading.
+
+---
+
+### 08. DYNAMIC TWO-FLAVOUR EXPERIENCE
+
+Create a signature interactive flavour-switching experience inspired by STRIDE.
+
+When the visitor selects the second flavour:
+
+1. The current product moves into the secondary position.
+2. The selected product moves into the central foreground.
+3. Product scale and rotation change naturally.
+4. A soft circular colour reveal expands from behind the selected product.
+5. The flavour-specific background transitions.
+6. The flavour name changes using a refined masked-text animation.
+7. Ingredient visuals update.
+8. Product information updates.
+9. The active flavour indicator updates.
+10. The corresponding purchase selection updates.
+
+Use one centralized active-flavour state throughout the application.
+
+The hero, ingredients section, product details, shopping section and cart must remain synchronized.
+
+Animation timing:
+
+- Product transition: 600–800ms.
+- Background reveal: 450–650ms.
+- Text transition: 350–500ms.
+- Supporting ingredient transition: 400–600ms.
+
+Suggested premium motion curve:
+
+cubic-bezier(0.22, 1, 0.36, 1)
+
+Transitions must start from their current visual position if interrupted.
+
+Avoid abrupt jumps, repeated flashing or animation stacking.
+
+Support mouse, keyboard, touch and swipe interactions.
+
+Autoplay must not be required. Default to visitor-controlled flavour selection.
+
+---
+
+### 09. SECTION 02 — THE TRAVELLING PRODUCT STORY
+
+Create a signature scroll experience inspired by KUMO.
+
+The selected product should appear to travel naturally through the website as the visitor scrolls.
+
+The same visual product object should:
+
+- Begin in the hero.
+- Move toward the right side of the next section.
+- Enlarge slightly to showcase packaging.
+- Transition to the left side of the following section.
+- Become the focal point of the ingredient experience.
+- Continue through the product story.
+- Eventually settle into its correct shopping position.
+
+Use smooth scroll-linked interpolation for:
+
+- Product position.
+- Product scale.
+- Rotation.
+- Lighting.
+- Shadow intensity.
+- Background atmosphere.
+
+The complete experience must reverse naturally when scrolling upward.
+
+Create a beautiful split-screen editorial composition:
+
+- Large product presentation on one side.
+- Oversized headline and concise supporting copy on the other side.
+
+Alternate the visual composition in subsequent sections.
+
+Do not allow the product to collide with text, buttons or navigation.
+
+The product movement should feel like one continuous cinematic sequence, not disconnected animations.
+
+---
+
+### 10. SECTION 03 — THE INGREDIENT UNIVERSE
+
+Create an extraordinary ingredients section inspired by HIVEN and STRIDE.
+
+The selected product should become the central visual focal point.
+
+Arrange its genuine ingredients around it in an elegant orbital or circular composition.
+
+Each ingredient may contain:
+
+- High-quality ingredient photograph or transparent cutout.
+- Ingredient name.
+- Concise, factually accurate description.
+
+Use different sizes and positions to establish a beautiful editorial composition.
+
+Add subtle parallax and gentle floating motion.
+
+Ingredient elements should appear to exist in physical space around the product.
+
+On desktop:
+
+- Create a spacious orbital arrangement.
+- Position the product centrally.
+- Maintain balanced ingredient distribution.
+- Use subtle connecting details only when they enhance the composition.
+
+On mobile:
+
+- Recompose the layout instead of shrinking the desktop orbit.
+- Use two-column ingredient arrangements or stacked compositions.
+- Keep the product clearly visible.
+- Maintain readable descriptions.
+
+When the flavour changes, update its actual ingredient information.
+
+For the transition into the next section, use a controlled ingredient burst:
+
+- Ingredient elements move outward.
+- The selected product turns or tilts.
+- The background transitions.
+- The next section reveals naturally.
+
+Use approximately 8–16 lightweight decorative elements, depending on device capability.
+
+Make the animation sophisticated rather than chaotic.
+
+If genuine ingredient assets are unavailable, use a restrained text-based editorial layout. Do not display unrelated ingredients.
+
+---
+
+### 11. SECTION 04 — PRODUCT BENEFITS AND CRAFTSMANSHIP
+
+Create a refined, luxurious editorial section inspired by HIVEN.
+
+The product should appear in a carefully composed lifestyle environment or on a beautifully lit pedestal.
+
+Alongside it, present the brand's verified product benefits and craftsmanship information.
+
+Design the section with:
+
+- Oversized editorial headline.
+- Three or four verified benefit highlights, if available.
+- Refined typography.
+- Subtle dividers.
+- Authentic product or ingredient imagery.
+- Generous spacing.
+- Carefully staggered entrances.
+
+Avoid conventional generic benefit cards.
+
+Prefer an artistic editorial arrangement with beautifully composed rows or asymmetric content blocks.
+
+If an authentic hand-holding-product photograph is available, create a visually seamless product presentation using it.
+
+Otherwise, use a clean studio product composition.
+
+Do not generate fake health claims, testimonials, certifications or manufacturing details.
+
+---
+
+### 12. SECTION 05 — INTERACTIVE PRODUCT EXPLORATION
+
+Create a dedicated close-up product exploration experience.
+
+Allow visitors to inspect the selected product.
+
+If authentic 3D models or accurate packaging textures are available:
+
+- Allow drag-to-rotate interaction.
+- Show the front and back of the packaging.
+- Provide controlled 360-degree product rotation.
+- Use realistic physical materials.
+- Maintain crisp packaging typography.
+- Include subtle studio reflections.
+- Add realistic contact shadows.
+
+Use optional front/back view controls.
+
+If only original product images are available:
+
+- Use image-based depth and layered parallax.
+- Use subtle perspective transforms.
+- Provide original front/back images if uploaded.
+- Preserve the exact product silhouette.
+- Clearly avoid presenting an image-based effect as genuine 360-degree functionality.
+
+Do not invent the back of the product packaging.
+
+Do not wrap a product photograph around incorrect geometry.
+
+Do not compromise product accuracy for animation.
+
+This section must feel like a premium interactive product showroom.
+
+---
+
+### 13. SECTION 06 — TWO-FLAVOUR COLLECTION
+
+Create a visually stunning product shopping section.
+
+Suggested editorial heading:
+
+“Two Flavours. Find Your Favourite.”
+
+Replace this wording if the actual brand has more appropriate approved messaging.
+
+Display exactly two product cards.
+
+Each product card should include:
+
+- Original product image.
+- Flavour name.
+- Verified product description.
+- Actual price, when available.
+- Quantity selection.
+- Add to Cart button.
+- View Details interaction.
+
+**Desktop layout**
+
+Use two large, carefully balanced editorial product presentations.
+
+Each product should occupy a substantial visual area.
+
+The cards should feel like premium product campaigns rather than ordinary marketplace cards.
+
+Use individual flavour-specific environments.
+
+**Product interactions**
+
+- Subtle product lift on hover.
+- Gentle perspective tilt for desktop pointers.
+- Refined shadow transitions.
+- Smooth button feedback.
+- Product image motion.
+- Optional fly-to-cart animation.
+
+The travelling product from previous sections should settle visually into the matching flavour's product card.
+
+Use the card's live bounding rectangle as the final product animation anchor.
+
+Prevent duplicated product rendering when the travelling product lands.
+
+On mobile, use a vertical layout or an accessible swipeable collection with visible navigation.
+
+Both flavours must remain easy to purchase.
+
+---
+
+### 14. OPTIONAL TWO-FLAVOUR BUNDLE EXPERIENCE
+
+If the business actually offers a mixed bundle, create an interactive bundle-building section.
+
+Allow visitors to:
+
+- Select either flavour.
+- Adjust the quantity of each flavour.
+- Build an available combination.
+- View the correct calculated total.
+- Add the bundle to their cart.
+
+Use a beautiful visual composition where the selected product packs assemble dynamically.
+
+Do not invent a bundle, discount or promotional price.
+
+If no bundle is offered, omit this section entirely and maintain the visual flow.
+
+---
+
+### 15. SECTION 07 — CINEMATIC BRAND FINALE
+
+Create a breathtaking final visual composition inspired by HIVEN.
+
+This section should leave a lasting brand impression.
+
+Present the original product on a sophisticated pedestal or in a luxury studio environment.
+
+Use:
+
+- Beautiful directional lighting.
+- Realistic contact shadows.
+- Subtle atmospheric depth.
+- Restrained background texture.
+- Elegant oversized typography.
+- Premium colour treatment.
+- Both product flavours where appropriate.
+
+The final section should feel like a high-end commercial campaign still.
+
+Include a short, powerful brand message and a clear Shop Now CTA.
+
+Create a smooth transition from the shopping section into this cinematic finale.
+
+Avoid unnecessary content that reduces the visual impact.
+
+---
+
+### 16. FOOTER
+
+Design a minimal, premium footer that completes the brand experience.
+
+Include only relevant content:
+
+- Original brand logo.
+- Short approved brand description.
+- Navigation links.
+- Verified contact information.
+- Social media links.
+- Existing legal and policy links.
+- Copyright.
+
+Include newsletter functionality only if supported by the business or a real integration.
+
+Do not invent contact information, social media accounts or legal policies.
+
+The footer must maintain the same typography, spacing and visual quality as the entire website.
+
+---
+
+### 17. SIGNATURE ANIMATION ARCHITECTURE
+
+Use one coherent animation architecture throughout the entire website.
+
+Preferred implementation:
+
+- React and TypeScript, if supported by the existing environment.
+- Three.js for authentic 3D assets.
+- GSAP and ScrollTrigger for coordinated scroll-based animations.
+- CSS transitions for lightweight interactions.
+- Optional Lenis only if necessary and compatible with the scroll system.
+
+Preserve the existing project architecture where possible.
+
+Do not install multiple competing animation libraries to perform the same task.
+
+Do not combine forced full-page scrolling, independent wheel interception and another smooth-scroll engine.
+
+Use native document scrolling as the foundation.
+
+Use sticky or pinned cinematic scenes selectively.
+
+Maintain normal page navigation.
+
+**Product animation architecture**
+
+Create one persistent ProductStage component.
+
+Use a fixed transparent WebGL canvas or a persistent image-based product layer.
+
+The product layer must:
+
+- Maintain the correct stacking order.
+- Have a transparent background.
+- Not intercept normal button interactions.
+- Recalculate positions after viewport resizing.
+- Track the currently selected flavour.
+- Interpolate between section anchors.
+- Remain synchronized with scroll progress.
+- Support reverse scrolling.
+- Release its visual position naturally when reaching the final shopping anchor.
+
+Use actual DOM bounding rectangles for anchor calculations where appropriate.
+
+Use one coordinated animation frame loop for continuously animated elements.
+
+Avoid unnecessary React re-renders on every animation frame.
+
+Clean up all animation timelines, observers and event listeners when components unmount.
+
+---
+
+### 18. RESPONSIVE DESIGN — ABSOLUTE PRIORITY
+
+Create three independently considered layouts:
+
+1. Desktop.
+2. Tablet.
+3. Mobile.
+
+Mobile is not a secondary design.
+
+Every layout must look intentionally designed for its specific device.
+
+**Desktop**
+
+- Large immersive product compositions.
+- Balanced negative space.
+- Strong horizontal alignment.
+- Full use of screen width.
+- Premium visual hierarchy.
+- Editorial split-screen layouts.
+
+**Tablet**
+
+- Adapt the grid and product scale.
+- Maintain comfortable spacing.
+- Reposition supporting content.
+- Preserve touch-friendly controls.
+
+**Mobile**
+
+- Beautiful first-screen product presentation.
+- Product images sized for immediate visibility.
+- Easily accessible purchase controls.
+- Readable typography.
+- Vertical editorial layouts.
+- Touch-friendly flavour selection.
+- Simplified scroll animations.
+- No tiny buttons.
+- No clipped content.
+- No text overlapping products.
+- No accidental horizontal overflow.
+
+Use a minimum recommended touch target of 44 × 44 CSS pixels.
+
+Respect mobile safe-area insets.
+
+Use appropriate svh and dvh units with fallbacks.
+
+Avoid positioning essential mobile content with fragile absolute coordinates.
+
+Test these viewport sizes:
+
+- 320 × 568
+- 360 × 800
+- 375 × 812
+- 390 × 844
+- 430 × 932
+- 768 × 1024
+- 1024 × 768
+- 1280 × 720
+- 1366 × 768
+- 1440 × 900
+- 1920 × 1080
+- 2560 × 1440
+
+Also test mobile landscape orientation.
+
+There must be no broken layouts, invisible buttons or unintended horizontal scrolling.
+
+---
+
+### 19. COMPLETE E-COMMERCE FUNCTIONALITY
+
+The website must be functional, not merely visually impressive.
+
+Implement:
+
+- Accurate flavour selection.
+- Product variant management.
+- Quantity increment and decrement.
+- Add to Cart.
+- Remove from Cart.
+- Quantity updates inside the cart.
+- Dynamic cart count.
+- Correct subtotal calculation.
+- Empty cart state.
+- Product availability handling.
+- Cart persistence where appropriate.
+- Accessible cart drawer.
+- Mobile-friendly purchase experience.
+
+Cart animations must never cause incorrect quantities or delayed state updates.
+
+Update the actual cart immediately and treat animation as visual feedback.
+
+Maintain any existing checkout, payment, inventory and order-management integrations.
+
+If no payment or commerce backend exists, implement a functional local cart and clearly identify the missing checkout integration.
+
+Do not simulate successful payments or orders.
+
+Do not expose API keys or credentials in frontend code.
+
+---
+
+### 20. WEBSITE PERFORMANCE
+
+Visual excellence must never come at the expense of usability.
+
+Implement:
+
+- Optimized WebP or AVIF images.
+- Responsive image sizes.
+- Lazy loading below the fold.
+- Prioritized hero image loading.
+- Optimized and compressed 3D models.
+- Texture reuse.
+- Adaptive rendering quality.
+- Capped device pixel ratio.
+- GPU-friendly transforms.
+- Efficient animation loops.
+- Code splitting when appropriate.
+- Font preloading only where necessary.
+- Proper resource disposal.
+
+Pause unnecessary animations when their sections are not visible.
+
+Pause continuous rendering when the browser tab is hidden where practical.
+
+Use static product imagery as a fallback for:
+
+- Unsupported WebGL.
+- Failed 3D model loading.
+- Low-performance devices.
+- Reduced-motion preferences.
+
+Target:
+
+- Smooth 60 FPS animations on capable devices.
+- Lighthouse mobile performance score of 90 or above where practical.
+- LCP of 2.5 seconds or less.
+- CLS of 0.1 or less.
+- INP of 200 milliseconds or less.
+
+Treat these as measurable targets, not guaranteed scores.
+
+Never hide the entire website while waiting for optional visual assets to load.
+
+---
+
+### 21. ACCESSIBILITY AND SEO
+
+Implement:
+
+- Semantic HTML.
+- Correct heading hierarchy.
+- Meaningful product-image alt text.
+- Accessible buttons and forms.
+- Keyboard-operable flavour controls.
+- Visible focus indicators.
+- Appropriate ARIA states.
+- Readable colour contrast.
+- Accessible dialogs and cart drawer.
+- Screen-reader-compatible price and cart updates.
+- Reduced-motion support.
+
+Target WCAG 2.2 AA accessibility.
+
+For reduced motion:
+
+- Disable continuous product rotation.
+- Disable decorative particle bursts.
+- Disable unnecessary parallax.
+- Replace complex transitions with simple state changes.
+- Preserve all content and functionality.
+
+Implement relevant SEO elements:
+
+- Accurate page title.
+- Meta description.
+- Open Graph metadata.
+- Canonical URL when known.
+- Product structured data using verified information.
+- Crawlable product content.
+
+Important product information must remain available as normal accessible HTML, not exclusively inside a WebGL canvas.
+
+---
+
+### 22. ASSET ACCURACY AND BRAND PROTECTION
+
+The uploaded product assets are the primary visual source.
+
+Inspect all provided images before implementation.
+
+Strictly preserve:
+
+- Brand identity.
+- Product packaging.
+- Logo.
+- Colours.
+- Product shape.
+- Printed text.
+- Original proportions.
+- Actual flavour variations.
+
+Do not replace the real product with a generic AI-generated bottle, box, pouch or wrapper.
+
+Do not borrow assets from STRIDE, KUMO or HIVEN.
+
+Do not introduce ingredients from the reference websites.
+
+Create an organized asset configuration so original imagery and 3D models can be updated easily.
+
+If required assets or factual information are missing, use visually restrained fallbacks or hide the relevant optional content.
+
+Never use broken image URLs or fabricated product details.
+
+---
+
+### 23. IMPLEMENTATION REQUIREMENTS
+
+Begin by inspecting the existing project structure and uploaded assets.
+
+Create a maintainable component architecture, including components equivalent to:
+
+- Header
+- MobileNavigation
+- ProductStage
+- HeroSection
+- FlavourSwitcher
+- ProductStory
+- IngredientsOrbit
+- ProductBenefits
+- ProductExplorer
+- ProductCollection
+- ProductCard
+- CartDrawer
+- BrandFinale
+- Footer
+
+Maintain centralized state for:
+
+- Active flavour.
+- Product quantity.
+- Cart items.
+- Current animation scene.
+- Reduced-motion preferences.
+
+Store verified product information in one centralized product data configuration.
+
+Do not duplicate inconsistent product details across components.
+
+If redesigning an existing project, preserve its working integrations and essential business logic.
+
+Do not unnecessarily replace functioning architecture.
+
+Implement the actual website inside the project.
+
+Do not merely return a design explanation, implementation plan or incomplete code snippet.
+
+---
+
+### 24. MANDATORY DESIGN REVIEW AND SELF-CORRECTION
+
+After implementing the website, act as a senior creative director conducting a professional design audit.
+
+Review every section against these questions:
+
+- Does this look like a premium custom-designed website?
+- Does the hero make an exceptional first impression?
+- Are both flavours beautifully presented?
+- Is the product the main visual focus?
+- Does the design avoid a generic AI-generated appearance?
+- Are typography and spacing professionally balanced?
+- Are desktop compositions genuinely desktop-optimized?
+- Does the mobile experience feel independently designed?
+- Are the animations refined and consistent?
+- Is scrolling smooth and reversible?
+- Are all buttons functional?
+- Is the cart fully functional?
+- Is the original product packaging preserved?
+- Are all assets loading correctly?
+- Is the site accessible?
+- Is the website performant?
+- Are there any console errors?
+- Are there any unintended layout shifts?
+
+Score the implementation using this rubric:
+
+- Creative art direction: 10 points.
+- Visual aesthetics: 10 points.
+- Typography: 10 points.
+- Layout and spacing: 10 points.
+- Product presentation: 10 points.
+- Motion design: 10 points.
+- Responsive design: 10 points.
+- Functional interactions: 10 points.
+- Performance: 10 points.
+- Accessibility and implementation quality: 10 points.
+
+Total target: 100/100.
+
+If any category falls below the expected standard, refine the actual implementation.
+
+Conduct a second review after corrections.
+
+Use available browser previews, console inspection and viewport testing to verify the implementation.
+
+Do not claim that tests passed unless they were actually performed.
+
+Report remaining limitations honestly.
+
+---
+
+### 25. FINAL QUALITY STANDARD
+
+The final website must feel like:
+
+- A luxury digital flagship.
+- A cinematic product advertisement.
+- An interactive product showroom.
+- A sophisticated e-commerce experience.
+- An internationally competitive creative studio portfolio project.
+
+Visitors should immediately understand that the brand has one exceptional product available in two distinctive flavours.
+
+Make those two flavours feel desirable, memorable and premium.
+
+Prioritize quality over quantity.
+
+Prioritize product authenticity over visual gimmicks.
+
+Prioritize meaningful motion over excessive animation.
+
+Prioritize genuine usability over decorative effects.
+
+Deliver a cohesive, visually extraordinary, mobile-first, desktop-perfect and fully functional website.
+
+Do not stop at a basic first draft.
+
+Build it, review it, refine it, correct its weaknesses and deliver the highest-quality implementation achievable with the provided assets and development environment.
+
+BEGIN THE COMPLETE WEBSITE DESIGN AND IMPLEMENTATION NOW.

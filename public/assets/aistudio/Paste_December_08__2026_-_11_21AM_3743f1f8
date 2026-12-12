@@ -1,0 +1,1130 @@
+# HAPPIME — PROJECT ZERO COLLISION
+## Precision Layout Repair × Foreground Product Animation × Cinematic Chocolate Perfection
+
+QUALITY TARGET: 100/100
+
+---
+
+## 01 — EXECUTIVE TECHNICAL AND CREATIVE DIRECTIVE
+
+Act as an internationally recognised, award-winning creative website development agency consisting of senior UI/UX designers, professional graphic designers, Three.js engineers, WebGL specialists, advanced motion designers, responsive frontend architects and performance engineers.
+
+Our existing HappiMe website has serious visual overlapping and animation-layering problems within the Chocolate Product Discovery section and its transitions into adjacent sections.
+
+I have uploaded two screenshots showing the exact problems.
+
+Study both screenshots carefully before making modifications.
+
+The current implementation contains:
+
+- Main headline overlapping the travelling product.
+- Supporting text appearing across the product packaging.
+- Product-selector buttons appearing directly over the jar.
+- Chocolate effects being abruptly clipped at section boundaries.
+- Incorrect product positioning during scroll transitions.
+- Inconsistent foreground and background layering.
+- Poor section spacing and alignment.
+- Incorrect visual relationships between the product, chocolate and surrounding content.
+
+Your responsibility is to fix these problems at their actual technical source.
+
+Do not perform another superficial CSS correction.
+
+Do not simply increase the z-index.
+
+Do not simply reduce the jar size.
+
+Create a professionally engineered, visually balanced and completely collision-free product experience.
+
+---
+
+## 02 — STRICT MODIFICATION SCOPE
+
+This task applies specifically to:
+
+- Chocolate Product Discovery section.
+- Transition from Product Story into Chocolate Product Discovery.
+- Transition from Chocolate Product Discovery into The HappiMe Ritual.
+- Relevant shared product-animation positioning and layering logic.
+
+Preserve all other approved website sections.
+
+Do not redesign the complete website.
+
+Do not change:
+
+- Hero design.
+- Header design.
+- Existing navigation functionality.
+- Product collection design.
+- Bundle builder.
+- Shopping cart.
+- Product prices.
+- Product packaging.
+- Existing brand colours.
+- Existing font family.
+- Business functionality.
+
+Only modify shared animation infrastructure where required to resolve the identified issues.
+
+Verify that those modifications do not damage other sections.
+
+---
+
+## 03 — PRIMARY NON-NEGOTIABLE REQUIREMENTS
+
+The final implementation must satisfy all of the following:
+
+1. Essential text never overlaps the travelling product.
+2. Product selectors never appear over the jar.
+3. Chocolate never obstructs essential content.
+4. The travelling jar remains in front of section backgrounds and decorative walls.
+5. Chocolate animation remains smooth and realistic.
+6. Section boundaries remain visually clean.
+7. All four information points remain present.
+8. Both blue and pink product states work correctly.
+9. Desktop and mobile layouts remain professionally composed.
+10. Existing shopping functionality remains unchanged.
+
+Readability and correct interaction take priority over decorative animation.
+
+---
+
+## 04 — INSPECT THE ACTUAL ROOT CAUSE
+
+Before implementing changes, inspect:
+
+- Product Discovery component.
+- Product Story component.
+- Chocolate Ritual component.
+- Persistent Three.js or WebGL canvas.
+- Camera projection.
+- Product transformation groups.
+- Product-position anchors.
+- Scroll-animation timelines.
+- Section dimensions.
+- Chocolate asset positioning.
+- Foreground chocolate layers.
+- Product information containers.
+- Product selector.
+- CSS stacking contexts.
+- Parent overflow properties.
+- Responsive breakpoints.
+
+Identify whether the problems are caused by:
+
+- Incorrect section height.
+- Incorrect animation progress calculations.
+- Stale scroll measurements.
+- Incorrect screen-space projection.
+- Oversized product scale.
+- Conflicting animation timelines.
+- Reused desktop coordinates.
+- Excessive absolute positioning.
+- Incorrect stacking contexts.
+- Overflow clipping.
+- Incorrect chocolate visibility timing.
+- Incorrect arrival and departure anchors.
+
+Do not assume the issue is exclusively related to z-index.
+
+Correct every identified root cause.
+
+---
+
+## 05 — REBUILD THE SECTION'S SPATIAL ARCHITECTURE
+
+Organise the Product Discovery section into three independent layout zones.
+
+### ZONE A — EDITORIAL HEADER
+
+Contains:
+
+- HAPPIME EXPERIENCE · PRODUCT 01 / 02.
+- Happiness comes in bites.
+- Existing supporting tagline.
+
+Reserve sufficient vertical space.
+
+The product and chocolate must never overlap this zone.
+
+### ZONE B — CENTRAL CINEMATIC EXPERIENCE
+
+Contains:
+
+- Two information points on the left.
+- Central product stage.
+- Chocolate splash.
+- Realistic chocolate pieces.
+- Two information points on the right.
+
+The central product stage must have its own measurable dimensions.
+
+### ZONE C — PRODUCT INTERACTION
+
+Contains:
+
+- Active product name.
+- Supporting product description.
+- Calm Bites selector.
+- Period Bites selector.
+
+Place this zone below the complete projected product and chocolate composition.
+
+Never position these controls directly over the product.
+
+Use normal document flow for essential content.
+
+Avoid absolute positioning for headings, descriptions and product selectors.
+
+---
+
+## 06 — PROFESSIONAL DESKTOP COMPOSITION
+
+Use a balanced three-column arrangement within the central cinematic zone.
+
+Recommended initial proportions:
+
+- Left information area: 25%.
+- Central product and chocolate stage: 50%.
+- Right information area: 25%.
+
+Calculate these proportions after accounting for gaps and padding.
+
+Maintain approximately 24–48px of visual separation between the product stage and information areas where space permits.
+
+Use flexible grid columns.
+
+Ensure all text containers can shrink and wrap naturally.
+
+Do not force the entire section into an insufficient fixed height.
+
+The section should ideally feel like a complete presentation frame at normal desktop browser zoom.
+
+If the content requires additional height, allow it to grow naturally.
+
+Never sacrifice readability to force everything into one viewport.
+
+---
+
+## 07 — CREATE A DEDICATED PRODUCT STAGE
+
+The persistent travelling 3D product must be positioned using a dedicated measurable HTML stage element.
+
+This stage must define:
+
+- Intended product centre.
+- Available width.
+- Available height.
+- Product resting position.
+- Product arrival position.
+- Product departure position.
+- Safe boundaries.
+- Chocolate composition boundaries.
+
+Use the actual projected 3D model dimensions to calculate the correct product scale.
+
+The jar should occupy approximately 65–80% of the usable stage height as an initial visual guideline.
+
+Adjust according to actual layout measurements.
+
+Preserve uniform model scaling.
+
+Do not stretch the HappiMe jars.
+
+Do not position the product using arbitrary viewport coordinates.
+
+The visual product must align precisely with its dedicated stage.
+
+---
+
+## 08 — ABSOLUTE CONTENT-SAFE ZONES
+
+Create measurable exclusion zones around all essential content.
+
+Protect:
+
+- Main headline.
+- Editorial eyebrow.
+- Supporting tagline.
+- Four information points.
+- Product name.
+- Product description.
+- Product selector.
+- Navigation.
+- Adjacent section headings.
+- Shopping controls.
+
+Neither the projected jar silhouette nor visible chocolate effects may collide with these areas.
+
+Maintain sufficient visual clearance around each zone.
+
+Where practical, introduce a development-only debugging mode that displays:
+
+- Product-stage boundaries.
+- Projected product bounding boxes.
+- Chocolate-effect boundaries.
+- Text-safe areas.
+- Arrival and departure anchors.
+
+Use this mode to identify actual spatial collisions.
+
+Disable all debugging graphics in production.
+
+---
+
+## 09 — FIX THE MAIN HEADLINE OVERLAPPING
+
+The uploaded screenshot clearly shows:
+
+"Happiness comes in bites."
+
+appearing across the HappiMe jar.
+
+This is unacceptable.
+
+Move the complete editorial heading into a dedicated content area above the central product stage.
+
+Ensure sufficient separation between the headline and the product.
+
+The headline must remain clearly readable:
+
+- During product arrival.
+- During chocolate reveal.
+- During the resting composition.
+- During product switching.
+- During product departure.
+- During reverse scrolling.
+
+Do not merely place the headline above the product with a higher z-index.
+
+Correct the actual product movement path and layout geometry.
+
+---
+
+## 10 — FIX PRODUCT NAME AND SELECTOR OVERLAPPING
+
+The second uploaded screenshot clearly shows the product name, description and selector buttons appearing directly across the jar.
+
+Remove this incorrect positioning.
+
+Create a dedicated interaction area beneath the central product stage.
+
+Display:
+
+Happy Calm Bites
+
+or:
+
+Happy Period Bites
+
+Followed by the existing supporting description.
+
+Below that, display:
+
+01 — Calm Bites
+
+02 — Period Bites
+
+Maintain comfortable separation between the product stage, text and controls.
+
+Use normal layout flow rather than positioning buttons over the WebGL product.
+
+The product selector must remain completely visible and interactive throughout the section.
+
+---
+
+## 11 — PRESERVE EXACTLY FOUR INFORMATION POINTS
+
+Maintain all four existing editorial information points:
+
+01 — Dark Chocolate.
+
+02 — Everyday Moments.
+
+03 — Made for You.
+
+04 — HappiMe India.
+
+Use the actual currently approved descriptions.
+
+On desktop:
+
+- Two points on the left.
+- Two points on the right.
+
+Maintain consistent vertical alignment and visual hierarchy.
+
+On mobile:
+
+- Use a readable two-by-two arrangement where space permits.
+- Otherwise, use a clean vertical arrangement.
+
+Do not remove, hide or shorten important information merely to accommodate incorrect product positioning.
+
+Do not invent new product benefits.
+
+---
+
+## 12 — CRITICAL FOREGROUND PRODUCT REQUIREMENT
+
+The travelling HappiMe product must always remain visually in front of:
+
+- Section backgrounds.
+- Decorative walls.
+- Section-boundary strips.
+- Animated marquee.
+- Background typography.
+- Decorative panels.
+
+When the jar travels from one section into another, the section boundary must pass BEHIND the jar.
+
+The product must never appear trapped behind a section background.
+
+It must never be incorrectly covered by a decorative wall.
+
+It must remain one continuous visible foreground object throughout the journey.
+
+This is a non-negotiable requirement.
+
+Maintain genuine spatial separation from essential text and controls at the same time.
+
+Foreground product visibility must not become an excuse for covering content.
+
+---
+
+## 13 — CORRECT GLOBAL VISUAL LAYER HIERARCHY
+
+Establish a technically correct stacking architecture.
+
+Recommended visual order from back to front:
+
+LAYER 01 — Section backgrounds and decorative walls.
+
+LAYER 02 — Background typography and decorative graphics.
+
+LAYER 03 — Rear chocolate effects.
+
+LAYER 04 — Animated marquee and decorative section boundaries.
+
+LAYER 05 — Persistent travelling 3D product.
+
+LAYER 06 — Carefully controlled local foreground chocolate accents.
+
+LAYER 07 — Essential text and interactive controls.
+
+LAYER 08 — Header, navigation drawers, shopping cart and dialogs.
+
+Inspect existing parent stacking contexts.
+
+Remember that increasing a child element's z-index cannot resolve every stacking problem if its parent is trapped inside another stacking context.
+
+Correct the actual shared layer hierarchy.
+
+Avoid arbitrary values such as z-index: 999999.
+
+If necessary, relocate the existing persistent canvas to an appropriate shared ancestor without recreating the renderer.
+
+Preserve all existing product interactions.
+
+---
+
+## 14 — PRODUCT MUST REMAIN IN FRONT OF THE CHOCOLATE BACKGROUND
+
+The main sculptural chocolate splash must remain behind the product.
+
+Chocolate should visually emerge from behind the jar and frame its silhouette.
+
+Only a small number of deliberately positioned foreground accents may overlap the outer edges of the product.
+
+Never allow chocolate to cover:
+
+- HappiMe logo.
+- Product name.
+- Important label artwork.
+- Transparent lid.
+- Essential product identity.
+
+Inspect whether the apparent chocolate overlap is caused by incorrect transparency or depth sorting.
+
+If the chocolate is rendered inside Three.js, inspect geometry depth and material transparency settings.
+
+If the chocolate is a DOM asset, inspect its actual stacking relationship with the canvas.
+
+Do not indiscriminately disable depth testing on transparent materials.
+
+Preserve realistic plastic transmission and reflections.
+
+---
+
+## 15 — FIX CHOCOLATE CLIPPING AT SECTION BOUNDARIES
+
+The uploaded screenshots show chocolate effects being abruptly cut off by horizontal section boundaries.
+
+Correct the visible clipping.
+
+The chocolate should not suddenly appear from a hard horizontal edge.
+
+It should reveal naturally as the product enters its dedicated visual stage.
+
+Similarly, chocolate must recede naturally before the product leaves.
+
+Create a local chocolate-effects wrapper with appropriate visual boundaries.
+
+Keep its positioning and animation independent of the persistent travelling product.
+
+Do not apply overflow: hidden to the complete shared product canvas.
+
+Do not globally clip the travelling jar.
+
+Use local decorative masks or clipping only where appropriate.
+
+Ensure any remaining decorative clipping is intentional and invisible during the primary resting composition.
+
+---
+
+## 16 — REBUILD THE CHOCOLATE ANIMATION CHOREOGRAPHY
+
+Create five connected animation phases.
+
+### PHASE A — PRODUCT ARRIVAL
+
+The travelling jar approaches the Product Discovery section.
+
+The jar remains in front of the section backgrounds.
+
+The chocolate remains hidden or restrained until the product approaches its intended stage.
+
+The headline remains unobstructed.
+
+### PHASE B — CHOCOLATE REVEAL
+
+As the jar reaches its designated stage:
+
+- Liquid chocolate unfolds naturally from behind it.
+- Selected chocolate pieces appear gradually.
+- Small droplets become visible.
+- The composition gains beautiful depth.
+
+Do not create a sudden explosive appearance.
+
+### PHASE C — PREMIUM RESTING COMPOSITION
+
+The jar settles precisely inside its reserved visual stage.
+
+Chocolate frames the product beautifully.
+
+All four information points remain readable.
+
+The headline and selector remain completely unobstructed.
+
+### PHASE D — CHOCOLATE CLEARANCE
+
+Before the product departs:
+
+- Foreground chocolate accents clear first.
+- Floating chocolate pieces retract or fade.
+- The main chocolate splash recedes naturally.
+
+Do not allow chocolate to become abruptly cut off by the following section.
+
+### PHASE E — PRODUCT DEPARTURE
+
+The jar continues in front of the section boundaries.
+
+It travels through a calculated collision-free path towards The HappiMe Ritual.
+
+The next section receives the product smoothly.
+
+No chocolate effects should follow it into the next section.
+
+---
+
+## 17 — SMOOTH CHOCOLATE MATERIAL MOVEMENT
+
+Preserve the existing realistic dark chocolate assets.
+
+The chocolate motion must feel:
+
+- Fluid.
+- Rich.
+- Viscous.
+- Luxurious.
+- Controlled.
+- Cinematic.
+
+Use restrained combinations of:
+
+- Transform interpolation.
+- Local reveal masks.
+- Carefully timed opacity changes.
+- Small independent chocolate-piece movements.
+- Existing scroll-driven animation progress.
+
+Avoid excessive bouncing, spinning or chaotic particle movement.
+
+Do not introduce heavy real-time fluid simulation.
+
+Do not make the entire splash behave like a flat sticker.
+
+Prioritise beautiful, intentional motion.
+
+---
+
+## 18 — PRODUCT-RELATIVE CHOCOLATE POSITIONING
+
+The chocolate effect must remain aligned with the actual travelling product.
+
+Use:
+
+- Current product transform.
+- Projected model bounds.
+- Canvas bounding rectangle.
+- Actual product-stage dimensions.
+- Camera projection.
+- Current viewport dimensions.
+
+Do not hardcode chocolate positions exclusively for one monitor resolution.
+
+Use separate transformation groups for:
+
+- Persistent product.
+- Rear chocolate splash.
+- Foreground chocolate accents.
+- Floating chocolate pieces.
+
+The chocolate must remain visually connected to the product without rotating as though attached to its packaging.
+
+Do not allow the chocolate to drift away during fast scrolling or viewport resizing.
+
+---
+
+## 19 — COLLISION-FREE PRODUCT TRAVEL PATH
+
+This is one of the most important technical improvements.
+
+Do not simply interpolate the jar's position directly between two section centres if that path crosses essential content.
+
+Calculate appropriate transition paths using the existing animation architecture.
+
+Where necessary, introduce intermediate waypoints.
+
+Ensure the product can:
+
+- Leave the previous stage.
+- Pass in front of the section boundary.
+- Avoid the next section's headline.
+- Enter the central chocolate stage.
+- Leave without crossing the selector.
+- Arrive correctly at The HappiMe Ritual.
+
+Adjust local product scale during travel where necessary.
+
+Preserve a smooth, continuous visual movement.
+
+Do not introduce abrupt teleportation or sudden scale changes.
+
+Validate the product's projected bounds at multiple intermediate animation positions.
+
+---
+
+## 20 — PERFECT TRANSITION INTO THE HAPPIME RITUAL
+
+The following section is The HappiMe Chocolate Ritual.
+
+Preserve its current approved creative direction.
+
+Do not redesign it.
+
+When the product leaves Chocolate Discovery:
+
+- The chocolate splash clears.
+- The previous section's controls remain unobstructed.
+- The travelling jar stays above decorative section backgrounds.
+- The jar follows a smooth transition path.
+- The jar arrives at the Ritual's dedicated product stage.
+
+Do not allow the previous chocolate scene to overlap the Ritual's headline.
+
+Do not allow both sections to compete for control of the travelling model.
+
+Use one authoritative animation owner for each transform property.
+
+---
+
+## 21 — PERFECT REVERSE-SCROLL BEHAVIOUR
+
+Every animation phase must work in both directions.
+
+When the visitor scrolls upward:
+
+- The jar returns naturally.
+- The chocolate composition reforms correctly.
+- Chocolate visibility responds to actual section progress.
+- The product returns to its previous stage.
+- No headline becomes obstructed.
+- No selector becomes hidden.
+
+Use deterministic scroll-linked values where appropriate.
+
+Avoid one-time animation triggers that cannot restore their previous state.
+
+Prevent flickering, stale visibility states and duplicate timelines.
+
+Test rapid changes in scroll direction.
+
+---
+
+## 22 — PRESERVE BOTH PRODUCT THEMES
+
+Maintain the existing HappiMe product identities.
+
+### HAPPY CALM BITES
+
+- Approved royal-blue background.
+- White primary typography.
+- Cyan accents.
+- Authentic blue product packaging.
+
+### HAPPY PERIOD BITES
+
+- Approved signature-pink background.
+- Accessible deep-plum typography.
+- Deep-rose accents.
+- Authentic pink product packaging.
+
+The chocolate must remain naturally dark brown.
+
+Do not change the approved brand colours.
+
+Do not introduce unrelated gradients or decorative backgrounds.
+
+Use the existing active-product state as the single source of truth.
+
+Preserve smooth product and colour switching.
+
+---
+
+## 23 — PROTECT REALISTIC 3D PRODUCT MATERIALS
+
+Preserve the actual HappiMe 3D product assets.
+
+Maintain:
+
+- Transparent plastic jar geometry.
+- Transparent screw-cap details.
+- Original packaging textures.
+- Realistic refraction.
+- Clearcoat.
+- Natural reflections.
+- Silver foil-wrapped chocolates.
+- Existing HDR lighting.
+
+Do not replace the models with generic cylinders.
+
+Do not remove realistic transparency merely to conceal layering issues.
+
+If the current project uses encoded PNG data containers for 3D assets, preserve their decoder and integrity-verification system.
+
+Do not alter the encoded asset pixels.
+
+Reuse the existing renderer.
+
+---
+
+## 24 — RESPONSIVE DESKTOP VIEWPORT ALIGNMENT
+
+Ensure the corrected section looks beautiful at normal 100% browser zoom.
+
+Do not use global CSS zoom.
+
+Do not require visitors to manually zoom out to 80%.
+
+Use responsive typography, spacing and product-stage sizing.
+
+Consider actual viewport height as well as width.
+
+On shorter laptop screens:
+
+- Reduce unnecessary vertical whitespace.
+- Reduce decorative effect dimensions where necessary.
+- Maintain readable functional text.
+- Preserve essential controls.
+
+Do not force all content into one rigid viewport.
+
+The section should feel properly framed, complete and easy to understand.
+
+---
+
+## 25 — INDEPENDENT MOBILE COMPOSITION
+
+Most HappiMe customers use smartphones.
+
+Create a dedicated mobile layout.
+
+Recommended sequence:
+
+1. Editorial eyebrow.
+2. Large section headline.
+3. Supporting tagline.
+4. Dedicated chocolate product stage.
+5. Realistic HappiMe jar.
+6. Active product name.
+7. Supporting product description.
+8. Two-product selector.
+9. All four information points.
+
+Do not squeeze the desktop three-column layout into a small screen.
+
+Use independent mobile animation anchors.
+
+Maintain approximately 16–24px horizontal padding.
+
+Keep the product visually dominant without covering content.
+
+Reduce unnecessary chocolate pieces and droplets where necessary.
+
+Maintain normal touch scrolling.
+
+Do not introduce horizontal overflow.
+
+Do not force the complete section into one mobile viewport.
+
+---
+
+## 26 — MOBILE FOREGROUND ANIMATION
+
+The foreground travelling-product rule must also work on mobile.
+
+The jar must remain above decorative section backgrounds when crossing boundaries.
+
+However, its mobile path must be calculated separately from desktop.
+
+Do not allow the travelling jar to cover the mobile headline or purchase controls.
+
+Use actual stage dimensions.
+
+Account for:
+
+- Dynamic mobile viewport height.
+- Browser toolbars.
+- Device orientation.
+- Safe-area insets.
+- Actual model size.
+- Canvas dimensions.
+
+Make the animation smooth and visually controlled.
+
+Do not introduce forced scrolling or scroll traps.
+
+---
+
+## 27 — PERFORMANCE AND ANIMATION LAG CORRECTION
+
+Inspect actual rendering performance.
+
+Identify possible bottlenecks:
+
+- Multiple WebGL renderers.
+- Repeated model loading.
+- Repeated binary asset decoding.
+- Conflicting animation timelines.
+- Excessive React re-renders.
+- Expensive per-frame DOM measurements.
+- Excessive transparent-material rendering.
+- Heavy chocolate assets.
+- Unnecessary shadow calculations.
+- Repeated scroll-trigger refreshes.
+- Excessive device pixel ratio.
+
+Correct identified problems.
+
+Use:
+
+- Existing persistent renderer.
+- Cached product models.
+- Reused materials and textures.
+- Cached stage measurements.
+- Efficient transform updates.
+- Optimised chocolate assets.
+- Adaptive rendering resolution.
+- Existing animation frame loop.
+
+Pause unnecessary decorative motion outside the visible section.
+
+Do not create another WebGL canvas.
+
+Prioritise stable product movement and smooth interaction.
+
+---
+
+## 28 — RESPONSIVE ANCHOR RECALIBRATION
+
+After correcting the section layout, recalculate the existing animation anchors.
+
+Refresh measurements when genuinely required:
+
+- Initial page load.
+- Font loading.
+- Image loading.
+- Model loading.
+- Viewport resizing.
+- Orientation changes.
+- Section-height changes.
+- Responsive breakpoint changes.
+
+Use the existing measurement architecture.
+
+If GSAP ScrollTrigger is already used, refresh it after relevant layout changes.
+
+Do not repeatedly refresh the animation timeline on every scroll frame.
+
+Batch layout measurements.
+
+Avoid expensive layout reads and writes during animation.
+
+Preserve the current active product and shopping cart state.
+
+---
+
+## 29 — PROTECT CLICK AND TOUCH INTERACTIONS
+
+The foreground WebGL canvas must not block functional website controls.
+
+Ensure:
+
+- Product selectors remain clickable.
+- Product tapping works.
+- Navigation works.
+- Purchase buttons work.
+- Shopping cart works.
+- Normal vertical scrolling works.
+
+All non-interactive decorative chocolate layers should use pointer-events: none.
+
+Preserve accurate product raycasting.
+
+Use actual canvas bounds for pointer-coordinate calculations.
+
+Do not create an invisible full-screen interaction blocker.
+
+---
+
+## 30 — GRACEFUL PERFORMANCE FALLBACKS
+
+On capable devices, display the full cinematic chocolate composition.
+
+On standard mobile devices, reduce unnecessary decorative movement.
+
+On lower-performance devices:
+
+- Simplify chocolate animation.
+- Reduce rendering resolution where necessary.
+- Preserve authentic product identity.
+- Maintain stable product positioning.
+- Keep all controls functional.
+
+Respect prefers-reduced-motion.
+
+If WebGL fails, use the existing authentic product photographs.
+
+Never leave blank product areas.
+
+Never make essential content or shopping functionality dependent on decorative animation.
+
+---
+
+## 31 — MANDATORY RESPONSIVE TESTING
+
+Test both Happy Calm Bites and Happy Period Bites.
+
+Desktop viewport sizes:
+
+- 1280 × 720.
+- 1366 × 768.
+- 1440 × 900.
+- 1536 × 864.
+- 1920 × 1080.
+- 2560 × 1440.
+
+Mobile viewport widths:
+
+- 320px.
+- 360px.
+- 375px.
+- 390px.
+- 412px.
+- 430px.
+
+Also test tablet layouts.
+
+Use normal browser zoom.
+
+Inspect the complete transition from the previous section into Chocolate Discovery.
+
+Inspect the resting composition.
+
+Inspect the complete transition into The HappiMe Ritual.
+
+Do not inspect only a static screenshot.
+
+---
+
+## 32 — MANDATORY SCROLL-POSITION COLLISION AUDIT
+
+Inspect the animation at representative progress positions:
+
+0%, 10%, 20%, 30%, 40%, 50%, 60%, 70%, 80%, 90% and 100%.
+
+At each position, verify:
+
+- Actual projected jar bounds.
+- Chocolate-effect bounds.
+- Main headline clearance.
+- Four-point information clearance.
+- Product-selector clearance.
+- Adjacent section boundaries.
+- Correct foreground layering.
+
+Also test intermediate positions around any detected collision.
+
+Correct collisions by adjusting the underlying geometry or animation path.
+
+Do not merely hide the issue using increased text z-index.
+
+---
+
+## 33 — CRITICAL PASS/FAIL ACCEPTANCE REQUIREMENTS
+
+The implementation is unacceptable if any of the following remain:
+
+- Headline overlapping the jar.
+- Product name overlapping the jar.
+- Selector buttons covering the product.
+- Chocolate obstructing essential text.
+- Chocolate being visibly cut off at section boundaries.
+- Product appearing behind decorative walls.
+- Product disappearing behind section backgrounds.
+- Incorrect product positioning during travel.
+- Noticeable avoidable animation jitter.
+- Broken reverse scrolling.
+- Missing information points.
+- Incorrect blue or pink themes.
+- Unintended horizontal scrolling.
+- Inaccessible shopping controls.
+- Unintended changes to other sections.
+- New critical console errors.
+
+Correct every discovered issue.
+
+Do not conceal layout failures using global overflow restrictions.
+
+---
+
+## 34 — PROFESSIONAL FOUR-PASS QUALITY REVIEW
+
+PASS 01 — CREATIVE DIRECTOR
+
+Review typography, composition, product scale, spacing and visual hierarchy.
+
+PASS 02 — FRONTEND ARCHITECT
+
+Review section dimensions, layout flow, stacking contexts, responsive sizing and content-safe zones.
+
+PASS 03 — THREE.JS AND ANIMATION ENGINEER
+
+Review product projection, animation anchors, foreground layering, chocolate visibility, transition paths and rendering performance.
+
+PASS 04 — MOBILE CUSTOMER EXPERIENCE SPECIALIST
+
+Review the complete mobile experience, readability, touch controls and natural scrolling.
+
+Perform actual corrections after each review.
+
+Do not merely report potential improvements.
+
+---
+
+## 35 — FINAL QUALITY SCORING
+
+Evaluate the actual implementation against:
+
+- Complete overlap elimination: 10 points.
+- Foreground product layering: 10 points.
+- Product-stage alignment: 10 points.
+- Chocolate animation smoothness: 10 points.
+- Section-boundary transitions: 10 points.
+- Desktop composition: 10 points.
+- Mobile composition: 10 points.
+- Typography and readability: 10 points.
+- Rendering performance: 10 points.
+- Existing functionality protection: 10 points.
+
+TOTAL QUALITY TARGET: 100/100.
+
+Do not automatically assign perfect marks.
+
+Inspect and test the actual rendered implementation.
+
+Report any limitations that could not be verified or resolved.
+
+---
+
+## 36 — ULTIMATE FINAL EXECUTION COMMAND
+
+Fix the exact problems shown in my uploaded screenshots.
+
+Completely eliminate text overlapping.
+
+Completely eliminate incorrect product overlapping.
+
+Move the product name and selector below the dedicated product stage.
+
+Keep the travelling jar in front of every decorative section background and wall.
+
+Keep the main chocolate splash behind the product.
+
+Prevent abrupt chocolate clipping.
+
+Make the chocolate reveal smooth and cinematic.
+
+Create a collision-free product travel path.
+
+Correct the transition from Product Story into Chocolate Discovery.
+
+Correct the transition from Chocolate Discovery into The HappiMe Ritual.
+
+Preserve all four information points.
+
+Preserve both blue and pink brand identities.
+
+Preserve our actual realistic HappiMe products.
+
+Preserve the complete existing shopping functionality.
+
+Make the desktop version beautifully aligned.
+
+Make the mobile version exceptionally attractive and smooth.
+
+Do not redesign unrelated website sections.
+
+Do not apply a superficial z-index correction.
+
+Do not merely provide a development plan.
+
+Implement the actual technical and visual corrections inside the existing project.
+
+Inspect the rendered result.
+
+Test both product states.
+
+Test forward and reverse scrolling.
+
+Correct every discovered collision.
+
+Deliver a premium, professionally composed, smooth and visually flawless HappiMe experience.
+
+BEGIN PROJECT ZERO COLLISION NOW.
+
+QUALITY TARGET: 100/100.

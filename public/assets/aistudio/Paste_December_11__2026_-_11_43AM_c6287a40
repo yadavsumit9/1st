@@ -1,0 +1,1174 @@
+# HAPPIME — PROJECT CHROMATIC IDENTITY
+## Complete Website Colour Transformation
+### Deep Teal × Peach Pink × Premium Brand Identity
+
+**QUALITY TARGET: 100/100**
+
+---
+
+## 01 — PRIMARY EXECUTIVE DIRECTIVE
+
+Act as an internationally recognised creative director, professional brand identity designer, award-winning graphic designer, senior UI/UX designer, frontend developer and advanced Three.js animation engineer.
+
+We have already developed and redesigned our complete HappiMe website.
+
+However, the current website colour combination does not accurately represent our intended product packaging colour identity.
+
+The existing website uses royal blue for Happy Calm Bites and bright pink for Happy Period Bites.
+
+I want to completely replace these colours throughout the entire website.
+
+The new product colour identities are:
+
+PRODUCT 01 — HAPPY CALM BITES: DEEP TEAL.
+
+PRODUCT 02 — HAPPY PERIOD BITES: PEACH PINK.
+
+Implement a complete, professionally coordinated global colour transformation.
+
+Do not simply change two background colours.
+
+Every component, section, interaction, decorative element and animation must follow the new colour architecture consistently.
+
+---
+
+## 02 — STRICT PROTECTION OF EXISTING WEBSITE
+
+This is a GLOBAL COLOUR TRANSFORMATION project.
+
+It is NOT a website layout redesign.
+
+Preserve the existing:
+
+- Website structure.
+- Approved UI/UX design.
+- Typography and font family.
+- Responsive layouts.
+- Desktop composition.
+- Mobile native-app-style experience.
+- Permanent mobile bottom navigation.
+- Instant Buy Now and checkout actions.
+- Product Details pages.
+- Original 3D product models.
+- Realistic packaging materials.
+- Travelling-product animations.
+- Foreground product layering.
+- Chocolate splash animation.
+- Authentic wrapper-opening animation.
+- Section transitions.
+- Product collection.
+- Bundle builder.
+- Shopping cart.
+- Product prices.
+- Existing content.
+- All business functionality.
+
+Do not regenerate the website.
+
+Do not change approved section layouts.
+
+Only modify colour-related design properties and make necessary contrast corrections.
+
+---
+
+## 03 — EXACT PRIMARY COLOUR: HAPPY CALM BITES
+
+Replace the existing royal-blue product identity with the following exact brand colour.
+
+PRIMARY BRAND COLOUR:
+
+HEX: #0B6477
+
+RGB: 11, 100, 119
+
+CLIENT-SUPPLIED CMYK: 91, 49, 41, 16
+
+Use HEX and RGB as the authoritative values for digital website rendering.
+
+Do not modify, approximate or substitute this primary colour.
+
+Do not continue using the previous royal blue as the primary brand colour.
+
+The new colour must feel sophisticated, calming, premium and authentic.
+
+### Supporting Calm Bites colour palette
+
+Primary Deep Teal: #0B6477
+
+Dark Teal: #073D49
+
+Deepest Teal: #052D36
+
+Secondary Teal: #16899B
+
+Light Teal Accent: #65C4CF
+
+Soft Teal Background: #E5F3F5
+
+Primary White: #FFFFFF
+
+Dark Text: #073D49
+
+Use these supporting shades intelligently to create visual hierarchy.
+
+Do not make every component exactly the same colour.
+
+The primary colour must remain #0B6477.
+
+---
+
+## 04 — NEW PRIMARY COLOUR: HAPPY PERIOD BITES
+
+Replace the existing bright, saturated pink product identity with an elegant Peach Pink colour identity.
+
+PROPOSED PRIMARY PEACH PINK:
+
+HEX: #F7B5AD
+
+RGB: 247, 181, 173
+
+The exact client-approved Peach Pink colour may be supplied later.
+
+Keep the primary Peach Pink value in one central theme token so that it can be replaced globally without modifying individual components.
+
+### Supporting Period Bites colour palette
+
+Primary Peach Pink: #F7B5AD
+
+Soft Peach: #FFF0EB
+
+Light Peach Pink: #FAD5CF
+
+Secondary Peach Accent: #D9827D
+
+Deep Rose: #632E36
+
+Dark Rose: #482128
+
+White: #FFFFFF
+
+Use deep rose or dark rose typography against the Peach Pink background.
+
+Do not use low-contrast white text on light Peach Pink surfaces.
+
+Do not introduce hot pink, fluorescent pink or excessive magenta.
+
+The new Period Bites identity must feel soft, elegant, modern and premium.
+
+---
+
+## 05 — COMPLETE GLOBAL COLOUR TOKEN SYSTEM
+
+Inspect the existing project and identify its current colour architecture.
+
+Create or update one centralised brand-theme configuration.
+
+Maintain semantic colour tokens for:
+
+- Primary product colour.
+- Secondary product colour.
+- Dark background.
+- Light background.
+- Primary text.
+- Secondary text.
+- Decorative typography.
+- Button background.
+- Button text.
+- Hover state.
+- Active state.
+- Border colour.
+- Focus indicator.
+- Product-specific accent.
+- Animation colour.
+- Navigation colour.
+
+Create separate theme configurations for Calm Bites and Period Bites.
+
+All product-specific components must consume the corresponding theme configuration.
+
+Do not continue scattering hardcoded colour values throughout unrelated components.
+
+Changing the primary brand colour in the central configuration must update the complete corresponding website experience.
+
+Reuse the existing theme architecture wherever practical.
+
+---
+
+## 06 — REMOVE OUTDATED BRAND COLOURS
+
+Audit the complete codebase for previous blue and pink brand colours.
+
+Search:
+
+- CSS files.
+- Global stylesheets.
+- Tailwind configuration.
+- CSS variables.
+- Component styles.
+- Inline styles.
+- JavaScript and TypeScript configurations.
+- SVG fills.
+- SVG strokes.
+- Canvas backgrounds.
+- Three.js scene colours.
+- Shader uniforms.
+- Animation timelines.
+- Gradient definitions.
+- Shadow definitions.
+- Button states.
+- Mobile navigation styles.
+- Product-specific theme objects.
+
+Replace outdated brand-related colours with their appropriate new semantic equivalents.
+
+Do not blindly replace every blue or pink pixel.
+
+Preserve authentic product photography, original packaging textures, functional status colours and other unrelated image content.
+
+Do not alter original asset files through indiscriminate colour replacement.
+
+---
+
+## 07 — PROFESSIONAL GLOBAL COLOUR MAPPING
+
+Apply the following visual mapping.
+
+OLD ROYAL BLUE:
+
+Replace with primary Deep Teal #0B6477.
+
+OLD DARK NAVY BRAND BACKGROUNDS:
+
+Replace with Deep Teal #073D49 or Deepest Teal #052D36, according to the intended contrast.
+
+OLD BRIGHT CYAN:
+
+Replace with an appropriate light teal accent, such as #65C4CF.
+
+OLD HOT PINK:
+
+Replace with Peach Pink #F7B5AD.
+
+OLD LIGHT PINK:
+
+Replace with Soft Peach #FFF0EB or Light Peach Pink #FAD5CF.
+
+OLD DARK MAGENTA AND PLUM:
+
+Replace with Deep Rose #632E36 or Dark Rose #482128.
+
+EXISTING WHITE:
+
+Preserve clean white backgrounds where already approved.
+
+EXISTING DARK CHOCOLATE:
+
+Preserve the authentic natural dark chocolate colours.
+
+EXISTING SILVER FOIL:
+
+Preserve its realistic neutral metallic colour.
+
+---
+
+## 08 — HEADER AND NAVIGATION
+
+Update all existing header and navigation colours.
+
+When Calm Bites is active:
+
+Use the new Deep Teal identity.
+
+When Period Bites is active:
+
+Use the new Peach Pink identity with appropriately contrasting dark typography.
+
+Update:
+
+- Header backgrounds.
+- Navigation links.
+- Hover effects.
+- Active states.
+- Shopping bag controls.
+- Mobile menu.
+- Navigation drawer.
+- Product selectors.
+
+Preserve the existing layout, logo, typography and navigation behaviour.
+
+Do not redesign the header structure.
+
+---
+
+## 09 — HERO SECTION COLOUR TRANSFORMATION
+
+Preserve the existing approved hero composition.
+
+### Calm Bites Hero
+
+Replace the existing blue background with exactly #0B6477.
+
+Use:
+
+- White primary typography.
+- Soft teal supporting text.
+- Beautiful light teal decorative typography.
+- White or dark-teal purchase controls with appropriate contrast.
+
+### Period Bites Hero
+
+Replace the existing bright pink background with #F7B5AD.
+
+Use:
+
+- Deep rose primary typography.
+- Dark rose supporting text.
+- Beautiful tonal peach decorative typography.
+- Deep rose purchase controls with white text.
+
+Maintain the existing oversized CALM and PERIOD decorative words.
+
+The decorative typography must remain clearly visible behind the original product.
+
+The travelling product must remain in front of the background typography throughout the entire animation.
+
+Do not modify the approved product positions or movement paths.
+
+---
+
+## 10 — SMOOTH DYNAMIC COLOUR SWITCHING
+
+Preserve the existing product-selection functionality.
+
+When the customer switches from Calm Bites to Period Bites, smoothly transition:
+
+Deep Teal → Peach Pink.
+
+When the customer switches from Period Bites to Calm Bites, smoothly transition:
+
+Peach Pink → Deep Teal.
+
+Synchronise:
+
+- Product model.
+- Section background.
+- Decorative typography.
+- Headings.
+- Supporting text.
+- Product selectors.
+- Purchase buttons.
+- Accent colours.
+- Mobile bottom shopping controls.
+- Relevant scene lighting accents.
+
+Use smooth, coordinated transitions of approximately 350–600 milliseconds where appropriate.
+
+Do not introduce flashing colours.
+
+Do not display the old royal-blue or bright-pink colours temporarily during switching.
+
+Do not reload the website.
+
+Do not reset the shopping cart.
+
+Do not modify the existing animation timing unnecessarily.
+
+Ensure rapid product switching always resolves to the latest selected theme.
+
+---
+
+## 11 — SLIDING MARQUEE COLOURS
+
+Preserve the existing thick diagonal marquee connecting the two sections.
+
+Replace the existing navy-blue marquee background with:
+
+#073D49
+
+Use white typography.
+
+Use coordinated light teal and peach accents for the existing separators.
+
+Maintain:
+
+- Existing thickness.
+- Correct section-boundary positioning.
+- Continuous sliding animation.
+- Full-width visual coverage.
+- Zero unwanted gaps.
+
+The travelling product must remain IN FRONT OF the marquee.
+
+Do not disturb the previously corrected transition geometry.
+
+---
+
+## 12 — PRODUCT STORY SECTION
+
+Preserve the existing approved white editorial background.
+
+Replace old blue product panels with Deep Teal.
+
+Replace old pink product panels with Peach Pink.
+
+Update:
+
+- Editorial numbering.
+- Section labels.
+- Decorative backgrounds.
+- Accent lines.
+- Product-specific graphic elements.
+- Supporting typography.
+
+Maintain the original typography, composition and image positions.
+
+The new colours must complement the original product packaging.
+
+---
+
+## 13 — CHOCOLATE DISCOVERY SECTION
+
+Update the complete colour identity of the Chocolate Discovery section.
+
+For Calm Bites:
+
+Use Deep Teal #0B6477.
+
+For Period Bites:
+
+Use Peach Pink #F7B5AD.
+
+Preserve:
+
+- Realistic dark chocolate splash.
+- Actual dark chocolate colours.
+- Original HappiMe jar.
+- Four ingredient highlights.
+- Existing product selectors.
+- Existing animation choreography.
+
+The chocolate must remain natural chocolate brown.
+
+Do not tint the chocolate teal or peach.
+
+Update the decorative typography, editorial numbering and information accents according to the active product.
+
+Preserve the correct layer order:
+
+Background → Decorative typography → Chocolate effects → Travelling product.
+
+Maintain independent readable content zones.
+
+Do not allow the product to disappear behind the letters or decorative walls.
+
+---
+
+## 14 — HAPPIME CHOCOLATE RITUAL
+
+Apply the new Deep Teal and Peach Pink identities to the complete Chocolate Ritual section.
+
+Update:
+
+- Section backgrounds.
+- Headline colours.
+- Story chapter indicators.
+- Progress lines.
+- Product-selection buttons.
+- Decorative typography.
+- Purchase controls.
+- Product-specific graphic accents.
+
+Preserve the complete authentic unwrapping animation.
+
+Do not change the original wrapper artwork.
+
+Calm Bites wrapper must retain:
+
+Calm Bite.
+
+Period Bites wrapper must retain:
+
+LOVE YOUR PERIOD DAYS.
+
+Preserve the original white paper bands.
+
+Preserve realistic metallic silver foil.
+
+Preserve the original central-seam opening mechanism.
+
+The new surrounding colours must enhance the product without changing its physical packaging appearance.
+
+---
+
+## 15 — PRODUCT COLLECTION REDESIGN OF COLOURS ONLY
+
+Update both existing product collection cards.
+
+### Happy Calm Bites
+
+Primary card background: #0B6477.
+
+Product name: White.
+
+Supporting information: Accessible white or light teal.
+
+Primary purchase button: White with deep teal text.
+
+Secondary controls: Coordinated deep teal and white.
+
+### Happy Period Bites
+
+Primary card background: #F7B5AD.
+
+Product name: #632E36.
+
+Supporting information: Deep rose or dark rose.
+
+Primary purchase button: #632E36 with white text.
+
+Secondary controls: Coordinated light peach and deep rose.
+
+Preserve:
+
+- Existing card structure.
+- Existing product arrival animations.
+- Product names.
+- Quantity selectors.
+- Product Details buttons.
+- Add to Bag functionality.
+- Existing product prices.
+- Responsive layout.
+
+Do not reintroduce any overlapping or clipped controls.
+
+---
+
+## 16 — BUNDLE BUILDER COLOUR TRANSFORMATION
+
+Update the complete Build Your Happiness section.
+
+Use:
+
+Main background: #073D49.
+
+Calm Bites accents: #0B6477 and light teal.
+
+Period Bites accents: #F7B5AD and deep rose.
+
+Purchase summary: Clean white or warm white.
+
+Primary shopping button: Deep Teal with white text, or another accessible approved brand combination.
+
+Update:
+
+- Recommended combination tiles.
+- Active selection indicators.
+- Product thumbnail backgrounds.
+- Quantity controls.
+- Individual product rows.
+- Live pricing summary.
+- Add Selection button.
+- Animated product previews.
+
+Preserve the existing responsive bundle-builder layout.
+
+Preserve all quantities, preset combinations and pricing calculations.
+
+Do not modify the existing shopping logic.
+
+---
+
+## 17 — BOTH PRODUCT DETAILS PAGES
+
+Apply the complete new colour identity to BOTH existing Product Details experiences.
+
+Preserve the approved four-section architecture:
+
+01 — Product Hero.
+
+02 — Inside Every Bite.
+
+03 — The Little Details.
+
+04 — Discover the Other Side.
+
+### Happy Calm Bites Page
+
+Deep Teal hero.
+
+Soft teal ingredient accents.
+
+Clean white information sections.
+
+Peach Pink complementary product campaign.
+
+### Happy Period Bites Page
+
+Peach Pink hero.
+
+Soft peach ingredient accents.
+
+Clean white information sections.
+
+Deep Teal complementary product campaign.
+
+Update all product-specific colours, including:
+
+- Gallery environments.
+- Decorative typography.
+- Product navigation.
+- Section headings.
+- Ingredient numbering.
+- Accordion indicators.
+- Price information.
+- Quantity controls.
+- Purchase buttons.
+- Product-switching animations.
+
+Do not increase page length.
+
+Do not restore unnecessary content.
+
+Do not redesign the existing Product Details layouts.
+
+---
+
+## 18 — CINEMATIC DUAL-PRODUCT FINALE
+
+Preserve our existing Two Worlds. One Happiness. concept.
+
+Completely replace the previous blue-and-pink composition with:
+
+LEFT WORLD — Deep Teal #0B6477.
+
+RIGHT WORLD — Peach Pink #F7B5AD.
+
+Create a beautiful, coordinated dual-colour campaign.
+
+Maintain the authentic products in front of their respective decorative typography.
+
+Preserve the existing cinematic arrival and movement.
+
+Update decorative background words, accent lines and shopping controls.
+
+Maintain correct contrast on both sides.
+
+The final composition must look like a unified professional HappiMe advertising campaign.
+
+---
+
+## 19 — ABOUT HAPPIME SECTION
+
+Preserve the existing editorial design and actual chocolate photography.
+
+Update all previous blue and pink design accents.
+
+Use:
+
+- Deep Teal.
+- Peach Pink.
+- Deep Rose.
+- White.
+- Natural chocolate brown.
+
+Preserve all approved brand content and client-provided information.
+
+Do not recolour actual chocolate photography.
+
+Do not add unrelated imagery.
+
+Maintain the existing animations.
+
+---
+
+## 20 — PREMIUM FOOTER COLOUR TRANSFORMATION
+
+Replace the existing navy-blue footer environment with a sophisticated dark teal background.
+
+Recommended footer background:
+
+#052D36.
+
+Use white primary typography.
+
+Use soft teal secondary typography where sufficiently readable.
+
+Use Peach Pink for selected editorial accents.
+
+Update the dual-colour accent line to:
+
+Deep Teal or light teal on one side.
+
+Peach Pink on the other side.
+
+Preserve:
+
+- Happiness Never Ends concept.
+- Existing footer layout.
+- Original HappiMe products.
+- Oversized HAPPIME wordmark.
+- Navigation links.
+- Motion preference.
+- Back to Top.
+- Existing contact and policy information.
+
+Make the footer feel visually connected to the new global colour identity.
+
+---
+
+## 21 — MOBILE NATIVE-APP-STYLE COLOUR TRANSFORMATION
+
+This is a critical requirement.
+
+Preserve the recently developed mobile App + Website experience.
+
+Do not remove or redesign the approved mobile application architecture.
+
+Update the colour styling of:
+
+- Mobile header.
+- Mobile menu.
+- Permanent bottom navigation.
+- Home active state.
+- Shop active state.
+- Combos active state.
+- Bag active state.
+- Shopping bag badge.
+- Add to Bag button.
+- Instant Buy Now button.
+- Context-aware bundle purchase controls.
+- Checkout button.
+- Mobile product selectors.
+- Cart drawer.
+- Bottom sheets.
+
+When Calm Bites is active:
+
+Use Deep Teal as the primary interactive colour.
+
+When Period Bites is active:
+
+Use Peach Pink surfaces with deep rose interactive controls.
+
+Preserve the original app-like behaviour.
+
+Preserve permanent access to shopping controls.
+
+Do not introduce new layout shifts.
+
+Do not hide essential content underneath bottom navigation.
+
+Maintain correct mobile safe-area handling.
+
+---
+
+## 22 — SHOPPING CART AND CHECKOUT
+
+Update the existing shopping cart and checkout interface to match the new brand identity.
+
+Use:
+
+- White or warm-white backgrounds.
+- Deep Teal primary brand accents.
+- Peach Pink product-specific accents.
+- Deep Teal or deep rose purchase controls.
+
+Preserve:
+
+- Existing product identifiers.
+- Cart quantities.
+- Pricing calculations.
+- Bundle logic.
+- Checkout integration.
+- Payment provider.
+- Validation.
+- Actual order functionality.
+
+Do not recolour functional error and warning states in a way that makes them misleading.
+
+Do not modify the commercial logic.
+
+---
+
+## 23 — THREE.JS AND WEBGL COLOUR INTEGRATION
+
+Inspect the existing 3D rendering system.
+
+Identify any old brand colours used in:
+
+- Scene backgrounds.
+- Decorative planes.
+- Lighting accents.
+- Environment colour overlays.
+- Shader uniforms.
+- Product-stage backgrounds.
+- Decorative materials.
+- Animation colour transitions.
+
+Update brand-related scene elements to the new Deep Teal and Peach Pink identities.
+
+Preserve:
+
+- Original product geometry.
+- Authentic product textures.
+- Transparent plastic materials.
+- Realistic silver foil.
+- Dark chocolate material.
+- Neutral HDR environment.
+- Product reflections.
+- Original label artwork.
+
+Do not apply an overall teal or peach colour filter to the actual product models.
+
+Do not recolour original product texture pixels.
+
+If the actual packaging texture requires correction to match new official artwork, report it separately and request the approved replacement texture.
+
+Do not invent new product packaging.
+
+---
+
+## 24 — GLOBAL ANIMATION PROTECTION
+
+The colour transformation must not damage any existing animation.
+
+Preserve:
+
+- Travelling-product movement.
+- Product arrival and departure.
+- Product scaling.
+- Product switching.
+- Foreground product layering.
+- Chocolate splash.
+- Authentic paper-band opening.
+- Silver foil unwrapping.
+- Chocolate reveal.
+- Product collection landing.
+- Cinematic finale.
+- Footer animation.
+- Forward scrolling.
+- Reverse scrolling.
+
+Only update colour-related animation properties where necessary.
+
+Do not recreate the entire animation engine.
+
+Do not add another WebGL renderer.
+
+Do not repeatedly reload the product models.
+
+Preserve the existing performance optimisations.
+
+---
+
+## 25 — ABSOLUTE FOREGROUND PRODUCT RULE
+
+Continue preserving our previously corrected global product-layering architecture.
+
+Both HappiMe products must remain in front of:
+
+- Decorative CALM typography.
+- Decorative PERIOD typography.
+- Background letters.
+- Section walls.
+- Coloured background panels.
+- Animated marquee.
+- Decorative chocolate backgrounds.
+
+This must remain correct at every intermediate animation position.
+
+Do not introduce new stacking contexts that trap the travelling product behind text.
+
+Be particularly careful when adding theme-transition wrappers, opacity effects, filters or transforms.
+
+Essential readable headings and shopping controls must remain in separate collision-free spatial zones.
+
+---
+
+## 26 — PROFESSIONAL TEXT AND COLOUR CONTRAST
+
+Do not perform a blind colour replacement.
+
+Inspect every foreground and background combination.
+
+Use white typography on sufficiently dark teal surfaces.
+
+Use deep rose or dark text on Peach Pink and light peach surfaces.
+
+Use appropriate dark teal text on soft teal backgrounds.
+
+Maintain accessible contrast for:
+
+- Headings.
+- Body text.
+- Prices.
+- Button labels.
+- Navigation.
+- Ingredient information.
+- Secondary descriptions.
+- Disabled controls.
+- Active selection states.
+- Keyboard focus indicators.
+
+Target WCAG AA contrast requirements.
+
+Aim for at least 4.5:1 contrast for normal text and 3:1 for qualifying large text.
+
+Verify the actual rendered colour combinations.
+
+Do not make information difficult to read merely to achieve a softer aesthetic.
+
+---
+
+## 27 — PREMIUM COLOUR AESTHETIC RULES
+
+The new website must feel:
+
+SOFT.
+
+MODERN.
+
+PREMIUM.
+
+FRESH.
+
+SOPHISTICATED.
+
+NATURAL.
+
+WELCOMING.
+
+PROFESSIONALLY ART-DIRECTED.
+
+Use solid brand colours as the dominant treatment.
+
+Maintain intentional white space.
+
+Use subtle tonal variations only where appropriate.
+
+Do not introduce unnecessary gradients.
+
+Do not introduce neon effects.
+
+Do not create excessive multicoloured elements.
+
+Do not introduce unrelated purple, yellow or orange accents.
+
+Do not change the website into a complete chocolate-brown theme.
+
+The new Deep Teal and Peach Pink combination must remain the core identity.
+
+---
+
+## 28 — RESPONSIVE DESIGN PROTECTION
+
+The complete colour transformation must work across:
+
+- Small mobile screens.
+- Standard smartphones.
+- Large smartphones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+- Large desktop displays.
+
+Preserve the existing responsive architecture.
+
+Preserve normal 100% browser zoom.
+
+Do not modify section dimensions unnecessarily.
+
+Do not introduce new wrapping problems.
+
+Do not introduce new content overlap.
+
+Do not introduce horizontal page overflow.
+
+Preserve all mobile-specific product animation anchors.
+
+---
+
+## 29 — MANDATORY GLOBAL COLOUR AUDIT
+
+After implementation, inspect every website section individually.
+
+Verify that the new colour identity is consistently applied to:
+
+01 — Header.
+
+02 — Hero.
+
+03 — Marquee.
+
+04 — Product Story.
+
+05 — Chocolate Discovery.
+
+06 — Chocolate Ritual.
+
+07 — Product Collection.
+
+08 — Bundle Builder.
+
+09 — Happy Calm Bites Product Details.
+
+10 — Happy Period Bites Product Details.
+
+11 — Cinematic Finale.
+
+12 — About HappiMe.
+
+13 — Footer.
+
+14 — Mobile Bottom Navigation.
+
+15 — Instant Buy Now controls.
+
+16 — Shopping Bag.
+
+17 — Checkout.
+
+18 — All dialogs and overlays.
+
+19 — All interactive states.
+
+20 — All product-specific animation colours.
+
+Search for unintended remaining old royal-blue and bright-pink interface colours.
+
+Preserve original product artwork and any intentional functional colours.
+
+Correct every inconsistent brand-colour treatment.
+
+---
+
+## 30 — MANDATORY FOUR-PASS PROFESSIONAL REVIEW
+
+### PASS ONE — BRAND IDENTITY DESIGNER
+
+Review the complete colour system, palette harmony and product-specific brand identity.
+
+Verify that Calm Bites uses exactly #0B6477.
+
+Verify that Period Bites uses the configured Peach Pink.
+
+### PASS TWO — PROFESSIONAL GRAPHIC DESIGNER
+
+Review typography contrast, visual hierarchy, button colours, backgrounds and overall aesthetic quality.
+
+Correct any dull, harsh or unattractive combinations.
+
+### PASS THREE — ANIMATION ENGINEER
+
+Verify product switching, colour transitions, travelling-product layering, chocolate effects and wrapper-opening animation.
+
+Correct any colour flashing, incorrect layers or animation regressions.
+
+### PASS FOUR — RESPONSIVE UI/UX ENGINEER
+
+Inspect mobile, tablet, laptop and desktop layouts.
+
+Verify the native-app-style bottom navigation, Buy Now controls, cart and checkout.
+
+Confirm that the global colour update has not damaged existing functionality or responsiveness.
+
+Perform actual corrections after each review.
+
+Do not merely describe potential improvements.
+
+---
+
+## 31 — FINAL ACCEPTANCE REQUIREMENTS
+
+The implementation is unacceptable if:
+
+- The Calm Bites primary colour is not exactly #0B6477.
+- Old royal-blue interface backgrounds remain unintentionally.
+- Old bright-pink interface backgrounds remain unintentionally.
+- The Peach Pink theme is inconsistent.
+- Text becomes difficult to read.
+- Original product packaging becomes distorted.
+- Chocolate or silver foil becomes artificially tinted.
+- Product animations stop working.
+- The travelling jar appears behind decorative typography.
+- Mobile bottom navigation breaks.
+- Instant Buy Now stops working.
+- Existing layouts change unintentionally.
+- Shopping functionality is damaged.
+- New critical runtime errors appear.
+
+Correct all discovered failures.
+
+---
+
+## 32 — ULTIMATE FINAL EXECUTION COMMAND
+
+Transform the complete HappiMe website colour identity.
+
+REPLACE ROYAL BLUE WITH DEEP TEAL #0B6477.
+
+REPLACE BRIGHT PINK WITH PEACH PINK #F7B5AD.
+
+Create a complete professional supporting colour palette.
+
+Update every website section.
+
+Update both Product Details pages.
+
+Update every button and interaction.
+
+Update all brand-related animation colours.
+
+Update the mobile application shell.
+
+Update the permanent bottom navigation.
+
+Update the instant Buy Now controls.
+
+Update the shopping cart and checkout interface.
+
+Make the new colours look beautiful together.
+
+Make the complete website softer, more aesthetic, more premium and more sophisticated.
+
+Preserve every approved layout.
+
+Preserve every original product asset.
+
+Preserve every existing animation.
+
+Preserve the foreground product-layering architecture.
+
+Preserve all mobile responsiveness.
+
+Preserve all shopping functionality.
+
+Do not redesign the website structure.
+
+Do not change the content.
+
+Do not change the prices.
+
+Do not perform superficial colour replacements.
+
+Implement a complete centralised global brand-colour transformation.
+
+Inspect the result.
+
+Review the colour combinations.
+
+Test both product themes.
+
+Test all animations.
+
+Correct every discovered issue.
+
+Deliver a consistently branded, visually extraordinary HappiMe website.
+
+Report the exact final theme values and any unresolved implementation limitations.
+
+**BEGIN PROJECT CHROMATIC IDENTITY NOW.**
+
+**DEEP TEAL. PEACH PINK. ONE PREMIUM HAPPIME IDENTITY.**
+
+**FINAL QUALITY TARGET: 100/100.**

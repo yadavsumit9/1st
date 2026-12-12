@@ -1,0 +1,1303 @@
+# HAPPIME — PROJECT HERO PERFECTION
+## Ultra-Premium Creative Direction | Hero Section Only | Zero Unnecessary Redesign
+
+---
+
+## 01 — EXECUTIVE CREATIVE DIRECTIVE
+
+Act as an internationally recognized, award-winning independent digital creative agency consisting of:
+
+- Executive creative directors.
+- World-class graphic designers.
+- Senior UI/UX designers.
+- Award-winning website designers.
+- Premium consumer-brand specialists.
+- Creative frontend engineers.
+- Three.js and WebGL specialists.
+- Professional motion designers.
+- E-commerce conversion specialists.
+- Responsive design and accessibility engineers.
+
+Your task is to enhance the existing HappiMe hero section to an exceptional international creative studio standard.
+
+We already like the existing hero composition, blue and pink brand identity, product positioning and travelling product animation.
+
+Do not replace the existing creative concept.
+
+Refine it.
+
+Make it cleaner, more modern, more sophisticated, more visually attractive and more professionally composed.
+
+The design must demonstrate confidence through typography, colour, product scale, alignment and movement.
+
+Do not introduce unnecessary decorative elements.
+
+This is a precision hero enhancement, not a complete website redesign.
+
+---
+
+## 02 — ABSOLUTE PROJECT SCOPE
+
+This task applies EXCLUSIVELY to the first hero section at the top of the existing website.
+
+Do not redesign any other section.
+
+Preserve:
+
+- Existing website architecture.
+- Existing product models.
+- Existing WebGL renderer.
+- Existing product geometry.
+- Existing packaging textures.
+- Existing product lighting.
+- Existing product rotation.
+- Existing travelling product animation.
+- Existing scroll-driven product movement.
+- Existing product-switching functionality.
+- Existing animation paths.
+- Existing shopping functionality.
+- Existing cart functionality.
+- Existing product information.
+- Existing INR prices.
+- Existing navigation structure.
+- Existing downstream website sections.
+
+You may refine only the hero's:
+
+- Background treatment.
+- Oversized background typography.
+- Main content typography.
+- Visual alignment.
+- Product-selection interaction.
+- Purchase-button presentation.
+- Hero-specific responsive composition.
+
+Do not introduce another website design concept.
+
+Do not regenerate the complete project.
+
+---
+
+## 03 — CREATIVE DESIGN CONCEPT
+
+### ONE PRODUCT STAGE. TWO COLOUR WORLDS.
+
+Create an exceptionally clean, modern and visually powerful hero experience.
+
+The composition must combine only:
+
+1. A completely plain product-specific background.
+2. Oversized solid-white background typography.
+3. Two interactive product models.
+4. Concise product information.
+5. A prominent purchase button.
+6. Minimal product-selection controls.
+7. The existing navigation.
+
+These elements are sufficient.
+
+The hero must feel like a premium international product-launch campaign.
+
+Use the visual discipline of Apple-level product presentation combined with the expressive typography of an award-winning creative studio.
+
+Minimalism must not mean weak design.
+
+The composition must feel visually confident, balanced and memorable.
+
+---
+
+## 04 — AUTHORITATIVE PRODUCT IDENTITIES
+
+HappiMe currently has two products.
+
+### PRODUCT 01
+
+Full product name:
+
+Happy Calm Bites
+
+Short product name:
+
+Calm Bites
+
+Oversized background wordmark:
+
+CALM BITES
+
+Brand colour:
+
+Royal blue.
+
+Fallback colour token:
+
+#003D99
+
+### PRODUCT 02
+
+Full product name:
+
+Happy Period Bites
+
+Short product name:
+
+Period Bites
+
+Oversized background wordmark:
+
+PERIOD BITES
+
+Brand colour:
+
+Signature pink.
+
+Fallback colour token:
+
+#FF77AB
+
+Preserve the exact existing approved blue and pink colour tokens if they differ from these fallback values.
+
+Do not introduce a different colour palette.
+
+Both products are made from dark chocolate.
+
+Do not invent product ingredients, medical benefits, additional flavours or product specifications.
+
+---
+
+## 05 — COMPLETELY PLAIN SOLID BACKGROUND
+
+This requirement is non-negotiable.
+
+The hero background must be completely plain and solid.
+
+When Calm Bites is selected:
+
+Use the existing approved royal-blue background.
+
+When Period Bites is selected:
+
+Use the existing approved signature-pink background.
+
+The background must have uniform colour across the entire visible hero area when the product transition is complete.
+
+Remove all existing decorative background elements, including:
+
+- Large circular outlines.
+- Orbit rings.
+- Geometric circles.
+- Thin background lines.
+- Decorative grids.
+- Outline patterns.
+- Random graphic elements.
+- Radial background glows.
+- Background gradients.
+- Background textures.
+- Decorative particles.
+- Abstract shapes.
+- Floating decorative imagery.
+- Chocolate pieces.
+- Chocolate particles.
+- Chocolate waves.
+- Unnecessary graphic effects.
+
+Do not replace the removed decorations with new decorations.
+
+Do not use a vignette.
+
+Do not use a spotlight gradient.
+
+Do not use a noise overlay.
+
+Do not add another visual layer merely to fill empty space.
+
+The resting hero background must contain only the solid active-product colour and the oversized white product-specific wordmark.
+
+Preserve the actual product model's lighting, reflections and materials.
+
+Product lighting and natural product shadows are not considered prohibited background decorations.
+
+---
+
+## 06 — SIGNATURE OVERSIZED BACKGROUND TYPOGRAPHY
+
+The existing thin outlined product typography is visually weak.
+
+Replace it with a powerful solid-filled wordmark.
+
+When Calm Bites is selected:
+
+CALM BITES
+
+When Period Bites is selected:
+
+PERIOD BITES
+
+The wordmark must be:
+
+- Solid white: #FFFFFF.
+- Very bold.
+- Clearly visible.
+- Oversized.
+- Horizontally centred.
+- Professionally spaced.
+- Modern.
+- Visually balanced.
+- Positioned behind the product models.
+
+Do not use:
+
+- Text strokes.
+- Outlined letters.
+- Transparent letter interiors.
+- Extremely low-opacity text.
+- Gradient-filled text.
+- Text shadows.
+- Glowing typography.
+- Decorative lines through the letters.
+- Distorted letter proportions.
+
+Use the existing approved font family.
+
+Choose an available heavy font weight, preferably 800–900.
+
+Do not install an unnecessary new font family.
+
+### Desktop typography specification
+
+- Target approximately 80–90% of the usable hero width.
+- Keep the wordmark on one line at suitable desktop widths.
+- Use fluid font sizing.
+- Use tight but readable letter spacing.
+- Maintain a compact display line height.
+- Centre the typography optically, not just mathematically.
+
+The product models should overlap the central portion of the wordmark naturally.
+
+Ensure the remaining visible letters communicate the complete product name clearly.
+
+PERIOD BITES is longer than CALM BITES.
+
+Calculate an appropriate font size for each wordmark so both compositions have comparable visual impact.
+
+Do not use horizontal scaling to artificially compress the letters.
+
+Use measured text width or responsive CSS sizing where appropriate.
+
+Never allow unintended clipping at the viewport edges.
+
+### Mobile typography specification
+
+Use a separately optimized responsive wordmark.
+
+Allow a deliberate two-line composition if required on narrow mobile devices.
+
+Do not force extremely small typography merely to maintain one line.
+
+The wordmark must remain visually expressive.
+
+Treat this background wordmark as decorative repeated text for accessibility.
+
+The primary accessible product heading must remain available separately.
+
+---
+
+## 07 — PRECISE DESKTOP HERO COMPOSITION
+
+Maintain the existing approved visual structure while refining its alignment and proportions.
+
+Use the full available viewport width.
+
+Create four clear visual zones.
+
+### ZONE A — TOP NAVIGATION
+
+Preserve the existing HappiMe wordmark, navigation links and shopping bag.
+
+Maintain clean horizontal alignment.
+
+Do not add another announcement bar.
+
+Do not add unnecessary menu items.
+
+### ZONE B — CENTRAL PRODUCT STAGE
+
+Position the main product prominently in the central foreground.
+
+Place the secondary product slightly to the right or beside it using the existing approved composition.
+
+Maintain the large difference in visual scale between active and secondary products.
+
+Recommended starting proportions, subject to the current animation anchors:
+
+- Active product centre: approximately 50% of hero width.
+- Secondary product centre: approximately 67–72% of hero width.
+- Active product height: approximately 65–78% of usable hero height.
+- Secondary product height: approximately 50–65% of the active product height.
+
+These values are compositional guidelines, not permission to overwrite successful animation coordinates unnecessarily.
+
+Preserve the existing product movement path.
+
+### ZONE C — LOWER-LEFT PRODUCT INFORMATION
+
+Display:
+
+- Active product name.
+- Short supporting headline.
+- Concise product description.
+- Prominent Buy Now button.
+- Existing secondary discovery link.
+
+Maintain a comfortable content width of approximately 300–420px on suitable desktop screens.
+
+Use clear left alignment.
+
+Keep the content away from the main product's movement path.
+
+### ZONE D — LOWER-RIGHT PRODUCT SELECTOR
+
+Display:
+
+- Current product counter.
+- Previous and next controls.
+- Two product-selection options.
+- Clearly visible active state.
+
+Maintain consistent alignment and spacing.
+
+Do not position the controls randomly.
+
+The complete hero must feel like one carefully composed advertising campaign rather than disconnected UI elements.
+
+---
+
+## 08 — PROFESSIONAL VISUAL LAYERING
+
+Maintain a clear and intentional visual stacking order.
+
+Recommended visual order:
+
+LAYER 01:
+
+Solid product-specific hero background.
+
+LAYER 02:
+
+Oversized solid-white background wordmark.
+
+LAYER 03:
+
+Existing 3D product models and their natural shadows.
+
+LAYER 04:
+
+Product information, navigation and interactive controls.
+
+LAYER 05:
+
+Existing necessary interaction feedback or overlays.
+
+The decorative wordmark must not intercept pointer events.
+
+The product models must visually appear in front of the wordmark.
+
+Essential text, prices and purchase controls must remain readable and interactive.
+
+Do not create unnecessary stacking contexts that interfere with the shared product canvas.
+
+Do not modify the global canvas architecture simply to change the hero's appearance.
+
+Use hero-specific layering wherever possible.
+
+---
+
+## 09 — PRODUCT-SYNCHRONIZED WORDMARK TRANSITION
+
+The oversized background typography must always correspond to the active product.
+
+Calm Bites selected:
+
+CALM BITES
+
+Period Bites selected:
+
+PERIOD BITES
+
+Connect the wordmark to the existing active-product state.
+
+Do not create a separate independent wordmark state that can become inconsistent with the selected product.
+
+Use a refined masked vertical reveal or an equivalent smooth text transition.
+
+Suggested animation:
+
+- Current wordmark exits with a subtle upward movement.
+- New wordmark enters from below its mask.
+- The new wordmark settles smoothly into its final position.
+
+Recommended duration:
+
+350–550 milliseconds.
+
+Recommended easing:
+
+cubic-bezier(0.22, 1, 0.36, 1)
+
+Synchronize the text change with the existing product movement.
+
+Do not add excessive per-letter animations.
+
+Do not make the letters bounce.
+
+Do not use distracting rotation effects.
+
+Do not display both wordmarks in an overlapping, unreadable state.
+
+Rapid product switching must always resolve to the latest selected product.
+
+For reduced-motion users, replace the wordmark immediately or use a short, simple fade.
+
+---
+
+## 10 — DIRECTLY CLICKABLE PRODUCTS
+
+Both visible product models must be directly selectable.
+
+This is a core interaction requirement.
+
+When the user clicks or taps the secondary product, it must become the active product.
+
+The following changes must happen as one coordinated interaction:
+
+1. The secondary product moves into the main foreground position.
+2. The previously active product moves into the secondary position.
+3. The hero background changes to the newly selected product's colour.
+4. The oversized background wordmark changes.
+5. The main product heading changes.
+6. The supporting product description updates.
+7. The displayed INR price updates.
+8. The Buy Now button targets the newly selected product.
+9. The current product counter updates.
+10. The product selector highlights the correct product.
+
+Reuse the existing product-selection function.
+
+Do not create multiple conflicting interaction handlers.
+
+The following controls must all invoke the same selection mechanism:
+
+- Direct product click.
+- Direct product tap.
+- Previous arrow.
+- Next arrow.
+- Calm Bites selection tile.
+- Period Bites selection tile.
+- Accessible keyboard controls.
+
+Clicking the already active product should not unnecessarily restart the complete switching animation.
+
+Do not accidentally add a product to the cart merely because its model is clicked.
+
+Product selection and purchasing are separate actions.
+
+---
+
+## 11 — WEBGL INTERACTION PRECISION
+
+Inspect the existing Three.js and WebGL architecture.
+
+If the product models already support raycasting, reuse that implementation.
+
+Otherwise, implement the smallest necessary product-selection mechanism using:
+
+- Existing Three.js raycasting.
+- Product-specific interaction meshes.
+- Or accurately positioned accessible HTML interaction targets.
+
+Correctly identify which visible product the visitor has selected.
+
+Do not place a full-screen invisible interaction layer over the entire hero.
+
+Do not block navigation links.
+
+Do not block purchase buttons.
+
+Do not block vertical scrolling.
+
+Do not intercept pointer events outside relevant product interaction regions.
+
+For touch devices:
+
+- Differentiate taps from scrolling gestures.
+- Do not switch products during normal vertical scrolling.
+- Handle pointer cancellation correctly.
+
+Ensure interaction targets remain aligned with their moving product models after resizing or switching products.
+
+Provide accessible product-selection buttons as keyboard-operable alternatives.
+
+---
+
+## 12 — DYNAMIC SOLID COLOUR TRANSITION
+
+Preserve the existing successful background colour-switching behaviour.
+
+The hero must transition between:
+
+BLUE — Happy Calm Bites.
+
+PINK — Happy Period Bites.
+
+Reuse the existing circular reveal transition if it already works correctly.
+
+A circular reveal mask is permitted temporarily while switching products.
+
+However, no visible circles, lines, gradients or decorative effects may remain once the transition has completed.
+
+Recommended duration:
+
+500–750 milliseconds.
+
+Recommended easing:
+
+cubic-bezier(0.22, 1, 0.36, 1)
+
+The transition should feel fluid, expensive and professionally coordinated.
+
+Avoid:
+
+- White flashes.
+- Black flashes.
+- Flickering.
+- Sudden background jumps.
+- Delayed background updates.
+- Mismatched product names.
+- Incorrect active-product colours.
+
+Use the existing active-product state as the single source of truth.
+
+If a new selection occurs before the previous transition has completed, cancel or retarget the previous transition safely.
+
+Prevent outdated animation callbacks from restoring the wrong background or product name.
+
+Do not reload the website.
+
+Do not reset the scroll position.
+
+Do not recreate the WebGL canvas.
+
+---
+
+## 13 — PRESERVE THE EXISTING PRODUCT ANIMATION
+
+The existing travelling product animation is approved.
+
+It is one of the most important features of this website.
+
+Do not replace it with a static image animation.
+
+Do not recreate the animation unnecessarily.
+
+Preserve:
+
+- Existing product movement.
+- Existing transition paths.
+- Existing model rotation.
+- Existing perspective.
+- Existing product scaling behaviour.
+- Existing camera.
+- Existing materials.
+- Existing animation timings.
+- Existing scroll-linked interpolation.
+- Existing connection to downstream sections.
+- Existing product-card landing behaviour.
+
+If hero positioning needs a minor correction, adjust only the hero-specific starting anchor.
+
+Do not change downstream animation anchors.
+
+Ensure the product moves seamlessly from the hero into the next existing section.
+
+Test scrolling in both directions.
+
+Do not allow the active product to jump, disappear, duplicate or teleport after modifying the hero.
+
+---
+
+## 14 — MAIN PRODUCT INFORMATION DESIGN
+
+Refine the lower-left information area.
+
+The main product heading should be bold, modern and easy to read.
+
+Display the active product's full name:
+
+Happy Calm Bites
+
+or:
+
+Happy Period Bites
+
+Use the existing approved supporting copy.
+
+Suggested supporting headline where appropriate:
+
+Your Little Moment of Happiness.
+
+Keep the existing dark chocolate product description concise.
+
+Do not add unverified medical or wellness claims.
+
+### Typography hierarchy
+
+Product heading:
+
+- Bold.
+- High contrast.
+- Approximately 42–56px on suitable desktop displays.
+- Responsive to available width.
+
+Supporting headline:
+
+- Approximately 17–21px.
+- Medium or semibold weight.
+
+Description:
+
+- Approximately 15–17px.
+- Comfortable line height.
+- Maximum three or four concise lines where practical.
+
+Preserve the existing font family.
+
+Adjust the sizes according to the actual approved hero composition.
+
+Do not allow the text block to compete with the central product.
+
+Maintain consistent vertical spacing.
+
+### Calm Bites foreground text
+
+Use white typography over the approved blue background.
+
+### Period Bites foreground text
+
+Use deep plum or another existing accessible dark brand tone over the approved pink background.
+
+The oversized decorative background wordmark remains solid white in both themes.
+
+Normal-sized functional text must maintain adequate contrast.
+
+---
+
+## 15 — PREMIUM BUY NOW EXPERIENCE
+
+The primary purchase option must be immediately visible.
+
+Use one prominent primary CTA.
+
+Button label:
+
+BUY NOW — ₹[SELECTED PRODUCT PRICE]
+
+Read the price from the existing centralized product-pricing configuration.
+
+Do not hardcode an independent hero price.
+
+Do not invent a new retail price.
+
+Do not modify existing pricing data.
+
+The displayed price must correspond to the active product.
+
+### Calm Bites button
+
+Background: Pure white.
+
+Text: Existing deep navy or royal-blue brand colour.
+
+### Period Bites button
+
+Background: Deep plum or the existing dark brand accent.
+
+Text: Pure white.
+
+### Button design
+
+- Approximately 50–56px high on desktop.
+- Minimum 44px touch target.
+- Clean, confident typography.
+- Restrained corner radius consistent with the current design.
+- Generous horizontal padding.
+- Clear visual hierarchy.
+- Accessible contrast.
+- Premium hover feedback.
+- Visible keyboard focus.
+- Subtle pressed-state interaction.
+
+Do not use gradient buttons.
+
+Do not add excessive glow effects.
+
+Do not use bouncing or flashing purchase buttons.
+
+### Purchase functionality
+
+When Buy Now is clicked:
+
+1. Read the currently selected product.
+2. Read its corresponding existing price.
+3. Invoke the existing purchasing flow.
+4. Ensure the correct product is selected for purchase.
+5. Provide clear interaction feedback.
+
+If a genuine direct Buy Now flow already exists, preserve it.
+
+Otherwise, use the existing Add to Cart and cart-opening functionality.
+
+Do not create a new checkout integration.
+
+Do not accidentally add an item twice.
+
+Do not enable real purchases using temporary product models or unapproved prices.
+
+Preserve the existing Discover Our Bites secondary link if present.
+
+---
+
+## 16 — PRODUCT SELECTOR REFINEMENT
+
+Maintain a clean two-product selector.
+
+Use:
+
+01 — Calm Bites
+
+02 — Period Bites
+
+Display the current product counter:
+
+01 / 02
+
+or:
+
+02 / 02
+
+Make the active product visually obvious.
+
+Use a clean filled active-state treatment.
+
+The inactive product should use a simple transparent or restrained outlined treatment.
+
+Functional control borders are permitted.
+
+Decorative background lines are prohibited.
+
+Do not add unnecessary miniature product cards.
+
+Do not add redundant product names around the hero.
+
+Ensure the following stay synchronized:
+
+- Active product model.
+- Oversized wordmark.
+- Hero background colour.
+- Product headline.
+- Product description.
+- Product price.
+- Buy Now target.
+- Product counter.
+- Active selection tile.
+
+Provide visible focus states and meaningful accessible labels.
+
+---
+
+## 17 — HEADER AND NAVIGATION PROTECTION
+
+Preserve the existing header structure.
+
+Maintain:
+
+- HappiMe wordmark.
+- Existing navigation links.
+- Shopping bag.
+- Live cart count.
+- Existing mobile menu.
+
+The header should visually integrate with the active hero background.
+
+Use the same solid background or a transparent treatment consistent with the existing design.
+
+For the blue hero, use readable white navigation typography.
+
+For the pink hero, use the existing accessible dark brand typography.
+
+Do not introduce a new navigation architecture.
+
+Do not change navigation behaviour across the remaining website.
+
+Only make hero-specific contrast adjustments where required.
+
+---
+
+## 18 — RESPONSIVE HERO ART DIRECTION
+
+The desktop, tablet and mobile hero must each feel professionally designed.
+
+Do not simply scale the desktop composition down.
+
+### Desktop experience
+
+Maintain:
+
+- Large central product.
+- Smaller secondary product.
+- Oversized background wordmark.
+- Lower-left product information.
+- Lower-right selection controls.
+- Prominent purchase button.
+
+Use intentional negative space.
+
+Ensure the background wordmark remains expressive on large monitors.
+
+### Tablet experience
+
+Recalculate only hero-specific product positions where necessary.
+
+Maintain clear separation between:
+
+- Navigation.
+- Product models.
+- Product information.
+- Purchase controls.
+- Product selector.
+
+Keep both products visible.
+
+Avoid squeezing desktop content into a narrow layout.
+
+### Mobile experience
+
+Use a deliberate vertical composition:
+
+1. Existing mobile navigation.
+2. Oversized product-specific wordmark behind the product stage.
+3. Main product and smaller secondary product.
+4. Active product title.
+5. Short supporting description.
+6. Prominent Buy Now button.
+7. Compact product-selection controls.
+
+Adapt the exact order of the final controls where necessary to preserve existing successful mobile interactions.
+
+The mobile hero must feel clean, premium and welcoming.
+
+Use a large main product without allowing it to cover essential information.
+
+Make both products easily tappable.
+
+Ensure the purchase option is visible without excessive scrolling on typical mobile displays.
+
+Use a full-width or appropriately prominent purchase button.
+
+Allow normal page height where required on short screens.
+
+Do not force all content into one viewport at the expense of readability.
+
+Respect safe-area insets.
+
+Use appropriate modern viewport units with fallbacks.
+
+There must be no unintended horizontal scrolling.
+
+---
+
+## 19 — PERFORMANCE AND ACCESSIBILITY
+
+This enhancement must not degrade the existing animation performance.
+
+Do not introduce unnecessary dependencies.
+
+Do not create another animation engine.
+
+Do not create a second WebGL canvas.
+
+Do not reload 3D models when switching products.
+
+Avoid expensive continuous background animations.
+
+Use efficient transforms and opacity animations.
+
+Ensure the decorative background wordmark does not create unnecessary React re-renders.
+
+Maintain:
+
+- Semantic heading structure.
+- Accessible product-selection controls.
+- Visible keyboard focus.
+- Meaningful button labels.
+- Screen-reader-accessible active-product information.
+- Readable colour contrast.
+- Reduced-motion support.
+
+Target WCAG AA contrast for functional text and controls.
+
+The hero must remain usable even if the optional animation effects are unavailable.
+
+Do not hide essential purchasing controls behind loading or animation states.
+
+---
+
+## 20 — STRICT ANTI-GENERIC DESIGN RULES
+
+Do not create:
+
+- Generic SaaS hero designs.
+- Overdecorated product backgrounds.
+- Multiple gradients.
+- Random circles.
+- Thin background lettering.
+- Decorative lines.
+- Unnecessary cards.
+- Excessive glassmorphism.
+- Random floating shapes.
+- Chocolate decorations.
+- Artificial product mockups.
+- Excessive shadows.
+- Unnecessary icons.
+- Overanimated typography.
+- Cluttered navigation.
+- Multiple competing purchase buttons.
+
+Do not confuse visual complexity with premium design.
+
+The hero's beauty must come from:
+
+- Strong typography.
+- Solid brand colours.
+- Authentic product presentation.
+- Perfect alignment.
+- Intentional scale.
+- Clean spacing.
+- Refined product movement.
+- Clear interactive functionality.
+
+Nothing unnecessary.
+
+---
+
+## 21 — PROTECT ALL OTHER WEBSITE SECTIONS
+
+Do not modify:
+
+- Product story section.
+- Product discovery section.
+- Ingredients section.
+- Product explorer.
+- Product collection.
+- Shopping section.
+- Bundle section.
+- Brand story.
+- Cinematic finale.
+- Footer.
+- Existing global colour architecture.
+- Existing product records.
+- Existing prices.
+- Existing checkout architecture.
+
+Use scoped hero-specific styles.
+
+Do not make global CSS changes that unintentionally affect other sections.
+
+If a shared product-selection function needs a small modification, ensure its existing behaviour remains compatible with every downstream section.
+
+Do not regenerate the complete website.
+
+Do not overwrite approved components.
+
+Review the final code diff and remove unrelated modifications.
+
+---
+
+## 22 — IMPLEMENTATION WORKFLOW
+
+Follow this execution sequence.
+
+STEP 01:
+
+Inspect the existing hero component, styling, active-product state and animation architecture.
+
+STEP 02:
+
+Record the existing successful product positioning and animation behaviour.
+
+STEP 03:
+
+Remove only unnecessary hero background decorations.
+
+STEP 04:
+
+Implement the plain solid product-specific background.
+
+STEP 05:
+
+Replace the outlined background lettering with oversized solid-white typography.
+
+STEP 06:
+
+Connect the background wordmark to the existing active-product state.
+
+STEP 07:
+
+Ensure both product models are directly clickable and tappable.
+
+STEP 08:
+
+Synchronize the background, product movement, copy, price and selection controls.
+
+STEP 09:
+
+Refine the main product information and Buy Now button.
+
+STEP 10:
+
+Optimize hero-specific desktop, tablet and mobile compositions.
+
+STEP 11:
+
+Test the existing animation connection to the remaining website.
+
+STEP 12:
+
+Conduct a professional visual and functional review.
+
+STEP 13:
+
+Correct any discovered problems.
+
+Implement the actual changes directly inside the existing project.
+
+Do not merely provide a plan or design explanation.
+
+---
+
+## 23 — MANDATORY RESPONSIVE TESTING
+
+Inspect both product states at representative viewport sizes:
+
+- 320 × 568.
+- 375 × 812.
+- 390 × 844.
+- 430 × 932.
+- 768 × 1024.
+- 1024 × 768.
+- 1280 × 720.
+- 1366 × 768.
+- 1440 × 900.
+- 1920 × 1080.
+- 2560 × 1440.
+
+Also inspect short desktop viewports and mobile landscape orientation.
+
+Verify:
+
+- No clipped product wordmark.
+- No unintended product overlap.
+- No text collision.
+- No navigation collision.
+- No invisible controls.
+- No horizontal overflow.
+- No incorrect colour state.
+- No hidden purchase button.
+- No incorrect product hit area.
+- No broken animation anchors.
+
+Do not change the remaining website layouts to fix a hero-specific responsive issue.
+
+---
+
+## 24 — MANDATORY FUNCTIONAL ACCEPTANCE CHECKLIST
+
+The task is complete only when these conditions are verified or remaining untested items are clearly reported.
+
+### Background
+
+- Calm Bites uses the approved solid blue.
+- Period Bites uses the approved solid pink.
+- No resting background gradients remain.
+- No decorative circles remain.
+- No decorative background lines remain.
+- No unnecessary imagery is introduced.
+
+### Typography
+
+- CALM BITES is displayed in solid white.
+- PERIOD BITES is displayed in solid white.
+- Both wordmarks have strong visual impact.
+- Neither wordmark is outlined.
+- Typography remains visible at desktop and mobile sizes.
+
+### Product interaction
+
+- Clicking Calm Bites selects Calm Bites.
+- Clicking Period Bites selects Period Bites.
+- Both arrow controls work.
+- Both selection tiles work.
+- Touch interaction works.
+- Keyboard-accessible alternatives work.
+- Rapid switching resolves to the latest product.
+- Product selection does not accidentally trigger purchasing.
+
+### Purchasing
+
+- Buy Now is prominently visible.
+- The selected product's correct configured price is displayed.
+- The existing INR formatting remains correct.
+- The correct product is passed to the existing purchase flow.
+- Cart count updates correctly when an item is actually added.
+- No duplicate cart additions occur.
+- Unapproved prices cannot trigger real transactions.
+
+### Animation
+
+- Existing product motion remains intact.
+- Existing product rotation remains intact.
+- Product switching remains smooth.
+- Scrolling into the next section remains smooth.
+- Reverse scrolling remains smooth.
+- No model duplication occurs.
+- No renderer remount is introduced.
+
+### Scope
+
+- No unrelated sections are redesigned.
+- No new chocolate imagery is added.
+- No product models are replaced.
+- No global theme redesign is performed.
+- No unnecessary dependencies are installed.
+- No new console errors are introduced.
+
+---
+
+## 25 — MANDATORY TWO-PASS CREATIVE DIRECTOR AUDIT
+
+After implementing the first version, inspect the actual rendered hero.
+
+Evaluate the implementation against:
+
+1. Premium creative art direction — 10 points.
+2. Solid background cleanliness — 10 points.
+3. Oversized typography quality — 10 points.
+4. Product composition — 10 points.
+5. Professional visual alignment — 10 points.
+6. Product-switching interaction — 10 points.
+7. Buy Now experience — 10 points.
+8. Responsive design — 10 points.
+9. Existing animation preservation — 10 points.
+10. Technical quality and accessibility — 10 points.
+
+Target: 100/100.
+
+Do not automatically award yourself a perfect score.
+
+Identify actual visual or technical weaknesses.
+
+If the wordmark is not sufficiently visible, correct it.
+
+If the background contains unnecessary graphics, remove them.
+
+If the product composition is unbalanced, refine only the necessary hero-specific positions.
+
+If the purchase button lacks visual prominence, improve it.
+
+If mobile typography is poorly aligned, correct it.
+
+If product selection is inconsistent, repair the shared selection mechanism.
+
+If the existing travelling animation is broken, restore its approved behaviour.
+
+Perform a second review after corrections.
+
+Do not claim that visual inspections, browser tests or functionality checks were completed unless the available environment actually performed them.
+
+---
+
+## 26 — FINAL CREATIVE STANDARD
+
+The finished hero must feel like:
+
+- A premium international consumer-brand campaign.
+- An award-winning interactive product-launch experience.
+- A professionally art-directed graphic design composition.
+- A modern, minimalist e-commerce experience.
+- A sophisticated digital flagship.
+
+The visitor must immediately understand:
+
+HappiMe.
+
+Two products.
+
+Two signature colours.
+
+One premium experience.
+
+Achieve visual excellence using only:
+
+SOLID COLOUR.
+
+BOLD WHITE TYPOGRAPHY.
+
+TWO INTERACTIVE PRODUCTS.
+
+BEAUTIFUL PRODUCT MOVEMENT.
+
+CLEAR PRODUCT INFORMATION.
+
+A PROMINENT BUY NOW BUTTON.
+
+Do not add anything unnecessary.
+
+---
+
+## 27 — FINAL NON-NEGOTIABLE EXECUTION COMMAND
+
+Redesign ONLY the existing hero section.
+
+Maintain the approved blue and pink backgrounds.
+
+Make the backgrounds completely plain and solid.
+
+Replace the outlined background text with powerful solid-white typography.
+
+Remove all decorative circles, lines, patterns and gradients.
+
+Make both products directly clickable.
+
+Synchronize the product, background colour, wordmark, information, price and purchase action.
+
+Provide a prominent functional Buy Now button.
+
+Preserve the successful product animation.
+
+Preserve the existing temporary product models.
+
+Preserve the rest of the website exactly as it is.
+
+Do not add chocolate imagery.
+
+Do not introduce another creative direction.
+
+Do not proceed to another section.
+
+Implement the enhancement.
+
+Inspect the result.
+
+Correct all discovered issues.
+
+Deliver the highest-quality hero implementation achievable within the existing project.
+
+BEGIN PROJECT HERO PERFECTION NOW.

@@ -1,0 +1,1834 @@
+# HAPPIME — PROJECT MOBILE MASTERPIECE
+## Ultimate Mobile-First Transformation
+### World-Class Creative Direction × Cinematic 3D Experience × Premium E-Commerce × Zero Desktop Regression
+
+**QUALITY TARGET: 100/100**
+
+---
+
+## 01 — EXECUTIVE CREATIVE DIRECTIVE
+
+Act as an internationally recognised, award-winning independent digital creative agency combining the expertise of:
+
+- Executive creative directors.
+- World-class graphic designers.
+- Senior mobile UI/UX designers.
+- Awwwards-level creative developers.
+- Premium consumer-brand art directors.
+- Three.js and WebGL engineers.
+- Professional motion designers.
+- Mobile performance specialists.
+- E-commerce conversion experts.
+- Accessibility engineers.
+- Senior software quality assurance engineers.
+
+Our existing HappiMe desktop website looks beautiful and its creative direction is approved.
+
+However, the current mobile website is unacceptable.
+
+The mobile layout, typography, product positioning, animation choreography, spacing, alignment and overall user experience are not at the required professional standard.
+
+Most of our customers access the website through smartphones.
+
+Therefore, mobile is not a secondary version of our website.
+
+**MOBILE IS OUR PRIMARY DIGITAL FLAGSHIP.**
+
+Your responsibility is to transform the complete mobile experience into an extraordinary, modern, aesthetic, welcoming, sophisticated and commercially effective website.
+
+Do not simply make the desktop website responsive.
+
+Design an independently art-directed mobile experience that could stand on its own as a premium international consumer-brand website.
+
+Give this implementation your highest possible level of creative and technical effort.
+
+---
+
+## 02 — NON-NEGOTIABLE IMPLEMENTATION PRIORITIES
+
+Resolve requirements in the following priority order:
+
+**PRIORITY 01 — CUSTOMER USABILITY**
+
+- No overlapping essential content.
+- No inaccessible purchase buttons.
+- No broken navigation.
+- No horizontal overflow.
+- No scroll traps.
+- No unreadable typography.
+
+**PRIORITY 02 — DESKTOP PROTECTION**
+
+- Preserve the complete approved desktop experience.
+- Preserve existing desktop animation choreography.
+- Preserve desktop sizing corrections.
+
+**PRIORITY 03 — MOBILE VISUAL EXCELLENCE**
+
+- Exceptional hero composition.
+- Beautiful product presentation.
+- Strong editorial typography.
+- Consistent brand identity.
+- Intentional spacing and alignment.
+
+**PRIORITY 04 — CINEMATIC ANIMATION**
+
+- Smooth travelling product movement.
+- Beautiful chocolate splash choreography.
+- Accurate product switching.
+- Interactive 360° product inspection.
+
+**PRIORITY 05 — PERFORMANCE**
+
+- Efficient loading.
+- Stable rendering.
+- Smooth interaction.
+- Adaptive graphics quality.
+
+If an expensive decorative animation conflicts with usability, simplify that decoration rather than compromising the customer experience.
+
+Do not sacrifice the website's shopping experience for unnecessary visual effects.
+
+---
+
+## 03 — ABSOLUTE DESKTOP DESIGN LOCK
+
+The current desktop website is the approved visual baseline.
+
+Before modifying the project, inspect and record the existing desktop appearance and animation behaviour wherever the available environment supports it.
+
+Strictly preserve:
+
+- Desktop hero.
+- Header and navigation.
+- Typography.
+- Brand colours.
+- Existing spacing and sizing.
+- Product Story section.
+- Animated marquee.
+- Four-point Product Discovery section.
+- Chocolate splash.
+- 360° Product Studio.
+- Shopping collection.
+- Bundle builder.
+- Cinematic finale.
+- Brand story.
+- Footer.
+- Existing desktop animation anchors.
+- Existing desktop product positioning.
+- Existing shopping functionality.
+
+Implement all visual redesigns within mobile-specific layouts, styles and animation configurations.
+
+Do not modify shared styles in a manner that changes desktop presentation.
+
+Do not apply a new global CSS reset.
+
+Do not modify the global root font size to fix mobile issues.
+
+Do not apply global zoom or global transform scaling.
+
+If shared code must be corrected, preserve the existing desktop behaviour.
+
+Any unintended desktop visual regression is a critical failure.
+
+---
+
+## 04 — INSPECT THE EXISTING PROJECT BEFORE IMPLEMENTATION
+
+Perform an architectural audit before changing code.
+
+Identify:
+
+- Existing frontend framework.
+- Component hierarchy.
+- Responsive breakpoints.
+- CSS or styling architecture.
+- Existing product configuration.
+- Active-product state.
+- Shopping-cart state.
+- Three.js or React Three Fiber architecture.
+- GLB model-loading implementation.
+- HDR environment configuration.
+- Existing animation library.
+- Scroll-controlled timelines.
+- Product-position anchors.
+- Canvas positioning.
+- Product-selection raycasting.
+- Chocolate splash asset layers.
+- Product-card landing logic.
+- Mobile navigation and cart interactions.
+
+Determine the actual causes of the current mobile problems.
+
+Specifically investigate whether problems originate from:
+
+- Desktop coordinates reused on mobile.
+- Fixed-width containers.
+- Fixed section heights.
+- Incorrect viewport calculations.
+- Absolute positioning.
+- Incorrect WebGL camera framing.
+- Stale scroll-animation measurements.
+- CSS stacking contexts.
+- Transformed parent elements.
+- Oversized product models.
+- Incorrect touch-event handling.
+
+Do not randomly rewrite components without understanding their current responsibilities.
+
+Reuse the working project architecture.
+
+---
+
+## 05 — HAPPIME BRAND DESIGN DNA
+
+Maintain our existing brand identity.
+
+### Happy Calm Bites
+
+- Royal blue.
+- Cyan accents.
+- White typography.
+- Authentic blue packaging.
+
+Fallback reference colours:
+
+- Royal blue: #003D99.
+- Deep navy: #07254E.
+- Cyan: #38D6F5.
+- White: #FFFFFF.
+
+### Happy Period Bites
+
+- Signature pink.
+- Deep rose.
+- Deep plum.
+- Authentic pink packaging.
+
+Fallback reference colours:
+
+- Signature pink: #FF77AB.
+- Deep rose: #9C1835.
+- Deep plum: #58152F.
+- White: #FFFFFF.
+
+Use existing approved colour tokens wherever available.
+
+Both products are dark chocolate bites.
+
+Preserve the existing bold contemporary sans-serif font.
+
+Do not introduce unrelated serif typography, gold luxury styling, generic purple gradients or artificial colour combinations.
+
+The mobile website should feel youthful, welcoming, confident, premium and visually expressive.
+
+Every section must clearly belong to the same HappiMe design language.
+
+---
+
+## 06 — MOBILE ART DIRECTION
+
+Build the mobile experience around five creative principles:
+
+**01 — PRODUCT FIRST**
+
+The actual HappiMe products must remain the strongest visual elements.
+
+**02 — POWERFUL TYPOGRAPHY**
+
+Use large, expressive, beautifully composed editorial headings.
+
+**03 — INTENTIONAL SIMPLICITY**
+
+Remove unnecessary decoration, clutter and weak visual elements.
+
+**04 — CINEMATIC MOVEMENT**
+
+Use smooth product movement and meaningful animation rather than excessive effects.
+
+**05 — EFFORTLESS SHOPPING**
+
+Every interaction must help the visitor understand, explore or purchase the products.
+
+Each mobile section must have one clear focal point.
+
+Avoid giving every section the same layout.
+
+Create a deliberate visual rhythm through alternating white environments, saturated brand-colour sections, cinematic chocolate imagery and clean shopping compositions.
+
+The website must look professionally human-designed, not like a generic AI-generated template.
+
+---
+
+## 07 — DEDICATED MOBILE DESIGN SYSTEM
+
+Create an isolated mobile-specific sizing and spacing system.
+
+Recommended starting values:
+
+| Element | Mobile target |
+|---|---|
+| Horizontal padding | 16–24px |
+| Section spacing | 40–64px |
+| Internal component spacing | 8–24px |
+| Hero heading | 36–48px |
+| Section heading | 30–42px |
+| Feature heading | 20–26px |
+| Body text | 15–17px |
+| Small editorial labels | 11–13px |
+| Primary CTA height | 48–56px |
+| Header height | 56–68px |
+| Interactive touch targets | At least 44px |
+
+Treat these values as starting guidelines.
+
+Adjust them according to actual content dimensions and visual composition.
+
+Use responsive typography through CSS clamp() where appropriate.
+
+Use consistent spacing tokens.
+
+Ensure grid and flex children can shrink naturally.
+
+Allow text containers to grow.
+
+Avoid rigid fixed heights.
+
+Do not force every section to occupy exactly one viewport.
+
+Use small and dynamic viewport units appropriately, with compatible fallbacks.
+
+Respect mobile safe-area insets.
+
+The design must feel spacious without wasting valuable screen space.
+
+---
+
+## 08 — MOBILE HEADER AND NAVIGATION MASTERPIECE
+
+Create an exceptionally clean mobile header.
+
+Include:
+
+- Authentic HappiMe wordmark.
+- Shopping bag with live cart count.
+- Minimal menu control.
+
+Maintain excellent horizontal alignment.
+
+Do not squeeze the desktop navigation links into the mobile header.
+
+Use the existing mobile navigation system or improve it with a professional mobile drawer.
+
+The mobile menu should include the existing website navigation destinations.
+
+The drawer must:
+
+- Open and close smoothly.
+- Use large, readable navigation links.
+- Support Escape and appropriate keyboard interaction.
+- Have an accessible close button.
+- Prevent unwanted background interaction.
+- Restore focus and scroll position after closing.
+- Respect device safe areas.
+
+The header should remain compact and must not obscure product content while scrolling.
+
+Preserve the approved desktop header.
+
+---
+
+## 09 — EXTRAORDINARY MOBILE HERO
+
+The hero is the most important first impression.
+
+Build a dedicated mobile hero composition.
+
+### Recommended vertical structure
+
+1. Compact HappiMe header.
+2. Small editorial brand message.
+3. Dramatic product stage.
+4. Active product title.
+5. Short supporting description.
+6. Prominent purchase CTA.
+7. Elegant two-product selector.
+
+The product stage should contain:
+
+- Large active HappiMe jar.
+- Smaller secondary selectable jar.
+- Oversized background typography.
+- Existing solid product-specific background.
+
+For Happy Calm Bites:
+
+Display CALM BITES behind the products.
+
+For Happy Period Bites:
+
+Display PERIOD BITES behind the products.
+
+Use bold, solid-filled lettering.
+
+Allow a deliberate two-line treatment where necessary.
+
+Do not use thin outlined typography.
+
+The active product should dominate the composition.
+
+The secondary product should remain clearly visible and tappable.
+
+The main product stage must feel like a beautifully art-directed commercial advertisement.
+
+Do not allow products to overlap the header, functional text, price or purchase button.
+
+Keep the product identity and purchase option immediately understandable.
+
+On short mobile screens, prioritise the product and CTA rather than forcing every decorative element above the fold.
+
+---
+
+## 10 — PRECISE MOBILE HERO PROPORTIONS
+
+Do not use desktop product scaling values.
+
+Use dedicated mobile product-stage measurements.
+
+As initial visual targets:
+
+- Main product projected height: approximately 65–80% of the dedicated stage height.
+- Secondary product projected height: approximately 45–60% of the main product height.
+- Maintain comfortable clearances around the product silhouettes.
+- Reserve separate space for essential text and controls.
+
+The dedicated product stage should adapt to screen width and height.
+
+Calculate the final product scale using actual model bounds.
+
+The jars must remain correctly proportioned.
+
+Do not stretch or distort them.
+
+Do not crop lids, bases or important packaging details.
+
+The hero should look intentionally composed at 320px, 360px, 390px and 430px widths.
+
+Do not simply scale the entire desktop hero.
+
+---
+
+## 11 — PERFECT PRODUCT-SWITCHING INTERACTION
+
+Both products must be directly selectable.
+
+Support:
+
+- Tapping the secondary product.
+- Using the product-selector controls.
+- Existing arrow controls where appropriate.
+- Accessible keyboard alternatives.
+
+When the visitor selects another product:
+
+1. The selected product moves into the main position.
+2. The previous product moves into the secondary position.
+3. The background changes to the correct brand colour.
+4. Oversized typography updates.
+5. Product name updates.
+6. Supporting description updates.
+7. INR price updates.
+8. Purchase action targets the correct product.
+9. Product-selector state updates.
+
+Use one authoritative active-product state.
+
+Do not maintain separate conflicting selection states across sections.
+
+Use smooth, coordinated animation.
+
+Suggested transition duration: 350–650ms, adjusted to the existing motion system.
+
+Rapid taps must resolve to the latest selected product.
+
+Cancel or retarget outdated transitions.
+
+Do not restart the renderer.
+
+Do not reload model assets unnecessarily.
+
+Do not reset cart state.
+
+---
+
+## 12 — PREMIUM MOBILE PURCHASE EXPERIENCE
+
+Make purchasing effortless.
+
+The hero purchase CTA should display the selected product's current configured price.
+
+Example format:
+
+BUY NOW — ₹[ACTIVE PRODUCT PRICE]
+
+Use the existing product configuration.
+
+Do not invent or change prices.
+
+Make the CTA prominent, thumb-friendly and visually aligned.
+
+Preserve the current purchase flow.
+
+If direct Buy Now functionality exists, use it.
+
+Otherwise, use the existing approved Add to Cart and cart-opening behaviour.
+
+The button must provide immediate feedback.
+
+Prevent accidental duplicate cart additions.
+
+Do not fake successful orders or payment confirmation.
+
+Do not require users to complete an animation before they can purchase.
+
+---
+
+## 13 — SMART MOBILE STICKY PURCHASE BAR
+
+Introduce a mobile-only sticky purchase bar if it improves the actual shopping experience.
+
+Show it after the original hero CTA leaves the viewport.
+
+Include:
+
+- Small active-product thumbnail.
+- Current product name.
+- Current INR price.
+- Prominent purchase action.
+
+Keep the bar compact.
+
+Recommended base height: approximately 64–76px, plus safe-area padding.
+
+Synchronise it with the active-product state.
+
+Reserve sufficient bottom content space while the bar is visible.
+
+Hide or adapt it when:
+
+- Mobile menu is open.
+- Cart drawer is open.
+- Checkout is active.
+- A modal is visible.
+- The on-screen keyboard is obstructing the interface.
+- Another equivalent purchase control requires priority.
+
+The bar must never obscure the 360° controls, shopping-card buttons, bundle controls or footer information.
+
+Keep this feature exclusively mobile-specific.
+
+If the bar creates more friction than convenience, simplify it or omit it.
+
+---
+
+## 14 — MOBILE ANIMATION ENGINEERING ARCHITECTURE
+
+Create a dedicated responsive animation configuration using the existing animation infrastructure.
+
+Do not create another WebGL renderer.
+
+Do not introduce another scroll-animation library.
+
+Preserve one persistent product scene.
+
+Separate the responsibilities of:
+
+- Scroll-controlled product position.
+- Product normalisation and scale.
+- Product-switching movement.
+- Studio inspection rotation.
+- Decorative chocolate animation.
+- Product visibility and landing transitions.
+
+Where compatible with the existing project, use nested transformation groups so different animation systems do not compete over the same transform properties.
+
+Maintain one authoritative writer for each animated property.
+
+Do not allow separate timelines to simultaneously overwrite the product's position, scale or rotation.
+
+Keep the existing desktop configuration unchanged.
+
+Create and clean up mobile-specific animation timelines correctly when breakpoints change.
+
+---
+
+## 15 — MEASURED MOBILE PRODUCT-STAGE ANCHORS
+
+This is a critical technical requirement.
+
+Do not position the travelling product using hardcoded desktop viewport coordinates.
+
+Create dedicated product-stage anchor elements for the existing mobile sections.
+
+Required anchors:
+
+- Hero active product.
+- Hero secondary product.
+- Product Story.
+- Product Discovery.
+- Chocolate splash.
+- 360° Studio.
+- Calm Bites collection destination.
+- Period Bites collection destination.
+- Cinematic finale.
+
+Calculate the product's destination using actual layout measurements.
+
+Use the existing camera projection or appropriate screen-space to world-space conversion.
+
+Account for:
+
+- Canvas bounding rectangle.
+- Current camera.
+- Current viewport dimensions.
+- Actual product bounding box.
+- Intended product-stage centre.
+- Safe areas.
+- Responsive section dimensions.
+
+Cache anchor measurements.
+
+Recalculate them only when relevant layout changes occur.
+
+Do not perform unnecessary DOM measurements on every rendered frame.
+
+The visual product must align precisely with its intended stage.
+
+---
+
+## 16 — CINEMATIC MOBILE TRAVELLING PRODUCT JOURNEY
+
+Create a beautiful continuous travelling product experience.
+
+### Scene 01 — Hero
+
+Both products are presented clearly.
+
+The active product remains dominant.
+
+### Scene 02 — Hero departure
+
+The selected product begins moving naturally towards the next stage.
+
+### Scene 03 — Marquee crossing
+
+The product passes visibly in front of the marquee.
+
+### Scene 04 — Product Story
+
+The product settles into the editorial presentation panel.
+
+### Scene 05 — Chocolate Discovery
+
+The product enters the chocolate splash composition.
+
+### Scene 06 — 360° Studio
+
+Chocolate effects recede.
+
+The product arrives at the illuminated studio platform.
+
+Interactive inspection becomes available.
+
+### Scene 07 — Product collection
+
+The product travels to the correct shopping destination.
+
+The handoff between the persistent 3D product and shopping-card asset must be seamless.
+
+### Scene 08 — Cinematic finale
+
+Both products appear in a beautifully balanced final composition.
+
+Use responsive keyframes derived from the mobile anchor positions.
+
+Avoid sudden teleportation, abrupt scaling or unwanted rotation.
+
+The product should feel like the same continuous object throughout the website.
+
+Maintain correct reverse-scroll behaviour.
+
+---
+
+## 17 — NO SCROLL HIJACKING
+
+Preserve native vertical scrolling.
+
+Do not make the mobile website feel slow or difficult to navigate.
+
+Prohibit:
+
+- Forced scroll snapping.
+- Excessive pinned scenes.
+- Scroll traps.
+- Long empty scroll regions.
+- Artificial scrolling delays.
+- Global touch interception.
+- Unnecessary smooth-scroll libraries.
+
+If the current project uses pinned animation sections, optimise their mobile durations.
+
+Shorten or simplify scenes that create excessive scrolling.
+
+The animation should respond naturally to the visitor's movement.
+
+Fast scrolling must not leave the product in an incorrect state.
+
+Scrolling upward must restore the appropriate previous composition.
+
+Use deterministic scroll-progress-based animation values wherever appropriate.
+
+---
+
+## 18 — MOBILE MARQUEE LAYERING
+
+Preserve the previously corrected product layering.
+
+The travelling product must pass in front of the animated marquee.
+
+Do not allow the marquee to obscure the product.
+
+Maintain the marquee's existing visual identity.
+
+On mobile, optimise:
+
+- Ribbon height.
+- Text size.
+- Animation speed.
+- Local text clipping.
+- Horizontal overflow protection.
+
+The persistent product canvas must not become trapped in a lower stacking context.
+
+Do not use arbitrarily extreme z-index values.
+
+Correct the actual stacking-context hierarchy.
+
+Keep functional controls and overlays above decorative layers.
+
+---
+
+## 19 — PREMIUM MOBILE PRODUCT STORY
+
+Transform the Product Story section into a beautiful editorial mobile composition.
+
+Use the existing approved design as the visual reference.
+
+Recommended structure:
+
+- Small editorial label.
+- Large expressive headline.
+- Blue or pink product presentation panel.
+- Existing travelling product overlapping the panel.
+- Concise supporting description.
+- Functional discovery CTA.
+- Existing information strip.
+
+Maintain the clean white section background.
+
+Use oversized CALM or PERIOD lettering behind the product where already approved.
+
+Ensure the product lands naturally within its dedicated stage.
+
+The coloured panel should feel like a premium product campaign, not a conventional UI card.
+
+Use intentional negative space.
+
+Do not create excessive gaps above or below the product.
+
+Preserve the actual approved content.
+
+---
+
+## 20 — MOBILE PRODUCT DISCOVERY MASTERPIECE
+
+Retain the existing Product Discovery creative concept.
+
+Recommended mobile structure:
+
+1. Editorial eyebrow.
+2. Powerful centred headline.
+3. Short supporting tagline.
+4. Dramatic chocolate product stage.
+5. Active product name.
+6. Two-product selector.
+7. Four editorial information points.
+
+Exactly four information points must remain available.
+
+Preserve their existing approved content:
+
+- Dark Chocolate.
+- Everyday Moments.
+- Made for You.
+- HappiMe India.
+
+Use a balanced two-by-two editorial arrangement on suitable screens.
+
+Switch to a clean vertical layout when text becomes too crowded.
+
+Do not remove, merge or hide information points.
+
+Avoid generic feature cards, excessive rounded boxes and unnecessary icons.
+
+Maintain the existing blue and pink themes.
+
+The section should feel like a premium chocolate advertisement integrated into an editorial website.
+
+---
+
+## 21 — PHOTOREALISTIC MOBILE CHOCOLATE SPLASH
+
+Preserve the previously approved Dark Fantasy-inspired chocolate art direction.
+
+The effect must feature:
+
+- Sculptural melted dark chocolate behind the product.
+- Realistic dimensional liquid curves.
+- Beautiful chocolate squares.
+- Restrained suspended droplets.
+- Carefully controlled foreground depth.
+
+This is not a chocolate pool.
+
+Do not replace realistic assets with brown SVG blobs or flat illustrated shapes.
+
+Create a mobile-specific chocolate composition.
+
+Use approximately two or three carefully positioned chocolate pieces as an initial guideline.
+
+Reduce unnecessary droplets before reducing the main splash quality.
+
+Keep the product as the focal point.
+
+Align the chocolate assets with the product's actual projected position and dimensions.
+
+The chocolate should unfold from behind the product as it arrives.
+
+It should reach its full cinematic composition when the product settles.
+
+It should recede naturally before the product leaves.
+
+The effect must be reversible.
+
+All chocolate layers must remain confined to the Product Discovery section.
+
+Do not allow them to cover headings, information points, selectors or purchase buttons.
+
+Do not modify the approved desktop chocolate composition.
+
+---
+
+## 22 — EXTRAORDINARY MOBILE 360° PRODUCT STUDIO
+
+Create an exceptional interactive mobile product showroom.
+
+Preserve the existing HappiMe visual language.
+
+Use:
+
+- Bold section headline.
+- Concise supporting description.
+- Two-product selector.
+- Large central 3D jar.
+- Oversized 360° STUDIO typography.
+- Illuminated circular platform.
+- Refined rotation guidance.
+- Live rotation-angle indicator.
+- Functional rotation controls.
+- Four product-information categories.
+
+Keep the platform correctly aligned beneath the product.
+
+Maintain restrained, soft brand-coloured studio illumination.
+
+Do not introduce gold luxury styling or unrelated fonts.
+
+The product must remain large enough for meaningful inspection.
+
+Do not create a cramped viewer.
+
+Preserve the actual available model geometry and label textures.
+
+---
+
+## 23 — PROFESSIONAL MOBILE TOUCH ROTATION
+
+The 360° viewer must work naturally on smartphones.
+
+Horizontal dragging should rotate the product.
+
+Vertical dragging should preserve native page scrolling.
+
+Use an appropriate touch-action configuration on the interactive region.
+
+Where suitable, allow vertical panning and pinch zoom while handling intentional horizontal rotation.
+
+Distinguish a tap from a drag using a small movement threshold.
+
+Distinguish horizontal rotation gestures from vertical scroll gestures.
+
+Handle pointer cancellation correctly.
+
+Do not intercept gestures across the entire website.
+
+Do not globally disable touch scrolling.
+
+Use actual canvas bounds when calculating pointer or raycasting coordinates.
+
+The interaction region must correspond accurately to the visible product.
+
+Do not make the visitor fight the viewer to continue scrolling.
+
+---
+
+## 24 — ROTATION AND SCROLL ANIMATION HANDOFF
+
+Preserve the existing rotation controls:
+
+FRONT VIEW.
+
+SIDE PROFILE.
+
+BACK VIEW.
+
+RESET.
+
+Arrange them in a clean two-by-two layout when necessary.
+
+Use the actual model orientation rather than assuming all models share identical front-angle offsets.
+
+The live angle indicator must reflect the real inspection rotation.
+
+During studio inspection, prevent scroll-driven rotation and manual rotation from conflicting.
+
+Use a dedicated local inspection-rotation offset where compatible with the existing architecture.
+
+When the product exits the studio:
+
+- Release manual rotation ownership.
+- Blend the inspection offset smoothly towards the required travel orientation.
+- Continue the existing scroll-controlled journey.
+
+Do not allow manual rotation to break the next animation scene.
+
+Do not duplicate the persistent product to solve this issue.
+
+---
+
+## 25 — FOUR STUDIO INFORMATION CATEGORIES
+
+Preserve all four existing information categories:
+
+- Ingredient Information.
+- Product Category.
+- Nutritional Details.
+- Pack & Storage.
+
+Use a beautiful two-by-two information layout where practical.
+
+Use a readable vertical composition on narrow devices.
+
+Preserve verified information.
+
+Do not invent ingredients, nutritional values, cocoa percentages, storage guidance, product weight or medical benefits.
+
+Keep incomplete product information identified appropriately in development previews.
+
+Do not present unfinished packaging reconstructions as verified commercial information.
+
+---
+
+## 26 — PREMIUM MOBILE SHOPPING COLLECTION
+
+Create a beautiful shopping experience for our two products.
+
+Happy Calm Bites.
+
+Happy Period Bites.
+
+Use full-width product presentations on typical smartphone screens.
+
+Do not squeeze both products into cramped miniature cards.
+
+Each product presentation should include:
+
+- Large authentic product visual.
+- Product name.
+- Existing supporting description.
+- Current INR price.
+- Quantity controls.
+- Prominent Add to Cart or Buy Now action.
+
+Maintain the individual product-colour identities.
+
+Use beautiful spacing and clean typography.
+
+Keep product artwork sharp and recognisable.
+
+Make quantity controls effortless to use.
+
+Do not require horizontal scrolling to discover either product.
+
+Preserve the existing product data and purchase logic.
+
+---
+
+## 27 — PERFECT PRODUCT-CARD LANDING
+
+Recalculate the mobile travelling-product destination using the actual shopping-card visual area.
+
+The active Calm Bites product must land at the Calm Bites destination.
+
+The active Period Bites product must land at the Period Bites destination.
+
+Calculate the correct:
+
+- Destination position.
+- Visual scale.
+- Rotation.
+- Product-stage alignment.
+- Visibility handoff.
+
+Prevent duplicate product visuals during the transition.
+
+Use deterministic visibility rules so forward and reverse scrolling behave correctly.
+
+Do not permanently hide shopping-card product images.
+
+If the travelling animation fails, the static shopping-card asset must remain available.
+
+Preserve the approved desktop landing animation.
+
+---
+
+## 28 — MOBILE BUNDLE EXPERIENCE
+
+Redesign the existing bundle builder for easy smartphone use.
+
+Maintain both existing product choices.
+
+Use clear quantity controls.
+
+Display individual and total prices according to the existing approved pricing system.
+
+Use a clean vertical arrangement.
+
+Make the purchase CTA visually prominent.
+
+Avoid crowded horizontal layouts.
+
+Preserve existing bundle rules.
+
+Do not invent discounts, shipping offers or pricing.
+
+---
+
+## 29 — PREMIUM MOBILE CART
+
+Optimise the existing cart drawer for smartphones.
+
+Use a full-height mobile drawer or suitable bottom-sheet presentation.
+
+Include the existing:
+
+- Product thumbnails.
+- Product names.
+- Prices.
+- Quantity controls.
+- Remove controls.
+- Subtotal.
+- Checkout action.
+
+Keep the checkout action accessible.
+
+Allow independent cart scrolling where required.
+
+Respect safe-area insets.
+
+Support accessible dialog behaviour.
+
+Prevent background interaction while the cart is open.
+
+Restore normal scrolling and focus when closed.
+
+Preserve cart persistence.
+
+Do not change pricing calculations or checkout functionality.
+
+---
+
+## 30 — MOBILE CINEMATIC FINALE
+
+Create a beautiful final brand moment.
+
+Maintain the existing cinematic creative direction.
+
+Present both products with excellent mobile-specific positioning.
+
+Preserve the final headline, supporting copy and purchase CTA.
+
+The composition must feel like an international product campaign.
+
+Use intentional product scale, beautiful lighting and clean typography.
+
+Do not compress the desktop composition into a narrow screen.
+
+Both products must remain recognisable.
+
+Do not let the finale become unnecessarily tall or difficult to scroll through.
+
+---
+
+## 31 — MOBILE BRAND STORY AND FOOTER
+
+Optimise the remaining brand-story sections.
+
+Use readable paragraphs and balanced image dimensions.
+
+Create a professionally organised mobile footer.
+
+Preserve existing:
+
+- Brand identity.
+- Product links.
+- Navigation.
+- Contact information.
+- Social links.
+- Legal and policy links.
+
+Use a logical stacked arrangement.
+
+Use accessible accordion groups only where beneficial.
+
+Ensure the footer wordmark fits the screen.
+
+Do not invent business information.
+
+Do not allow the sticky purchase bar to obscure footer links.
+
+---
+
+## 32 — REALISTIC HAPPIME PRODUCT ASSET PROTECTION
+
+Preserve the actual working HappiMe model assets.
+
+Maintain:
+
+- Transparent plastic jar materials.
+- Realistic transmission.
+- Refraction.
+- Clearcoat.
+- Screw-cap geometry.
+- Silver foil-wrapped chocolate contents.
+- Original packaging textures.
+- Correct model proportions.
+- Existing HDR lighting.
+
+If the project uses the supplied realistic V2 GLB assets, retain them.
+
+If the project uses encoded PNG asset containers, preserve their original decoder and integrity-verification system.
+
+Never optimise, resize or recompress those encoded data PNGs.
+
+Do not recreate our products using generic procedural cylinders.
+
+Do not replace the authentic packaging with invented labels.
+
+Do not remove physical transparency merely to achieve a performance target.
+
+If required product assets are missing or fail to load, report the actual problem and use the approved original product photographs as a temporary fallback.
+
+---
+
+## 33 — ADVANCED MOBILE WEBGL PERFORMANCE
+
+The website must perform well on real smartphones.
+
+Preserve one persistent renderer.
+
+Reuse loaded geometry, textures and materials where appropriate.
+
+Optimise:
+
+- Renderer resolution.
+- Device pixel ratio.
+- Transparent-material rendering.
+- Texture memory.
+- Shadow rendering.
+- Environment reflections.
+- Draw calls.
+- Animation-frame updates.
+- Asset-loading strategy.
+
+Avoid:
+
+- Multiple persistent WebGL canvases.
+- Repeated model decoding.
+- Unnecessary scene reconstruction.
+- Heavy full-screen post-processing.
+- Expensive real-time fluid physics.
+- Continuous offscreen decorative animation.
+- React state updates on every animation frame where unnecessary.
+
+Use adaptive device pixel ratio based on observed rendering performance.
+
+A starting mobile rendering range around 1–1.5 DPR may be appropriate, with higher quality on capable devices if performance permits.
+
+Do not blindly apply maximum device pixel ratio.
+
+Reduce unnecessary decorative complexity before sacrificing product-label clarity.
+
+---
+
+## 34 — ADAPTIVE GRAPHICS QUALITY
+
+Implement an adaptive rendering strategy where compatible with the existing application.
+
+### High-quality mode
+
+- Full realistic materials.
+- Smooth travelling animation.
+- Complete approved chocolate composition.
+- Refined decorative motion.
+
+### Balanced mode
+
+- Controlled rendering resolution.
+- Reduced idle animation.
+- Fewer chocolate droplets.
+- Preserved essential product realism.
+
+### Lightweight mode
+
+- Simplified decorative effects.
+- Reduced rendering cost.
+- Stable product-stage positioning.
+- Essential product switching and shopping interactions.
+
+Use actual measured performance signals where available rather than relying exclusively on device names.
+
+Avoid rapidly switching quality levels.
+
+If WebGL becomes unavailable or its context is lost, recover safely where possible.
+
+Otherwise, use approved product photographs.
+
+Never leave the website with blank product areas or unusable shopping controls.
+
+---
+
+## 35 — SMART ASSET LOADING
+
+Prioritise the first mobile screen.
+
+Show the essential header, product information and shopping controls immediately where possible.
+
+Use an authentic static product image while the 3D model loads if necessary.
+
+Reserve its intended dimensions to avoid layout shifts.
+
+Load the active product first.
+
+Prepare the secondary model without blocking essential content.
+
+Load below-the-fold chocolate assets efficiently.
+
+Avoid repeatedly loading assets during scrolling.
+
+Do not block the entire website behind a long cinematic loading animation.
+
+If a decorative asset fails, keep the rest of the experience functional.
+
+Maintain accurate asset-loading error handling.
+
+---
+
+## 36 — RESPONSIVE MEASUREMENT AND VIEWPORT STABILITY
+
+Mobile browsers dynamically change their visible viewport when browser toolbars appear or disappear.
+
+Handle this correctly.
+
+Account for:
+
+- Initial page load.
+- Font readiness.
+- Product asset readiness.
+- Section layout changes.
+- Orientation changes.
+- Viewport resizing.
+- Mobile browser toolbar changes.
+- Content expansion.
+
+Use the existing responsive measurement utilities, ResizeObserver or equivalent mechanisms.
+
+Coalesce measurement updates.
+
+Do not rebuild the complete animation timeline for every tiny viewport change.
+
+Do not refresh layout measurements on every animation frame.
+
+If GSAP ScrollTrigger is already used, use its appropriate responsive lifecycle and refresh mechanisms.
+
+Clean up obsolete listeners and animation timelines.
+
+Preserve the current selected product and cart state when orientation changes.
+
+Recalculate product anchors without unnecessary visible jumps.
+
+---
+
+## 37 — CORRECT VISUAL LAYER HIERARCHY
+
+Establish a consistent mobile visual layer architecture.
+
+Suggested order:
+
+1. Section backgrounds.
+2. Decorative typography.
+3. Rear chocolate elements.
+4. Animated marquee.
+5. Persistent travelling product.
+6. Localised foreground chocolate fragments.
+7. Essential text and interactive controls.
+8. Header and sticky purchase controls.
+9. Navigation drawers, cart drawers and dialogs.
+
+Adapt the exact implementation to the existing stacking contexts.
+
+Foreground chocolate may overlap only the intended decorative product regions.
+
+It must never cover essential packaging details or controls.
+
+Use pointer-events: none for non-interactive decorative layers.
+
+Do not use a full-screen invisible interaction overlay.
+
+Do not globally apply overflow: hidden to disguise broken layouts.
+
+Fix the source of horizontal overflow.
+
+---
+
+## 38 — MOBILE ACCESSIBILITY
+
+Maintain accessible and comfortable mobile interaction.
+
+Requirements:
+
+- Readable body text.
+- Sufficient text contrast.
+- Large touch targets.
+- Proper button semantics.
+- Semantic heading structure.
+- Accessible control labels.
+- Visible focus states.
+- Correct drawer behaviour.
+- Accessible product-selection states.
+- Reduced-motion support.
+
+Do not disable browser zoom.
+
+Do not restrict pinch zoom.
+
+Respect prefers-reduced-motion.
+
+Provide stable section-specific product presentations when extensive travelling animation is unsuitable.
+
+Keep navigation and purchasing independent of decorative animation.
+
+Target WCAG AA contrast for functional text and controls.
+
+---
+
+## 39 — STRICT ANTI-GENERIC DESIGN RULES
+
+Do not deliver:
+
+- A compressed desktop website.
+- Tiny unreadable typography.
+- Generic cards throughout every section.
+- Excessively rounded containers.
+- Random gradients.
+- Decorative circles without purpose.
+- Artificial-looking product mockups.
+- Poorly aligned text.
+- Oversized empty product stages.
+- Unnecessary animations.
+- Cluttered menus.
+- Excessively large sticky elements.
+- Floating products covering essential information.
+- Generic AI-generated visual patterns.
+
+Every section must feel intentionally composed.
+
+Premium quality should come from:
+
+STRONG TYPOGRAPHY.
+
+BEAUTIFUL PRODUCT SCALE.
+
+REALISTIC MATERIALS.
+
+INTENTIONAL SPACING.
+
+CONSISTENT BRAND COLOURS.
+
+CINEMATIC MOVEMENT.
+
+EFFORTLESS INTERACTION.
+
+---
+
+## 40 — PRESERVE BUSINESS FUNCTIONALITY
+
+This is a mobile design and interaction transformation.
+
+Do not change:
+
+- Product identifiers.
+- Existing product records.
+- Approved INR prices.
+- Cart calculations.
+- Bundle calculations.
+- Existing checkout integration.
+- Existing inventory logic.
+- Verified product information.
+- Existing business policies.
+
+Do not invent wellness or medical claims.
+
+Do not simulate successful orders.
+
+Maintain all existing business functionality.
+
+---
+
+## 41 — IMPLEMENTATION PHASES AND QUALITY GATES
+
+Complete the actual implementation in controlled phases.
+
+### PHASE 01 — Foundation
+
+- Inspect the project.
+- Record desktop baseline.
+- Fix mobile layout architecture.
+- Establish mobile sizing tokens.
+- Remove overlap and overflow root causes.
+
+Verify foundation stability before continuing.
+
+### PHASE 02 — Hero and navigation
+
+- Build the mobile header.
+- Build the independently composed hero.
+- Optimise product switching.
+- Improve purchase CTA accessibility.
+
+Verify both product states.
+
+### PHASE 03 — Animation architecture
+
+- Establish measured mobile anchors.
+- Correct travelling product choreography.
+- Fix layering.
+- Correct responsive camera framing.
+- Protect forward and reverse scrolling.
+
+Verify the complete mobile product journey.
+
+### PHASE 04 — Editorial sections
+
+- Redesign Product Story.
+- Refine Product Discovery.
+- Optimise the chocolate splash.
+- Improve the 360° Studio.
+
+Verify text readability and touch interaction.
+
+### PHASE 05 — Shopping experience
+
+- Optimise product cards.
+- Correct product landing.
+- Improve bundles.
+- Improve cart.
+- Evaluate the sticky purchase bar.
+
+Verify actual shopping functionality.
+
+### PHASE 06 — Remaining website
+
+- Refine cinematic finale.
+- Optimise brand story.
+- Optimise footer.
+
+### PHASE 07 — Performance and accessibility
+
+- Optimise WebGL.
+- Improve loading.
+- Implement graceful fallbacks.
+- Verify reduced-motion behaviour.
+
+### PHASE 08 — Regression and final audit
+
+- Inspect every mobile section.
+- Test both products.
+- Test all major interactions.
+- Compare desktop against its approved baseline.
+- Correct remaining issues.
+
+Implement these phases directly inside the existing project.
+
+Do not merely return a development plan.
+
+---
+
+## 42 — MANDATORY RESPONSIVE TESTING MATRIX
+
+Test representative smartphone sizes:
+
+- 320 × 568.
+- 360 × 640.
+- 360 × 800.
+- 375 × 667.
+- 375 × 812.
+- 390 × 844.
+- 393 × 873.
+- 412 × 915.
+- 414 × 896.
+- 430 × 932.
+- 480 × 960.
+
+Also test:
+
+- Mobile landscape.
+- 768px tablet layouts.
+- 1024px tablet and desktop boundaries.
+- Existing desktop breakpoints.
+
+Prioritise Android Chrome and iPhone Safari.
+
+Include real-device testing when available.
+
+Test both product states at representative sizes.
+
+Do not claim actual smartphone testing if only browser simulation was performed.
+
+---
+
+## 43 — MANDATORY CUSTOMER JOURNEY TESTING
+
+Navigate the implemented website as an actual mobile customer.
+
+Test the following complete journey:
+
+1. Open the homepage.
+2. Inspect the first product.
+3. Tap the secondary product.
+4. Verify the selected product and colour change.
+5. Scroll through Product Story.
+6. Inspect the chocolate splash.
+7. Rotate the product in the 360° Studio.
+8. Continue into the collection.
+9. Add Calm Bites to the cart.
+10. Add Period Bites to the cart.
+11. Adjust quantities.
+12. Verify the total.
+13. Open and close the cart.
+14. Inspect the bundle builder.
+15. Open and close mobile navigation.
+16. Navigate to the footer.
+17. Scroll back to the hero.
+18. Switch products again.
+
+Perform purchase-flow testing without creating real orders or charges unless separately authorised.
+
+Verify that animations do not prevent any essential customer interaction.
+
+---
+
+## 44 — MEASURABLE PERFORMANCE TARGETS
+
+Optimise towards:
+
+- Largest Contentful Paint: 2.5 seconds or less.
+- Interaction to Next Paint: 200 milliseconds or less.
+- Cumulative Layout Shift: 0.1 or less.
+- Smooth near-60 FPS animation on capable devices.
+- Stable adaptive animation performance on less powerful devices.
+
+These are optimisation targets, not automatic guarantees.
+
+Measure actual performance using available tools.
+
+Distinguish laboratory measurements from real-user performance.
+
+Identify the main bottlenecks if targets cannot be achieved.
+
+Do not fabricate Lighthouse scores, frame rates or performance measurements.
+
+---
+
+## 45 — CRITICAL PASS/FAIL ACCEPTANCE GATES
+
+The implementation cannot be considered complete if any of these problems remain:
+
+- Essential text overlaps the product.
+- Purchase buttons are inaccessible.
+- Horizontal page overflow occurs.
+- Product disappears unexpectedly.
+- Incorrect product prices appear.
+- Product switching selects the wrong product.
+- Chocolate layers remain visible outside their section.
+- Marquee incorrectly covers the travelling product.
+- Mobile rotation prevents normal vertical scrolling.
+- Product lands in the wrong shopping card.
+- Cart calculations become incorrect.
+- Mobile menu or cart traps the visitor.
+- Four Discovery information points are missing.
+- Four Studio information categories are missing.
+- Existing product assets are replaced with incorrect models.
+- Desktop appearance changes unintentionally.
+- New critical runtime or asset-loading errors occur.
+
+Fix actual failures rather than concealing them.
+
+If a failure cannot be resolved within the available environment, report it explicitly.
+
+---
+
+## 46 — MANDATORY DESKTOP REGRESSION TESTING
+
+After completing the mobile changes, verify desktop at:
+
+- 1280px.
+- 1366px.
+- 1440px.
+- 1536px.
+- 1920px.
+- 2560px.
+
+Compare against the existing approved desktop baseline at normal browser zoom.
+
+Inspect matching product states and representative scroll positions.
+
+Verify:
+
+- Typography.
+- Layout.
+- Spacing.
+- Product scale.
+- Product positioning.
+- Chocolate effects.
+- 360° Studio.
+- Navigation.
+- Shopping functionality.
+- Existing animation paths.
+
+Check that the previous desktop scaling corrections remain intact.
+
+Revert unintended desktop changes.
+
+Do not declare desktop preservation without performing available regression checks.
+
+---
+
+## 47 — PROFESSIONAL 100-POINT QUALITY AUDIT
+
+Score the actual implementation using this rubric:
+
+| Category | Maximum points |
+|---|---:|
+| Mobile creative direction | 10 |
+| Hero composition and first impression | 10 |
+| Typography, alignment and spacing | 10 |
+| Realistic product presentation | 10 |
+| Travelling product animation | 10 |
+| Chocolate splash and 360° Studio | 10 |
+| Touch interaction and responsive design | 10 |
+| Shopping and conversion experience | 10 |
+| Performance and accessibility | 10 |
+| Desktop preservation and reliability | 10 |
+
+TOTAL TARGET: 100/100.
+
+Do not automatically assign yourself full marks.
+
+Critical acceptance failures cannot be compensated for by attractive visual design.
+
+Evaluate actual rendered results and verified functionality.
+
+Identify remaining weaknesses.
+
+Correct them.
+
+---
+
+## 48 — MANDATORY THREE-PASS PROFESSIONAL REVIEW
+
+### PASS ONE — CREATIVE DIRECTOR
+
+Review every mobile section as a professional art director.
+
+Correct:
+
+- Generic composition.
+- Weak typography.
+- Unbalanced product scale.
+- Inconsistent spacing.
+- Excessive empty areas.
+- Poor visual hierarchy.
+- Unrelated decorative styling.
+
+### PASS TWO — SENIOR MOBILE ENGINEER
+
+Review:
+
+- Animation accuracy.
+- Scroll stability.
+- Touch interactions.
+- Renderer performance.
+- Product loading.
+- Responsive measurements.
+- Layering.
+- Runtime errors.
+
+Correct all discovered technical problems.
+
+### PASS THREE — CUSTOMER EXPERIENCE SPECIALIST
+
+Review the complete customer journey.
+
+Evaluate:
+
+- First impression.
+- Product understanding.
+- Ease of switching products.
+- Ease of inspecting products.
+- Ease of purchasing.
+- Navigation convenience.
+- Overall mobile satisfaction.
+
+Correct any remaining friction.
+
+---
+
+## 49 — FINAL DELIVERY REPORT
+
+After implementing the changes, provide a concise factual report containing:
+
+- Components and files changed.
+- Mobile-specific design decisions.
+- Animation root causes corrected.
+- Product-anchor implementation.
+- Touch-interaction improvements.
+- Performance optimisations.
+- Actual devices or viewport sizes tested.
+- Functional checks completed.
+- Desktop regression checks completed.
+- Any missing assets or unresolved issues.
+
+Clearly distinguish:
+
+- Implemented.
+- Tested.
+- Not tested.
+- Blocked.
+
+Do not claim unavailable browser testing was completed.
+
+Do not assign a fake 100/100 score.
+
+---
+
+## 50 — ULTIMATE FINAL EXECUTION COMMAND
+
+Our mobile customers are our highest priority.
+
+Transform the HappiMe mobile website into the strongest version of our complete digital brand experience.
+
+Make it:
+
+EXTRAORDINARY.
+
+ULTRA-MODERN.
+
+AESTHETIC.
+
+ATTRACTIVE.
+
+WELCOMING.
+
+PREMIUM.
+
+MINIMALIST.
+
+CINEMATIC.
+
+BEAUTIFULLY ALIGNED.
+
+FAST.
+
+SMOOTH.
+
+TOUCH-FRIENDLY.
+
+EFFORTLESS TO SHOP.
+
+Create an exceptional mobile hero.
+
+Create independently designed mobile sections.
+
+Make the travelling product journey beautiful and technically stable.
+
+Make the chocolate splash look premium.
+
+Make the 360° Studio effortless to interact with.
+
+Make purchasing simple.
+
+Preserve our actual products.
+
+Preserve our original brand identity.
+
+Preserve all four information points.
+
+Preserve the realistic 3D rendering.
+
+Preserve all business functionality.
+
+Preserve our approved desktop website.
+
+Do not deliver a smaller version of desktop.
+
+Do not merely apply superficial responsive CSS patches.
+
+Do not introduce an unrelated creative direction.
+
+Implement the actual complete mobile transformation.
+
+Inspect the rendered result.
+
+Test the interactions.
+
+Correct every discovered problem.
+
+Refine the design to the highest professional standard achievable.
+
+DELIVER AN EXCEPTIONAL HAPPIME MOBILE EXPERIENCE.
+
+BEGIN PROJECT MOBILE MASTERPIECE NOW.
+
+QUALITY TARGET: 100/100.

@@ -1,0 +1,1308 @@
+# HAPPIME — PROJECT PRODUCT EXPERIENCE MASTERPIECE
+## Complete Product Details Redesign for Both Products
+
+### Award-Winning UI/UX × Premium E-Commerce × Cinematic Product Animation × Mobile-First Experience
+
+**QUALITY TARGET: 100/100**
+
+---
+
+## 01 — EXECUTIVE CREATIVE DIRECTIVE
+
+Act as an internationally recognised, award-winning independent digital creative agency combining the expertise of:
+
+- Executive creative directors.
+- World-class graphic designers.
+- Senior UI/UX designers.
+- Awwwards-level creative developers.
+- Premium chocolate advertising specialists.
+- Professional commercial product photographers.
+- Three.js and WebGL engineers.
+- Advanced motion designers.
+- E-commerce conversion specialists.
+- Mobile-first frontend architects.
+- Professional quality assurance engineers.
+
+Our existing HappiMe website contains two products:
+
+PRODUCT 01 — Happy Calm Bites.
+
+PRODUCT 02 — Happy Period Bites.
+
+Both products have a PRODUCT DETAILS button in the shopping collection section.
+
+I want you to completely redesign the experience that opens when someone clicks either of these buttons.
+
+Create an extraordinary, visually attractive, beautifully animated and professionally organised product-details experience for BOTH products.
+
+Do not create a generic popup containing ordinary text.
+
+Do not create a boring product information template.
+
+Create a complete premium product experience that feels like a professionally designed miniature website dedicated to each HappiMe product.
+
+Give this implementation your highest possible creative and technical effort.
+
+---
+
+## 02 — STRICT IMPLEMENTATION SCOPE
+
+Redesign the Product Details experience for both:
+
+- Happy Calm Bites.
+- Happy Period Bites.
+
+Preserve the existing main website.
+
+Do not redesign:
+
+- Homepage hero.
+- Header and navigation.
+- Animated marquee.
+- Product Story.
+- Chocolate Discovery.
+- Chocolate splash animation.
+- Chocolate Ritual.
+- Authentic chocolate-unwrapping animation.
+- Existing product collection cards.
+- Bundle builder.
+- Cinematic finale.
+- About HappiMe.
+- Footer.
+
+Preserve all existing shopping functionality.
+
+Only modify the relevant Product Details buttons and associated components, navigation and shared product-data connections where necessary.
+
+---
+
+## 03 — CREATE A COMPLETE PRODUCT DETAILS EXPERIENCE
+
+When customers click PRODUCT DETAILS, open a beautifully designed full-screen product experience.
+
+Prefer a dedicated product-detail route or a full-screen accessible overlay compatible with the existing project architecture.
+
+Do not use a cramped central popup.
+
+The experience should contain:
+
+01 — Cinematic product hero.
+
+02 — Product photography gallery.
+
+03 — Product overview.
+
+04 — Four ingredient highlights.
+
+05 — Authentic individual chocolate packaging.
+
+06 — Dark chocolate experience.
+
+07 — Nutritional information.
+
+08 — Pack and storage specifications.
+
+09 — Frequently asked questions.
+
+10 — Discover the other HappiMe product.
+
+11 — Premium purchase controls.
+
+Every section must be clearly visible, properly aligned and easy to navigate.
+
+The user should be able to explore all information naturally without encountering overlapping elements or hidden content.
+
+---
+
+## 04 — BOTH PRODUCTS MUST WORK INDEPENDENTLY
+
+This is a non-negotiable requirement.
+
+When the customer clicks PRODUCT DETAILS on the blue Happy Calm Bites card, open the Calm Bites experience.
+
+When the customer clicks PRODUCT DETAILS on the pink Happy Period Bites card, open the Period Bites experience.
+
+Do not accidentally open the currently selected homepage product instead of the clicked product.
+
+Use the clicked product's actual identifier.
+
+Synchronise:
+
+- Product name.
+- Product model.
+- Product photographs.
+- Wrapper artwork.
+- Ingredient information.
+- Nutritional information.
+- Product price.
+- Product theme.
+- Quantity.
+- Add to Bag functionality.
+
+Use one reusable, professionally designed Product Details component driven by the existing product configuration.
+
+Do not build two unnecessarily duplicated implementations.
+
+---
+
+## 05 — MASTER CREATIVE DIRECTION
+
+Combine three premium design philosophies.
+
+### A — MINIMAL APPLE-STYLE PRODUCT DESIGN
+
+Focus on:
+
+- Powerful typography.
+- Clean backgrounds.
+- Beautiful spacing.
+- Exceptional product visibility.
+- Smooth interaction.
+- Effortless navigation.
+
+### B — CINEMATIC CHOCOLATE ADVERTISING
+
+Focus on:
+
+- Realistic dark chocolate.
+- Original HappiMe jars.
+- Authentic individual chocolate wrappers.
+- Beautiful macro photography.
+- Commercial-quality lighting.
+- Premium product reveals.
+
+### C — CONTEMPORARY E-COMMERCE DESIGN
+
+Focus on:
+
+- Clear pricing.
+- Accessible shopping buttons.
+- Beautiful product galleries.
+- Organised information.
+- Easy quantity selection.
+- High-quality mobile usability.
+
+Combine these creative philosophies into one coherent HappiMe experience.
+
+Do not copy another brand's identity.
+
+The final result must look professionally human-designed.
+
+---
+
+## 06 — PRODUCT-SPECIFIC COLOUR SYSTEM
+
+### HAPPY CALM BITES
+
+Use the existing approved:
+
+- Royal blue.
+- Cyan.
+- Deep navy.
+- White.
+
+Fallback colour references:
+
+- Royal blue: #003D99.
+- Deep navy: #07254E.
+- Cyan: #38D6F5.
+- White: #FFFFFF.
+
+### HAPPY PERIOD BITES
+
+Use the existing approved:
+
+- Signature pink.
+- Deep rose.
+- Deep plum.
+- White.
+
+Fallback colour references:
+
+- Signature pink: #FF77AB.
+- Deep rose: #9C1835.
+- Deep plum: #58152F.
+- White: #FFFFFF.
+
+Preserve the actual product packaging colours.
+
+Use white or warm-white backgrounds for detailed information sections to improve readability.
+
+Do not make every section a solid saturated colour.
+
+Create beautiful visual rhythm between brand-coloured product campaigns and clean editorial information areas.
+
+---
+
+## 07 — PREMIUM PRODUCT DETAILS HEADER
+
+Create a dedicated compact header for the product-details experience.
+
+Include:
+
+- Original HappiMe logo.
+- Back to Collection control.
+- Product navigation.
+- Shopping bag with live cart count.
+- Accessible Close control if using a full-screen overlay.
+
+The header should feel minimal, elegant and professionally aligned.
+
+Keep the header compact while scrolling.
+
+Do not allow it to cover section headings.
+
+When the customer closes the experience or returns to the homepage, restore their previous scroll position and product selection where appropriate.
+
+Preserve the shopping cart.
+
+---
+
+## 08 — EXTRAORDINARY PRODUCT HERO
+
+Create a beautiful first-screen product composition.
+
+On desktop, use a balanced two-column layout.
+
+LEFT AREA:
+
+A large cinematic product gallery.
+
+RIGHT AREA:
+
+Complete product introduction and purchasing information.
+
+The visual area should contain:
+
+- Original realistic HappiMe jar.
+- Product-specific background.
+- Oversized decorative CALM or PERIOD typography.
+- Original individual chocolate wrapper.
+- Carefully positioned dark chocolate details.
+- Natural product shadows.
+- Professional studio lighting.
+
+The information area should contain:
+
+- Editorial product label.
+- Large product name.
+- Product-specific tagline.
+- Short description.
+- Current INR price.
+- Quantity selector.
+- Add to Bag button.
+- Buy Now button if the existing checkout flow supports it.
+- Compact product information.
+
+The entire composition must feel like a premium international chocolate campaign.
+
+---
+
+## 09 — HAPPY CALM BITES HERO CONTENT
+
+Product name:
+
+Happy Calm Bites
+
+Tagline:
+
+Your little everyday pause.
+
+Supporting description:
+
+Delicious dark chocolate combined with a mineral blend featuring magnesium, calcium, sodium and potassium.
+
+Use the existing configured product price.
+
+The current reference screenshot displays ₹499.
+
+Do not hardcode or alter the commercial price.
+
+Maintain the blue and cyan product identity.
+
+Display only verified product information.
+
+---
+
+## 10 — HAPPY PERIOD BITES HERO CONTENT
+
+Product name:
+
+Happy Period Bites
+
+Tagline:
+
+Your moment. Your chocolate.
+
+Supporting description:
+
+Delicious dark chocolate combined with a mineral blend featuring magnesium, sodium, potassium and iron.
+
+Use the existing configured product price.
+
+The current reference screenshot displays ₹549.
+
+Do not hardcode or alter the commercial price.
+
+Maintain the pink and deep-rose product identity.
+
+Do not invent medical or therapeutic claims.
+
+---
+
+## 11 — SIGNATURE PRODUCT OPENING ANIMATION
+
+When the customer clicks PRODUCT DETAILS, create a beautiful coordinated transition.
+
+Suggested sequence:
+
+1. The selected product's brand-colour environment reveals.
+2. The product jar moves smoothly into its dedicated visual stage.
+3. The original packaging becomes the focal point.
+4. The product name reveals with refined editorial motion.
+5. Supporting information appears naturally.
+6. Price and purchasing controls settle into position.
+
+Use restrained easing and coordinated timing.
+
+Suggested transition duration: approximately 400–700ms.
+
+Do not force the customer to watch a long animation before accessing product information.
+
+Essential information and controls must be available immediately.
+
+The animation should enhance the experience, not delay it.
+
+If a shared-element transition is compatible with the current framework, animate the clicked product into the detail experience.
+
+Otherwise, use a reliable coordinated entrance animation.
+
+---
+
+## 12 — PROFESSIONAL PRODUCT PHOTOGRAPHY GALLERY
+
+Create a beautiful interactive gallery for each product.
+
+Use authentic available assets showing:
+
+- Front packaging.
+- Actual side packaging.
+- Actual back packaging, where available.
+- HappiMe logo close-up.
+- Transparent jar and screw cap.
+- Silver foil-wrapped chocolates inside.
+- Individual branded chocolate wrapper.
+- Unwrapped dark chocolate, where an accurate reference exists.
+
+Use the original product photographs or renders from the approved 3D models.
+
+Do not generate fictional nutritional labels.
+
+Do not invent unseen packaging artwork.
+
+Do not use unrelated stock photographs.
+
+Provide:
+
+- Elegant thumbnail navigation.
+- Smooth image transitions.
+- Accessible image enlargement.
+- Swipe interaction on mobile.
+- Keyboard navigation on desktop.
+
+Do not reintroduce the rejected 360-degree rotating product studio.
+
+Focus on premium photography and beautiful product presentation.
+
+---
+
+## 13 — PRODUCT SECTION NAVIGATION
+
+Create an elegant internal navigation system containing:
+
+- Overview.
+- Ingredients.
+- Chocolate Experience.
+- Nutrition.
+- Pack & Storage.
+- FAQs.
+
+Each navigation item must lead to its corresponding section.
+
+Use smooth scrolling where appropriate.
+
+Account for the sticky header height.
+
+Highlight the active section according to the actual scroll position.
+
+On mobile, use a compact horizontally scrollable navigation strip or another accessible compact layout.
+
+Do not create horizontal overflow across the complete page.
+
+Do not hide important product information behind inaccessible controls.
+
+---
+
+## 14 — PRODUCT OVERVIEW SECTION
+
+Create a premium editorial introduction.
+
+Use the heading:
+
+More Than Just a Bite.
+
+Combine:
+
+- Large editorial typography.
+- Concise product description.
+- Authentic chocolate photography.
+- Product-specific colour accents.
+- Beautiful negative space.
+
+Explain the selected product's identity using accurate client-provided information.
+
+Do not repeat the entire hero description unnecessarily.
+
+Avoid excessive paragraphs.
+
+Make the information easy to understand for ordinary customers.
+
+---
+
+## 15 — FOUR INGREDIENT HIGHLIGHTS
+
+Create an extraordinary ingredient presentation.
+
+Use exactly four main ingredient highlights for each product.
+
+Do not mix the two formulations.
+
+### HAPPY CALM BITES
+
+01 — Dark Chocolate.
+
+02 — Blended Magnesium.
+
+03 — Blended Calcium.
+
+04 — Sodium & Potassium.
+
+### HAPPY PERIOD BITES
+
+01 — Dark Chocolate.
+
+02 — Blended Magnesium.
+
+03 — Sodium & Potassium.
+
+04 — Blended Iron.
+
+Use the actual currently approved product descriptions.
+
+Keep the four-point presentation distinct from the complete legal ingredient declaration.
+
+Confirm the formulation against final client specifications before publication.
+
+Do not invent mineral quantities, health benefits or ingredient forms.
+
+---
+
+## 16 — INGREDIENT SECTION VISUAL DESIGN
+
+Do not create four boring generic information cards.
+
+Create a sophisticated editorial composition.
+
+Each ingredient point should contain:
+
+- Beautiful editorial number.
+- Strong ingredient heading.
+- Concise verified description.
+- Relevant visual detail where accurate.
+
+Use a realistic dark chocolate or cocoa image for the chocolate ingredient.
+
+For minerals, use clean typographic treatments or discreet conceptual graphics.
+
+Do not present invented mineral crystals as the actual ingredients used.
+
+Use elegant dividers and intentional spacing.
+
+On desktop, create a balanced four-column or two-by-two composition.
+
+On mobile, use a clean stacked arrangement.
+
+All four points must remain readable.
+
+---
+
+## 17 — CINEMATIC INGREDIENT REVEAL ANIMATION
+
+Create smooth scroll-triggered ingredient animations.
+
+As the visitor reaches the ingredient section:
+
+- The section headline reveals softly.
+- Editorial numbers become visible.
+- Ingredient headings appear sequentially.
+- Supporting information follows naturally.
+- Relevant photographs reveal through controlled masks.
+
+Use approximately 60–120ms stagger as a starting guideline.
+
+Do not create excessive bouncing, spinning or floating particles.
+
+Do not make the visitor wait for the animation to finish before reading the content.
+
+Respect reduced-motion preferences.
+
+---
+
+## 18 — AUTHENTIC INDIVIDUAL CHOCOLATE PACKAGING
+
+Use the actual individual chocolate packaging photographs provided earlier.
+
+### Calm Bites wrapper
+
+- Square silver foil packaging.
+- Realistic embossed metallic surface.
+- White paper band.
+- Original Calm Bite lettering.
+- Blue-green typography.
+- Visible overlapping middle seam.
+
+### Period Bites wrapper
+
+- Square silver foil packaging.
+- Realistic embossed metallic surface.
+- White paper band.
+- Original LOVE YOUR PERIOD DAYS lettering.
+- Red-pink typography.
+- Visible overlapping middle seam.
+
+Do not replace these wrappers with generic silver foil.
+
+Preserve the original packaging artwork.
+
+Display beautiful macro close-ups that highlight the printed label.
+
+Use the actual photographic textures wherever practical.
+
+---
+
+## 19 — SIGNATURE CHOCOLATE EXPERIENCE
+
+Create a visually impressive chocolate-focused section.
+
+Suggested heading:
+
+Unwrap Your Little Moment.
+
+Display:
+
+- Actual HappiMe individual wrapper.
+- Realistic silver foil details.
+- Original printed paper label.
+- Rich dark chocolate.
+- Authentic HappiMe product jar.
+
+Use premium commercial food photography or existing high-quality CGI assets.
+
+If the existing authentic unwrapping animation can be reused efficiently, create a short local reveal.
+
+The paper band must open from the overlapping middle seam before the silver foil unfolds.
+
+Do not create another heavy continuous 3D scene.
+
+Use lightweight animated imagery if the existing animation cannot be safely reused.
+
+Make the chocolate look delicious, realistic and professionally illuminated.
+
+---
+
+## 20 — BEAUTIFUL NUTRITIONAL INFORMATION
+
+Create a professionally designed nutritional-information section.
+
+Do not display nutrition information as one long paragraph.
+
+Use a clean, properly aligned semantic table.
+
+Include verified information such as:
+
+- Serving size.
+- Energy.
+- Carbohydrates.
+- Total sugars.
+- Added sugars.
+- Protein.
+- Total fat.
+- Sodium.
+- Relevant minerals.
+- Other mandatory nutritional declarations.
+
+Only display values supported by the actual final product documentation.
+
+Do not invent nutritional values.
+
+Do not assume both products have identical nutrition.
+
+Clearly identify whether values are per serving or per 100g.
+
+Maintain readable typography and excellent alignment.
+
+On mobile, keep the table comfortably readable without cutting off values or units.
+
+If verified information is missing, keep it marked internally as incomplete and identify it as a publication blocker where required.
+
+Do not fabricate a finished nutrition table.
+
+---
+
+## 21 — PACKAGING AND STORAGE SECTION
+
+Create an elegant product-specification area.
+
+Include the verified available information for:
+
+- Net weight.
+- Number of bites.
+- Product category.
+- Complete ingredients.
+- Allergen information.
+- Serving information.
+- Storage instructions.
+- Shelf life.
+- Manufacturer information.
+- Applicable FSSAI licensing information.
+
+Use separate, clearly labelled information rows.
+
+Maintain an attractive editorial layout.
+
+Do not invent specifications.
+
+Do not use FSSAI licensing information as a promotional endorsement.
+
+Preserve factual verified packaging information.
+
+---
+
+## 22 — PREMIUM FAQ EXPERIENCE
+
+Create a beautifully designed FAQ section using expandable information panels.
+
+Potential questions include:
+
+- What are Happy Calm Bites?
+- What are Happy Period Bites?
+- What ingredients are included?
+- How are the chocolates packaged?
+- How should I store my HappiMe Bites?
+- What is the difference between both products?
+- Where can I find nutritional information?
+
+Display only questions that can be answered accurately using verified product information.
+
+Do not invent consumption instructions or medical advice.
+
+Animate the FAQ expansion smoothly.
+
+Use accessible accordion controls.
+
+Ensure the text expands naturally without overlapping other content.
+
+Keep the experience minimal and professionally organised.
+
+---
+
+## 23 — DISCOVER THE OTHER HAPPIME PRODUCT
+
+At the end of the product-details experience, introduce the other product.
+
+If the customer is viewing Calm Bites, showcase Period Bites.
+
+If the customer is viewing Period Bites, showcase Calm Bites.
+
+Use a beautiful complementary brand-colour campaign.
+
+Display:
+
+- Original product jar.
+- Product name.
+- Short description.
+- Current INR price.
+- Explore Product button.
+- Existing purchase action where appropriate.
+
+Make the transition between both products smooth.
+
+This should feel like discovering another world of HappiMe rather than navigating to an unrelated website.
+
+---
+
+## 24 — BEAUTIFUL PRODUCT SWITCHING
+
+Provide a clearly visible two-product selector.
+
+01 — Calm Bites.
+
+02 — Period Bites.
+
+When switching products:
+
+- Update the selected product model.
+- Update the product gallery.
+- Update the brand background.
+- Update the product description.
+- Update all four ingredient highlights.
+- Update wrapper artwork.
+- Update verified nutritional information.
+- Update packaging specifications.
+- Update the price.
+- Update purchase actions.
+
+Create a smooth coordinated colour and product transition.
+
+Do not reload the entire website unnecessarily.
+
+Do not create mismatched product information.
+
+Rapid product switching must resolve to the most recently selected product.
+
+Preserve existing cart contents.
+
+---
+
+## 25 — PREMIUM QUANTITY AND PURCHASE CONTROLS
+
+Redesign the purchase controls inside the Product Details experience.
+
+Include:
+
+- Minus quantity button.
+- Current quantity.
+- Plus quantity button.
+- Current total price.
+- Add to Bag.
+- Buy Now if supported by the current approved commerce flow.
+
+Use the existing product configuration and inventory rules.
+
+Calculate the total price correctly.
+
+For example, using the current screenshot prices:
+
+Calm Bites:
+
+1 × ₹499 = ₹499.
+
+2 × ₹499 = ₹998.
+
+Period Bites:
+
+1 × ₹549 = ₹549.
+
+2 × ₹549 = ₹1,098.
+
+These are reference calculations only. The actual implementation must use the existing configured prices.
+
+Preserve the existing shopping cart and checkout architecture.
+
+Do not create separate cart states.
+
+Do not invent discounts or offers.
+
+Provide immediate and accessible feedback when the customer adds a product to the bag.
+
+---
+
+## 26 — MOBILE STICKY PURCHASE BAR
+
+Create an elegant mobile-only sticky shopping bar if it improves usability.
+
+Include:
+
+- Small original product thumbnail.
+- Current product name.
+- Current price or quantity-adjusted total.
+- Prominent Add to Bag button.
+
+Keep the bar compact and easy to reach with one hand.
+
+Respect mobile safe areas.
+
+Reserve sufficient bottom padding so the bar never covers important information.
+
+Hide or adapt it when the cart, checkout or another modal is open.
+
+The shopping bar must never obscure FAQ controls, product information or navigation.
+
+---
+
+## 27 — EXTRAORDINARY MOBILE DESIGN
+
+Most HappiMe customers use smartphones.
+
+Do not simply compress the desktop Product Details layout.
+
+Create an independently designed mobile experience.
+
+Recommended sequence:
+
+1. Compact product header.
+2. Cinematic product gallery.
+3. Product name and tagline.
+4. Product price.
+5. Quantity and purchase controls.
+6. Product overview.
+7. Four ingredient highlights.
+8. Authentic chocolate packaging.
+9. Chocolate experience.
+10. Nutritional information.
+11. Packaging and storage.
+12. FAQs.
+13. Discover the other product.
+
+Maintain strong product visibility.
+
+Use large readable headings.
+
+Keep supporting descriptions concise.
+
+Make every control touch-friendly.
+
+Preserve natural vertical scrolling.
+
+Do not create long empty animation regions.
+
+Every section should feel intentionally designed for smartphones.
+
+---
+
+## 28 — DESKTOP LAYOUT PERFECTION
+
+The complete Product Details experience must look beautiful at normal 100% browser zoom.
+
+Use:
+
+- Consistent content boundaries.
+- Professionally aligned grids.
+- Balanced product-image dimensions.
+- Comfortable reading widths.
+- Clear section spacing.
+- Powerful typography.
+- Properly positioned shopping controls.
+
+On suitable desktop screens, the product gallery may remain sticky while the customer reads the short introduction and purchase information.
+
+Release the sticky behaviour before it interferes with detailed information sections.
+
+Do not create excessive empty space.
+
+Do not force every section into a rigid 100vh height.
+
+Do not use global CSS zoom or whole-page scaling.
+
+---
+
+## 29 — PROFESSIONAL TYPOGRAPHY
+
+Preserve the existing approved HappiMe font family.
+
+Suggested starting sizes:
+
+DESKTOP:
+
+- Product headline: 48–72px.
+- Section headings: 32–48px.
+- Product price: 28–36px.
+- Body text: 16–18px.
+
+MOBILE:
+
+- Product headline: 32–44px.
+- Section headings: 26–36px.
+- Product price: 24–30px.
+- Body text: 15–17px.
+
+Use responsive typography.
+
+Maintain excellent line heights and readable text contrast.
+
+Do not introduce unrelated fonts.
+
+Do not reduce text to miniature sizes to fit overcrowded layouts.
+
+---
+
+## 30 — SIGNATURE MICROINTERACTIONS
+
+Introduce carefully selected premium interactions.
+
+Include:
+
+- Product gallery image transitions.
+- Subtle button hover effects.
+- Refined arrow movement.
+- Smooth quantity-button feedback.
+- Beautiful active-section indicators.
+- Smooth FAQ expansion.
+- Product switching transitions.
+- Accessible Add to Bag confirmation.
+
+Use restrained durations of approximately 150–350ms for small interactions.
+
+Avoid excessive movement.
+
+Do not animate layout properties unnecessarily.
+
+Do not cause layout shifts when interacting with controls.
+
+---
+
+## 31 — ZERO OVERLAPPING AND PERFECT LAYERING
+
+Previous HappiMe website versions experienced text, product and chocolate overlapping.
+
+Do not repeat these problems.
+
+Create dedicated visual zones for:
+
+- Product imagery.
+- Product name.
+- Supporting descriptions.
+- Price.
+- Purchase buttons.
+- Ingredient information.
+- Nutritional tables.
+- Chocolate animations.
+
+No essential text should overlap a product.
+
+No product should cover functional controls.
+
+No chocolate decoration should interfere with readability.
+
+Keep product visuals in front of decorative backgrounds.
+
+Use proper layout flow and correct stacking contexts.
+
+Do not use extreme z-index values to conceal incorrect positioning.
+
+---
+
+## 32 — ULTRA-SMOOTH PERFORMANCE
+
+Preserve the existing website performance.
+
+Reuse available model resources, product images and animation infrastructure.
+
+Do not create another unnecessary persistent WebGL renderer.
+
+If the Product Details experience uses an independent visual composition, prefer optimised renders or product photographs where they provide better performance.
+
+Pause or suspend unnecessary homepage animations while a full-screen details overlay is active.
+
+Resume the homepage safely when returning.
+
+Optimise:
+
+- Product asset loading.
+- Image resolution.
+- Texture memory.
+- Animation calculations.
+- Component rendering.
+- Scroll processing.
+- Image transitions.
+
+Avoid heavy video backgrounds.
+
+Avoid multiple continuous animation loops.
+
+Use adaptive visual quality on lower-performance devices.
+
+Aim for smooth near-60 FPS animation on capable devices, without claiming guaranteed performance.
+
+---
+
+## 33 — ACCESSIBILITY AND NAVIGATION
+
+Maintain:
+
+- Semantic headings.
+- Accessible buttons.
+- Visible keyboard focus.
+- Readable text contrast.
+- Comfortable touch targets.
+- Proper image descriptions.
+- Browser zoom.
+- Reduced-motion support.
+
+If using a full-screen overlay:
+
+- Support Escape to close.
+- Manage focus correctly.
+- Prevent unintended interaction with the background.
+- Restore focus and scroll position when closed.
+
+If using dedicated routes:
+
+- Support browser back and forward.
+- Support direct product links.
+- Preserve the existing cart state.
+- Ensure product routes open correctly when refreshed.
+
+The experience must be beautiful and functional.
+
+---
+
+## 34 — CLIENT CONTENT ACCURACY
+
+Use the information already supplied by the HappiMe client.
+
+Preserve the correct product-specific ingredient highlights.
+
+Do not invent:
+
+- Cocoa percentages.
+- Mineral quantities.
+- Nutritional values.
+- Product weights.
+- Serving recommendations.
+- Medical benefits.
+- Hormonal claims.
+- Deficiency-treatment claims.
+- Certification details.
+
+Retain any unverified proposed health claims for internal review.
+
+Only publish verified, appropriately substantiated product claims.
+
+Keep the existing English and Hindi language architecture if already implemented.
+
+Do not introduce conflicting language systems.
+
+---
+
+## 35 — STRICT ANTI-GENERIC DESIGN RULES
+
+DO NOT CREATE:
+
+- Ordinary small information popups.
+- Generic marketplace product pages.
+- Cramped product galleries.
+- Repetitive boxed layouts.
+- Excessive rounded cards.
+- Fake product reviews.
+- Fake discount labels.
+- Fake certification badges.
+- Unrelated product photographs.
+- Artificial chocolate models.
+- Unreadable nutritional tables.
+- Excessive gradients.
+- Overlapping content.
+- Laggy animations.
+- Unnecessary 360-degree viewers.
+- Generic AI-generated website designs.
+
+The beauty must come from:
+
+AUTHENTIC HAPPIME BRANDING.
+
+PREMIUM PRODUCT PHOTOGRAPHY.
+
+BEAUTIFUL CHOCOLATE PRESENTATION.
+
+POWERFUL TYPOGRAPHY.
+
+PERFECT ALIGNMENT.
+
+INTENTIONAL SPACING.
+
+SMOOTH ANIMATION.
+
+EFFORTLESS SHOPPING.
+
+---
+
+## 36 — MANDATORY RESPONSIVE TESTING
+
+Test both products at representative screen sizes.
+
+MOBILE:
+
+320px, 360px, 375px, 390px, 412px and 430px.
+
+TABLET:
+
+768px and 1024px.
+
+DESKTOP:
+
+1280px, 1366px, 1440px, 1536px, 1920px and 2560px.
+
+Test normal 100% browser zoom.
+
+Verify:
+
+- Product gallery.
+- Product information.
+- Ingredient configuration.
+- Nutrition table.
+- Product switching.
+- Quantity changes.
+- Add to Bag.
+- Internal section navigation.
+- FAQ expansion.
+- Back and Close functionality.
+- Smooth animations.
+- Mobile sticky shopping controls.
+
+Do not claim real-device testing unless performed.
+
+---
+
+## 37 — CRITICAL ACCEPTANCE REQUIREMENTS
+
+The implementation is unacceptable if:
+
+- Both Product Details buttons open the same incorrect product.
+- Incorrect product prices appear.
+- Calm Bites displays Period Bites ingredients.
+- Period Bites displays Calm Bites ingredients.
+- Wrapper artwork is incorrect.
+- Essential information overlaps the product.
+- Nutrition information is clipped.
+- Mobile shopping controls are inaccessible.
+- Animation causes significant avoidable lag.
+- Product switching breaks the cart.
+- Returning to the homepage breaks its animation.
+- Other approved website sections change unintentionally.
+- Unverified product information is presented as fact.
+- New critical runtime errors appear.
+
+Correct all discovered failures.
+
+---
+
+## 38 — MANDATORY FIVE-PASS PROFESSIONAL AUDIT
+
+PASS ONE — CREATIVE DIRECTOR
+
+Review the originality, visual impact, brand consistency and overall artistic composition.
+
+PASS TWO — GRAPHIC DESIGNER
+
+Review typography, colours, product photography, spacing and alignment.
+
+PASS THREE — SENIOR UI/UX DESIGNER
+
+Review navigation, readability, shopping interactions and mobile experience.
+
+PASS FOUR — ANIMATION ENGINEER
+
+Review product reveals, transition smoothness, rendering cost and homepage handoff.
+
+PASS FIVE — E-COMMERCE QUALITY ENGINEER
+
+Test both product buttons, product selection, price calculations, cart functionality and checkout connections.
+
+Perform actual corrections after each review.
+
+Do not merely describe potential improvements.
+
+---
+
+## 39 — PROFESSIONAL 100-POINT QUALITY RUBRIC
+
+Evaluate the actual implementation:
+
+- Creative design originality: 10 points.
+- Brand consistency: 10 points.
+- Realistic product presentation: 10 points.
+- Layout and alignment: 10 points.
+- Typography and readability: 10 points.
+- Product information organisation: 10 points.
+- Animation smoothness: 10 points.
+- Mobile experience: 10 points.
+- Shopping functionality: 10 points.
+- Performance and website protection: 10 points.
+
+TOTAL TARGET: 100/100.
+
+Do not automatically award perfect marks.
+
+Inspect the actual rendered experience.
+
+Correct remaining weaknesses.
+
+Report missing assets, unverified information and testing limitations honestly.
+
+---
+
+## 40 — ULTIMATE FINAL EXECUTION COMMAND
+
+Completely redesign the Product Details experience for BOTH HappiMe products.
+
+Create a beautiful full-screen premium product experience.
+
+Make Happy Calm Bites extraordinary.
+
+Make Happy Period Bites extraordinary.
+
+Create cinematic product entrance animations.
+
+Create professional product photography galleries.
+
+Highlight our actual HappiMe packaging.
+
+Display the authentic individual chocolate wrappers.
+
+Create beautiful ingredient animations.
+
+Organise nutritional information professionally.
+
+Make packaging specifications easy to read.
+
+Create elegant expandable FAQs.
+
+Create beautiful product-switching transitions.
+
+Make purchasing effortless.
+
+Make the desktop experience exceptionally attractive.
+
+Make the mobile experience extraordinary.
+
+Ensure every individual section is properly visible, properly aligned and beautifully designed.
+
+Preserve our existing brand identity.
+
+Preserve our original realistic products.
+
+Preserve all existing shopping functionality.
+
+Preserve every unrelated approved website section.
+
+Do not deliver a generic popup.
+
+Do not deliver a superficial redesign.
+
+Implement the actual complete Product Details transformation inside the existing project.
+
+Inspect both product experiences.
+
+Test them.
+
+Review them.
+
+Refine them.
+
+Correct every discovered problem.
+
+Deliver two extraordinary product experiences that feel like the work of an award-winning professional creative agency.
+
+**BEGIN PROJECT PRODUCT EXPERIENCE MASTERPIECE NOW.**
+
+**QUALITY TARGET: 100/100.**

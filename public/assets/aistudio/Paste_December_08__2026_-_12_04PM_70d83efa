@@ -1,0 +1,989 @@
+# HAPPIME — PROJECT UNWRAPPED
+## Ultra-Realistic Chocolate Reveal & Cinematic Brand Experience
+### Premium CGI Advertising × Macro Product Photography × Advanced Motion Design
+
+QUALITY TARGET: 100/100
+
+---
+
+## 01 — EXECUTIVE CREATIVE DIRECTIVE
+
+Act as an internationally recognised, award-winning independent creative agency consisting of:
+
+- Executive creative directors.
+- World-class graphic designers.
+- Senior UI/UX designers.
+- Professional CGI product artists.
+- Luxury food advertising specialists.
+- Chocolate product photographers.
+- Three.js and WebGL engineers.
+- Advanced motion designers.
+- Mobile performance engineers.
+
+We have already implemented a HappiMe Chocolate Ritual section with the headline:
+
+"Unwrap a little happiness."
+
+The overall creative concept is good, but the current 3D chocolate-unwrapping execution is not acceptable.
+
+The silver foil looks artificial.
+
+The chocolate looks like a plastic object.
+
+The wrapper opens like four rigid paper panels.
+
+The product presentation lacks realistic depth.
+
+The HappiMe brand does not receive enough visual emphasis.
+
+The animation does not resemble a premium chocolate advertising campaign.
+
+Completely upgrade the visual quality, chocolate geometry, wrapper realism, lighting, composition and animation choreography.
+
+Create a cinematic product experience that feels like a professional international chocolate commercial brought to life through scrolling.
+
+Do not deliver another basic procedural 3D demonstration.
+
+---
+
+## 02 — STRICT SECTION-ONLY SCOPE
+
+Modify ONLY the existing HappiMe Chocolate Ritual section containing:
+
+"Unwrap a little happiness."
+
+Preserve all other approved website sections.
+
+Do not redesign:
+
+- Hero section.
+- Header and navigation.
+- Animated marquee.
+- Product Story.
+- Chocolate Product Discovery.
+- Existing four-point chocolate splash section.
+- Product collection.
+- Bundle builder.
+- Shopping cart.
+- Cinematic finale.
+- Brand story.
+- Footer.
+
+Only adjust the adjacent animation handoffs where necessary.
+
+Preserve the entire website's existing creative identity, shopping functionality and travelling-product architecture.
+
+---
+
+## 03 — MASTER CREATIVE CONCEPT
+
+SECTION EXPERIENCE:
+
+HAPPIME — UNWRAPPED.
+
+MAIN HEADLINE:
+
+Unwrap a little happiness.
+
+SUPPORTING MESSAGE:
+
+A little dark chocolate.
+A moment that's entirely yours.
+
+The experience should celebrate three things:
+
+1. The HappiMe brand.
+2. The beautiful moment of unwrapping chocolate.
+3. The delicious appearance of rich dark chocolate.
+
+The animation must feel intimate, luxurious, sensory and emotionally engaging.
+
+Do not make it look like a technical 3D model inspection.
+
+Do not create another product rotation viewer.
+
+Create a living commercial advertisement.
+
+---
+
+## 04 — FIX THE CURRENT VISUAL FAILURES
+
+Study my uploaded screenshot carefully.
+
+The current implementation has the following weaknesses:
+
+- Flat rectangular silver foil panels.
+- Artificial cross-shaped wrapper.
+- Excessively uniform chocolate geometry.
+- Plastic-looking chocolate material.
+- Unconvincing foil reflections.
+- Insufficient material detail.
+- Small jar presentation.
+- Weak visual relationship between jar and chocolate.
+- Excessive separation between visual objects.
+- Lack of cinematic close-up movement.
+- Insufficient emphasis on HappiMe branding.
+
+Correct every identified weakness.
+
+Do not merely modify the existing foil colour or add stronger shadows.
+
+Replace the unrealistic visual components where necessary.
+
+---
+
+## 05 — PHOTOREALISTIC DARK CHOCOLATE GEOMETRY
+
+Rebuild or replace the current chocolate bite model using a high-quality realistic chocolate asset.
+
+The chocolate must have:
+
+- Natural chocolate proportions.
+- Realistic thickness.
+- Refined bevelled edges.
+- Subtle surface imperfections.
+- Beautiful dimensional depth.
+- Fine material texture.
+- Natural moulded details where supported by actual product references.
+- Soft edge highlights.
+
+Avoid overly perfect geometric blocks.
+
+Avoid excessively thick artificial borders.
+
+Avoid surfaces that resemble hard plastic, rubber or polished stone.
+
+The chocolate must look appetising and physically believable.
+
+Use actual HappiMe chocolate photographs as the authoritative shape reference if available.
+
+If the exact unwrapped chocolate shape is unavailable, treat the visual as an artistic advertising representation rather than claiming exact product accuracy.
+
+Do not invent fillings, nuts, ingredients or internal chocolate layers.
+
+---
+
+## 06 — ULTRA-REALISTIC DARK CHOCOLATE MATERIAL
+
+Create physically believable dark chocolate materials.
+
+Use these colour references as starting guidelines:
+
+- Deep cocoa: #25140F.
+- Rich dark chocolate: #41251B.
+- Chocolate midtone: #694334.
+- Warm natural reflection: #A16F52.
+
+Do not use a single flat brown colour.
+
+The chocolate surface must exhibit:
+
+- Natural non-metallic reflections.
+- Controlled roughness.
+- Subtle tonal variation.
+- Fine surface texture.
+- Soft specular highlights.
+- Realistic contact shadows.
+- Appropriate material depth.
+
+If using physically based Three.js materials, use non-metallic chocolate material settings with carefully tuned roughness and subtle surface maps.
+
+Avoid excessive clearcoat.
+
+Do not make the chocolate appear wet unless intentionally depicting melted chocolate.
+
+The chocolate should look like premium solid dark chocolate photographed under professional studio lighting.
+
+---
+
+## 07 — COMPLETELY REBUILD THE SILVER FOIL WRAPPER
+
+This is the most important visual correction.
+
+The existing foil looks like four flat rectangular paper panels.
+
+Remove that artificial appearance completely.
+
+Create realistic thin metallic silver foil with:
+
+- Fine natural wrinkles.
+- Irregular folded surfaces.
+- Small crumpled areas.
+- Realistic metallic highlights.
+- Naturally overlapping folds.
+- Soft creases.
+- Thin believable edges.
+- Beautiful variation in surface reflections.
+
+The wrapper must feel like actual aluminium chocolate foil.
+
+It must not resemble:
+
+- White paper.
+- Plastic sheets.
+- Fabric.
+- A cardboard box.
+- Four rigid rectangular panels.
+- A perfectly symmetrical cross.
+
+Use asymmetrical folds and organic deformation.
+
+Maintain natural foil thickness.
+
+The final opened wrapper should resemble a real wrapper after someone has gently peeled it away from a chocolate bite.
+
+Do not generate fictional wrapper branding.
+
+If the actual wrapper artwork is available, reproduce it accurately.
+
+---
+
+## 08 — PROFESSIONAL FOIL MATERIAL ENGINEERING
+
+Use physically based metallic rendering.
+
+For the silver foil, implement:
+
+- High metallic response.
+- Controlled roughness variation.
+- Fine crease normal maps.
+- Realistic environment reflections.
+- Subtle changes in highlight intensity.
+- Natural self-shadowing where practical.
+
+Avoid excessively bright white surfaces that remove the appearance of metal.
+
+Avoid harsh artificial mirror reflections.
+
+Use the existing neutral HDR environment wherever appropriate.
+
+The foil must reflect the studio lighting naturally.
+
+Keep the metallic appearance consistent in both blue and pink product environments.
+
+Do not apply a solid blue or pink colour filter to the foil.
+
+---
+
+## 09 — PREMIUM CINEMATIC UNWRAPPING MECHANISM
+
+Replace the current mechanical opening animation.
+
+Do not open four rectangular foil panels simultaneously.
+
+Create a more natural sequence:
+
+First, one small folded corner begins to lift.
+
+Second, the upper foil crease gradually releases.
+
+Third, one side of the wrapper gently peels away.
+
+Fourth, the remaining foil opens progressively.
+
+Finally, the chocolate becomes fully visible while the foil retains beautiful natural folds.
+
+Introduce subtle foil deformation during movement.
+
+The wrapper should retain visible crinkles throughout the animation.
+
+Use different timing for individual folds.
+
+The movement must feel like thin metallic foil being gently unwrapped.
+
+Do not create a robotic opening mechanism.
+
+Do not make the wrapper fly apart.
+
+---
+
+## 10 — HIGH-QUALITY ANIMATION IMPLEMENTATION STRATEGY
+
+Inspect the existing project and its available 3D assets.
+
+Choose the best technically practical method.
+
+### Preferred method
+
+Use a professionally prepared foil mesh with folded, partially opened and fully opened deformation states.
+
+Use morph targets or pre-authored mesh deformation where suitable.
+
+Interpolate between these states using existing scroll progress.
+
+### Alternative method
+
+Use several irregular, curved and crumpled foil mesh regions with carefully placed pivots.
+
+Combine lightweight unfolding rotations with subtle vertex deformation.
+
+Do not create perfectly rigid flat panels.
+
+### Photorealistic asset alternative
+
+If a high-quality pre-rendered chocolate-unwrapping sequence is available, integrate it as an optimised scroll-linked visual asset.
+
+Use appropriate mobile and desktop resolutions.
+
+Keep the existing travelling jar rendered through the current 3D architecture.
+
+Do not implement expensive real-time cloth simulation if it introduces noticeable lag.
+
+Choose realism and smoothness over unnecessary technical complexity.
+
+---
+
+## 11 — MAKE HAPPIME THE HERO
+
+The original product jar must receive much stronger visual emphasis.
+
+The current jar appears too small and disconnected from the chocolate.
+
+Create a premium, connected visual composition where the jar and chocolate feel part of the same professional advertising campaign.
+
+Increase the visual importance of the HappiMe jar within the available stage.
+
+Make the following clearly visible:
+
+- HappiMe logo.
+- Original product name.
+- Blue or pink packaging.
+- Transparent lid.
+- Silver foil-wrapped contents.
+- Original jar proportions.
+
+Preserve the supplied product artwork exactly.
+
+Do not create new label artwork.
+
+Do not stretch the jar.
+
+Do not distort the brand logo.
+
+Use natural product orientation to present the front label clearly.
+
+---
+
+## 12 — SIGNATURE HAPPIME BRAND CLOSE-UP
+
+Introduce a cinematic brand spotlight as a major animation moment.
+
+As the travelling product arrives, create a controlled close-up towards the front packaging.
+
+Highlight the HappiMe logo and product name.
+
+Use soft studio reflections across the transparent lid and jar edges.
+
+The packaging should remain sharp and readable.
+
+Create a refined product-scale or local camera-like movement that feels like a professional commercial close-up.
+
+Do not modify the shared global camera in a way that disrupts other sections.
+
+Prefer section-specific product transforms or a safe, local framing method.
+
+The close-up must never obscure the editorial headline or functional controls.
+
+The brand should remain memorable throughout the complete chocolate reveal.
+
+---
+
+## 13 — MASTER ANIMATION CHOREOGRAPHY
+
+Create six beautiful connected scenes.
+
+### SCENE 01 — PRODUCT ARRIVAL
+
+Suggested progress: 0–15%.
+
+The travelling HappiMe jar enters the section naturally.
+
+It moves into its dedicated presentation stage.
+
+A realistically wrapped chocolate bite appears beside it.
+
+The product remains in front of decorative section backgrounds.
+
+### SCENE 02 — BRAND SPOTLIGHT
+
+Suggested progress: 15–30%.
+
+The HappiMe jar gently moves closer.
+
+Its logo and original packaging receive beautiful studio illumination.
+
+The foil-wrapped chocolate remains visible nearby.
+
+This moment should feel like a premium brand commercial.
+
+### SCENE 03 — ANTICIPATION
+
+Suggested progress: 30–40%.
+
+The wrapped chocolate becomes the secondary focal point.
+
+It rotates slightly into a beautiful three-quarter view.
+
+A small foil corner begins to lift.
+
+### SCENE 04 — THE SIGNATURE UNWRAPPING
+
+Suggested progress: 40–65%.
+
+The foil unfolds progressively.
+
+Natural metallic highlights move across its curved surfaces.
+
+The dark chocolate gradually becomes visible.
+
+The movement should feel elegant, soft and physically convincing.
+
+### SCENE 05 — MACRO CHOCOLATE REVEAL
+
+Suggested progress: 65–85%.
+
+Create a beautiful close-up of the revealed dark chocolate.
+
+Highlight:
+
+- Rich chocolate colour.
+- Natural surface texture.
+- Refined edges.
+- Realistic foil wrinkles.
+- Commercial-quality studio reflections.
+
+Keep the HappiMe jar visible as the brand anchor.
+
+The chocolate must not completely dominate or hide the actual product.
+
+### SCENE 06 — SEAMLESS SHOPPING TRANSITION
+
+Suggested progress: 85–100%.
+
+The chocolate and foil gently recede.
+
+The HappiMe jar returns to its appropriate travelling scale.
+
+The jar moves smoothly into the product collection.
+
+It lands in the correct product destination without lag, duplication or abrupt movement.
+
+These progress ranges are starting guidelines.
+
+Adapt them to the existing scroll architecture and actual section measurements.
+
+---
+
+## 14 — PROFESSIONAL MACRO PRODUCT LIGHTING
+
+Transform the current lighting into a premium commercial studio environment.
+
+Use:
+
+- Large soft key light.
+- Controlled fill illumination.
+- Restrained rim lighting.
+- Neutral HDR reflections.
+- Natural contact shadows.
+- Carefully balanced exposure.
+- Realistic highlights across chocolate and foil.
+
+The chocolate should appear rich and dimensional.
+
+The foil should look genuinely metallic.
+
+The transparent jar should preserve its optical depth.
+
+Avoid:
+
+- Excessive bloom.
+- Artificial neon glows.
+- Harsh white highlights.
+- Oversaturated reflections.
+- Completely black chocolate surfaces.
+- Flat ambient lighting.
+
+Use lighting to communicate luxury and realism.
+
+---
+
+## 15 — REDESIGN THE VISUAL COMPOSITION
+
+Preserve the approved editorial layout but substantially improve the visual stage.
+
+On desktop:
+
+LEFT AREA:
+
+- Editorial eyebrow.
+- Product selector.
+- Main headline.
+- Supporting description.
+- Current chapter information.
+- Progress indicator.
+- Discover the Bites CTA.
+- Product Details control.
+
+RIGHT AREA:
+
+- Large HappiMe product.
+- Realistic wrapped chocolate.
+- Cinematic foil opening.
+- Macro chocolate presentation.
+- Beautiful natural visual depth.
+
+Use approximately 35–40% of the available width for editorial content and the remaining space for the cinematic visual stage.
+
+Account for actual padding and gaps.
+
+Avoid unnecessary empty space between the jar and chocolate.
+
+Make both objects feel connected through composition, movement, lighting and visual depth.
+
+Do not allow any product or decorative object to obstruct essential text.
+
+---
+
+## 16 — PRESERVE THE HAPPIME BRAND COLOURS
+
+Maintain the existing product-specific colour system.
+
+### HAPPY CALM BITES
+
+- Existing royal-blue environment.
+- White typography.
+- Cyan accents.
+- Authentic blue packaging.
+
+### HAPPY PERIOD BITES
+
+- Existing signature-pink environment.
+- Deep-plum typography.
+- Deep-rose accents.
+- Authentic pink packaging.
+
+Maintain a clean background with restrained local studio illumination.
+
+Do not introduce a completely brown website section.
+
+Do not introduce unrelated gold or luxury-black styling.
+
+The chocolate and foil must retain their natural material colours.
+
+Use the existing active-product state.
+
+---
+
+## 17 — REFINE THE STORY CHAPTERS
+
+Preserve the three existing storytelling chapters:
+
+01 — ANTICIPATION
+
+02 — UNWRAP
+
+03 — ENJOY
+
+Synchronise each chapter with the actual animation progress.
+
+Use refined typography and a subtle progress indicator.
+
+Do not introduce another technical control panel.
+
+Ensure chapter updates do not cause disruptive layout shifts.
+
+Reserve sufficient text height for each chapter's content.
+
+The CTA and Product Details controls must remain stable and accessible.
+
+---
+
+## 18 — ZERO OVERLAPPING REQUIREMENT
+
+Previous versions of this website experienced serious overlapping problems.
+
+Do not repeat them.
+
+Create separate measurable zones for:
+
+- Main headline.
+- Supporting description.
+- Product selectors.
+- Jar presentation.
+- Chocolate animation.
+- Foil animation.
+- Story progress.
+- Purchase navigation.
+
+Check the projected bounds of the jar, chocolate and foil throughout the complete animation.
+
+Prevent collisions during close-up movements.
+
+Keep essential content in normal document flow wherever practical.
+
+Do not merely use higher z-index values to conceal overlapping problems.
+
+The product may overlap decorative background elements but must never cover functional text or buttons.
+
+---
+
+## 19 — PRESERVE FOREGROUND PRODUCT LAYERING
+
+The travelling HappiMe jar must remain in front of decorative section walls and backgrounds.
+
+Preserve the previously corrected marquee layering.
+
+When entering or leaving this section, the jar must remain a continuous visible object.
+
+Keep the foil and chocolate effects local to the Chocolate Ritual section.
+
+Do not allow them to appear in adjacent sections.
+
+Do not clip the shared travelling-product canvas.
+
+Maintain correct Three.js depth sorting and transparent-material behaviour.
+
+---
+
+## 20 — PERFECT REVERSE-SCROLL ANIMATION
+
+The complete experience must work in both directions.
+
+When scrolling upward:
+
+- The chocolate close-up reverses.
+- The foil naturally returns towards its folded state.
+- The wrapped bite returns to its initial position.
+- The brand close-up reverses smoothly.
+- The travelling jar returns towards the previous section.
+
+Use deterministic animation values derived from the existing scroll progress.
+
+Avoid one-time triggers that cannot reverse correctly.
+
+Prevent sudden appearance, flickering, animation jumps, duplicated products and conflicting timelines.
+
+Rapid changes in scroll direction must remain stable.
+
+---
+
+## 21 — EXTRAORDINARY MOBILE EXPERIENCE
+
+Most HappiMe customers access the website through smartphones.
+
+Create an independently optimised mobile composition.
+
+Recommended sequence:
+
+1. Editorial eyebrow.
+2. Product selector.
+3. Large bold headline.
+4. Supporting message.
+5. Dedicated cinematic product stage.
+6. HappiMe brand close-up.
+7. Realistic chocolate unwrapping.
+8. Story chapter indicator.
+9. Discover the Bites CTA.
+10. Product Details.
+
+Keep the visual stage large enough to appreciate the chocolate and foil details.
+
+Do not squeeze the desktop layout into a narrow screen.
+
+Use dedicated mobile product anchors.
+
+Preserve natural vertical scrolling.
+
+Do not introduce long artificial pinned sections.
+
+Do not hide essential content.
+
+Maintain comfortable touch targets and readable typography.
+
+---
+
+## 22 — ULTRA-SMOOTH PERFORMANCE ENGINEERING
+
+Reuse the existing renderer and animation infrastructure.
+
+Do not create another persistent WebGL canvas.
+
+Optimise:
+
+- Foil mesh complexity.
+- Chocolate geometry.
+- Texture resolutions.
+- Draw calls.
+- Environment reflections.
+- Transparent-material rendering.
+- Animation-frame updates.
+- Layout measurements.
+- Model caching.
+- Device pixel ratio.
+
+Avoid:
+
+- Heavy real-time cloth simulation.
+- Repeated model loading.
+- Expensive full-screen post-processing.
+- Unnecessary React re-renders.
+- Multiple competing animation loops.
+- Per-frame DOM layout measurements.
+
+Preload essential local chocolate assets before the visitor reaches the section, without blocking the first screen.
+
+Use adaptive rendering quality on mobile.
+
+Pause unnecessary decorative animation when the section is offscreen.
+
+Aim for smooth near-60 FPS operation on capable devices.
+
+Measure actual performance rather than claiming guaranteed frame rates.
+
+---
+
+## 23 — ASSET QUALITY IS NON-NEGOTIABLE
+
+The biggest visual problem is not the animation duration.
+
+It is the quality of the chocolate and foil assets.
+
+Do not attempt to create photorealism merely by adding shadows and increasing gloss.
+
+If the current geometry cannot achieve professional realism, replace it with suitable high-quality assets.
+
+Required visual assets where applicable:
+
+- Realistic dark chocolate bite mesh.
+- Folded silver foil wrapper mesh.
+- Intermediate unwrapping deformation states.
+- Fully opened crumpled foil mesh.
+- High-quality chocolate surface textures.
+- Foil crease and roughness textures.
+- Neutral studio environment lighting.
+
+Inspect the available assets before implementing.
+
+If accurate product-specific references or high-quality assets are missing, clearly identify what is required.
+
+Do not silently substitute another artificial-looking model.
+
+Do not claim that a procedural approximation is an exact product reconstruction.
+
+---
+
+## 24 — PRESERVE ALL EXISTING FUNCTIONALITY
+
+Maintain:
+
+- Actual HappiMe jar models.
+- Existing model-loading architecture.
+- Original label textures.
+- HDR lighting.
+- Active-product state.
+- Product switching.
+- Existing brand colours.
+- Current product information.
+- Existing verified product details.
+- Discover the Bites navigation.
+- Shopping collection.
+- INR prices.
+- Quantity controls.
+- Shopping cart.
+- Bundle functionality.
+
+If the project uses encoded PNG containers for the original GLB assets, preserve their decoder and integrity-verification logic.
+
+Do not resize or recompress those data containers.
+
+Do not invent product information or medical claims.
+
+---
+
+## 25 — PROFESSIONAL RESPONSIVE TESTING
+
+Test both product states at representative widths:
+
+Mobile:
+
+320px, 360px, 375px, 390px, 412px and 430px.
+
+Tablet:
+
+768px and 1024px.
+
+Desktop:
+
+1280px, 1366px, 1440px, 1920px and 2560px.
+
+Use normal browser zoom.
+
+Inspect the animation at every major phase.
+
+Check:
+
+- Brand visibility.
+- Chocolate realism.
+- Foil realism.
+- Product positioning.
+- Text clearance.
+- Smooth unwrapping.
+- Reverse scrolling.
+- Rapid product switching.
+- Responsive resizing.
+- Shopping-section landing.
+
+Do not test only the final resting composition.
+
+---
+
+## 26 — STRICT VISUAL PROHIBITIONS
+
+DO NOT CREATE:
+
+- Four flat rectangular foil panels.
+- Perfectly symmetrical cross-shaped wrappers.
+- Plastic-looking chocolate.
+- Artificial white-paper materials.
+- Cartoon chocolate models.
+- Oversized fake chocolate bars.
+- Unverified chocolate fillings.
+- Excessive floating objects.
+- Another giant chocolate splash.
+- Harsh artificial lighting.
+- Blurry HappiMe packaging.
+- Text overlapping products.
+- Mechanical robotic unwrapping.
+- Excessive animation delays.
+- Generic AI-generated website compositions.
+
+The beauty must come from:
+
+AUTHENTIC HAPPIME BRANDING.
+
+REALISTIC DARK CHOCOLATE.
+
+BEAUTIFUL METALLIC FOIL.
+
+PROFESSIONAL MACRO LIGHTING.
+
+CINEMATIC CLOSE-UPS.
+
+INTENTIONAL COMPOSITION.
+
+SMOOTH NATURAL MOVEMENT.
+
+---
+
+## 27 — MANDATORY FOUR-PASS PROFESSIONAL AUDIT
+
+PASS ONE — CGI ART DIRECTOR
+
+Inspect chocolate geometry, foil deformation, surface detail, reflections and realistic material quality.
+
+PASS TWO — BRAND CREATIVE DIRECTOR
+
+Inspect the HappiMe logo visibility, packaging presentation, typography, composition and colour consistency.
+
+PASS THREE — SENIOR ANIMATION ENGINEER
+
+Inspect scroll progress, mesh deformation, rendering performance, model positioning, reverse scrolling and section handoffs.
+
+PASS FOUR — MOBILE CUSTOMER EXPERIENCE DESIGNER
+
+Inspect smartphone usability, readability, animation quality and shopping navigation.
+
+Perform actual corrections after each review.
+
+Do not merely describe possible improvements.
+
+---
+
+## 28 — PROFESSIONAL 100-POINT QUALITY RUBRIC
+
+Evaluate the actual rendered implementation.
+
+- Realistic chocolate geometry: 10 points.
+- Realistic chocolate materials: 10 points.
+- Silver foil realism: 10 points.
+- Natural unwrapping motion: 10 points.
+- Cinematic macro presentation: 10 points.
+- HappiMe brand highlighting: 10 points.
+- Premium UI/UX composition: 10 points.
+- Animation smoothness: 10 points.
+- Mobile and desktop quality: 10 points.
+- Performance and existing website protection: 10 points.
+
+TOTAL QUALITY TARGET: 100/100.
+
+Do not automatically assign perfect marks.
+
+If the foil still resembles flat paper, correct its geometry and materials.
+
+If the chocolate looks artificial, replace or improve the asset.
+
+If the brand appears too small, improve the visual composition.
+
+If the animation lags, identify and correct its actual performance bottleneck.
+
+Report missing assets and any testing limitations honestly.
+
+---
+
+## 29 — ULTIMATE FINAL EXECUTION COMMAND
+
+Transform the existing HappiMe Chocolate Ritual section into an extraordinary premium cinematic advertising experience.
+
+Replace the artificial chocolate geometry.
+
+Replace the unrealistic flat foil wrapper.
+
+Create photorealistic dark chocolate.
+
+Create beautiful crinkled metallic silver foil.
+
+Make the foil peel and unfold naturally.
+
+Introduce a powerful HappiMe brand close-up.
+
+Highlight our actual logo and product packaging.
+
+Create beautiful macro chocolate photography effects.
+
+Use professional studio lighting.
+
+Make the animation fluid, smooth and reversible.
+
+Preserve the existing travelling HappiMe jar.
+
+Preserve our blue and pink brand identities.
+
+Make the mobile experience extraordinary.
+
+Make the desktop composition beautiful.
+
+Completely eliminate unintended overlapping.
+
+Create a seamless transition into the shopping collection.
+
+Preserve every unrelated approved website section.
+
+Do not deliver superficial changes.
+
+Do not provide only a plan.
+
+Implement the actual visual and animation improvements.
+
+Inspect the result.
+
+Test the interactions.
+
+Refine the materials.
+
+Correct every discovered issue.
+
+Deliver a memorable HappiMe experience that feels like an award-winning professional chocolate commercial integrated into a premium interactive website.
+
+BEGIN PROJECT UNWRAPPED NOW.
+
+QUALITY TARGET: 100/100.

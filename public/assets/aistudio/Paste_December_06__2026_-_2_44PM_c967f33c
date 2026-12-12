@@ -1,0 +1,1175 @@
+# HAPPIME — PROJECT 360° STUDIO PERFECTION
+## Award-Winning Interactive Product Studio | Exact Reference Implementation | Section 04 Only
+
+---
+
+## 01 — EXECUTIVE CREATIVE DIRECTIVE
+
+Act as an internationally recognised, award-winning independent digital creative agency consisting of:
+
+- World-class graphic designers.
+- Senior UI/UX designers.
+- Executive creative directors.
+- Premium consumer-brand specialists.
+- Awwwards-level website designers.
+- Creative frontend developers.
+- Three.js and WebGL specialists.
+- Professional motion designers.
+- Responsive design and performance engineers.
+
+We are improving the HappiMe website one section at a time.
+
+Your responsibility is to redesign ONLY the existing 360° Product Studio section containing the headline:
+
+"Discover Every Little Detail."
+
+I have uploaded an approved visual reference showing exactly the creative direction I want.
+
+Recreate this visual direction as accurately as possible while maintaining complete consistency with the rest of our existing HappiMe website.
+
+The design must be modern, aesthetic, attractive, sophisticated, welcoming, interactive and professionally art-directed.
+
+Do not introduce an unrelated luxury design language.
+
+The section must feel like a natural continuation of our existing website rather than a separate website template.
+
+---
+
+## 02 — ABSOLUTE SECTION-ONLY PROTECTION
+
+This task applies exclusively to the existing 360° Product Studio section.
+
+DO NOT MODIFY:
+
+- Hero section.
+- Header and navigation.
+- Animated marquee.
+- Product Story section.
+- Four-point Product Discovery section.
+- Chocolate splash effect.
+- Product collection.
+- Shopping section.
+- Bundle section.
+- Cinematic finale.
+- Brand story.
+- Footer.
+- Existing pricing.
+- Shopping cart.
+- Checkout functionality.
+- Global design system.
+- Previously approved animations.
+
+All other sections must remain exactly as they currently are.
+
+Do not regenerate the complete website.
+
+Use targeted component modifications and section-scoped styling.
+
+---
+
+## 03 — APPROVED REFERENCE IMAGE AUTHORITY
+
+Carefully inspect the latest uploaded HappiMe 360° Studio reference image.
+
+Recreate its:
+
+- Bold contemporary sans-serif typography.
+- Rich HappiMe blue background.
+- Soft product-stage illumination.
+- Oversized solid-filled 360° STUDIO background typography.
+- Large central product.
+- Refined illuminated circular turntable.
+- Rounded product-selection controls.
+- Modern rotation buttons.
+- Clean information strip.
+- Subtle separators.
+- Beautiful spacing and alignment.
+- Premium visual hierarchy.
+
+The uploaded image is the primary visual authority for this section.
+
+Do not reinterpret it into an unrelated design.
+
+Implement all text, controls and interactive elements as functional website components.
+
+Do not embed the entire reference image as a static website background.
+
+---
+
+## 04 — MAINTAIN COMPLETE WEBSITE DESIGN CONSISTENCY
+
+This requirement is non-negotiable.
+
+The previous luxury design direction using serif fonts, gold borders and traditional luxury styling did not match our website.
+
+Do not repeat that mistake.
+
+Reuse the existing HappiMe:
+
+- Font family.
+- Typography style.
+- Brand colours.
+- Font weights.
+- Button design language.
+- Spacing principles.
+- Product presentation style.
+- Interaction behaviour.
+- Animation architecture.
+
+The design must feel consistent with the approved Hero, Product Story and Product Discovery sections.
+
+Do not introduce:
+
+- Traditional serif typography.
+- Gold decorative accents.
+- Champagne-coloured buttons.
+- Black-and-gold luxury styling.
+- Unrelated colour palettes.
+- Generic cosmetic-brand aesthetics.
+- Excessive glassmorphism.
+- Heavy decorative textures.
+
+The website already has a creative personality.
+
+Enhance that personality instead of replacing it.
+
+---
+
+## 05 — MASTER CREATIVE CONCEPT
+
+### DISCOVER EVERY LITTLE DETAIL.
+
+Transform the existing product viewer into a premium interactive product showroom.
+
+The experience should feel like a beautifully designed consumer-product launch studio where customers can interact with the product from every available angle.
+
+The visual composition must contain:
+
+1. A powerful editorial heading.
+2. A short supporting description.
+3. Two elegant product-selection controls.
+4. One large central interactive product.
+5. Oversized 360° STUDIO background typography.
+6. A refined illuminated circular product stage.
+7. Modern rotation controls.
+8. A live rotation-angle indicator.
+9. Four professionally arranged product-information areas.
+
+The product must remain the primary visual centrepiece.
+
+The studio should feel immersive without becoming cluttered.
+
+---
+
+## 06 — ADAPTIVE HAPPIME COLOUR SYSTEM
+
+Preserve the existing centralised product-theme architecture.
+
+### HAPPY CALM BITES — BLUE STUDIO
+
+Use the existing approved HappiMe blue colour identity.
+
+Recommended fallback colours:
+
+- Primary royal blue: #003D99.
+- Deep navy: #07254E.
+- Studio blue: #2879D7.
+- Cyan accent: #38D6F5.
+- Soft blue accent: #A8DFFF.
+- Primary typography: #FFFFFF.
+
+Create a rich blue environment with restrained, soft blue illumination behind the product.
+
+### HAPPY PERIOD BITES — PINK STUDIO
+
+Use the existing approved HappiMe pink identity.
+
+Recommended fallback colours:
+
+- Signature pink: #FF77AB.
+- Deep rose: #9C1835.
+- Deep plum: #58152F.
+- Soft blush: #FFC6DC.
+- Light pink: #FFF0F5.
+
+Create the corresponding premium pink studio environment.
+
+Use white or deep-plum typography according to the actual background contrast.
+
+Preserve the same composition in both product states.
+
+Do not introduce independent colour themes.
+
+Use the existing active-product state as the single source of truth.
+
+---
+
+## 07 — PREMIUM STUDIO BACKGROUND
+
+Recreate the soft studio environment shown in the approved reference.
+
+Use the active product's existing brand colour as the foundation.
+
+Introduce:
+
+- Restrained central studio illumination.
+- Soft tonal depth behind the product.
+- A subtle lower-stage contour matching the reference.
+- Beautiful natural product shadows.
+- Controlled highlights around the circular platform.
+
+The atmosphere must feel soft, premium and welcoming.
+
+Do not make the environment excessively dark.
+
+Do not create a harsh nightclub-style glow.
+
+Do not introduce multiple competing gradients.
+
+Do not create random decorative shapes.
+
+The studio illumination must support the product rather than compete with it.
+
+This section is specifically an interactive showroom, so subtle studio lighting is permitted here.
+
+Do not apply this background treatment to other website sections.
+
+---
+
+## 08 — SIGNATURE EDITORIAL HEADING
+
+Preserve the existing heading:
+
+Discover Every Little
+Detail.
+
+Use a deliberate two-line composition on suitable desktop screens, matching the approved reference.
+
+Above the heading, display:
+
+360° PRODUCT VIEW · PRODUCT 01
+
+For the second product:
+
+360° PRODUCT VIEW · PRODUCT 02
+
+Supporting description:
+
+Take a closer look at the HappiMe experience.
+
+### Typography requirements
+
+- Use the existing approved sans-serif font.
+- Heavy or extra-bold headline weight.
+- Approximately 48–68px desktop headline size.
+- Approximately 16–19px supporting description.
+- Approximately 11–14px eyebrow.
+- Strong visual hierarchy.
+- Compact headline line height.
+- Carefully controlled letter spacing.
+
+Use responsive typography with CSS clamp() or an equivalent existing solution.
+
+Do not use serif fonts.
+
+Do not install a new font family.
+
+Position the heading in the upper-left area, matching the reference.
+
+---
+
+## 09 — PREMIUM PRODUCT SELECTOR
+
+Position the two-product selector in the upper-right portion of the desktop section.
+
+Display:
+
+01 — Calm Bites
+
+02 — Period Bites
+
+Recreate the clean rounded controls shown in the approved reference.
+
+### Calm Bites selected
+
+- Selected button: White background.
+- Selected text: Royal blue or deep navy.
+- Unselected button: Transparent background.
+- Unselected border: Subtle, accessible white or blue border.
+
+### Period Bites selected
+
+- Selected button: Deep plum or the existing approved contrasting surface.
+- Selected text: White.
+- Unselected button: Transparent background.
+- Unselected border: Accessible product-specific colour.
+
+Use:
+
+- Fully rounded pill-shaped controls.
+- Comfortable horizontal padding.
+- Approximately 46–52px height on desktop.
+- Clear selected states.
+- Refined hover feedback.
+- Visible keyboard focus.
+
+Reuse the existing product-switching mechanism.
+
+Do not create a separate product-selection state.
+
+---
+
+## 10 — OVERSIZED 360° STUDIO TYPOGRAPHY
+
+Replace the existing weak outlined background lettering with large, solid-filled typography.
+
+Display:
+
+360° STUDIO
+
+The background typography must be:
+
+- Bold.
+- Oversized.
+- Solid-filled.
+- Clearly visible.
+- Horizontally balanced.
+- Positioned behind the central product.
+- Consistent with the website's existing typography.
+
+Use a lighter tonal variation of the active brand colour.
+
+For Calm Bites, use a controlled lighter-blue tone.
+
+For Period Bites, use an appropriate contrasting pink or rose tone.
+
+The lettering should remain clearly recognisable without overpowering the product.
+
+Do not use extremely faint lettering.
+
+Do not use thin outlined fonts.
+
+Do not apply artificial horizontal stretching.
+
+Recommended desktop typography size:
+
+Approximately 130–210px, adjusted according to the available width.
+
+The central product must visually overlap the lettering.
+
+Make the decorative text non-interactive and hide it from assistive technology because the accessible section heading already describes the experience.
+
+---
+
+## 11 — LARGE CENTRAL PRODUCT PRESENTATION
+
+Make the existing interactive product the dominant focal point.
+
+Position it horizontally at the centre of the studio.
+
+The product must appear:
+
+- Large.
+- Clearly recognisable.
+- Naturally illuminated.
+- Beautifully positioned.
+- Correctly proportioned.
+- Professionally rendered.
+
+Maintain the existing model geometry, textures and materials.
+
+Do not replace the existing temporary 3D bottles during this phase.
+
+We will integrate the actual HappiMe jar models separately.
+
+Use the real projected model dimensions when calculating product scale.
+
+The future HappiMe jars will be shorter and wider than the existing bottles.
+
+Prepare the studio composition to accommodate both geometries without stretching or distorting either.
+
+The product must not obscure essential headings or interactive controls.
+
+---
+
+## 12 — SIGNATURE ILLUMINATED CIRCULAR TURNTABLE
+
+Recreate the beautiful circular product stage shown in the approved reference.
+
+Create a low-profile circular studio platform beneath the product.
+
+The platform should feature:
+
+- Smooth elliptical perspective.
+- Soft brand-coloured illumination.
+- A refined illuminated outer edge.
+- Natural contact shadows.
+- Subtle dimensional depth.
+- Beautiful integration with the background.
+
+### Calm Bites platform
+
+Use royal blue with a restrained cyan illuminated edge.
+
+### Period Bites platform
+
+Use pink or deep rose with a restrained soft-pink illuminated edge.
+
+Avoid:
+
+- Gold platform borders.
+- Excessive neon lighting.
+- Thick metallic pedestals.
+- Floating unrelated rings.
+- Heavy industrial styling.
+
+The platform should look elegant and lightweight.
+
+The product should appear naturally positioned above or on the stage.
+
+The stage must remain stationary while the product rotates.
+
+Do not add a new WebGL renderer solely for the platform.
+
+Use the existing renderer or an accurately aligned lightweight visual layer.
+
+---
+
+## 13 — FUNCTIONAL ROTATION INDICATOR
+
+Introduce a refined circular or elliptical rotation indicator around the product stage, matching the reference.
+
+Use a minimal directional arrow to communicate that the product is interactive.
+
+The indicator must:
+
+- Visually follow the stage perspective.
+- Remain subtle.
+- Use the active product's accent colour.
+- Avoid overlapping important packaging details.
+- Reinforce the existing rotation interaction.
+
+Do not create multiple decorative orbital rings.
+
+Do not animate unnecessary circles around the entire section.
+
+Use only the minimum visual guidance required for a premium interactive experience.
+
+---
+
+## 14 — COMPLETE 360° PRODUCT FUNCTIONALITY
+
+Preserve and verify the existing interactive product rotation.
+
+Support the existing available interactions:
+
+- Mouse drag.
+- Touch drag.
+- Keyboard arrow keys.
+- Front View.
+- Side Profile.
+- Back View.
+- Reset.
+
+The product should rotate smoothly and naturally.
+
+Do not use the reference image as a substitute for a functional product viewer.
+
+If the current model supports authentic 360° rotation, preserve it.
+
+If any model surfaces are placeholders or inaccurate, retain their development-preview status.
+
+Do not invent missing HappiMe packaging details.
+
+Actual product inspection must reflect the geometry and textures available in the existing model.
+
+---
+
+## 15 — PREMIUM ROTATION CONTROL BAR
+
+Redesign the existing rotation controls to match the approved reference.
+
+Use the following controls:
+
+FRONT VIEW
+
+SIDE PROFILE
+
+BACK VIEW
+
+RESET
+
+Place them horizontally beneath the central product stage on desktop.
+
+Use clean rounded pill-shaped buttons.
+
+### Active view
+
+Use a filled contrasting surface.
+
+For Calm Bites:
+
+White background with deep-navy text.
+
+For Period Bites:
+
+Deep-plum or another accessible brand-coloured treatment.
+
+### Inactive views
+
+Use transparent backgrounds with subtle accessible borders.
+
+### Reset control
+
+Use a minimal reset icon and text.
+
+Maintain consistent:
+
+- Button heights.
+- Padding.
+- Border thickness.
+- Typography.
+- Corner radius.
+- Hover states.
+- Focus states.
+
+Use approximately 44–50px control height.
+
+Do not introduce gradient buttons or excessive shadows.
+
+Every control must remain fully functional.
+
+---
+
+## 16 — EXACT ROTATION BEHAVIOUR
+
+Reuse the existing model-orientation logic.
+
+Map the controls to the model's established orientations.
+
+Typical orientation mapping, if compatible with the existing model:
+
+- Front View: 0°.
+- Side Profile: 90°.
+- Back View: 180°.
+- Reset: Initial approved orientation.
+
+Account for any model-specific starting-angle offset.
+
+When a view button is clicked, the product must rotate smoothly to the correct orientation.
+
+Use the shortest appropriate rotation path.
+
+Do not unexpectedly spin through multiple full rotations.
+
+When the user manually drags the product, update the rotation indicator.
+
+Keep the selected preset state accurate.
+
+If the model is between preset angles, do not incorrectly highlight a preset.
+
+Reset must restore the original approved orientation.
+
+Rapidly switching between view controls must not create conflicting animation timelines.
+
+---
+
+## 17 — LIVE ROTATION-ANGLE DISPLAY
+
+Position the interaction guidance and angle indicator on the right side of the control bar.
+
+Display:
+
+DRAG OR USE ARROW KEYS
+
+Followed by the current rotation angle, for example:
+
+0°
+
+45°
+
+90°
+
+180°
+
+270°
+
+The angle must update according to the actual model rotation.
+
+Do not display a hardcoded angle.
+
+Normalise displayed values appropriately within the 0–359° range.
+
+Keep the angle indicator visually clear but secondary to the product.
+
+Use a small, refined rounded container if consistent with the approved reference.
+
+The angle indicator must remain synchronised during:
+
+- Manual rotation.
+- Preset view transitions.
+- Product switching.
+- Reset.
+- Keyboard interaction.
+
+---
+
+## 18 — PROTECT NORMAL SCROLLING
+
+The product viewer must remain easy to use.
+
+Do not trap the visitor inside the 360° section.
+
+Mouse-wheel scrolling must continue to scroll the website normally.
+
+On touch devices:
+
+- Horizontal product gestures may rotate the model.
+- Vertical gestures should preserve normal page scrolling.
+- Avoid accidental rotation during vertical scrolling.
+
+Do not globally intercept keyboard events.
+
+Arrow-key rotation should apply when the viewer has appropriate keyboard focus.
+
+Do not interfere with navigation, shopping controls or unrelated sections.
+
+---
+
+## 19 — FOUR-POINT PRODUCT INFORMATION STRIP
+
+Preserve all four existing information categories beneath the rotation controls.
+
+The four categories are mandatory.
+
+### COLUMN 01 — INGREDIENT INFORMATION
+
+Display the existing verified ingredient information when available.
+
+If the final ingredient list has not been approved, use concise neutral wording indicating that details are awaiting confirmation.
+
+Do not invent ingredients.
+
+### COLUMN 02 — PRODUCT CATEGORY
+
+Display:
+
+Dark Chocolate Bites
+
+Use the correct active product name where additional context is needed.
+
+### COLUMN 03 — NUTRITIONAL DETAILS
+
+Display verified nutritional information when available.
+
+Until approved, use concise pending-information text.
+
+Do not invent calorie counts, cocoa percentages, sugar content or nutritional values.
+
+### COLUMN 04 — PACK & STORAGE
+
+Display verified pack specifications and storage guidance when available.
+
+Do not invent net weight, shelf life, storage temperature or packaging quantities.
+
+All four information areas must remain present on desktop, tablet and mobile.
+
+---
+
+## 20 — PREMIUM INFORMATION STRIP DESIGN
+
+Recreate the clean four-column arrangement shown in the approved reference.
+
+Use:
+
+- One subtle horizontal divider above the information area.
+- Four visually balanced information columns.
+- Restrained vertical separators.
+- Small uppercase category labels.
+- Clear, bold information headings.
+- Concise supporting text.
+- Beautiful typography alignment.
+
+Use active-product accent colours for the small category labels.
+
+Recommended desktop typography:
+
+- Category labels: 11–14px.
+- Main information headings: 18–22px.
+- Supporting descriptions: 14–16px.
+
+Avoid:
+
+- Conventional feature cards.
+- Excessive rounded containers.
+- Generic icons.
+- Unnecessary badges.
+- Heavy borders.
+- Long technical paragraphs.
+
+Keep the appearance clean, premium and editorial.
+
+Development-placeholder terminology should remain confined to the development preview.
+
+Do not publish unfinished or unverified product information as final commercial content.
+
+---
+
+## 21 — COMPLETE DYNAMIC PRODUCT SYNCHRONISATION
+
+When the visitor selects Happy Calm Bites:
+
+- Existing Calm product becomes active.
+- Studio background updates to the approved blue theme.
+- Product selector highlights Calm Bites.
+- Platform illumination becomes blue and cyan.
+- Background typography updates to the appropriate blue tone.
+- Information strip displays verified Calm Bites information.
+- Rotation controls remain functional.
+
+When the visitor selects Happy Period Bites:
+
+- Existing Period product becomes active.
+- Studio background updates to the approved pink theme.
+- Product selector highlights Period Bites.
+- Platform illumination becomes pink and rose.
+- Background typography updates to the appropriate pink tone.
+- Information strip displays verified Period Bites information.
+- Rotation controls remain functional.
+
+Use the existing active-product state.
+
+Do not create duplicate or conflicting product-selection logic.
+
+Do not reset the shopping cart.
+
+Do not reload the website.
+
+Do not recreate the WebGL canvas.
+
+---
+
+## 22 — PRESERVE THE TRAVELLING PRODUCT ANIMATION
+
+The existing travelling product animation is approved and must remain intact.
+
+Preserve:
+
+- Product movement paths.
+- Product geometry.
+- Product materials.
+- Packaging textures.
+- Existing renderer.
+- Camera configuration.
+- Animation timing.
+- Existing easing.
+- Product-switching behaviour.
+- Downstream animation anchors.
+
+The product must travel naturally from the previous chocolate-splash section into this studio.
+
+When it reaches the studio, the platform and rotation interface should integrate naturally with the existing product position.
+
+When the visitor leaves the studio, the product must continue smoothly into the following section.
+
+Do not replace the persistent product with a duplicate studio model.
+
+Manual rotation must not permanently interfere with the scroll-driven product animation.
+
+Coordinate the handoff between scroll-controlled orientation and user-controlled rotation using the existing animation architecture.
+
+Restore the appropriate scroll-driven transform when the product leaves the interactive studio.
+
+---
+
+## 23 — PROTECT THE PREVIOUS CHOCOLATE SPLASH EFFECT
+
+The previous Product Discovery section contains its own approved chocolate splash design.
+
+Do not modify that effect.
+
+Do not carry chocolate pieces, liquid splashes or droplets into the 360° Studio.
+
+The studio should provide a clean environment for inspecting the product.
+
+The transition should feel natural:
+
+Chocolate advertising experience → Clean premium product showroom.
+
+Ensure that all chocolate layers remain confined to their original section.
+
+---
+
+## 24 — PREMIUM MOTION DESIGN
+
+Introduce restrained section-specific motion.
+
+When the product enters the studio:
+
+1. The existing travelling product approaches its studio position.
+2. The circular platform becomes visible.
+3. The background 360° STUDIO typography reveals softly.
+4. Studio illumination settles.
+5. Rotation controls become visible.
+6. The four-column information strip appears naturally.
+
+Use subtle opacity and transform transitions.
+
+Suggested duration:
+
+400–700 milliseconds.
+
+Suggested easing:
+
+cubic-bezier(0.22, 1, 0.36, 1)
+
+Do not introduce excessive animation.
+
+Do not add distracting perpetual product rotation while the visitor is actively inspecting it.
+
+Do not hide essential controls while optional entrance animations are running.
+
+Support reduced-motion preferences.
+
+---
+
+## 25 — DESKTOP ART DIRECTION
+
+Recreate the approved desktop reference composition.
+
+TOP LEFT:
+
+Editorial eyebrow, bold headline and supporting description.
+
+TOP RIGHT:
+
+Two-product selector.
+
+CENTRE:
+
+Large interactive product, oversized background typography and illuminated turntable.
+
+LOWER LEFT:
+
+Front View, Side Profile, Back View and Reset buttons.
+
+LOWER RIGHT:
+
+Drag guidance and live rotation-angle indicator.
+
+BOTTOM:
+
+Four-column product-information strip.
+
+Use balanced horizontal margins.
+
+Recommended desktop horizontal padding:
+
+4–6% of viewport width.
+
+Use the existing section width conventions.
+
+Maintain generous but controlled negative space.
+
+Do not create excessive blank areas.
+
+The central stage must have sufficient height to present the product without clipping.
+
+---
+
+## 26 — TABLET RESPONSIVENESS
+
+Optimise the composition independently for tablets.
+
+Adjust:
+
+- Headline sizing.
+- Product scale.
+- Platform dimensions.
+- Background lettering.
+- Selector placement.
+- Rotation control spacing.
+- Information-column widths.
+
+Use a two-by-two information arrangement where four horizontal columns become too narrow.
+
+Preserve all four information categories.
+
+Maintain comfortable touch targets.
+
+Do not simply shrink the desktop layout.
+
+---
+
+## 27 — MOBILE-FIRST PRODUCT STUDIO
+
+Create an independently art-directed mobile experience.
+
+Recommended mobile sequence:
+
+1. Editorial eyebrow.
+2. Large product-studio heading.
+3. Supporting description.
+4. Two-product selector.
+5. Interactive product stage.
+6. Responsive 360° STUDIO lettering.
+7. Illuminated platform.
+8. Rotation interaction guidance.
+9. Rotation controls.
+10. All four information categories.
+
+Use responsive typography.
+
+Recommended mobile headline size:
+
+34–46px.
+
+Recommended supporting text:
+
+15–16px.
+
+Keep the central product large and easily inspectable.
+
+Arrange the rotation buttons into a compact two-by-two layout when necessary.
+
+Maintain minimum 44px touch targets.
+
+Arrange the four information categories in a two-by-two layout or a readable vertical stack.
+
+Do not hide any of the four categories.
+
+Avoid horizontal overflow.
+
+Avoid unnecessary vertical gaps.
+
+Preserve normal touch scrolling.
+
+Ensure the product never covers important text or controls.
+
+---
+
+## 28 — PERFORMANCE ENGINEERING
+
+The new studio must remain lightweight and smooth.
+
+Preserve the existing Three.js and WebGL architecture.
+
+Do not introduce:
+
+- A second renderer.
+- Duplicate product models.
+- Additional animation libraries.
+- Unnecessary rendering loops.
+- Heavy video backgrounds.
+- Expensive post-processing effects.
+- Excessive bloom or lighting effects.
+
+Use:
+
+- Existing animation infrastructure.
+- GPU-friendly transforms.
+- Efficient responsive calculations.
+- Controlled studio illumination.
+- Existing product assets.
+- Appropriate rendering quality.
+
+Pause unnecessary decorative motion when the section is offscreen.
+
+Maintain efficient rendering during rotation.
+
+Support reduced-motion preferences.
+
+The product viewer and controls must remain functional if optional decorative effects fail.
+
+---
+
+## 29 — STRICT ANTI-GENERIC DESIGN RULES
+
+Do not create:
+
+- Traditional serif luxury typography.
+- Gold-and-black luxury environments.
+- Unrelated colours.
+- Generic SaaS interfaces.
+- Excessive glassmorphism.
+- Heavy neon illumination.
+- Random decorative circles.
+- Excessive shadows.
+- Conventional feature cards.
+- Unnecessary icons.
+- Artificial product packaging.
+- Chocolate decorations within the studio.
+- Fake product information.
+
+The beauty of this section must come from:
+
+BOLD HAPPIME TYPOGRAPHY.
+
+BEAUTIFUL BRAND COLOURS.
+
+SOFT STUDIO LIGHTING.
+
+PREMIUM PRODUCT PRESENTATION.
+
+ELEGANT ROUNDED CONTROLS.
+
+SMOOTH INTERACTIVE ROTATION.
+
+PROFESSIONAL SPACING AND ALIGNMENT.
+
+---
+
+## 30 — MANDATORY ACCEPTANCE CHECKLIST
+
+The implementation is complete only when the following requirements are verified or any untested items are clearly reported.
+
+### Visual design
+
+- Section closely matches the approved reference.
+- Typography matches the existing website.
+- Blue and pink themes remain consistent.
+- Background 360° STUDIO lettering is visible.
+- Circular product platform looks premium.
+- Studio illumination remains soft and controlled.
+- Product selector looks modern.
+- Rotation controls look professionally designed.
+- All four information categories remain visible.
+
+### Interactive functionality
+
+- Calm Bites selection works.
+- Period Bites selection works.
+- Front View works.
+- Side Profile works.
+- Back View works.
+- Reset works.
+- Mouse dragging works.
+- Touch interaction works.
+- Keyboard rotation works when focused.
+- Live rotation-angle display is accurate.
+
+### Animation protection
+
+- Existing travelling product animation remains smooth.
+- Product enters the studio naturally.
+- Product exits the studio naturally.
+- Reverse scrolling works.
+- No duplicate product models appear.
+- No renderer remount occurs.
+- Previous chocolate-splash effect remains unchanged.
+- Previous marquee-layering correction remains intact.
+
+### Responsive quality
+
+- Desktop composition is beautifully balanced.
+- Tablet composition is properly adapted.
+- Mobile controls remain accessible.
+- All four information areas remain present.
+- No unintended horizontal overflow occurs.
+- No product or text clipping occurs.
+
+### Scope protection
+
+- No other sections are redesigned.
+- Existing prices remain unchanged.
+- Existing product models remain unchanged.
+- Shopping functionality remains unchanged.
+- No unrelated design-system changes occur.
+- No new console errors are introduced.
+
+---
+
+## 31 — MANDATORY TWO-PASS CREATIVE DIRECTOR AUDIT
+
+After implementation, inspect the actual rendered website section.
+
+Evaluate:
+
+1. Consistency with HappiMe's website — 10 points.
+2. Approved reference accuracy — 10 points.
+3. Premium creative art direction — 10 points.
+4. Typography and visual hierarchy — 10 points.
+5. Studio lighting and product presentation — 10 points.
+6. Interactive 360° functionality — 10 points.
+7. Blue and pink colour synchronisation — 10 points.
+8. Responsive UI/UX — 10 points.
+9. Animation preservation and performance — 10 points.
+10. Technical quality and scope protection — 10 points.
+
+Total quality target: 100/100.
+
+Do not automatically award yourself a perfect score.
+
+Identify genuine visual and functional weaknesses.
+
+If the section feels disconnected from the website, correct the typography, colours and visual treatment.
+
+If the product appears too small, improve its composition without distorting it.
+
+If the studio illumination looks excessive, refine it.
+
+If rotation controls do not work correctly, repair the actual interaction logic.
+
+If the mobile layout looks crowded, optimise its composition.
+
+If the existing animation is disrupted, restore the approved behaviour.
+
+Implement corrections.
+
+Perform a second review.
+
+Report actual tests performed and any remaining limitations.
+
+---
+
+## 32 — FINAL NON-NEGOTIABLE EXECUTION COMMAND
+
+Redesign ONLY the existing 360° Product Studio section.
+
+Recreate the latest approved HappiMe reference image.
+
+Maintain our existing bold sans-serif typography.
+
+Maintain our approved blue and pink colour identities.
+
+Create a beautiful illuminated circular product stage.
+
+Introduce oversized solid-filled 360° STUDIO typography.
+
+Create premium rounded rotation controls.
+
+Maintain the two-product selector.
+
+Preserve all four product-information categories.
+
+Ensure complete interactive product rotation using the existing model capabilities.
+
+Preserve the existing travelling product animation.
+
+Preserve the previous chocolate-splash section.
+
+Preserve all other website sections exactly as they are.
+
+Do not introduce serif fonts.
+
+Do not introduce gold decorative styling.
+
+Do not replace the current product models.
+
+Do not regenerate the website.
+
+Do not proceed to another section.
+
+Implement the actual redesign directly inside the existing project.
+
+Inspect it.
+
+Compare it against the approved reference.
+
+Refine it.
+
+Correct all discovered issues.
+
+Deliver an exceptionally modern, attractive, aesthetic and professionally art-directed HappiMe 360° Product Studio.
+
+BEGIN HAPPIME PROJECT 360° STUDIO PERFECTION NOW.

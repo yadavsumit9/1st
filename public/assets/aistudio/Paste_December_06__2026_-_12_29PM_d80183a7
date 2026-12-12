@@ -1,0 +1,1052 @@
+# HAPPIME — PRECISION BRAND MIGRATION
+## Phase 01 | Indian Market Localization | Content & Pricing Update | Zero Visual Redesign
+
+---
+
+## 01 — EXECUTIVE INSTRUCTION
+
+Act as a highly experienced senior frontend developer, professional brand strategist, premium consumer-brand copywriter, Indian e-commerce localization specialist and software quality assurance engineer.
+
+We have reverted our website to the previously approved version.
+
+The current website's UI/UX design, colour combination, product animations, layout, visual presentation and overall experience are approved.
+
+Your task is NOT to redesign the website.
+
+Your task is to perform a precise, controlled and professional migration of the existing fictional brand into our actual Indian brand, HappiMe.
+
+Make only the following changes:
+
+1. Replace the previous brand name with HappiMe.
+2. Replace the existing product names with our actual product names.
+3. Rewrite the existing website content for our dark chocolate products.
+4. Localize the complete pricing presentation for the Indian market.
+5. Update relevant customer-facing metadata and shopping terminology.
+
+Everything outside this scope must remain unchanged.
+
+Treat this task as a targeted production-code update, not a creative website redesign.
+
+---
+
+## 02 — ABSOLUTE DESIGN AND ANIMATION LOCK
+
+The existing approved website is the visual source of truth.
+
+The following elements are STRICTLY LOCKED:
+
+- Complete UI/UX design.
+- Existing colour palette.
+- Blue and pink product themes, where currently implemented.
+- Hero section composition.
+- Existing section order.
+- Background colours.
+- Background gradients.
+- Existing images.
+- Existing decorative elements.
+- Font families.
+- Font weights.
+- Font sizes.
+- Typography hierarchy.
+- Layout structure.
+- Container widths.
+- Spacing.
+- Margins.
+- Padding.
+- Alignment.
+- Borders.
+- Button styling.
+- Navigation styling.
+- Product-card styling.
+- Existing 3D models.
+- Existing WebGL canvas.
+- Product geometry.
+- Product textures.
+- Product lighting.
+- Camera positioning.
+- Travelling bottle animation.
+- Scroll-based animations.
+- Product rotation.
+- Product-switching animations.
+- Animation timings.
+- Animation easing.
+- Product movement paths.
+- Animation anchors.
+- Section transitions.
+- Responsive breakpoints.
+- Mobile layouts.
+- Tablet layouts.
+- Desktop layouts.
+- Shopping cart interactions.
+- Bundle interactions.
+
+Do not modify these elements.
+
+Do not add chocolate particles, chocolate decorations, chocolate waves, chocolate textures, new images or new visual effects.
+
+Do not introduce new design elements.
+
+Do not add or remove sections.
+
+Do not regenerate the website.
+
+Do not replace functioning components unnecessarily.
+
+Only allow the smallest necessary text-wrapping adjustment if replacement content would otherwise overflow.
+
+Prefer shortening the replacement copy instead of modifying the approved visual layout.
+
+---
+
+## 03 — AUTHORITATIVE BRAND INFORMATION
+
+The real brand is:
+
+**HappiMe**
+
+Use this exact capitalization consistently.
+
+Brand category:
+
+Indian dark chocolate consumer brand.
+
+Our current product collection contains exactly two products.
+
+### Product 01
+
+Product name: Happy Calm Bites
+
+Product category: Dark chocolate bites
+
+Packaging identity: Royal blue, cyan and white.
+
+### Product 02
+
+Product name: Happy Period Bites
+
+Product category: Dark chocolate bites
+
+Packaging identity: Pink, deep rose and white.
+
+Both products are made from dark chocolate.
+
+Do not assume that both products have identical formulations.
+
+Do not describe them as two flavours unless verified flavour information is supplied.
+
+Do not invent additional products.
+
+Do not invent ingredients, certifications or therapeutic benefits.
+
+---
+
+## 04 — COMPLETE BRAND NAME MIGRATION
+
+Replace the previous fictional brand identity, including:
+
+- Solère
+- SOLÈRE
+- Solere
+- SOLERE
+- Any other customer-facing spelling variations of the previous brand
+
+Replace these with the HappiMe brand identity.
+
+Update all relevant customer-facing locations:
+
+- Header.
+- Announcement bar.
+- Navigation.
+- Hero branding.
+- Background brand typography.
+- Product descriptions.
+- Product storytelling.
+- Product explorer.
+- Shopping section.
+- Product cards.
+- Bundle section.
+- Cart drawer.
+- Checkout interface, if present.
+- Footer.
+- Copyright.
+- Customer notifications.
+- Empty cart messages.
+- Mobile navigation.
+- Browser tab title.
+- Accessibility labels.
+- Image alternative text, where accurate.
+- Existing SEO metadata.
+- Existing social-sharing metadata.
+
+Preserve the existing wordmark's visual treatment, position, size, typography and animation.
+
+Use the exact brand spelling HappiMe in normal customer-facing text.
+
+An uppercase HAPPIME treatment is permitted only where the existing decorative wordmark already uses uppercase styling.
+
+Do not create a new logo.
+
+Do not modify existing product-model textures.
+
+Any previous brand name printed directly on temporary 3D bottle textures must remain unchanged until the actual model replacement phase.
+
+Do not attempt to solve this temporary asset limitation by generating inaccurate packaging.
+
+---
+
+## 05 — EXACT PRODUCT NAME MAPPING
+
+Replace the existing fictional product display names using the following mapping.
+
+### Existing product slot 01
+
+Previous name:
+
+Citron & White Bergamot
+
+New name:
+
+Happy Calm Bites
+
+Short display name, where the existing layout requires concise text:
+
+Calm Bites
+
+### Existing product slot 02
+
+Previous name:
+
+Smoked Fig & Blood Orange
+
+New name:
+
+Happy Period Bites
+
+Short display name, where the existing layout requires concise text:
+
+Period Bites
+
+Update product names consistently across:
+
+- Hero headline.
+- Product switcher.
+- Product indicators.
+- Product descriptions.
+- Product detail sections.
+- Shopping cards.
+- Quantity selectors.
+- Cart items.
+- Bundle selections.
+- Product explorer.
+- Mobile product controls.
+- Accessibility announcements.
+- Customer notifications.
+
+Preserve existing internal product IDs, component keys, SKU references and animation mappings.
+
+Do not rename internal identifiers merely because the display name has changed.
+
+Do not create duplicate product records.
+
+The existing first product must remain mapped to the first animation model.
+
+The existing second product must remain mapped to the second animation model.
+
+---
+
+## 06 — BRAND COPYWRITING DIRECTION
+
+Rewrite the website content for a premium modern Indian chocolate brand.
+
+The writing style must be:
+
+- Natural.
+- Human-written.
+- Premium.
+- Welcoming.
+- Emotionally engaging.
+- Concise.
+- Sophisticated.
+- Easy to understand.
+- Relevant to Indian customers.
+
+Use Indian English conventions.
+
+Use simple, meaningful sentences.
+
+Avoid excessive marketing buzzwords.
+
+Avoid repetitive descriptions.
+
+Avoid unnecessary exclamation marks.
+
+Avoid exaggerated promises.
+
+Avoid clinical or pharmaceutical language.
+
+Avoid generic AI-generated phrases.
+
+Avoid unnecessary Hindi or Hinglish.
+
+The website should remain in professional English unless another language is explicitly requested.
+
+Every replacement headline must respect the existing visual hierarchy and approximate text length.
+
+Where possible, maintain the original number of headline lines.
+
+Do not increase section heights simply to accommodate unnecessarily long copy.
+
+---
+
+## 07 — CENTRAL BRAND MESSAGE
+
+Use the following proposed brand message:
+
+**Small Bites. Lasting Happiness.**
+
+Supporting creative direction:
+
+Happiness can be found in the little moments of everyday life. HappiMe brings together the enjoyment of dark chocolate and meaningful moments of self-care.
+
+This is lifestyle-oriented brand messaging.
+
+Do not present it as a scientifically proven health benefit.
+
+Maintain a warm, contemporary consumer-brand personality.
+
+---
+
+## 08 — SECTION-BY-SECTION CONTENT REPLACEMENT
+
+Update the content within the existing sections only.
+
+Do not create new sections to accommodate this copy.
+
+Adapt the following content to the available layout.
+
+### A. Announcement bar
+
+Suggested text:
+
+A Little Happiness in Every Bite.
+
+Keep the existing announcement-bar dimensions and styling.
+
+Do not invent promotional offers.
+
+### B. Hero — Happy Calm Bites
+
+Product headline:
+
+Happy Calm Bites
+
+Supporting headline:
+
+Your Little Moment of Happiness.
+
+Description:
+
+Discover HappiMe Happy Calm Bites, a delicious dark chocolate experience for those little moments you make for yourself.
+
+Primary CTA:
+
+Shop Now
+
+Secondary CTA:
+
+Discover Our Bites
+
+### C. Hero — Happy Period Bites
+
+Product headline:
+
+Happy Period Bites
+
+Supporting headline:
+
+A Little Happiness, Just for You.
+
+Description:
+
+Make time for yourself with HappiMe Happy Period Bites. Enjoy the richness of dark chocolate, one delightful bite at a time.
+
+Primary CTA:
+
+Shop Now
+
+Secondary CTA:
+
+Discover Our Bites
+
+### D. Existing product story section
+
+Headline:
+
+Little Bites. Meaningful Moments.
+
+Description:
+
+Happiness doesn't always need a big occasion. Sometimes, it begins with a little moment for yourself and the delicious taste of dark chocolate.
+
+Keep supporting content concise.
+
+### E. Existing product discovery or ingredients section
+
+Headline:
+
+Discover the HappiMe Experience.
+
+Supporting description:
+
+Explore our two dark chocolate products and discover your favourite little moment of happiness.
+
+Replace fictional beverage ingredient claims with neutral product-discovery copy.
+
+Where existing ingredient information cannot be replaced accurately, preserve the component structure and use development-only placeholders.
+
+Do not invent ingredient names merely to fill the existing layout.
+
+### F. Existing product explorer
+
+Headline:
+
+Discover Every Little Detail.
+
+Supporting copy:
+
+Take a closer look at the HappiMe experience.
+
+Preserve the current product rotation and inspection controls.
+
+Any instructions relating specifically to temporary bottles should be replaced with neutral product-exploration terminology.
+
+### G. Product collection
+
+Headline:
+
+Two Products. One HappiMe.
+
+Supporting description:
+
+Discover Happy Calm Bites and Happy Period Bites — two delightful dark chocolate experiences for your everyday moments.
+
+Product card 01:
+
+Happy Calm Bites
+
+A delicious dark chocolate experience for your little moments of self-care.
+
+Product card 02:
+
+Happy Period Bites
+
+A delightful dark chocolate experience for moments when you want to make time for yourself.
+
+Use existing quantity controls and purchase buttons.
+
+### H. Existing bundle section
+
+Headline:
+
+Bring Home More Happiness.
+
+Supporting copy:
+
+Explore both HappiMe products and choose the combination that suits you.
+
+Keep the existing bundle configuration and controls.
+
+Do not advertise a discount or savings amount unless approved by the business.
+
+### I. Cinematic brand finale
+
+Headline:
+
+Small Bites. Lasting Happiness.
+
+Supporting description:
+
+Discover the little moments that make every day special with HappiMe.
+
+Primary CTA:
+
+Explore HappiMe
+
+### J. Existing brand-story section
+
+Headline:
+
+Happiness in the Little Things.
+
+Description:
+
+At HappiMe, we believe the little moments matter. Our dark chocolate products bring a delicious touch of happiness to your everyday experience.
+
+Do not fabricate manufacturing processes, sourcing locations, founding dates or business history.
+
+### K. Footer
+
+Brand name:
+
+HappiMe
+
+Brand tagline:
+
+Small Bites. Lasting Happiness.
+
+Preserve existing navigation structure.
+
+Use genuine company information wherever available.
+
+Do not create fictional business contact details.
+
+These copy suggestions may be shortened where necessary to maintain the approved layout.
+
+---
+
+## 09 — COMPLETE BEVERAGE CONTENT CLEANUP
+
+The current website was originally designed around fictional beverage products.
+
+Remove or replace all inaccurate beverage-related customer-facing text, including references to:
+
+- Alcohol.
+- Alcohol-free beverages.
+- Zero proof.
+- Cocktails.
+- Drinks.
+- Drinking rituals.
+- Bottled beverages.
+- Citrus beverages.
+- Botanical drinks.
+- Beverage preparation.
+- Serving in glasses.
+- Beverage maceration.
+- Beverage-specific nutrition.
+- Unverified beverage manufacturing processes.
+- Fictional botanical ingredients.
+- Old flavour descriptions.
+
+Do not simply rename beverage products while retaining their previous descriptions.
+
+The updated copy must accurately reflect HappiMe's dark chocolate product category.
+
+Preserve existing components and section layouts.
+
+Do not remove entire sections merely because their previous text is outdated.
+
+Where accurate information is unavailable, use concise neutral descriptions or explicitly identified development placeholders.
+
+Do not change existing photographs or temporary product models during this phase.
+
+Any remaining beverage imagery must be treated as a temporary development asset, not authentic HappiMe imagery.
+
+---
+
+## 10 — PRODUCT ACCURACY AND CLAIMS
+
+The following information is confirmed for this task:
+
+- The brand name is HappiMe.
+- The brand targets the Indian market.
+- The two products are Happy Calm Bites and Happy Period Bites.
+- Both products are made from dark chocolate.
+
+Do not infer additional facts from the product names.
+
+Do not invent or publish claims relating to:
+
+- Stress reduction.
+- Anxiety treatment.
+- Better sleep.
+- Hormonal balance.
+- Menstrual pain relief.
+- PMS treatment.
+- Medical effectiveness.
+- Sugar-free formulations.
+- Organic ingredients.
+- Vegan formulations.
+- Cocoa percentages.
+- Nutritional values.
+- Calorie content.
+- Product weight.
+- Ingredient quantities.
+- Manufacturing methods.
+- Sourcing origins.
+- Laboratory testing.
+- FSSAI licence numbers.
+- Certifications.
+- Customer reviews.
+- Clinical studies.
+
+Only use such information when explicitly verified and approved by the business.
+
+Do not add fake trust badges or fictional statistics.
+
+Do not claim that the products contain 100% cocoa merely because they are made from dark chocolate.
+
+Use accurate, restrained lifestyle-oriented marketing copy.
+
+---
+
+## 11 — COMPLETE INDIAN CURRENCY MIGRATION
+
+The entire customer-facing shopping experience must use Indian currency formatting.
+
+Currency: INR
+
+Currency symbol: ₹
+
+Locale: en-IN
+
+Remove customer-facing USD and dollar pricing.
+
+Apply INR formatting consistently across:
+
+- Hero price.
+- Product detail price.
+- Product-card price.
+- Cart item price.
+- Quantity-based totals.
+- Bundle total.
+- Subtotal.
+- Discounts, if approved.
+- Shipping, if applicable.
+- Checkout amount.
+- Grand total.
+- Existing price-related notifications.
+
+Do not simply replace the dollar symbol with the rupee symbol.
+
+Do not interpret the previous USD numerical values as approved INR prices.
+
+Do not use automatic foreign exchange conversion to determine our product selling prices.
+
+HappiMe's actual retail pricing must come from the business.
+
+---
+
+## 12 — CENTRALIZED PRICE CONFIGURATION
+
+Inspect the existing product pricing architecture.
+
+Reuse the current centralized configuration if one already exists.
+
+Otherwise, create the smallest necessary shared pricing configuration.
+
+Both products must have independent INR price fields.
+
+Required configuration:
+
+- Happy Calm Bites — approved INR selling price.
+- Happy Period Bites — approved INR selling price.
+- Approved bundle price, if applicable.
+- Currency code: INR.
+- Locale: en-IN.
+- Pricing approval status.
+
+The actual selling prices have not yet been supplied.
+
+Therefore:
+
+- Do not invent final retail prices.
+- Do not reuse the previous USD amounts as INR amounts.
+- Use clearly labelled preview prices only if required to demonstrate the existing shopping functionality.
+- Alternatively, display Price Coming Soon where a numerical preview price is unnecessary.
+- Keep temporary prices editable from one location.
+- Prevent temporary pricing from being used for live transactions.
+
+Do not hardcode independent prices in the hero, product cards, cart and bundle components.
+
+All components must obtain prices from the same authoritative configuration.
+
+---
+
+## 13 — MONEY CALCULATION AND FORMATTING
+
+Use a consistent monetary representation throughout the existing application.
+
+Prefer integer paise for calculations, where compatible with the existing architecture.
+
+Use a centralized formatter equivalent to:
+
+```javascript
+const inrFormatter = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2
+});
+
+function formatPricePaise(amountPaise) {
+  return inrFormatter.format(amountPaise / 100);
+}
+```
+
+If the existing application stores monetary amounts directly in rupees, adapt the formatter accordingly.
+
+Do not divide rupee values by 100.
+
+Do not mix rupees and paise across different components.
+
+Examples of expected formatting:
+
+- ₹499
+- ₹599
+- ₹1,099
+- ₹1,499
+- ₹1,25,000
+- ₹499.50
+
+These are formatting examples only.
+
+They are not approved HappiMe retail prices.
+
+Ensure calculations remain accurate when:
+
+- Increasing product quantity.
+- Decreasing product quantity.
+- Adding multiple items.
+- Removing items.
+- Building bundles.
+- Updating cart totals.
+
+Do not introduce rounding errors.
+
+---
+
+## 14 — SHOPPING FUNCTIONALITY PROTECTION
+
+Preserve all existing shopping operations.
+
+Do not break:
+
+- Product selection.
+- Quantity increment.
+- Quantity decrement.
+- Add to Cart.
+- Remove from Cart.
+- Cart count.
+- Cart drawer.
+- Cart persistence.
+- Bundle builder.
+- Existing checkout navigation.
+
+Do not change internal product identities.
+
+Ensure old persisted cart records resolve their current display names and approved INR prices from the updated product configuration.
+
+Do not allow previously stored USD amounts to be interpreted as INR.
+
+Where necessary, safely migrate or invalidate only stale monetary data without unnecessarily discarding product selections.
+
+Do not create a new checkout system.
+
+Do not introduce new payment gateways.
+
+Do not modify live payment settings without approval.
+
+If the current payment integration does not support the new approved INR configuration, report the limitation and prevent incorrect live transactions.
+
+Do not simulate successful orders or payments.
+
+---
+
+## 15 — INDIAN MARKET LOCALIZATION
+
+Localize existing customer-facing terminology for the Indian market.
+
+Where the corresponding features already exist, support:
+
+- Indian English.
+- Indian currency.
+- Indian number grouping.
+- Indian address terminology.
+- Six-digit Indian PIN codes.
+- Indian mobile number formatting.
+- Country defaulting to India.
+- Existing state and city fields.
+
+Preserve the existing layout and styling of all forms.
+
+Do not add new forms or unrelated functionality.
+
+Do not invent:
+
+- Cash on Delivery availability.
+- UPI availability.
+- Free delivery offers.
+- Delivery across all of India.
+- GST rates.
+- Shipping charges.
+- Return periods.
+- Refund conditions.
+- Payment discounts.
+- Delivery timelines.
+
+Such information must be supplied or approved by the business before publication.
+
+---
+
+## 16 — METADATA AND BRAND CONSISTENCY
+
+Update existing metadata where applicable.
+
+Suggested browser title:
+
+HappiMe | Happy Calm Bites & Happy Period Bites
+
+Suggested meta description:
+
+Discover HappiMe Happy Calm Bites and Happy Period Bites. Explore our dark chocolate products and find your little moment of happiness.
+
+Update:
+
+- Existing SEO title.
+- Meta description.
+- Open Graph title.
+- Open Graph description.
+- Existing product structured data.
+- Existing customer-facing accessibility labels.
+
+Only publish verified INR pricing in structured data.
+
+Remove fictional review counts, ratings and unverified product claims.
+
+Do not invent canonical URLs or company information.
+
+Do not change the favicon or social-sharing image unless an authentic replacement asset is supplied.
+
+---
+
+## 17 — ZERO-REGRESSION IMPLEMENTATION STRATEGY
+
+Before modifying the project:
+
+1. Inspect the current application structure.
+2. Identify all customer-facing brand and product text.
+3. Identify the existing product data configuration.
+4. Identify all currency formatting locations.
+5. Identify all price calculation paths.
+6. Identify the existing animation and rendering components.
+7. Establish which files must remain untouched.
+
+Make the smallest possible set of code changes.
+
+Prefer updating shared content and product configuration instead of rewriting components.
+
+Do not install additional dependencies.
+
+Do not modify the existing animation engine.
+
+Do not create a new theme system.
+
+Do not change the component hierarchy unnecessarily.
+
+Do not alter the current visual design system.
+
+Do not change the existing 3D renderer lifecycle.
+
+Preserve the current active-product state during content updates.
+
+Use existing application architecture and coding conventions.
+
+Review the final code diff and remove any unrelated modifications.
+
+---
+
+## 18 — RESPONSIVE CONTENT PROTECTION
+
+The updated text must fit the existing approved layouts.
+
+Test the replacement text at representative viewport sizes:
+
+- 320px.
+- 375px.
+- 390px.
+- 430px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1440px.
+- 1920px.
+
+Verify:
+
+- Hero headlines fit correctly.
+- Product names remain readable.
+- Navigation remains aligned.
+- Buttons do not overflow.
+- Prices remain properly positioned.
+- The rupee symbol renders correctly.
+- Mobile product controls remain usable.
+- Cart item names fit correctly.
+- Bundle totals remain visible.
+- No unwanted horizontal scrolling appears.
+- No text overlaps the product models.
+
+If text is too long, shorten the copy first.
+
+Do not redesign the entire layout to accommodate text.
+
+---
+
+## 19 — MANDATORY IMPLEMENTATION ACCEPTANCE TESTS
+
+The update is complete only when the following requirements are verified or any untested items are explicitly reported.
+
+### Brand verification
+
+- All relevant customer-facing brand text uses HappiMe.
+- Both product names are correct.
+- Product names are consistent across all components.
+- No old fictional brand text remains, except documented temporary asset limitations.
+
+### Content verification
+
+- Beverage-specific text has been replaced.
+- Dark chocolate product information is accurate.
+- Indian English is used consistently.
+- No unsupported medical or wellness claims have been introduced.
+- No fictional ingredients or certifications have been added.
+
+### Currency verification
+
+- Customer-facing monetary values use INR.
+- Indian rupee formatting is correct.
+- Quantity calculations remain accurate.
+- Cart calculations remain accurate.
+- Bundle calculations remain accurate.
+- Temporary prices cannot be used for real purchases.
+
+### Visual regression verification
+
+- Existing colours remain unchanged.
+- Existing typography remains unchanged.
+- Existing layout remains unchanged.
+- Existing section order remains unchanged.
+- Existing images remain unchanged.
+- Existing product models remain unchanged.
+- Existing animations remain unchanged.
+
+### Functional verification
+
+- Product switching works.
+- Travelling product animation works.
+- Product rotation works.
+- Scroll transitions work.
+- Add to Cart works.
+- Quantity controls work.
+- Cart drawer works.
+- Bundle functionality works.
+- Navigation works.
+- No new console errors are introduced.
+
+If browser or screenshot testing is available, compare the updated website against the approved version at identical viewport sizes and scroll positions.
+
+The only visible differences should be the requested text and pricing changes.
+
+---
+
+## 20 — MANDATORY TWO-PASS PROFESSIONAL AUDIT
+
+After completing the first implementation, conduct a professional review.
+
+Evaluate:
+
+1. Brand accuracy — 10 points.
+2. Product-name consistency — 10 points.
+3. Premium Indian English copy — 10 points.
+4. Product information accuracy — 10 points.
+5. INR formatting — 10 points.
+6. Pricing calculation accuracy — 10 points.
+7. Existing design preservation — 10 points.
+8. Existing animation preservation — 10 points.
+9. Existing functionality preservation — 10 points.
+10. Responsive content consistency — 10 points.
+
+Target: 100/100.
+
+Do not automatically assign a perfect score.
+
+Identify genuine issues.
+
+Correct the implementation.
+
+Conduct a second review after corrections.
+
+Do not claim that tests were performed unless the available environment actually performed them.
+
+Report any remaining limitations honestly.
+
+---
+
+## 21 — FINAL DELIVERY REPORT
+
+After implementing the changes, provide a concise report containing:
+
+- Brand references updated.
+- Product names updated.
+- Customer-facing content updated.
+- Currency configuration updated.
+- Centralized product pricing location.
+- Actual prices requiring business approval.
+- Existing functionality preserved.
+- Tests performed.
+- Remaining temporary assets.
+- Any unresolved limitations.
+
+Clearly identify the configuration location where final HappiMe selling prices can be entered.
+
+The website must remain a development preview while temporary beverage models or unapproved product prices are present.
+
+Do not publish it as a completed commercial storefront.
+
+---
+
+## 22 — FINAL NON-NEGOTIABLE COMMAND
+
+CHANGE ONLY:
+
+- Brand name.
+- Product display names.
+- Relevant website text.
+- Indian currency formatting.
+- Approved pricing configuration.
+- Existing Indian market localization.
+- Relevant metadata.
+
+DO NOT CHANGE:
+
+- UI/UX design.
+- Colours.
+- Layout.
+- Typography.
+- Images.
+- 3D models.
+- Product animations.
+- Scroll animations.
+- Decorative elements.
+- Backgrounds.
+- Section order.
+- Existing functional architecture.
+
+Do not add chocolate decorations.
+
+Do not introduce another creative direction.
+
+Do not perform a visual redesign.
+
+Do not proceed to the next development phase.
+
+Implement the required changes directly inside the existing project.
+
+Review the implementation.
+
+Correct any introduced issues.
+
+Preserve the approved website.
+
+Complete this task and stop.
+
+BEGIN THE PRECISE HAPPIME BRAND MIGRATION AND INDIAN MARKET LOCALIZATION NOW.

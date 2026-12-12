@@ -1,0 +1,1306 @@
+# HAPPIME — PROJECT NATIVE EXPERIENCE
+## Complete App + Website Transformation, Responsive Architecture & Global Animation Repair
+
+**QUALITY TARGET: 100/100**
+
+---
+
+## 01 — UNDERSTAND THE ACTUAL REQUIREMENT
+
+Act as a world-class mobile application designer, award-winning website designer, senior UI/UX architect, e-commerce conversion specialist, frontend developer, Three.js engineer and advanced motion designer.
+
+I DO NOT WANT ANOTHER RESIZED DESKTOP WEBSITE.
+
+I DO NOT WANT ORDINARY MOBILE RESPONSIVENESS.
+
+I DO NOT WANT YOU TO SIMPLY STACK DESKTOP SECTIONS VERTICALLY.
+
+I want HappiMe to feel like a premium native shopping application combined with an extraordinary cinematic website.
+
+When someone opens HappiMe on a smartphone, the experience should feel as polished, intuitive and convenient as a professionally designed mobile shopping app.
+
+When someone opens HappiMe on a desktop, it should continue to feel like a premium award-winning interactive website.
+
+Both experiences must belong to the same brand and share the same product information, cart and shopping functionality.
+
+This is a complete mobile experience architecture transformation, not a basic responsive CSS update.
+
+---
+
+## 02 — NON-NEGOTIABLE REQUIREMENTS
+
+The following are the highest-priority requirements:
+
+1. Permanent native-app-style bottom navigation on mobile.
+2. Dedicated instant Buy Now and checkout functionality.
+3. Easily accessible Add to Bag action.
+4. App-like header and navigation.
+5. Independently designed mobile layouts for every section.
+6. Correct travelling-product foreground layering throughout the website.
+7. Smooth animations without product disappearance, clipping or text collisions.
+8. Proper spacing, alignment and responsiveness at every screen size.
+9. Premium graphic design consistent with HappiMe.
+10. Protection of the existing approved desktop experience.
+
+Do not consider this task complete unless all ten requirements have been implemented or any genuine technical blockers have been clearly reported.
+
+---
+
+## 03 — BUILD A COMPLETE MOBILE APPLICATION SHELL
+
+Create a dedicated mobile application shell around the existing website.
+
+The mobile shell must contain:
+
+TOP — Compact app-style header.
+
+CENTRE — Naturally scrollable cinematic website content.
+
+BOTTOM — Persistent shopping actions and application navigation.
+
+Use a shared mobile shell across the homepage, both Product Details pages and relevant shopping experiences.
+
+The bottom navigation must remain stable when customers explore the website.
+
+The entire experience should feel like one connected application rather than several unrelated web pages.
+
+Do not create another mobile website that simply looks like a smaller desktop website.
+
+---
+
+## 04 — PERMANENT MOBILE BOTTOM NAVIGATION
+
+This is a mandatory requirement.
+
+Create a professionally designed native-app-style bottom navigation bar.
+
+Include four clearly identifiable destinations:
+
+HOME
+
+Icon: Home.
+
+Action: Return to the homepage.
+
+SHOP
+
+Icon: Shopping or product collection.
+
+Action: Open the product collection.
+
+COMBOS
+
+Icon: Gift or bundle.
+
+Action: Open the HappiMe bundle builder.
+
+BAG
+
+Icon: Shopping bag.
+
+Action: Open the actual shopping cart.
+
+Show the actual cart quantity as a badge on the Bag icon.
+
+Use beautiful minimal line icons with readable text labels.
+
+Create a clear active navigation indicator.
+
+The active destination must reflect the actual page or section.
+
+Keep the bottom navigation fixed to the mobile viewport.
+
+Do not hide it merely because the visitor starts scrolling.
+
+Use the existing approved brand typography.
+
+Use a clean white or warm-white surface, deep navy text and product-specific accent colours.
+
+Make this feel like genuine native application navigation.
+
+Do not display the mobile bottom navigation on the approved desktop website.
+
+---
+
+## 05 — DEDICATED INSTANT SHOPPING BAR
+
+Above the mobile bottom navigation, create a dedicated purchase-action area.
+
+The purchase area should contain two prominent actions.
+
+LEFT BUTTON:
+
+ADD TO BAG.
+
+RIGHT BUTTON:
+
+BUY NOW — ₹[CURRENT TOTAL].
+
+The Buy Now button must be the stronger visual action.
+
+Use the existing active product, selected quantity and configured price.
+
+When Calm Bites is active, use the appropriate blue visual identity.
+
+When Period Bites is active, use the appropriate pink and deep-plum visual identity.
+
+The controls must be immediately accessible without requiring the customer to scroll back to the hero.
+
+Do not make the customer search for purchase buttons.
+
+Do not force customers to repeatedly open Product Details before purchasing.
+
+The mobile purchase experience must be quick, obvious and convenient.
+
+---
+
+## 06 — ACTUAL BUY NOW AND CHECKOUT FUNCTIONALITY
+
+The Buy Now action must perform a genuine purchasing operation using the existing commerce architecture.
+
+When clicked:
+
+- Identify the intended product.
+- Validate the selected quantity.
+- Use the current configured price.
+- Create or update the intended checkout selection.
+- Navigate directly into the existing supported checkout flow.
+
+Preserve unrelated products already in the customer's bag.
+
+Do not duplicate products unintentionally.
+
+Do not clear the customer's existing cart without permission.
+
+Do not simply scroll to the collection when the button promises Buy Now.
+
+Do not create a fake payment interface.
+
+Do not simulate successful orders.
+
+If a real checkout integration does not exist, report this explicitly and keep the purchase experience in a clearly identified preview state until the integration is available.
+
+Preserve the existing payment provider and server-side pricing validation where implemented.
+
+---
+
+## 07 — INTELLIGENT CONTEXT-AWARE BOTTOM ACTIONS
+
+The mobile purchase bar must adapt intelligently.
+
+ON THE HOMEPAGE:
+
+Display the currently selected HappiMe product and its purchase action.
+
+ON THE CALM BITES PRODUCT PAGE:
+
+Purchase actions must apply to Happy Calm Bites.
+
+ON THE PERIOD BITES PRODUCT PAGE:
+
+Purchase actions must apply to Happy Period Bites.
+
+INSIDE THE BUNDLE BUILDER:
+
+Display the actual combined price and Add Selection or Buy Bundle action.
+
+INSIDE THE SHOPPING BAG:
+
+Replace product-specific actions with a clear Checkout button and order subtotal.
+
+INSIDE CHECKOUT:
+
+Remove unnecessary shopping navigation that could interfere with the transaction.
+
+Do not display multiple competing purchase bars.
+
+When a cart drawer, keyboard, modal or other blocking interface is active, adjust or temporarily suspend the relevant bottom controls.
+
+Maintain one authoritative mobile shopping-action system.
+
+---
+
+## 08 — PERFECT BOTTOM SAFE-AREA ENGINEERING
+
+The fixed mobile navigation must work properly on Android and iPhone.
+
+Account for:
+
+- iPhone home indicator.
+- Android navigation areas.
+- Dynamic browser toolbars.
+- Mobile browser address bars.
+- Device safe-area insets.
+- On-screen keyboards.
+- Portrait and landscape orientation.
+
+Use the actual measured height of the bottom application shell.
+
+Reserve sufficient content spacing so that the final page content and important controls are never hidden underneath it.
+
+Use safe-area-inset-bottom where appropriate.
+
+Use dynamic viewport units with appropriate fallbacks.
+
+Do not hardcode one bottom-bar height for every device.
+
+Do not allow the checkout button to disappear below the visible screen.
+
+Keep the purchase area compact enough to preserve useful reading and product-viewing space.
+
+---
+
+## 09 — PREMIUM MOBILE APP HEADER
+
+Create an independently designed mobile header.
+
+Include:
+
+- Original HappiMe logo.
+- Compact menu button.
+- Actual shopping bag with quantity badge.
+- Contextual back navigation on Product Details pages.
+
+Keep the header approximately 56–64px high, subject to safe areas and accessibility requirements.
+
+Use beautiful spacing and consistent alignment.
+
+The header should feel light, refined and app-like.
+
+Create a smooth mobile navigation drawer for secondary destinations.
+
+Ensure the drawer does not conflict with the bottom navigation or shopping bar.
+
+Keep all actual destinations functional.
+
+Preserve the existing desktop header.
+
+---
+
+## 10 — GLOBAL 3D PRODUCT LAYERING REPAIR
+
+THIS IS ONE OF THE MOST IMPORTANT REQUIREMENTS IN THE ENTIRE PROJECT.
+
+The existing mobile product animation is incorrect.
+
+When the Happy Calm Bites or Happy Period Bites jar travels through the website, it sometimes appears behind typography, decorative walls and other section elements.
+
+Completely repair this problem throughout the entire website.
+
+The travelling jar must always be visually in front of:
+
+- Decorative CALM typography.
+- Decorative PERIOD typography.
+- Oversized background words.
+- Decorative section headings used as visual effects.
+- Chocolate splash background elements.
+- Coloured section walls.
+- Section background panels.
+- Animated marquee strips.
+- Decorative section transitions.
+
+The product must not suddenly move behind these elements while scrolling.
+
+Apply this correction to BOTH HappiMe products.
+
+Apply it to EVERY section using the travelling-product animation.
+
+Apply it throughout the entire movement, not only at the final resting position.
+
+---
+
+## 11 — CORRECT GLOBAL VISUAL LAYER ARCHITECTURE
+
+Establish a consistent visual hierarchy.
+
+LAYER 01 — Section backgrounds.
+
+LAYER 02 — Decorative typography and graphic elements.
+
+LAYER 03 — Chocolate splash and supporting background effects.
+
+LAYER 04 — Travelling 3D HappiMe jar.
+
+LAYER 05 — Essential readable content and functional interaction zones.
+
+LAYER 06 — Sticky header, mobile bottom navigation and shopping actions.
+
+LAYER 07 — Active dialogs, cart overlays and checkout overlays.
+
+The travelling product must render in front of all decorative lettering and backgrounds.
+
+Essential readable headlines, descriptions and purchase controls must occupy independent spatial zones.
+
+Do not place functional text directly over the product and attempt to solve the resulting collision using z-index.
+
+The product should appear physically above or in front of decorative words, while essential content remains fully readable.
+
+---
+
+## 12 — FIX THE ROOT CAUSE OF STACKING FAILURES
+
+Inspect the existing DOM, canvas hierarchy and CSS stacking contexts.
+
+Investigate:
+
+- Nested stacking contexts.
+- Parent elements using transform.
+- CSS isolation.
+- Position and z-index relationships.
+- Opacity-created stacking contexts.
+- Filters and perspective.
+- Overflow clipping.
+- Canvas transparency.
+- Three.js render ordering.
+- Model visibility logic.
+- Scene depth and transparent materials.
+- Section-specific product handoffs.
+
+Do not merely set z-index: 999999.
+
+If the shared WebGL canvas is trapped inside a lower stacking context, restructure or relocate its presentation layer safely.
+
+Keep one authoritative travelling-product renderer.
+
+Ensure the canvas can visually cross section boundaries where intended.
+
+Do not place the global canvas inside a local section wrapper that clips travelling products.
+
+Ensure noninteractive canvas regions do not intercept touch events or block shopping buttons.
+
+Maintain correct depth testing between the actual 3D objects.
+
+Do not indiscriminately disable Three.js depth testing.
+
+---
+
+## 13 — INDEPENDENT MOBILE PRODUCT ANIMATION PATHS
+
+The mobile product must not follow desktop coordinates.
+
+Create dedicated mobile-specific animation anchors for every section.
+
+Calculate positions using:
+
+- Actual visual-stage dimensions.
+- Actual viewport dimensions.
+- Actual canvas position.
+- Camera projection.
+- Projected product bounding box.
+- Available space between essential content.
+- Current sticky header height.
+- Current bottom shopping-shell height.
+
+For every section, define:
+
+ARRIVAL POSITION.
+
+RESTING POSITION.
+
+DEPARTURE POSITION.
+
+SAFE PRODUCT SCALE.
+
+FOREGROUND LAYER.
+
+Create intermediate movement waypoints where necessary.
+
+The product must travel smoothly between these anchors.
+
+Do not allow the jar to move through essential text.
+
+If the available mobile space is insufficient, adjust the product movement path or scale temporarily.
+
+Never distort the original product proportions.
+
+---
+
+## 14 — SMOOTH GLOBAL ANIMATION ENGINE
+
+Inspect and repair the complete travelling-product animation system.
+
+Use the existing animation infrastructure where practical.
+
+Ensure a single authoritative animation owner controls each animated property.
+
+Prevent competing timelines from changing the same product transform simultaneously.
+
+Use stable interpolation and frame-rate-independent movement where appropriate.
+
+Ensure scroll-linked animation responds naturally to touch scrolling.
+
+Correct:
+
+- Lag.
+- Delayed product movement.
+- Sudden acceleration.
+- Product teleportation.
+- Incorrect scale transitions.
+- Flickering.
+- Product duplication.
+- Unexpected product disappearance.
+- Incorrect section-boundary handoffs.
+- Reverse-scroll failures.
+
+When the customer scrolls upward, the complete product journey must reverse correctly.
+
+When the customer scrolls quickly, the product must respond without excessive delayed catch-up.
+
+Do not introduce scroll hijacking.
+
+---
+
+## 15 — MOBILE HERO: NATIVE SHOPPING APP MEETS CINEMATIC WEBSITE
+
+Completely redesign the mobile hero composition.
+
+Do not reuse the desktop composition.
+
+Create a powerful full-width product campaign containing:
+
+- Large authentic HappiMe jar.
+- Oversized decorative CALM or PERIOD typography behind the jar.
+- Product-specific brand background.
+- Clear product name.
+- Short tagline.
+- Current price.
+- Beautiful product-selection controls.
+
+The jar must remain in front of the oversized typography.
+
+Make the product the primary visual focus.
+
+The mobile bottom shopping bar should provide immediate purchasing access.
+
+Do not waste valuable screen space by displaying multiple identical purchase buttons.
+
+Create smooth, coordinated blue-to-pink transitions when switching products.
+
+Support both visible product selectors and optional swipe gestures.
+
+Do not interfere with normal vertical scrolling.
+
+---
+
+## 16 — FIX THE MOBILE MARQUEE TRANSITION
+
+Preserve our existing bold diagonal sliding marquee.
+
+The marquee must:
+
+- Cover the joining boundary between the sections.
+- Remain thick and visually prominent.
+- Slide smoothly.
+- Contain readable typography.
+- Extend across the full available width.
+- Avoid unwanted white gaps.
+
+The travelling product MUST pass in front of the marquee.
+
+The marquee must never cover the product label during its journey.
+
+Use local overflow clipping only for the marquee track.
+
+Do not clip the shared travelling-product canvas.
+
+---
+
+## 17 — REDESIGN THE MOBILE PRODUCT STORY
+
+Create an independently art-directed mobile editorial composition.
+
+Do not simply stack the desktop text and image columns.
+
+Use a beautiful sequence:
+
+Powerful headline.
+
+Concise supporting copy.
+
+Dedicated product visual.
+
+Refined brand details.
+
+Create a smooth product arrival into the reserved visual stage.
+
+Maintain proper spatial separation between readable headings and animated products.
+
+Use oversized decorative background words only behind the jar.
+
+Avoid unnecessarily large white spaces.
+
+Preserve the existing brand content.
+
+---
+
+## 18 — MOBILE CHOCOLATE DISCOVERY MASTERPIECE
+
+Completely optimise the existing chocolate splash section.
+
+Use a beautiful dedicated visual stage containing:
+
+- Large authentic HappiMe jar.
+- Realistic dark chocolate splash behind it.
+- Carefully positioned chocolate pieces.
+- Product-specific background typography.
+
+The jar must remain in front of the chocolate background and decorative typography.
+
+The actual product label must remain visible.
+
+Position the four ingredient highlights outside the moving product's collision area.
+
+Maintain exactly four highlights for each product.
+
+CALM BITES:
+
+Dark Chocolate.
+
+Magnesium.
+
+Calcium.
+
+Sodium & Potassium.
+
+PERIOD BITES:
+
+Dark Chocolate.
+
+Magnesium.
+
+Sodium & Potassium.
+
+Iron.
+
+Preserve verified ingredient information.
+
+Do not invent medical benefits.
+
+Use a spacious two-column ingredient arrangement only where it fits comfortably.
+
+Use a natural stacked layout on narrower devices.
+
+---
+
+## 19 — MOBILE CHOCOLATE RITUAL EXPERIENCE
+
+Preserve our authentic branded wrapper-opening animation.
+
+Use the actual wrapper designs:
+
+CALM BITE.
+
+LOVE YOUR PERIOD DAYS.
+
+The original white paper label must open from the overlapping middle seam.
+
+The paper band opens first.
+
+The silver foil peels away afterwards.
+
+The real dark chocolate is revealed.
+
+Make the wrapper close-up beautiful and sufficiently large for mobile.
+
+Keep the original HappiMe jar visible as the brand anchor.
+
+Use realistic materials and smooth deformation.
+
+Ensure the wrapper, foil and chocolate remain inside their intended animation stage.
+
+Do not allow them to cover headings or shopping controls.
+
+Do not create another 360-degree viewer.
+
+Do not force customers through a long pinned animation sequence.
+
+---
+
+## 20 — APP-LIKE MOBILE PRODUCT COLLECTION
+
+Make the shopping collection feel like a premium native shopping experience.
+
+Use full-width product presentations on standard smartphones.
+
+Each product should contain:
+
+- Large authentic product visual.
+- Complete product name.
+- Current price.
+- Short description.
+- Product Details action.
+- Easy quantity controls.
+- Functional purchase action.
+
+Make the entire product image area open the correct Product Details experience where appropriate.
+
+Give each product its own blue or pink campaign.
+
+Do not create compressed side-by-side desktop cards.
+
+Preserve the smooth travelling-product arrival into the collection.
+
+Prevent visible product duplication during the transition from the global 3D model to the local product presentation.
+
+---
+
+## 21 — APP-LIKE BUNDLE BUILDER
+
+Make Build Your Happiness feel like a premium mobile application configurator.
+
+Preserve:
+
+Signature Duo.
+
+Calm Trio.
+
+HappiMe 4-Pack.
+
+Use beautiful, easily selectable combination options.
+
+Create dedicated product rows with:
+
+- Original product thumbnail.
+- Complete product name.
+- Unit price.
+- Quantity controls.
+- Subtotal.
+
+Place quantity controls on a separate row when necessary.
+
+Never truncate product names.
+
+Update the actual selected quantities and live total immediately.
+
+Display the combined price in the contextual bottom purchase bar when the customer is building a bundle.
+
+Connect Buy Bundle or Add Selection to the existing commerce functionality.
+
+Do not create a separate cart system.
+
+---
+
+## 22 — BOTH PRODUCT DETAILS PAGES MUST FEEL LIKE APP SCREENS
+
+Redesign the mobile experiences for BOTH:
+
+Happy Calm Bites.
+
+Happy Period Bites.
+
+Maintain only the previously approved four main content sections:
+
+01 — Product Hero.
+
+02 — Inside Every Bite.
+
+03 — The Little Details.
+
+04 — Discover the Other Side.
+
+Create a large swipeable product gallery.
+
+Use visible gallery navigation indicators.
+
+Provide app-style back navigation.
+
+Preserve beautiful product-specific colour transitions.
+
+Keep descriptions concise.
+
+Keep necessary product information accessible.
+
+Use expandable information for ingredients, allergens, nutrition, packaging, storage and FAQs.
+
+Do not restore the previous unnecessarily long pages.
+
+Keep the bottom Buy Now and Add to Bag actions connected to the actual product being viewed.
+
+---
+
+## 23 — APP-STYLE SHOPPING BAG
+
+Completely optimise the mobile cart.
+
+Use a full-screen cart experience or a professionally designed expandable bottom sheet compatible with the existing architecture.
+
+Include:
+
+- Large authentic product thumbnails.
+- Complete product names.
+- Clear unit prices.
+- Easy quantity adjustment.
+- Remove product functionality.
+- Accurate item subtotals.
+- Accurate order subtotal.
+- Verified shipping information.
+- Prominent Checkout button.
+
+Keep the checkout action accessible at the bottom.
+
+Use subtle quantity-change animations.
+
+Update the actual cart state immediately.
+
+Preserve cart contents while customers navigate throughout the website.
+
+Do not create fake purchase confirmations.
+
+Handle inventory, pricing and checkout errors gracefully.
+
+---
+
+## 24 — BEAUTIFUL NATIVE-STYLE PAGE TRANSITIONS
+
+Introduce carefully coordinated transitions between:
+
+- Home and Shop.
+- Collection and Product Details.
+- Calm Bites and Period Bites.
+- Products and Bundle Builder.
+- Shopping Bag and Checkout.
+- Navigation drawer opening and closing.
+
+Use appropriate slide, fade and shared-element-style transitions where reliable.
+
+Keep most navigation transitions approximately 180–350ms.
+
+Do not introduce long artificial loading animations.
+
+Preserve browser back and forward behaviour.
+
+Restore the customer's previous scroll position when returning from Product Details where appropriate.
+
+Keep product state and cart state consistent.
+
+The entire experience should feel like one connected application.
+
+---
+
+## 25 — COMPLETE RESPONSIVE ARCHITECTURE REPAIR
+
+Audit and restructure every problematic section.
+
+Use:
+
+- CSS Grid.
+- Flexible layouts.
+- Container-aware responsiveness.
+- Fluid typography.
+- Natural text wrapping.
+- Responsive image dimensions.
+- Actual measurable animation stages.
+
+Remove inappropriate:
+
+- Fixed desktop widths.
+- Fixed content heights.
+- Hardcoded absolute text positions.
+- Negative margins causing collisions.
+- Unnecessary text truncation.
+- Incorrect overflow clipping.
+- Inflexible multi-column layouts.
+- Desktop-only animation coordinates.
+
+Use min-width: 0 for appropriate flexible children.
+
+Allow components to expand naturally.
+
+Create specific compositions for small mobile, standard mobile, large mobile, tablet and desktop.
+
+Do not use global CSS zoom.
+
+Do not use transform: scale() to shrink the complete website.
+
+The website must look correctly designed at normal 100% browser zoom.
+
+---
+
+## 26 — PREMIUM NATIVE-APPLICATION DESIGN SYSTEM
+
+Establish a consistent mobile interface system.
+
+Recommended starting values:
+
+Horizontal content padding: 16–24px.
+
+Primary mobile headlines: 32–44px.
+
+Section headlines: 26–36px.
+
+Body text: 15–17px.
+
+Navigation labels: 11–13px.
+
+Important touch targets: at least 44px where practical.
+
+Primary shopping buttons: approximately 48–56px high.
+
+Use consistent spacing, icon sizes, typography and interaction states.
+
+Use restrained corner radii where appropriate.
+
+Do not apply excessive rounded cards to every section.
+
+Preserve HappiMe's distinctive editorial graphic design.
+
+The mobile experience should feel soft, premium, modern and intentional.
+
+---
+
+## 27 — MOBILE TOUCH AND GESTURE QUALITY
+
+Make every interaction feel responsive.
+
+Support:
+
+- Native vertical scrolling.
+- Natural product gallery swiping.
+- Immediate button-press feedback.
+- Smooth quantity adjustments.
+- Accessible bottom-sheet interactions.
+- Clear selected states.
+- Proper tap targets.
+
+Do not require hover for essential functionality.
+
+Do not introduce conflicting swipe gestures.
+
+Do not block scrolling with oversized interactive canvases.
+
+Do not disable browser zoom.
+
+Use subtle visual feedback instead of pretending that unsupported devices provide native haptic feedback.
+
+---
+
+## 28 — REDESIGN THE REMAINING MOBILE SECTIONS
+
+Audit and independently optimise:
+
+CINEMATIC FINALE.
+
+ABOUT HAPPIME.
+
+SIGNATURE FOOTER.
+
+Make the dual-product campaign visually powerful.
+
+Use authentic dark chocolate photography.
+
+Preserve the approved client content.
+
+Create beautiful typography and restrained animation.
+
+Keep footer navigation compact and organised.
+
+Ensure the oversized HAPPIME wordmark is completely visible.
+
+Do not allow the global travelling jar to overlap footer information.
+
+Do not let the permanent bottom application shell hide the final footer content.
+
+---
+
+## 29 — REMOVE THE FEELING OF A RESIZED WEBSITE
+
+Explicitly compare the desktop and mobile experiences.
+
+The mobile experience must have its own:
+
+- Application shell.
+- Bottom navigation.
+- Contextual purchase bar.
+- Header.
+- Product presentation.
+- Animation anchors.
+- Shopping interactions.
+- Product-detail navigation.
+- Cart presentation.
+- Layout composition.
+
+Do not merely change font sizes and column widths.
+
+Do not reuse desktop animation positions.
+
+Do not treat mobile as an afterthought.
+
+The result should feel like a purpose-built HappiMe shopping application delivered through the browser.
+
+No native app download should be required.
+
+If the existing architecture supports progressive web app features, optionally enhance the installable experience without breaking ordinary website functionality or caching outdated prices and checkout information.
+
+---
+
+## 30 — ULTRA-SMOOTH PERFORMANCE
+
+Reuse existing loaded 3D assets.
+
+Reuse the existing renderer.
+
+Do not create another persistent WebGL canvas.
+
+Optimise:
+
+- Draw calls.
+- Texture memory.
+- Transparent materials.
+- Device pixel ratio.
+- Shadow rendering.
+- Model loading.
+- Animation updates.
+- Responsive layout measurement.
+- Component rendering.
+
+Avoid repeated DOM measurements during each animation frame.
+
+Do not trigger unnecessary React re-renders on every scroll update.
+
+Preserve existing encoded model-data assets and their decoder.
+
+Do not resize or recompress encoded binary asset containers.
+
+Use adaptive graphics quality.
+
+On high-performance devices, preserve the complete cinematic experience.
+
+On ordinary devices, reduce unnecessary decorative rendering costs.
+
+On lower-performance devices, use beautiful authentic product-image fallbacks.
+
+Never allow a heavy decorative animation to make shopping slow or inaccessible.
+
+---
+
+## 31 — FAST FIRST IMPRESSION
+
+Display the authentic HappiMe product, essential information and purchase controls immediately.
+
+Do not wait for the complete 3D scene before showing useful content.
+
+Use optimised authentic product photographs while heavier 3D assets prepare.
+
+Transition smoothly into the interactive model once ready.
+
+Avoid blank screens.
+
+Avoid excessive loading indicators.
+
+Lazy-load nonessential below-the-fold content.
+
+Aim towards good Core Web Vitals and smooth frame delivery on capable smartphones.
+
+Measure actual performance instead of inventing scores.
+
+---
+
+## 32 — PRESERVE THE APPROVED DESKTOP WEBSITE
+
+The native-app-style shell must primarily apply to mobile.
+
+Do not add mobile bottom navigation to desktop.
+
+Do not damage the existing approved desktop layout.
+
+Preserve:
+
+- Cinematic desktop hero.
+- Existing desktop navigation.
+- Large-screen product composition.
+- Desktop product animation paths.
+- Desktop collection layout.
+- Desktop shopping functionality.
+
+Shared improvements to product layering, animation stability and responsiveness should benefit both experiences.
+
+Test desktop after completing the mobile transformation.
+
+---
+
+## 33 — PRODUCT AND CONTENT PROTECTION
+
+Preserve:
+
+Happy Calm Bites.
+
+Happy Period Bites.
+
+Original HappiMe logo.
+
+Original blue and pink packaging.
+
+Authentic silver foil.
+
+Calm Bite wrapper.
+
+LOVE YOUR PERIOD DAYS wrapper.
+
+Existing approved product prices.
+
+Existing product IDs.
+
+Existing shopping cart.
+
+Existing bundle presets.
+
+Verified ingredient information.
+
+Necessary nutritional and packaging information.
+
+Existing language configuration.
+
+Do not invent discounts, testimonials, ratings, medical claims or certifications.
+
+Preserve the existing pricing and launch status.
+
+---
+
+## 34 — MANDATORY RESPONSIVE TESTING
+
+Test the actual rendered implementation at:
+
+320 × 568.
+
+360 × 640.
+
+375 × 667.
+
+375 × 812.
+
+390 × 844.
+
+393 × 852.
+
+412 × 915.
+
+430 × 932.
+
+480px wide.
+
+600px wide.
+
+768px wide.
+
+1024px wide.
+
+1366px wide.
+
+1440px wide.
+
+1920px wide.
+
+Test intermediate widths, not only the listed dimensions.
+
+Test portrait and landscape.
+
+Test dynamic mobile browser toolbar changes.
+
+Test increased text size and browser zoom.
+
+Test Android Chrome and iPhone Safari where available.
+
+Do not claim device testing that has not actually been performed.
+
+---
+
+## 35 — MANDATORY FRAME-BY-FRAME ANIMATION AUDIT
+
+Review BOTH products through the entire website.
+
+At every section inspect:
+
+- Initial arrival.
+- Mid-transition positions.
+- Product resting position.
+- Departure.
+- Section-boundary crossing.
+- Forward scrolling.
+- Reverse scrolling.
+- Rapid scrolling.
+- Product switching.
+- Viewport resizing.
+
+Confirm the product remains IN FRONT OF decorative typography and section backgrounds at every intended point.
+
+Check that the product never disappears behind the marquee.
+
+Check that essential headings remain readable.
+
+Check that the chocolate splash remains appropriately behind the jar.
+
+Check that functional buttons are never obstructed.
+
+Correct every discovered animation-layering failure.
+
+Do not inspect only screenshots of the resting composition.
+
+---
+
+## 36 — MANDATORY PURCHASE AND NAVIGATION TESTS
+
+Test the following complete journeys:
+
+JOURNEY 01:
+
+Home → Select Calm Bites → Buy Now → Checkout.
+
+JOURNEY 02:
+
+Home → Select Period Bites → Buy Now → Checkout.
+
+JOURNEY 03:
+
+Shop → Product Details → Quantity → Add to Bag → Checkout.
+
+JOURNEY 04:
+
+Combos → Select Preset → Adjust Quantities → Buy Bundle.
+
+JOURNEY 05:
+
+Bag → Adjust Quantities → Remove Product → Checkout.
+
+JOURNEY 06:
+
+Product Details → Back → Restore Previous Homepage Position.
+
+Verify accurate prices and quantities.
+
+Verify bottom-navigation active states.
+
+Verify actual cart badge updates.
+
+Use a safe test checkout environment where available.
+
+Do not place real orders during testing.
+
+---
+
+## 37 — ABSOLUTE REJECTION CRITERIA
+
+The implementation is unacceptable if:
+
+- The mobile version still looks like a resized desktop website.
+- Permanent mobile bottom navigation is missing.
+- Instant purchase actions are missing.
+- Buy Now does not connect to a real supported checkout flow.
+- The travelling product appears behind decorative lettering.
+- The travelling product disappears behind section walls.
+- The marquee covers the travelling product.
+- Essential text overlaps products.
+- Bottom controls cover page content.
+- Quantity controls overlap prices.
+- Buttons become clipped.
+- Users must zoom out manually.
+- Horizontal page overflow appears.
+- Animations become noticeably laggy.
+- Cart functionality breaks.
+- Desktop design is damaged.
+
+Do not hide these problems with arbitrary z-index values, global clipping or whole-page scaling.
+
+Fix their actual underlying causes.
+
+---
+
+## 38 — PROFESSIONAL TEN-POINT QUALITY REVIEW
+
+Evaluate the completed implementation in these categories:
+
+1. Native-app-style mobile experience.
+2. Permanent bottom navigation.
+3. Instant purchasing and checkout functionality.
+4. Complete responsive layout.
+5. Correct global product foreground layering.
+6. Smooth cinematic animation.
+7. Premium graphic design.
+8. Mobile shopping convenience.
+9. Performance and accessibility.
+10. Existing desktop and business-functionality protection.
+
+Each category carries 10 points.
+
+TOTAL TARGET: 100/100.
+
+Do not automatically assign perfect scores.
+
+Any critical failure in product layering, purchase functionality or responsive layout must prevent declaring the project complete.
+
+Review the actual implementation.
+
+Correct the discovered problems.
+
+Retest after corrections.
+
+---
+
+## 39 — FINAL EXECUTION COMMAND
+
+STOP TREATING MOBILE AS A SMALLER DESKTOP WEBSITE.
+
+Transform HappiMe into a premium native-app-style shopping experience combined with an award-winning animated website.
+
+Create a permanent mobile bottom navigation bar.
+
+Create instant Buy Now functionality.
+
+Create easily accessible Add to Bag functionality.
+
+Create a context-aware bottom shopping bar.
+
+Create professional app-style navigation and transitions.
+
+Make every mobile section independently designed.
+
+Completely repair the travelling-product animation.
+
+Keep Happy Calm Bites and Happy Period Bites in front of decorative typography throughout their entire journey.
+
+Keep both products in front of decorative walls and marquee strips.
+
+Eliminate text collisions.
+
+Eliminate product disappearance.
+
+Eliminate incorrect stacking contexts.
+
+Eliminate animation lag wherever technically practical.
+
+Make every layout properly responsive.
+
+Make every shopping action accessible.
+
+Make every interaction beautiful and immediate.
+
+Preserve the approved desktop website.
+
+Preserve the authentic HappiMe products.
+
+Preserve all existing business functionality.
+
+Do not provide another list of suggestions.
+
+Do not perform another ordinary responsive CSS update.
+
+Implement the actual complete transformation directly inside the existing project.
+
+Inspect the rendered mobile experience.
+
+Inspect every product animation.
+
+Test every bottom-navigation action.
+
+Test the genuine shopping flow.
+
+Review the complete implementation.
+
+Correct every discovered weakness.
+
+Report any actual missing integrations or testing limitations honestly.
+
+DELIVER A PREMIUM APP + WEBSITE EXPERIENCE.
+
+**BEGIN PROJECT NATIVE EXPERIENCE NOW.**
+
+**FINAL QUALITY TARGET: 100/100.**

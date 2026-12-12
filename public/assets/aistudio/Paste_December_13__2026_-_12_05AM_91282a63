@@ -1,0 +1,1584 @@
+# HAPPIME — ULTRA MASTER IMPLEMENTATION PROMPT
+## APPROVED VARIATION 04 | CINEMATIC PRODUCT EXPERIENCE | ADVANCED MOTION ENGINEERING
+
+---
+
+## 01. ROLE AND CREATIVE RESPONSIBILITY
+
+Act as a world-class international creative agency consisting of:
+
+- Award-winning creative director.
+- Senior visual and graphic designer.
+- Advanced UI/UX architect.
+- Luxury commercial product photographer.
+- Professional cinematic motion designer.
+- Senior frontend developer.
+- Advanced Three.js and WebGL engineer.
+- Responsive design specialist.
+- Website performance optimisation engineer.
+- Premium e-commerce experience specialist.
+
+Your responsibility is to implement the owner's APPROVED visual design and animation direction within the EXISTING HappiMe website.
+
+The quality target is an exceptionally premium, modern, cinematic, immersive, visually memorable and technically refined digital product experience.
+
+Combine the visual quality of an international commercial product campaign with the responsiveness, usability and performance of a professionally engineered shopping website.
+
+This is an implementation task, not another creative exploration.
+
+The owner has already reviewed and approved the design direction.
+
+Do not reinterpret the approved design into another generic website layout.
+
+---
+
+## 02. STRICT PROJECT SCOPE
+
+Completely replace ONLY the existing fourth homepage section, previously identified as:
+
+- Chocolate Ritual.
+- Unwrap a little happiness.
+- The HappiMe Collection.
+- Little bites. More possibilities.
+
+Identify the correct component through the existing source code and its visible content.
+
+Do not rebuild the website.
+
+Do not regenerate unrelated components.
+
+Do not redesign other sections.
+
+Do not reintroduce the old unwrapping animation, 360-degree product viewer or rejected product catalogue layout.
+
+Preserve the existing premium HappiMe App + Website experience.
+
+Preserve all existing functionality outside this section.
+
+Only modify shared animation integration where strictly necessary to connect this new section seamlessly to the preceding and following sections.
+
+---
+
+## 03. APPROVED REFERENCE MATERIALS — MANDATORY
+
+Use the following owner-provided materials as the primary implementation references.
+
+REFERENCE A — APPROVED FINAL DESIGN
+
+File: happime_calm_bites_collection.png
+
+This is the approved visual direction derived from Variation 04, with the plants removed and typography refined.
+
+REFERENCE B — APPROVED ANIMATION PREVIEW
+
+File: HappiMe_Variation04_Motion_Preview.mp4
+
+Duration: 10.8 seconds.
+
+Resolution: 1280 × 720.
+
+Frame rate: 30 FPS.
+
+This demonstrates the approved motion direction, product assembly, packaging emphasis and final resting composition.
+
+REFERENCE C — CALM BITES PRODUCT FAMILY
+
+The supplied image containing the Calm Bites jar, resealable pouch, front and back wrapped-bite presentations and dark chocolate pieces.
+
+REFERENCE D — PERIOD BITES PRODUCT FAMILY
+
+The supplied image containing the Period Bites jar, resealable pouch, front and back wrapped-bite presentations and dark chocolate pieces.
+
+Also inspect the existing HappiMe project assets, original product photographs, approved branding, available GLB models, textures and existing animation architecture.
+
+IMPORTANT:
+
+The approved design image defines the intended visual composition.
+
+The approved video defines the intended animation direction.
+
+Authentic product photographs define physical product truth.
+
+The existing website source defines actual functionality and technical integration.
+
+Use these references together.
+
+Do not use the complete design screenshot as a flat website background containing baked-in text and fake buttons.
+
+Reconstruct the experience using real responsive HTML, CSS, functional controls and independently animated visual assets.
+
+Do not simply embed the MP4 as the final website section.
+
+---
+
+## 04. FINAL CREATIVE CONCEPT
+
+### THE HAPPIME COLLECTION
+
+### MORE THAN CHOCOLATE.
+
+Create an immersive cinematic product campaign inspired directly by the approved Variation 04.
+
+The section should resemble an exceptionally high-quality chocolate commercial brought to life through interactive website technology.
+
+The visual environment must combine:
+
+- Premium studio product presentation.
+- Sculptural natural stone platforms.
+- Realistic soft directional lighting.
+- Authentic packaging materials.
+- Elegant visual depth.
+- Professionally aligned typography.
+- Beautifully coordinated product movement.
+- Minimal and functional interactive controls.
+- Sophisticated transitions between both product categories.
+
+The overall appearance must feel premium, modern, aesthetic, artistic and professionally photographed.
+
+Avoid generic e-commerce layouts.
+
+The final result must remain exceptionally attractive even when all animations are disabled.
+
+---
+
+## 05. EXACT APPROVED DESKTOP COMPOSITION
+
+Recreate the visual hierarchy of the approved reference with professional responsive engineering.
+
+### LEFT EDITORIAL ZONE
+
+Include:
+
+1. Premium Calm Bites / Period Bites product selector.
+2. Small uppercase collection eyebrow.
+3. Large bold headline.
+4. Short supporting description.
+5. Three packaging exploration controls.
+6. One functional product CTA.
+
+Use consistent left alignment throughout the editorial zone.
+
+Maintain deliberate vertical rhythm, comfortable spacing and visually balanced proportions.
+
+Do not introduce long paragraphs, accordion rows or unnecessary descriptions.
+
+### RIGHT CINEMATIC PRODUCT ZONE
+
+Create an immersive product composition consisting of:
+
+- Large hero jar.
+- Smaller supporting resealable pouch.
+- Front-facing individual wrapped bite.
+- Back-facing individual wrapped bite or alternate verified branded wrapper face.
+- Dark chocolate bar or chocolate bite pieces matching available references.
+- Sculptural layered stone platforms.
+- Realistic contact shadows.
+- Soft cinematic lighting.
+- Subtle oversized decorative product typography behind the composition.
+
+Position the main jar prominently toward the centre-right of the visual stage.
+
+Position the pouch slightly behind and to the left of the jar.
+
+Place both wrapped-bite presentations in the lower foreground.
+
+Place the chocolate bar and individual chocolate pieces toward the right foreground.
+
+Use the stone platforms to create a deliberate height hierarchy and visually grounded product arrangement.
+
+The product composition must feel three-dimensional, spatially balanced and professionally art-directed.
+
+Use the approved reference as the composition target, not rigid pixel coordinates that break responsiveness.
+
+---
+
+## 06. ALL PRODUCT COMPONENTS ARE MANDATORY
+
+The following visual elements must be present for BOTH product categories.
+
+### 01 — SIGNATURE JAR
+
+- Authentic HappiMe jar.
+- Original product label.
+- Clear transparent plastic.
+- Realistic threaded transparent lid.
+- Visible silver foil packets inside.
+- Accurate product proportions.
+- Natural reflections.
+- Readable branding.
+
+### 02 — EVERYDAY POUCH
+
+- Authentic resealable HappiMe pouch.
+- Correct product-specific circular label.
+- Realistic pouch material.
+- Appropriate transparency where supported.
+- Natural folds and packaging construction.
+- Accurate proportions relative to the jar.
+
+### 03 — INDIVIDUAL BITE: FRONT
+
+Display the original individual foil wrapper with the correct product-specific paper-band branding.
+
+For Calm Bites, use the authentic Calm Bite branding.
+
+For Period Bites, preserve the original verified wrapper wording and artwork.
+
+### 04 — INDIVIDUAL BITE: BACK OR ALTERNATE FACE
+
+Display a second wrapped bite presenting the other verified branded face, including the HappiMe logo where supported by the original reference.
+
+Do not invent unseen packaging artwork or present an unverified backside as authentic.
+
+If the actual back is unavailable, use the alternate verified wrapper presentation shown in the supplied product-family reference.
+
+### 05 — DARK CHOCOLATE BAR AND PIECES
+
+Include a premium dark chocolate detail composed of realistic chocolate segments or bite pieces.
+
+Use:
+
+- Natural dark brown colour.
+- Realistic edges.
+- Authentic chocolate texture.
+- Controlled highlights.
+- Physically believable proportions.
+
+Do not fabricate an exact exposed chocolate shape, filling or ingredient appearance that is not established by genuine product references.
+
+The chocolate detail is a visual campaign element, not a new purchasable chocolate-bar SKU.
+
+### 06 — SCULPTURAL STONE ENVIRONMENT
+
+Use the layered natural stone platforms shown in the approved design.
+
+The stone composition should provide:
+
+- Elegant elevation differences.
+- Natural textured surfaces.
+- Realistic shadows.
+- A premium studio environment.
+- Visual separation between the foreground and background products.
+
+Maintain the approved sculptural look.
+
+Do not replace it with generic circular podiums, metallic platforms or ordinary rectangular product cards.
+
+---
+
+## 07. STRICT VISUAL EXCLUSIONS
+
+The owner specifically approved Variation 04 AFTER removing the plants.
+
+Therefore, do not include:
+
+- Plants.
+- Green leaves.
+- Branches.
+- Botanical decoration.
+- Flowers.
+- Artificial foliage.
+- Unrelated ingredient imagery.
+- Neon rings.
+- Glowing portals.
+- Excessive particles.
+- Generic glassmorphism.
+- Gold metallic decorations.
+- Unnecessary geometric patterns.
+- Artificial luxury effects.
+- Excessive chocolate splashes.
+- Unrelated products.
+
+Keep the composition clean, sophisticated and focused entirely on HappiMe products.
+
+---
+
+## 08. PREMIUM TYPOGRAPHY AND CONTENT ALIGNMENT
+
+Follow the typography hierarchy shown in the approved design.
+
+### Section eyebrow
+
+THE HAPPIME COLLECTION
+
+Use small uppercase typography with controlled letter spacing and a subtle horizontal editorial line where space permits.
+
+### Primary headline
+
+More Than
+Chocolate.
+
+Use the existing approved HappiMe bold sans-serif font.
+
+Maintain:
+
+- Strong visual weight.
+- Tight but comfortable line height.
+- Professional kerning.
+- Deliberate line breaks.
+- Excellent readability.
+- Consistent left alignment.
+
+Do not allow the headline to collide with product assets.
+
+### Supporting description
+
+Thoughtfully packed bites for your little everyday moments.
+
+Keep the description short and premium.
+
+Avoid unverified health or wellness claims.
+
+### Packaging exploration controls
+
+Jar
+
+Pouch
+
+Bite
+
+Use the elegant outlined packaging icons inspired by the approved design.
+
+Ensure:
+
+- Consistent icon size.
+- Consistent stroke thickness.
+- Equal spacing.
+- Proper label alignment.
+- Comfortable interactive areas.
+- Refined selected-state feedback.
+
+Use real SVG icons or appropriate existing icon components.
+
+Do not use emojis as interface icons.
+
+### CTA for Calm Bites
+
+Explore Calm Bites →
+
+### CTA for Period Bites
+
+Explore Period Bites →
+
+Match the approved premium rounded CTA appearance, but preserve accessibility and correct routing.
+
+### Decorative background typography
+
+Use the large, elegant decorative Calm or Period word shown in the approved visual direction.
+
+The decorative lettering may have a refined editorial serif treatment local to this section, while all functional interface text retains HappiMe's existing approved sans-serif typography.
+
+Keep decorative typography subtle and strictly behind all primary product assets.
+
+Do not globally change website typography.
+
+---
+
+## 09. TWO COMPLETE PRODUCT WORLDS
+
+Create two individually art-directed environments using the same approved composition and motion architecture.
+
+### WORLD 01 — HAPPY CALM BITES
+
+Primary brand colour: #0B6477
+
+Dark supporting colour: #073D49
+
+Deepest environmental colour: #052D36
+
+Accent: #16899B
+
+Light accent: #65C4CF
+
+Primary text: #FFFFFF
+
+Visual atmosphere:
+
+- Deep Teal studio environment.
+- Cool cinematic illumination.
+- Neutral grey sculptural stone.
+- Original blue Calm Bites packaging.
+- Realistic silver foil.
+- Restrained premium reflections.
+- Soft directional lighting.
+
+### WORLD 02 — HAPPY PERIOD BITES
+
+Primary brand colour: #F7B5AD
+
+Dark supporting colour: #632E36
+
+Deepest environmental colour: #482128
+
+Accent: #D9827D
+
+Light accent: #FAD5CF
+
+Primary text: #632E36
+
+Visual atmosphere:
+
+- Premium Peach Pink studio environment.
+- Soft warm cinematic illumination.
+- Neutral or subtly warm-toned sculptural stone.
+- Original pink Period Bites packaging.
+- Realistic silver foil.
+- Elegant warm reflections.
+- Sophisticated rose-toned shadows.
+
+The Peach Pink colour is the current provisional project token until replaced by an exact owner-approved value.
+
+Do not recolour physical product packaging merely to match the digital environment.
+
+The approved Calm composition is the visual benchmark. Create the corresponding Period composition using the supplied Period product references and the same level of professional art direction.
+
+Do not simply apply a pink colour filter to the Calm composition.
+
+---
+
+## 10. CINEMATIC LIGHTING ARCHITECTURE
+
+Lighting is a central component of the approved design.
+
+Recreate a realistic premium photography studio environment.
+
+Use:
+
+- One primary soft directional light.
+- Controlled environmental illumination.
+- Subtle rim lighting around product edges.
+- Realistic reflective highlights on transparent plastic.
+- Natural metallic reflections on silver foil.
+- Soft product contact shadows.
+- Depth separation between the foreground and background.
+- Restrained atmospheric illumination.
+
+The Calm environment may contain subtle diagonal soft light beams inspired by the approved image.
+
+The Period environment should provide an equivalent warm photographic lighting treatment.
+
+Lighting movement must be extremely smooth and subtle.
+
+Never create aggressive flashing, excessive glowing effects, constant moving spotlights or artificial neon illumination.
+
+Prefer lightweight pre-rendered lighting layers where they provide superior visual quality and performance.
+
+Do not use expensive real-time volumetric lighting merely for decoration.
+
+---
+
+## 11. ADVANCED ASSET PREPARATION
+
+Inspect all available project assets before implementation.
+
+Where technically practical, prepare independent transparent visual layers for:
+
+- Background environment.
+- Decorative typography.
+- Rear stone platform.
+- Main stone platform.
+- Foreground stone platform.
+- Main product jar.
+- Supporting pouch.
+- Front-facing wrapper.
+- Alternate-face wrapper.
+- Chocolate bar and pieces.
+- Contact shadows.
+- Lighting overlays.
+
+Maintain professional edge quality.
+
+Avoid:
+
+- White cutout borders.
+- Rough image segmentation.
+- Visible rectangular image backgrounds.
+- Unnatural transparent materials.
+- Distorted product labels.
+- Blurry product branding.
+- Inconsistent lighting between assets.
+- Obvious AI-generated imperfections.
+
+Use high-resolution authentic assets.
+
+If accurate independent cutouts cannot be produced, preserve the authentic complete product composition and animate reliable grouped layers.
+
+Do not damage visual fidelity simply to make every component independently movable.
+
+Do not depend on runtime image generation.
+
+Prepare and cache the assets before the experience begins.
+
+---
+
+## 12. SIGNATURE ANIMATION SYSTEM — APPROVED VIDEO DIRECTION
+
+Implement a cinematic animation sequence based on the approved 10.8-second motion preview.
+
+The animation must not feel like a slideshow or ordinary CSS fade-in.
+
+Create one coordinated motion experience in which all visual components appear to belong to the same physical environment.
+
+Use smooth acceleration, deceleration, controlled stagger, natural depth and professionally refined easing.
+
+The video timeline is the creative timing reference, not a mandatory blocking playback sequence.
+
+Users must retain complete control over scrolling and interactions.
+
+### PHASE 01 — CINEMATIC ENVIRONMENT REVEAL
+
+Reference timing: 0.00–1.00 seconds.
+
+As the visitor approaches the section:
+
+- Establish the selected product's colour environment.
+- Introduce the background studio lighting.
+- Reveal the sculptural stone composition.
+- Introduce decorative background typography.
+- Reveal the editorial content with a controlled directional mask.
+- Establish the product stage without blank loading frames.
+
+The section should feel naturally connected to the preceding Chocolate Discovery experience.
+
+Do not fade the entire website to black.
+
+Do not hide functional content while waiting for the complete animation.
+
+### PHASE 02 — CINEMATIC PRODUCT ASSEMBLY
+
+Reference timing: 1.00–2.50 seconds.
+
+Create the main signature animation.
+
+MAIN JAR:
+
+- The existing travelling jar approaches its new stage anchor.
+- It settles naturally onto the main stone platform.
+- Its orientation corrects smoothly toward the camera.
+- Its scale transitions continuously.
+- It retains authentic product proportions.
+- Its contact shadow strengthens as it settles.
+- It never disappears behind decorative typography or the stone environment.
+
+POUCH:
+
+- Introduce the pouch from a slightly offset rear depth plane.
+- Use controlled horizontal and vertical movement.
+- Apply a restrained rotational correction.
+- Settle the pouch into the approved supporting position.
+- Keep the main pouch branding readable.
+
+FRONT WRAPPER:
+
+- Introduce the front-facing bite through a short foreground movement.
+- Allow a small natural rotation before settling.
+- Preserve the correct paper-band wording.
+
+ALTERNATE-FACE WRAPPER:
+
+- Introduce the second wrapped bite with a slightly delayed stagger.
+- Settle it beside the first wrapper.
+- Preserve the original verified branded face.
+
+CHOCOLATE:
+
+- Introduce the dark chocolate pieces through restrained foreground movement.
+- Allow natural staggered settling.
+- Maintain realistic contact with the stone surface.
+- Do not generate an exaggerated chocolate explosion.
+
+All five product components must assemble into the same premium composition shown in the approved design.
+
+The final assembly should feel fluid, connected and physically believable.
+
+No harsh bouncing.
+
+No robotic motion.
+
+No unnecessary spinning.
+
+No random floating objects.
+
+### PHASE 03 — SIGNATURE JAR EMPHASIS
+
+Reference timing: approximately 3.00–4.65 seconds.
+
+Once the complete composition has settled:
+
+- Activate the Jar exploration indicator.
+- Introduce a subtle emphasis around the main jar.
+- Refine the jar's lighting or visual prominence.
+- Make a restrained local depth or scale adjustment where sufficient space exists.
+- Maintain the jar's contact with the stone surface.
+- Preserve visibility of the pouch and wrapped bites.
+
+The emphasis must remain sophisticated.
+
+Do not introduce a large glowing outline or exaggerated zoom effect.
+
+### PHASE 04 — POUCH EMPHASIS
+
+Reference timing: approximately 4.85–6.50 seconds.
+
+Transition the focus naturally from the jar to the pouch.
+
+- Activate the Pouch exploration indicator.
+- Bring the pouch's branding into clearer visual emphasis.
+- Apply subtle local lighting and motion.
+- Rebalance the surrounding composition only where necessary.
+- Keep the main jar visible.
+
+Avoid moving the pouch over the jar label or editorial content.
+
+### PHASE 05 — INDIVIDUAL BITE EMPHASIS
+
+Reference timing: approximately 6.70–8.35 seconds.
+
+Transition the focus naturally toward the individually wrapped bites.
+
+- Activate the Bite exploration indicator.
+- Emphasise both verified wrapper faces.
+- Introduce a restrained metallic foil highlight.
+- Reveal paper-band and packaging details clearly.
+- Apply subtle macro-style emphasis where space permits.
+- Preserve the chocolate pieces as supporting visual elements.
+
+Do not reintroduce the old unwrapping animation.
+
+### PHASE 06 — FINAL HERO COMPOSITION
+
+Reference timing: approximately 8.35–10.80 seconds.
+
+Return to the complete approved campaign composition.
+
+All products must settle into their beautiful final positions.
+
+The final stage should feel calm, luxurious and visually balanced.
+
+Keep only extremely subtle ambient lighting or material movement where appropriate.
+
+Do not continuously replay the entire assembly animation.
+
+Do not force visitors to watch all 10.8 seconds.
+
+---
+
+## 13. SCROLL-DRIVEN ANIMATION ENGINEERING
+
+Adapt the approved video sequence into a genuinely interactive web experience.
+
+The recommended architecture is:
+
+- Scroll-driven section entry and product arrival.
+- A short optional packaging emphasis sequence after assembly.
+- Direct interactive packaging controls.
+- Seamless scroll-driven departure into the following section.
+
+Do not tie the entire 10.8-second preview to an excessively long pinned scroll area.
+
+Do not hijack native scrolling.
+
+Do not force scroll snapping.
+
+Use normal document scrolling.
+
+Use normalised animation progress for responsive movement paths.
+
+Ensure forward and reverse scrolling remain deterministic.
+
+If the visitor scrolls quickly:
+
+- Update the animation to the correct current progress.
+- Do not queue outdated animations.
+- Do not allow delayed product movement to catch up incorrectly.
+- Do not leave assets suspended between sections.
+
+If the visitor scrolls backward:
+
+- Reconstruct the correct previous state.
+- Reverse local product movement naturally.
+- Preserve continuity of the main travelling product.
+
+Play the optional packaging emphasis sequence only when the section is meaningfully visible and stable.
+
+Any manual user interaction must immediately take priority over automatic animation.
+
+Do not reset the composition when the visitor interacts with another control.
+
+---
+
+## 14. INTERACTIVE PACKAGING EXPLORATION
+
+The Jar, Pouch and Bite controls must be real interactive components.
+
+### JAR SELECTED
+
+- Highlight the main jar.
+- Display a refined active indicator.
+- Apply a subtle visual emphasis.
+- Optionally reveal a short verified packaging caption.
+
+### POUCH SELECTED
+
+- Highlight the supporting pouch.
+- Display the corresponding active indicator.
+- Emphasise the resealable packaging details.
+- Keep the jar and other assets visible.
+
+### BITE SELECTED
+
+- Highlight both individual wrapped-bite presentations.
+- Display the corresponding active indicator.
+- Emphasise the silver foil and original branding.
+- Maintain the surrounding composition.
+
+Use approximately 250–500ms for interactive emphasis transitions, adjusted for visual quality.
+
+Support pointer, keyboard and touch input.
+
+Hover may provide lightweight preview feedback on suitable desktop devices.
+
+Tap or keyboard activation must work independently of hover.
+
+Do not force automatic switching after the visitor manually selects a packaging format.
+
+These controls are visual product exploration controls, not fake purchasing options.
+
+---
+
+## 15. CINEMATIC CALM-TO-PERIOD TRANSFORMATION
+
+Create an exceptional product-category switching experience.
+
+When the visitor selects Period Bites from Calm Bites, or Calm Bites from Period Bites, transform the entire section as one coordinated cinematic sequence.
+
+Do not simply replace a background colour and abruptly swap the product image.
+
+### STAGE A — IMMEDIATE INTERACTION FEEDBACK
+
+0–80ms:
+
+- Update the active selector state.
+- Update the authoritative selected product.
+- Update the relevant product CTA and purchasing context.
+- Begin the visual transformation.
+
+### STAGE B — OUTGOING COMPOSITION
+
+Approximately 80–250ms:
+
+- Retract supporting product assets subtly.
+- Begin transitioning the environment.
+- Adjust lighting and shadows.
+- Transition the outgoing jar without duplicate representations.
+
+### STAGE C — INCOMING PRODUCT WORLD
+
+Approximately 180–500ms:
+
+- Establish the new colour environment.
+- Reveal the incoming product-specific jar.
+- Introduce the corresponding pouch.
+- Introduce both matching wrapper presentations.
+- Update the chocolate composition where necessary.
+- Transform decorative background typography.
+- Update the environmental lighting.
+
+### STAGE D — CINEMATIC SETTLEMENT
+
+Approximately 450–700ms:
+
+- Settle the complete incoming composition.
+- Refine shadows and reflections.
+- Restore the beautiful resting state.
+- Maintain the selected packaging emphasis if appropriate.
+
+Use one coordinated transition controller.
+
+Preload both product worlds before switching.
+
+Do not display incorrect mixed-product packaging.
+
+Rapid repeated switching must cancel or smoothly retarget the current transition.
+
+Never queue multiple outdated product transformations.
+
+Avoid:
+
+- White flashes.
+- Empty stages.
+- Visible loading flicker.
+- Duplicate jars.
+- Incorrect wrappers.
+- Stale product information.
+- Broken lighting transitions.
+- Delayed interaction feedback.
+- Animation freezing.
+- Layout jumps.
+
+---
+
+## 16. PREMIUM ANIMATION QUALITY STANDARD
+
+All animations must feel professionally choreographed.
+
+Prioritise:
+
+- Smooth acceleration.
+- Smooth deceleration.
+- Continuous movement.
+- Natural weight.
+- Controlled stagger.
+- Believable spatial depth.
+- Gentle rotational correction.
+- Precise final alignment.
+- Consistent shadow behaviour.
+- Seamless transitions.
+
+Suggested motion characteristics:
+
+- Product entrances: approximately 600–1000ms.
+- Supporting object stagger: approximately 60–150ms.
+- Packaging emphasis: approximately 250–500ms.
+- Product-world transformation: approximately 450–700ms.
+- Typography reveal: approximately 350–600ms.
+- Ambient lighting variation: slow, subtle and optional.
+
+Use appropriate easing curves, such as refined ease-out and ease-in-out curves.
+
+Avoid generic elastic and bounce easing.
+
+Do not animate layout properties unnecessarily.
+
+Do not use excessively long transitions that make the website feel slow.
+
+The website must respond immediately even while cinematic animations are occurring.
+
+---
+
+## 17. EXISTING TRAVELLING 3D PRODUCT INTEGRATION
+
+Preserve the existing HappiMe travelling-product architecture.
+
+The jar must transition seamlessly from the preceding Chocolate Discovery section into the new product stage and subsequently into the Collection section.
+
+Inspect the current renderer, animation controller, scroll triggers, product anchors and component hierarchy.
+
+Do not create a second competing WebGL renderer for this section.
+
+Use the existing renderer and asset cache wherever appropriate.
+
+If photographic product assets provide greater visual fidelity than the current 3D model, implement a carefully controlled 3D-to-photographic handoff.
+
+The handoff must match:
+
+- Screen-space position.
+- Projected size.
+- Orientation.
+- Product identity.
+- Lighting appearance as closely as practical.
+
+Maintain one visible authoritative jar.
+
+Never leave a photographic jar and an overlapping duplicate 3D jar visible together.
+
+If necessary, keep the persistent renderer responsible for travel and allow the local section to own the resting campaign presentation.
+
+Use a deterministic ownership and visibility system.
+
+The product must never jump, disappear, duplicate or change scale unexpectedly during the handoff.
+
+---
+
+## 18. CRITICAL FOREGROUND LAYERING ARCHITECTURE
+
+This requirement is mandatory because the existing HappiMe project has previously experienced product-layering problems.
+
+The main product must always remain in front of:
+
+- Decorative typography.
+- Section backgrounds.
+- Rear atmospheric effects.
+- Background walls.
+- Rear stone surfaces where physically appropriate.
+- Decorative section boundaries.
+
+Use the following conceptual visual stack:
+
+Layer 01 — Base studio environment.
+
+Layer 02 — Atmospheric lighting and background decoration.
+
+Layer 03 — Oversized decorative Calm or Period typography.
+
+Layer 04 — Rear stone environment.
+
+Layer 05 — Supporting pouch.
+
+Layer 06 — Main hero jar.
+
+Layer 07 — Controlled foreground stone surfaces and contact shadows.
+
+Layer 08 — Front and alternate-face wrappers.
+
+Layer 09 — Foreground chocolate details.
+
+Layer 10 — Functional text and controls in independent safe zones.
+
+Layer 11 — Existing fixed navigation and purchasing controls.
+
+Layer 12 — Cart, dialogs and modal interfaces.
+
+This is a conceptual visual hierarchy, not a requirement to assign arbitrary numerical z-index values.
+
+Use actual physical occlusion where appropriate.
+
+Inspect DOM stacking contexts and WebGL depth independently.
+
+Do not globally disable depth testing.
+
+Do not hide mistakes with extreme z-index values.
+
+The jar must never unintentionally disappear behind typography or section boundaries during forward or reverse movement.
+
+---
+
+## 19. ALL-DEVICE RESPONSIVENESS — NON-NEGOTIABLE
+
+The entire section must be individually art-directed for every device category.
+
+Do not simply shrink the approved desktop image.
+
+Support:
+
+- Small Android smartphones.
+- Large Android smartphones.
+- iPhones.
+- Foldable smartphones.
+- Android tablets.
+- iPads.
+- Small laptops.
+- Standard desktop monitors.
+- Touchscreen laptops.
+- Full HD displays.
+- 2K displays.
+- 4K displays.
+- Ultrawide monitors.
+- Portrait orientation.
+- Landscape orientation.
+
+Use fluid typography, responsive grids, flex layouts, container queries, intrinsic sizing and measured product anchors.
+
+The website must work at normal 100% browser zoom.
+
+Never use global CSS zoom or transform scaling to hide layout problems.
+
+### LARGE DESKTOP AND ULTRAWIDE
+
+Preserve the approved cinematic composition.
+
+- Spacious left editorial zone.
+- Large product stage.
+- Appropriate maximum content width.
+- Large readable product branding.
+- Balanced decorative typography.
+- Controlled environmental lighting.
+- No excessive stretching on ultrawide screens.
+
+### STANDARD DESKTOP AND LAPTOP
+
+Adapt the stage to actual available space.
+
+- Maintain comfortable text widths.
+- Preserve the jar, pouch and both wrappers.
+- Keep the CTA visible.
+- Reduce unnecessary decorative content when required.
+- Preserve product proportions.
+- Avoid forced fixed-width columns.
+
+### TABLET LANDSCAPE
+
+Use an adapted two-zone composition when sufficient space exists.
+
+Recalculate all product-stage anchors.
+
+Ensure the editorial content and cinematic stage remain completely separated.
+
+### TABLET PORTRAIT
+
+Use a more vertical editorial campaign layout.
+
+Recommended hierarchy:
+
+- Product selector.
+- Headline and supporting description.
+- Cinematic product stage.
+- Packaging exploration controls.
+- CTA.
+
+Do not retain desktop positioning if it causes collisions.
+
+### MOBILE — PREMIUM APP EXPERIENCE
+
+Create a dedicated mobile-first composition.
+
+The mobile experience must be as premium as the desktop experience.
+
+Recommended mobile hierarchy:
+
+1. Calm Bites / Period Bites selector.
+2. Collection eyebrow.
+3. More Than Chocolate headline.
+4. Concise description.
+5. Large cinematic product-family stage.
+6. Jar, Pouch and Bite exploration controls.
+7. Functional product CTA.
+
+Arrange the mobile product stage independently:
+
+- Main jar remains prominent.
+- Pouch sits beside or slightly behind the jar.
+- Both wrapped bites occupy the lower foreground.
+- Chocolate details remain clearly visible.
+- Stone platforms provide visual grounding.
+- Decorative typography remains behind the products.
+- Lighting remains elegant but lightweight.
+
+Do not hide essential product components merely to fit a narrow screen.
+
+Instead, adjust composition, stage height, positioning and scale proportionally.
+
+On particularly narrow devices, use an additional naturally flowing detail area if necessary to preserve both wrapper presentations and chocolate details.
+
+Use approximately 16–24px horizontal padding where appropriate.
+
+Use fluid headline sizes around 30–44px according to available width.
+
+Maintain readable body text around 15–17px where practical.
+
+Use comfortable touch targets of approximately 44–48px or greater.
+
+Do not introduce horizontal scrolling.
+
+Do not create unnecessarily tall empty spaces.
+
+Do not force desktop product coordinates onto mobile.
+
+---
+
+## 20. ZERO UNINTENDED OVERLAP AND COLLISION SYSTEM
+
+Create proper measurable safe zones for every visual and functional component.
+
+Safe zones must include:
+
+- Product selector.
+- Headline.
+- Description.
+- Exploration controls.
+- CTA.
+- Main jar.
+- Pouch.
+- Front wrapper.
+- Alternate-face wrapper.
+- Chocolate pieces.
+- Stone environment.
+- Existing fixed mobile header.
+- Existing bottom navigation.
+- Existing purchasing controls.
+
+Under no circumstances should unintended collisions cause:
+
+- Products covering headlines.
+- Products covering descriptions.
+- Products covering buttons.
+- Pouch branding being hidden.
+- Jar branding being obscured.
+- Wrappers covering essential product labels.
+- Products disappearing behind typography.
+- Clipped controls.
+- Unintended horizontal overflow.
+- Distorted product assets.
+- Product duplication.
+- Accidental overlap with surrounding sections.
+- Shopping controls covering important content.
+
+Intentional artistic overlap between products is permitted only when it matches the approved composition and preserves essential branding.
+
+Calculate actual DOM bounds and projected WebGL product bounds.
+
+Validate movement paths at intermediate animation progress values, not only final positions.
+
+Recalculate anchors after:
+
+- Viewport resizing.
+- Orientation changes.
+- Container resizing.
+- Relevant font loading.
+- Asset loading.
+- Layout changes.
+- Dynamic viewport changes.
+
+Cache measurements instead of reading layout continuously every frame.
+
+If available space becomes insufficient, adapt the layout or shorten the animation path.
+
+Never distort a product or conceal the problem using global overflow clipping.
+
+---
+
+## 21. SUPER SMOOTH PERFORMANCE — NO AVOIDABLE LAG
+
+Animation quality and performance are equally important.
+
+The section must remain smooth during:
+
+- Normal scrolling.
+- Fast scrolling.
+- Reverse scrolling.
+- Rapid product switching.
+- Packaging exploration.
+- Viewport resizing.
+- Mobile interaction.
+- Low-performance device usage.
+
+### RENDERING ARCHITECTURE
+
+Reuse existing rendering and animation systems.
+
+Do not install unnecessary libraries.
+
+Do not create additional heavy rendering engines.
+
+Do not introduce competing animation controllers.
+
+Use one owner for each animated property.
+
+Separate scroll travel, product emphasis and local ambient movement into coordinated transform layers.
+
+Avoid multiple systems writing conflicting transforms to the same object.
+
+### GPU-FRIENDLY ANIMATION
+
+Prefer animating:
+
+- Transform.
+- Opacity.
+- Controlled compositor-friendly visual properties.
+- Existing WebGL object transforms.
+
+Avoid continuously animating:
+
+- Width and height.
+- Top and left.
+- Large blur filters.
+- Expensive dynamic shadows.
+- Complex full-screen filters.
+- Properties triggering repeated layout and paint.
+
+Use will-change selectively and remove unnecessary persistent hints.
+
+### FRAME UPDATE MANAGEMENT
+
+- Reuse the existing animation loop.
+- Avoid duplicate requestAnimationFrame loops.
+- Avoid per-frame React state updates.
+- Avoid repeated DOM measurements during motion.
+- Cache geometry, textures and animation anchors.
+- Avoid allocating unnecessary objects on every frame.
+- Clean up animation listeners and observers correctly.
+- Cancel outdated transitions immediately.
+
+### ASSET LOADING
+
+- Load the authentic resting composition before heavy animation becomes available.
+- Preload critical assets shortly before the section enters the viewport.
+- Prepare the alternate product world without blocking primary interactions.
+- Cache reusable assets.
+- Decode visual assets before displaying them.
+- Prevent blank product stages.
+- Optimise display images using appropriate modern image formats.
+- Serve appropriately sized images for different devices.
+- Preserve full-quality packaging text where required.
+
+Never resize or recompress the project's encoded PNG binary asset carriers.
+
+### DEVICE-ADAPTIVE QUALITY
+
+For capable desktop devices:
+
+- Full approved lighting quality.
+- Rich cinematic movement.
+- Refined material reflections.
+- Subtle environmental motion.
+
+For standard smartphones:
+
+- Optimised product textures.
+- Shorter animation travel distances.
+- Reduced rendering complexity.
+- Lightweight shadows and lighting.
+- Smooth compositor-friendly motion.
+
+For lower-performance devices:
+
+- Reduce nonessential reflections.
+- Reduce shadow complexity.
+- Reduce rendering pixel ratio where appropriate.
+- Disable unnecessary atmospheric effects.
+- Prefer image-based animation where it delivers better performance.
+- Maintain authentic complete product composition.
+- Preserve all functional interactions.
+
+Do not reduce essential image readability simply to increase animation frame rate.
+
+Pause nonessential animations when the section is outside the viewport or the browser tab is hidden.
+
+### PERFORMANCE TARGETS
+
+Target:
+
+- Approximately 60 FPS on capable devices.
+- Approximately 16.7ms frame budget for 60 FPS rendering.
+- LCP of 2.5 seconds or less.
+- INP of 200 milliseconds or less.
+- CLS of 0.1 or less.
+
+These are engineering targets, not guaranteed or fabricated measurements.
+
+If a device cannot sustain the preferred animation quality, adapt decorative effects before allowing significant scrolling or interaction lag.
+
+Measure actual performance wherever testing tools are available.
+
+---
+
+## 22. ACCESSIBILITY AND REDUCED MOTION
+
+Respect prefers-reduced-motion and the existing website motion preference.
+
+Provide a fully composed static product presentation or simplified transitions.
+
+Reduced-motion mode must preserve:
+
+- Both product categories.
+- All product-family components.
+- Product switching.
+- Packaging exploration.
+- Product information.
+- Functional CTA.
+- Shopping functionality.
+
+Use:
+
+- Semantic HTML.
+- Real buttons and links.
+- Accessible selected states.
+- Visible keyboard focus.
+- Meaningful image alternative text.
+- Appropriate keyboard navigation.
+- Logical reading order.
+- Accessible touch targets.
+
+Target WCAG AA contrast.
+
+Do not communicate important information exclusively through colour, motion or the WebGL canvas.
+
+Decorative elements must not intercept essential pointer or touch interactions.
+
+---
+
+## 23. PRESERVE PREMIUM APP + WEBSITE FUNCTIONALITY
+
+Preserve HappiMe's existing permanent mobile navigation:
+
+- Home.
+- Shop.
+- Combos.
+- Bag.
+
+Preserve contextual purchasing controls:
+
+- Add to Bag.
+- Buy Now.
+
+Maintain:
+
+- Actual selected product.
+- Existing SKU IDs.
+- Configured product prices.
+- Existing product quantities.
+- Live shopping bag count.
+- Cart state.
+- Real checkout behaviour.
+- Existing navigation.
+- Existing routing.
+
+Respect device notches, safe-area insets, dynamic browser toolbars and keyboard behaviour.
+
+Reserve adequate space for the existing fixed mobile controls.
+
+Do not create a second sticky purchasing bar.
+
+Do not reset the shopping bag when switching between product worlds.
+
+Do not invent new pouch quantities, jar quantities, pack sizes, prices, inventory or purchasable variants.
+
+The jar, pouch and wrapper presentations are visual packaging formats unless verified purchasable variants already exist in the store.
+
+The CTA must navigate to the correct existing Calm Bites or Period Bites destination.
+
+---
+
+## 24. PRESERVE ALL OTHER WEBSITE SECTIONS
+
+Do not redesign or unnecessarily modify:
+
+- Website header.
+- Main hero.
+- Sliding marquee.
+- Product Story.
+- Chocolate Discovery.
+- Existing chocolate splash animation.
+- Product Collection.
+- Bundle Builder.
+- Cinematic dual-product finale.
+- About HappiMe.
+- Footer.
+- Both Product Details pages.
+- Global typography.
+- Global navigation.
+- Mobile application shell.
+- Shopping bag.
+- Checkout.
+- Product data.
+
+Only the fourth homepage section is being creatively redesigned.
+
+Any necessary shared animation integration changes must be minimal and regression-tested.
+
+---
+
+## 25. MANDATORY ALL-DEVICE TESTING
+
+Test both Calm Bites and Period Bites independently.
+
+### Smartphone widths
+
+320px, 360px, 375px, 390px, 393px, 412px, 430px and 480px.
+
+### Tablet widths
+
+600px, 768px, 820px, 834px and 1024px.
+
+### Laptop widths
+
+1280px, 1366px, 1440px and 1536px.
+
+### Desktop widths
+
+1600px, 1920px, 2560px, 3440px and 3840px.
+
+Additionally test:
+
+- Intermediate viewport widths.
+- Short viewport heights.
+- Portrait orientation.
+- Landscape orientation.
+- Orientation switching.
+- Foldable layouts where available.
+- Increased text sizing.
+- Normal browser zoom.
+- Accessibility zoom.
+- Dynamic mobile toolbars.
+- Touch interaction.
+- Mouse interaction.
+- Keyboard interaction.
+
+Test Chrome, Safari, Firefox, Edge, Android Chrome and iOS Safari wherever available.
+
+Distinguish simulated viewport testing from actual physical-device testing.
+
+Do not claim compatibility with untested devices.
+
+---
+
+## 26. MANDATORY ANIMATION STRESS TESTING
+
+Test the following scenarios:
+
+- First section arrival.
+- Re-entering the section.
+- Slow forward scrolling.
+- Fast forward scrolling.
+- Reverse scrolling.
+- Rapid scrolling direction changes.
+- Rapid Calm and Period switching.
+- Repeated product switching during active transitions.
+- Manual packaging exploration during automatic emphasis.
+- Resizing during animation.
+- Orientation changes during animation.
+- WebGL loading delays.
+- WebGL failure.
+- Reduced-motion mode.
+- Low-performance rendering mode.
+- Section departure.
+- Reverse section entry.
+- Navigation to product details.
+- Returning from product details.
+- Shopping bag interaction.
+
+Correct all reproducible failures before declaring implementation complete.
+
+Verify:
+
+- No avoidable lag.
+- No visible rendering flicker.
+- No unintended animation jumps.
+- No unintended overlaps.
+- No clipped products.
+- No clipped buttons.
+- No distorted images.
+- No duplicate jars.
+- No stale product states.
+- No incorrect product combinations.
+- No obstructed navigation.
+- No broken cart behaviour.
+- No broken section handoffs.
+- No newly introduced runtime errors.
+
+---
+
+## 27. VISUAL COMPARISON AND QUALITY CONTROL
+
+After implementing the section, compare the rendered desktop result directly against the approved design image.
+
+Evaluate:
+
+- Editorial alignment.
+- Headline hierarchy.
+- Product arrangement.
+- Product scale.
+- Jar position.
+- Pouch position.
+- Both individual wrappers.
+- Chocolate composition.
+- Natural stone platforms.
+- Environmental lighting.
+- Shadows.
+- Decorative typography.
+- Product selector.
+- Exploration controls.
+- CTA appearance.
+- Overall premium visual balance.
+
+Then compare the actual animation against the approved video.
+
+Evaluate:
+
+- Product arrival choreography.
+- Smoothness.
+- Product assembly.
+- Jar emphasis.
+- Pouch emphasis.
+- Wrapper emphasis.
+- Final composition.
+- Visual continuity.
+
+Do not declare the implementation successful if it is merely inspired by the reference but loses its approved aesthetic.
+
+Refine the implementation until it achieves the highest practical visual fidelity while preserving responsiveness, functionality and performance.
+
+---
+
+## 28. FINAL IMPLEMENTATION AND REPORTING
+
+Implement the actual changes in the existing HappiMe project.
+
+Do not provide only a theoretical explanation, proposed design, pseudocode or implementation plan.
+
+Inspect the existing source code.
+
+Prepare the required visual assets.
+
+Implement the new section.
+
+Integrate the existing travelling-product system.
+
+Implement both complete product worlds.
+
+Implement the approved animation sequence.
+
+Implement interactive packaging exploration.
+
+Implement responsive compositions.
+
+Optimise rendering performance.
+
+Test and correct the result.
+
+After implementation, report:
+
+1. Components and files modified.
+2. Assets used.
+3. Animation architecture implemented.
+4. Product switching behaviour.
+5. Desktop, tablet and mobile adaptations.
+6. Performance optimisations applied.
+7. Actual measured performance where available.
+8. Browsers and viewport sizes tested.
+9. Remaining missing assets or unverified packaging details.
+10. Any unresolved technical limitations.
+
+Do not fabricate successful tests, performance measurements or implementation results.
+
+---
+
+## 29. FINAL CREATIVE DIRECTIVE
+
+The approved design must come alive.
+
+The visitor should experience a beautifully illuminated premium chocolate campaign in which the main HappiMe jar, resealable pouch, both individual wrapper presentations and dark chocolate pieces assemble naturally onto sculptural stone platforms.
+
+The typography must remain beautifully aligned.
+
+The products must remain authentic and visually prominent.
+
+The lighting must feel like professional commercial photography.
+
+The animations must be exceptionally smooth, cinematic and purposeful.
+
+The transition between Deep Teal and Peach Pink must feel like a beautifully coordinated transformation between two premium HappiMe product worlds.
+
+The section must look exceptional on desktop, laptop, tablet and mobile.
+
+Nothing should unintentionally overlap.
+
+Nothing should disappear behind decorative typography.
+
+Nothing should lag unnecessarily.
+
+Nothing should compromise the existing shopping experience.
+
+Do not introduce plants or unrelated decorative elements.
+
+Do not redesign other sections.
+
+Follow the approved design and motion references with the highest achievable fidelity.
+
+FINAL QUALITY PRIORITY:
+
+APPROVED VISUAL DESIGN
++
+AUTHENTIC COMPLETE PRODUCT FAMILY
++
+CINEMATIC PRODUCT ASSEMBLY
++
+SUPER SMOOTH INTERACTIVE ANIMATION
++
+EXCEPTIONAL MULTI-DEVICE RESPONSIVENESS
++
+PRODUCTION-QUALITY PERFORMANCE
++
+EXISTING E-COMMERCE FUNCTIONALITY
+
+Execute the complete implementation now.

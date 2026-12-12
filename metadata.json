@@ -1,0 +1,6 @@
+{
+  "name": "SOLÈRE — Botanical Sparkling Apéritif",
+  "description": "Discover HappiMe's Happy Calm Bites and Happy Period Bites — two distinctive dark chocolate experiences created for your everyday moments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1319 @@
+# HAPPIME — PROJECT PERFECT FRAME
+## Complete Desktop Viewport Optimisation & Global Layout Perfection
+### Cinematic Section Composition × Precision Alignment × Seamless 3D Animation × Professional UI/UX
+
+QUALITY TARGET: 100/100
+
+---
+
+## 01 — EXECUTIVE CREATIVE DIRECTIVE
+
+Act as an internationally recognised, award-winning independent digital creative agency combining the expertise of:
+
+- Executive creative directors.
+- World-class graphic designers.
+- Senior UI/UX designers.
+- Awwwards-level website designers.
+- Responsive frontend architects.
+- Three.js and WebGL engineers.
+- Professional motion designers.
+- Typography and editorial design specialists.
+- E-commerce experience designers.
+- Frontend performance engineers.
+- Professional quality assurance engineers.
+
+We have already developed a premium interactive HappiMe website with a strong brand identity, realistic 3D products, cinematic chocolate effects and travelling-product animations.
+
+However, the complete desktop website currently has significant layout, viewport, spacing and alignment problems.
+
+When I navigate or scroll to individual sections, their complete compositions are not always properly visible.
+
+Some sections appear oversized.
+
+Some sections contain overlapping elements.
+
+Some product models are positioned incorrectly.
+
+Some headings, descriptions and buttons do not align properly.
+
+Some sections contain excessive empty space, while others appear crowded.
+
+Your responsibility is to audit and refine the ENTIRE desktop website so that every section feels like a beautifully composed, professionally designed presentation frame.
+
+Each section must be visually balanced, easily readable, properly aligned, responsive and professionally presented.
+
+Do not introduce an unrelated creative direction.
+
+Perfect the existing website.
+
+---
+
+## 02 — PRIMARY OBJECTIVE: EVERY SECTION AS A PERFECT FRAME
+
+Treat every major website section as an individually art-directed visual composition.
+
+When a visitor arrives at a section, they should immediately understand:
+
+- What the section is about.
+- What product is being presented.
+- What information is important.
+- Which interaction is available.
+- What action they can take next.
+
+Each cinematic section should ideally present its essential composition within the available desktop viewport at normal browser zoom, wherever its content comfortably permits.
+
+The heading, product stage, essential information and primary controls should feel like one complete visual experience.
+
+Do not force long shopping, product-information or brand-story sections into a fixed viewport height.
+
+Allow those sections to extend naturally.
+
+The objective is presentation-quality composition, not rigid slideshow behaviour.
+
+---
+
+## 03 — NON-NEGOTIABLE IMPLEMENTATION PRIORITIES
+
+Resolve conflicting requirements in the following order:
+
+PRIORITY 01 — Readability and essential functionality.
+
+PRIORITY 02 — Correct layout and alignment.
+
+PRIORITY 03 — Complete product visibility.
+
+PRIORITY 04 — Smooth travelling-product animation.
+
+PRIORITY 05 — Premium visual composition.
+
+PRIORITY 06 — Decorative animation and effects.
+
+If a decorative element causes an overlap, adjust or simplify the decorative element.
+
+If content cannot comfortably fit within one viewport, allow the section to grow.
+
+Never hide important content merely to achieve a full-screen composition.
+
+---
+
+## 04 — ABSOLUTE BRAND AND DESIGN PROTECTION
+
+Preserve the established HappiMe creative identity.
+
+Maintain:
+
+- Existing approved bold sans-serif typography.
+- Royal-blue and cyan identity for Happy Calm Bites.
+- Signature-pink and deep-rose identity for Happy Period Bites.
+- Existing realistic product packaging.
+- Existing 3D product models.
+- White editorial backgrounds.
+- Cinematic chocolate imagery.
+- Approved product presentation concepts.
+- Existing Indian market positioning.
+- Current INR prices.
+- Existing brand personality.
+
+Do not introduce new fonts, unrelated colours or generic website templates.
+
+Do not redesign the website from scratch.
+
+The visual objective is to make the existing website substantially more polished through precision composition, sizing and alignment.
+
+---
+
+## 05 — COMPLETE WEBSITE ARCHITECTURAL AUDIT
+
+Before modifying code, inspect the entire existing project.
+
+Identify:
+
+- Frontend framework.
+- Existing section components.
+- Shared layout wrappers.
+- Global CSS.
+- Responsive breakpoints.
+- Typography system.
+- Container widths.
+- Navigation and anchor links.
+- Header height.
+- Persistent WebGL canvas.
+- Existing camera configuration.
+- Product transformation groups.
+- Scroll-animation timelines.
+- Section-specific animation anchors.
+- Chocolate-effect layers.
+- Product collection landing positions.
+- Mobile-specific layouts.
+- Existing product and shopping state.
+
+Determine the actual causes of the alignment problems.
+
+Investigate:
+
+- Excessive fixed widths.
+- Incorrect fixed section heights.
+- Oversized typography.
+- Incorrect viewport units.
+- Excessive horizontal padding.
+- Poor grid and flexbox configuration.
+- Absolute positioning of essential content.
+- Incorrect section anchors.
+- Stale animation measurements.
+- Incorrect model projection.
+- Inconsistent spacing systems.
+- Incorrect stacking contexts.
+
+Do not blindly rewrite working components.
+
+Fix actual root causes.
+
+---
+
+## 06 — NORMAL 100% BROWSER ZOOM REQUIREMENT
+
+The website must look beautifully proportioned at normal 100% browser zoom.
+
+Previously, the website looked better when browser zoom was reduced to approximately 80%.
+
+Use that approved visual density as a reference where applicable.
+
+However, DO NOT implement:
+
+- Global CSS zoom: 0.8.
+- Transform scaling on the entire website.
+- Forced browser zoom.
+- Artificial viewport scaling.
+- Disabled accessibility zoom.
+- Global root font-size reductions merely to shrink the page.
+
+Instead, implement genuine responsive sizing.
+
+Adjust typography, product scale, spacing, section heights and container dimensions according to available screen space.
+
+The website must work naturally without requiring customers to manually change browser zoom.
+
+---
+
+## 07 — MASTER DESKTOP VIEWPORT SYSTEM
+
+Create a professional viewport-aware layout system.
+
+Calculate the usable visual area based on:
+
+- Actual browser viewport dimensions.
+- Existing sticky or fixed header height.
+- Any visible announcement bar.
+- Appropriate section padding.
+- Available content height.
+
+For cinematic sections, use the available viewport as the intended composition target.
+
+Allow natural content expansion when necessary.
+
+Use min-height rather than rigid height wherever content may vary.
+
+Use modern viewport units such as svh and dvh appropriately, with compatible fallbacks.
+
+Do not blindly apply height: 100vh to every section.
+
+Do not introduce nested scrollbars within ordinary website sections.
+
+Do not clip important content to make it fit.
+
+Every section must remain accessible at shorter laptop viewport heights.
+
+---
+
+## 08 — GLOBAL CONTAINER ALIGNMENT SYSTEM
+
+Establish consistent horizontal content boundaries throughout the desktop website.
+
+Use a coherent maximum-width system for major section content.
+
+Recommended starting guidelines:
+
+- Desktop horizontal padding: approximately 4–6% of viewport width.
+- Maximum content width: approximately 1440–1600px where appropriate.
+- Consistent optical alignment across section headings.
+- Consistent left and right content margins.
+- Flexible responsive grid columns.
+
+Adapt these guidelines to the actual approved design.
+
+Full-bleed backgrounds may continue extending across the entire viewport.
+
+The essential content should use intentional, aligned boundaries.
+
+Do not allow each section to use unrelated margins and widths without creative justification.
+
+The website should feel like it was composed by one professional design team.
+
+---
+
+## 09 — PROFESSIONAL VERTICAL SPACING SYSTEM
+
+Audit vertical spacing throughout every section.
+
+Correct:
+
+- Excessive space above headings.
+- Large unnecessary gaps between content and products.
+- Insufficient separation between text and buttons.
+- Crowded product stages.
+- Oversized section padding.
+- Empty scroll regions.
+- Awkward transitions between sections.
+
+Create consistent responsive spacing tokens.
+
+Suggested desktop spacing values:
+
+8px, 16px, 24px, 32px, 48px, 64px and 80px.
+
+Use these values according to visual hierarchy.
+
+On shorter laptop screens, reduce nonessential whitespace before reducing readability.
+
+On taller desktop screens, allow compositions to breathe naturally.
+
+The result must feel spacious without looking empty.
+
+---
+
+## 10 — GLOBAL TYPOGRAPHY PERFECTION
+
+Preserve the existing approved font family.
+
+Audit every:
+
+- Editorial eyebrow.
+- Hero headline.
+- Section headline.
+- Supporting paragraph.
+- Product name.
+- Information heading.
+- Product price.
+- Button label.
+- Navigation item.
+- Decorative background wordmark.
+
+Use fluid typography where appropriate.
+
+Ensure all headlines fit their intended content areas.
+
+Correct line heights, wrapping, letter spacing and text widths.
+
+Avoid:
+
+- Text overlapping products.
+- Headings crossing column boundaries.
+- Unintentional text clipping.
+- Extremely small descriptions.
+- Oversized decorative lettering.
+- Awkward headline wrapping.
+- Inconsistent heading hierarchy.
+
+Functional body text should remain comfortably readable.
+
+Do not make text excessively small to force a section into the viewport.
+
+---
+
+## 11 — HEADER AND NAVIGATION ALIGNMENT
+
+Audit the complete desktop header.
+
+Ensure the following elements are properly aligned:
+
+- HappiMe wordmark.
+- Navigation links.
+- Shopping bag.
+- Existing action buttons.
+
+Maintain the approved visual design.
+
+Calculate the actual sticky-header height.
+
+When a user selects a navigation item, the destination section must appear correctly below the header.
+
+Use appropriate scroll-margin or equivalent anchor-offset handling.
+
+Do not allow headings to become hidden behind the navigation.
+
+Preserve accurate anchor destinations.
+
+If the former 360° Studio has been replaced with The Chocolate Ritual, ensure the navigation reflects the current section and does not point to an obsolete destination.
+
+---
+
+## 12 — PRESENTATION-STYLE SECTION NAVIGATION
+
+Make navigation between major sections feel precise and premium.
+
+When a visitor clicks a navigation link:
+
+- Scroll smoothly to the correct section.
+- Align the section's intended starting position below the header.
+- Update the existing active navigation state where applicable.
+- Allow the product animation to settle correctly.
+- Keep essential headings and content visible.
+
+Do not force mandatory full-page scroll snapping.
+
+Do not hijack mouse-wheel or touch scrolling.
+
+Do not prevent users from stopping between sections.
+
+Use presentation-quality resting compositions while preserving natural website scrolling.
+
+Respect reduced-motion preferences.
+
+---
+
+## 13 — HERO SECTION PERFECT FRAME
+
+Audit and optimise the complete desktop hero.
+
+Ensure proper alignment of:
+
+- Header.
+- Brand message.
+- Oversized background typography.
+- Active 3D product.
+- Secondary 3D product.
+- Product headline.
+- Supporting description.
+- Buy Now button.
+- INR price.
+- Product selector.
+- Previous and next controls.
+
+The complete hero should ideally feel like a beautifully balanced first-screen composition.
+
+Both jars must remain recognisable.
+
+The main product must remain visually dominant.
+
+The products must not cover essential text or shopping controls.
+
+Correct the product-stage dimensions and responsive framing.
+
+Preserve the existing product-switching animation and dynamic background colours.
+
+Do not introduce another hero design.
+
+---
+
+## 14 — ANIMATED MARQUEE ALIGNMENT
+
+Preserve the existing animated marquee.
+
+Correct its positioning between sections.
+
+Ensure:
+
+- Consistent height.
+- Clean edge alignment.
+- Readable moving text.
+- No unintended white gaps.
+- No horizontal page overflow.
+
+The travelling product must continue appearing IN FRONT OF the marquee.
+
+Do not reintroduce the previously corrected layering problem.
+
+Preserve smooth scrolling in both directions.
+
+---
+
+## 15 — PRODUCT STORY SECTION PERFECT FRAME
+
+Preserve the approved editorial Product Story design.
+
+Maintain:
+
+- White section background.
+- Existing bold headline.
+- Supporting description.
+- Product-specific blue or pink presentation panel.
+- Oversized background lettering.
+- Travelling 3D product.
+- Discovery CTA.
+- Existing information strip.
+
+Create a balanced desktop composition.
+
+The headline and product must have dedicated visual spaces.
+
+Ensure the entire essential editorial composition is comfortably visible when arriving at the section.
+
+Correct the product scale and stage anchor.
+
+Do not allow the jar to extend into essential text.
+
+Avoid excessive white space between the introduction, product presentation and information strip.
+
+---
+
+## 16 — CHOCOLATE PRODUCT DISCOVERY PERFECT FRAME
+
+Preserve the approved cinematic chocolate experience.
+
+Maintain:
+
+- Existing headline.
+- Supporting tagline.
+- Realistic chocolate splash.
+- Actual HappiMe product jar.
+- All four editorial information points.
+- Active product name.
+- Two-product selector.
+- Adaptive blue and pink backgrounds.
+
+Establish three dedicated layout zones:
+
+ZONE A — Editorial introduction.
+
+ZONE B — Central chocolate product stage with surrounding information.
+
+ZONE C — Product name and interaction controls.
+
+All three zones must have their own sufficient space.
+
+Maintain two information points on each side of the product on suitable desktop screens.
+
+Adapt the layout when insufficient width is available.
+
+The chocolate splash must remain confined to its designated visual area.
+
+The jar must never cover the main heading or selector.
+
+Chocolate pieces must not obscure the four information points.
+
+Correct the complete entrance, resting composition and departure animation.
+
+---
+
+## 17 — CHOCOLATE RITUAL SECTION PERFECT FRAME
+
+If the latest Chocolate Ritual replacement has been implemented, preserve and refine that creative concept.
+
+Do not restore the rejected 360° Studio.
+
+Maintain:
+
+- Existing editorial headline.
+- Travelling HappiMe jar.
+- Silver foil-wrapped chocolate.
+- Cinematic unwrapping animation.
+- Chocolate close-up reveal.
+- Story chapter indicators.
+- Discovery CTA.
+
+Create clearly separated editorial and animated product zones.
+
+Ensure the foil, chocolate and jar do not cross into essential text.
+
+Optimise the visual composition at every major animation chapter.
+
+The customer should be able to enjoy the complete experience without awkward scrolling or overlapping content.
+
+Preserve a smooth transition into the shopping collection.
+
+If the replacement is not yet implemented, optimise the currently existing section's layout without silently reintroducing or inventing a different creative concept.
+
+---
+
+## 18 — PRODUCT COLLECTION PERFECT FRAME
+
+Audit the entire product collection section.
+
+Maintain both products:
+
+- Happy Calm Bites.
+- Happy Period Bites.
+
+Ensure both product panels have professionally balanced proportions.
+
+Align their:
+
+- Product headings.
+- Prices.
+- Visual stages.
+- Supporting descriptions.
+- Quantity selectors.
+- Add to Bag buttons.
+
+Maintain consistent optical alignment between both cards.
+
+Correct the travelling product's destination position.
+
+The active jar must land smoothly inside its corresponding product stage.
+
+Prevent visible duplicate products during the landing transition.
+
+The shopping experience must remain fully usable.
+
+Do not force the collection and its bundle module into one viewport if their content requires additional height.
+
+---
+
+## 19 — BUNDLE BUILDER ALIGNMENT
+
+Audit the existing HappiMe pairing and bundle section.
+
+Maintain:
+
+- Both product selections.
+- Quantity controls.
+- Total pack count.
+- Existing price calculations.
+- Existing purchase CTA.
+
+Use a coherent layout with clear information hierarchy.
+
+Align related quantity controls.
+
+Make the total price easily identifiable.
+
+Ensure the purchase button is properly positioned.
+
+Do not modify prices, discounts or bundle rules.
+
+The bundle section must feel visually connected to the collection rather than appearing as an unrelated utility panel.
+
+---
+
+## 20 — CINEMATIC FINALE PERFECT FRAME
+
+Refine the existing final product presentation.
+
+Ensure:
+
+- Both products are beautifully positioned.
+- Existing cinematic lighting is preserved.
+- The headline is clearly visible.
+- Supporting text remains readable.
+- The final CTA is easily accessible.
+- The background composition is balanced.
+
+Preserve the approved cinematic creative direction.
+
+Adjust product scale and spacing according to the actual viewport.
+
+Avoid unnecessary empty space.
+
+The final brand moment must feel like a complete premium advertising composition.
+
+---
+
+## 21 — BRAND STORY AND FOOTER ALIGNMENT
+
+Audit all remaining editorial content.
+
+Maintain:
+
+- Existing images.
+- Existing approved descriptions.
+- Brand information.
+- Contact details.
+- Social links.
+- Navigation links.
+- Legal and policy links.
+
+Ensure images and text are appropriately balanced.
+
+Maintain comfortable reading widths.
+
+Use natural section heights.
+
+Correct footer spacing and column alignment.
+
+Prevent oversized footer typography from creating horizontal overflow.
+
+Do not compress long editorial content into a single screen.
+
+---
+
+## 22 — DEDICATED 3D PRODUCT STAGES
+
+Every section containing a travelling 3D product must have a clearly defined measurable product-stage element.
+
+The stage determines:
+
+- Intended product centre.
+- Maximum usable width.
+- Maximum usable height.
+- Safe boundaries.
+- Product arrival position.
+- Resting position.
+- Departure position.
+
+The existing persistent product renderer must align with these stages.
+
+Calculate product framing using actual model bounding boxes.
+
+Use uniform scaling.
+
+Preserve original jar proportions.
+
+Do not stretch products to fit incorrect containers.
+
+Do not use one identical product scale for every section.
+
+Each composition requires its own carefully calculated product framing.
+
+---
+
+## 23 — SCREEN-SPACE AND WEBGL COORDINATE ACCURACY
+
+Inspect the existing Three.js or React Three Fiber architecture.
+
+Correct the relationship between:
+
+- DOM layout coordinates.
+- Canvas bounding rectangle.
+- Camera projection.
+- Camera aspect ratio.
+- World-space product position.
+- Projected model bounds.
+- Renderer dimensions.
+- Device pixel ratio.
+
+The 3D product's visible position must correspond precisely to its intended HTML stage.
+
+Do not assume that CSS resizing alone will update the Three.js scene correctly.
+
+Use appropriate projection calculations.
+
+Verify pointer and raycasting coordinates after resizing.
+
+The clickable product area must correspond to the actual visible jar.
+
+---
+
+## 24 — COMPLETE SCROLL ANIMATION RECALIBRATION
+
+Because the section dimensions and spacing are being corrected, inspect and update the existing animation anchors.
+
+Preserve the approved animation concepts.
+
+Recalculate:
+
+- Section start positions.
+- Section end positions.
+- Product arrival anchors.
+- Product resting anchors.
+- Product departure anchors.
+- Model scaling.
+- Chocolate reveal positions.
+- Collection landing positions.
+- Existing animation progress ranges.
+
+Do not blindly reuse old coordinates after changing section geometry.
+
+The travelling product must remain correctly aligned throughout the entire website.
+
+Preserve forward and reverse scrolling.
+
+Avoid sudden product jumps.
+
+Maintain correct scale and orientation throughout each transition.
+
+---
+
+## 25 — ZERO-OVERLAP ENGINEERING
+
+This is a critical acceptance requirement.
+
+Establish measurable visual exclusion zones around:
+
+- Essential headings.
+- Supporting paragraphs.
+- Product information.
+- Product selectors.
+- Purchase controls.
+- Navigation.
+- Adjacent section content.
+
+Check the actual projected product bounds against these areas.
+
+Check the chocolate and foil visual bounds where relevant.
+
+Correct collisions during:
+
+- Section arrival.
+- Mid-transition.
+- Resting composition.
+- Product switching.
+- Section departure.
+- Reverse scrolling.
+
+Do not evaluate only static screenshots.
+
+Do not merely increase text z-index to make text appear over the product.
+
+Create genuine spatial separation.
+
+Where practical, implement a development-only layout debugging mode that displays product-stage boundaries and essential content-safe areas.
+
+Remove debugging outlines from the production appearance.
+
+---
+
+## 26 — SMOOTH SECTION TRANSITIONS
+
+Every transition must feel intentional.
+
+When the product leaves one section:
+
+- Its local decorative effects should clear appropriately.
+- The product should follow a smooth visual path.
+- Its scale should interpolate naturally.
+- The following section should receive it at the correct position.
+
+Do not allow chocolate effects to leak into unrelated sections.
+
+Do not allow the travelling jar to become unintentionally hidden behind section backgrounds.
+
+Do not allow the product to move directly across essential text.
+
+Preserve the existing cinematic character without unnecessary animation complexity.
+
+---
+
+## 27 — REMOVE ANIMATION LAG AND JITTER
+
+Audit actual animation performance across the complete website.
+
+Investigate:
+
+- Excessive React re-renders.
+- Duplicate animation timelines.
+- Multiple systems writing to the same transforms.
+- Repeated model loading.
+- Repeated asset decoding.
+- Expensive per-frame DOM measurements.
+- Excessive transparent-material rendering.
+- Unnecessary shadow calculations.
+- Repeated scroll-trigger refreshes.
+- Expensive decorative effects.
+- Incorrect product visibility handoffs.
+
+Correct identified bottlenecks.
+
+Use cached measurements and efficient transform updates.
+
+Reuse the existing renderer and animation loop.
+
+Do not create another persistent WebGL canvas.
+
+Maintain one authoritative animation owner for each animated property.
+
+Prioritise smooth scrolling and responsive controls.
+
+---
+
+## 28 — RESPONSIVE ANIMATION MEASUREMENT
+
+Refresh layout and animation measurements when genuinely required.
+
+Account for:
+
+- Initial page load.
+- Font readiness.
+- Image loading.
+- Model loading.
+- Browser resizing.
+- Device orientation changes.
+- Responsive breakpoint changes.
+- Dynamic content changes.
+
+Use the existing measurement architecture.
+
+Use ResizeObserver or equivalent mechanisms where appropriate.
+
+If GSAP ScrollTrigger is already used, refresh it after relevant layout changes.
+
+Batch measurement updates.
+
+Do not refresh the entire animation timeline continuously.
+
+Do not introduce unnecessary event listeners.
+
+Clean up obsolete animation resources.
+
+Maintain current product selection and cart state during recalculation.
+
+---
+
+## 29 — REALISTIC PRODUCT MATERIAL PROTECTION
+
+Preserve the existing actual HappiMe models and their materials.
+
+Maintain:
+
+- Transparent plastic.
+- Original product geometry.
+- Screw-cap details.
+- Original blue and pink labels.
+- Silver foil-wrapped chocolate contents.
+- Refraction.
+- Clearcoat.
+- Natural reflections.
+- Existing HDR lighting.
+
+Do not substitute generic procedural jars.
+
+Do not remove realistic materials merely to hide positioning problems.
+
+If the project uses encoded PNG data containers for GLB assets, preserve the decoder and integrity-verification system.
+
+Do not alter the encoded image pixels.
+
+---
+
+## 30 — DESKTOP HEIGHT-SPECIFIC OPTIMISATION
+
+Do not optimise only for wide desktop monitors.
+
+Short laptop viewports require special attention.
+
+Create appropriate height-aware responsive adjustments where necessary.
+
+For shorter desktop viewports:
+
+- Reduce unnecessary vertical padding.
+- Reduce oversized decorative typography.
+- Adjust product-stage dimensions.
+- Correct product scale.
+- Compact secondary decorative elements.
+- Preserve readable body text.
+- Keep essential buttons accessible.
+
+For taller desktop viewports:
+
+- Maintain balanced negative space.
+- Preserve strong product visibility.
+- Avoid excessive stretching of content.
+
+Do not use monitor width alone to determine every visual dimension.
+
+---
+
+## 31 — TABLET AND MOBILE PROTECTION
+
+This task primarily focuses on desktop web-view alignment.
+
+Preserve the existing independently designed mobile experience.
+
+Do not apply desktop presentation-height requirements globally to mobile.
+
+Mobile sections should continue using:
+
+- Natural content heights.
+- Dedicated mobile animation anchors.
+- Readable typography.
+- Accessible purchase controls.
+- Normal touch scrolling.
+- Mobile-specific product compositions.
+
+If shared layout corrections affect mobile, inspect and correct the resulting regression.
+
+Do not redesign approved mobile layouts unnecessarily.
+
+Ensure tablets receive an appropriate intermediate composition.
+
+---
+
+## 32 — ACCESSIBILITY AND READABILITY
+
+Maintain:
+
+- Sufficient text contrast.
+- Accessible font sizes.
+- Keyboard-accessible controls.
+- Visible focus indicators.
+- Readable product information.
+- Appropriate touch targets.
+- Normal browser zoom.
+- Reduced-motion support.
+
+The website must remain usable when visitors increase browser zoom.
+
+Allow content to reflow naturally.
+
+Never hide essential information to preserve a decorative composition.
+
+Provide stable visual alternatives when extensive animation is unsuitable.
+
+---
+
+## 33 — STRICT ANTI-GENERIC DESIGN RULES
+
+Do not deliver:
+
+- Inconsistent section spacing.
+- Oversized products blocking content.
+- Headings hidden behind navigation.
+- Unreadable miniature text.
+- Artificial full-page scaling.
+- Excessive blank sections.
+- Arbitrary absolute positioning.
+- Unnecessary cards or decorative boxes.
+- Mandatory scroll snapping.
+- Artificial animation delays.
+- Global overflow clipping used to conceal errors.
+- Generic AI-generated website layouts.
+
+The website must achieve premium quality through:
+
+PRECISE ALIGNMENT.
+
+POWERFUL TYPOGRAPHY.
+
+BEAUTIFUL PRODUCT PROPORTIONS.
+
+INTENTIONAL SPACING.
+
+COHERENT VIEWPORT COMPOSITION.
+
+SMOOTH ANIMATION.
+
+COMPLETE CONTENT VISIBILITY.
+
+---
+
+## 34 — PRESERVE ALL BUSINESS FUNCTIONALITY
+
+Do not modify:
+
+- Product identifiers.
+- Product names.
+- Existing INR prices.
+- Cart calculations.
+- Bundle calculations.
+- Inventory logic.
+- Existing checkout functionality.
+- Verified product information.
+- Business contact details.
+- Existing policies.
+
+All navigation and shopping controls must continue working.
+
+Do not introduce fake purchases or payment confirmations.
+
+This is a complete visual alignment and animation refinement, not a business-logic rewrite.
+
+---
+
+## 35 — MANDATORY DESKTOP TESTING MATRIX
+
+Test the complete website at normal 100% browser zoom.
+
+Representative viewport dimensions:
+
+- 1024 × 768.
+- 1280 × 720.
+- 1366 × 768.
+- 1440 × 900.
+- 1536 × 864.
+- 1600 × 900.
+- 1920 × 1080.
+- 2560 × 1440.
+
+Test actual browser content dimensions rather than assuming that physical monitor resolution equals viewport size.
+
+Prioritise 1366 × 768 and 1920 × 1080 environments.
+
+Test both Happy Calm Bites and Happy Period Bites.
+
+Inspect every section individually.
+
+Inspect multiple intermediate animation positions.
+
+Also verify representative tablet and mobile sizes.
+
+---
+
+## 36 — MANDATORY SECTION-BY-SECTION QUALITY AUDIT
+
+For every existing website section, independently verify:
+
+1. Heading visibility.
+2. Text readability.
+3. Horizontal alignment.
+4. Vertical alignment.
+5. Product scale.
+6. Product positioning.
+7. Section-height appropriateness.
+8. Essential control accessibility.
+9. Animation entrance.
+10. Animation departure.
+11. Reverse-scroll behaviour.
+12. Adjacent-section boundaries.
+13. Responsive behaviour.
+14. Absence of unintended overlap.
+15. Absence of horizontal overflow.
+
+Correct discovered failures before moving to the next section.
+
+Do not inspect only the hero and assume the remaining website is correct.
+
+---
+
+## 37 — MANDATORY NAVIGATION TESTING
+
+Click every existing header navigation link.
+
+Verify that each destination:
+
+- Opens the correct section.
+- Aligns below the header.
+- Displays its essential introduction properly.
+- Updates animation progress correctly.
+- Maintains the correct active product.
+- Does not introduce unexpected jumps.
+- Allows normal scrolling to continue.
+
+Test direct section-anchor navigation.
+
+Test browser back and forward behaviour where applicable.
+
+Preserve the existing navigation experience.
+
+---
+
+## 38 — PERFORMANCE TARGETS
+
+Aim for smooth near-60 FPS animation on capable devices.
+
+Maintain responsive interactions on standard desktop and mobile hardware.
+
+Optimise towards:
+
+- Minimal layout shifts.
+- No avoidable long JavaScript tasks during scrolling.
+- Efficient rendering.
+- No unnecessary repeated model loading.
+- Stable section measurements.
+- Responsive product switching.
+
+Measure actual performance where suitable tools are available.
+
+Do not fabricate frame-rate measurements or Lighthouse results.
+
+Identify and report unresolved bottlenecks.
+
+---
+
+## 39 — CRITICAL PASS/FAIL ACCEPTANCE GATES
+
+The implementation cannot be considered complete if:
+
+- Any essential text overlaps a product.
+- Any product selector overlaps packaging.
+- Any important content is unintentionally clipped.
+- Any heading becomes hidden behind the header.
+- Any section requires manual 80% browser zoom to become usable.
+- Any essential purchase button becomes inaccessible.
+- Any unintended horizontal scrolling occurs.
+- Any travelling product lands in the wrong position.
+- Any chocolate effect leaks into unrelated sections.
+- Any section contains avoidable excessive blank space.
+- Any animation produces significant avoidable jitter.
+- Any product information disappears.
+- Any shopping functionality breaks.
+- Any approved mobile layout is unintentionally damaged.
+- Any critical runtime errors are introduced.
+
+Correct the actual cause of every discovered failure.
+
+Do not conceal problems with arbitrary scaling or clipping.
+
+---
+
+## 40 — MANDATORY IMPLEMENTATION WORKFLOW
+
+PHASE 01 — Inspect the complete existing website and identify layout problems.
+
+PHASE 02 — Establish the desktop viewport, typography and spacing systems.
+
+PHASE 03 — Correct every section's content composition.
+
+PHASE 04 — Recalculate all required 3D product stages and animation anchors.
+
+PHASE 05 — Correct animation transitions, layering and performance.
+
+PHASE 06 — Verify navigation alignment.
+
+PHASE 07 — Verify shopping functionality.
+
+PHASE 08 — Verify tablet and mobile regression protection.
+
+PHASE 09 — Review every rendered desktop section at representative viewport sizes.
+
+PHASE 10 — Correct remaining visual and technical weaknesses.
+
+Implement all phases directly inside the existing project.
+
+Do not merely return this development plan.
+
+---
+
+## 41 — PROFESSIONAL 100-POINT QUALITY RUBRIC
+
+Evaluate the actual implemented website using:
+
+| Quality category | Maximum points |
+|---|---:|
+| Complete section visibility | 10 |
+| Horizontal and vertical alignment | 10 |
+| Typography and readability | 10 |
+| Desktop viewport composition | 10 |
+| 3D product framing | 10 |
+| Travelling animation smoothness | 10 |
+| Navigation and section transitions | 10 |
+| Brand and creative consistency | 10 |
+| Responsive behaviour and performance | 10 |
+| Existing functionality preservation | 10 |
+
+TOTAL QUALITY TARGET: 100/100.
+
+Do not automatically assign a perfect score.
+
+Critical usability failures cannot be compensated for by attractive visual design.
+
+Inspect actual rendered results.
+
+Correct genuine weaknesses.
+
+---
+
+## 42 — MANDATORY THREE-PASS PROFESSIONAL REVIEW
+
+PASS ONE — CREATIVE DIRECTOR REVIEW
+
+Inspect every section for visual balance, hierarchy, typography, product scale and professional composition.
+
+Correct anything that looks inconsistent, generic or poorly aligned.
+
+PASS TWO — SENIOR FRONTEND AND ANIMATION ENGINEER REVIEW
+
+Inspect viewport calculations, product anchors, scroll timelines, rendering performance, stacking contexts and responsive layout behaviour.
+
+Correct technical issues.
+
+PASS THREE — CUSTOMER EXPERIENCE REVIEW
+
+Navigate through the entire website at normal 100% browser zoom.
+
+Review every section as a customer.
+
+Switch products.
+
+Click navigation links.
+
+Scroll forward and backward.
+
+Inspect the products.
+
+Test shopping controls.
+
+Correct remaining visual or interaction problems.
+
+---
+
+## 43 — FINAL DELIVERY REPORT
+
+After implementing the improvements, provide a concise factual report containing:
+
+- Sections corrected.
+- Components and files modified.
+- Actual layout root causes identified.
+- Desktop sizing improvements.
+- Product-stage corrections.
+- Animation-anchor corrections.
+- Performance improvements.
+- Navigation fixes.
+- Viewport sizes actually tested.
+- Functional checks completed.
+- Mobile regression checks.
+- Any unresolved limitations.
+
+Clearly distinguish between implemented, tested, untested and blocked items.
+
+Do not claim unavailable visual or browser testing was completed.
+
+Do not fabricate a 100/100 implementation score.
+
+---
+
+## 44 — ULTIMATE FINAL EXECUTION COMMAND
+
+Audit and perfect the complete HappiMe desktop website.
+
+Make every major section feel like a beautifully composed professional presentation frame.
+
+Make all essential information clearly visible.
+
+Correct every alignment issue.
+
+Correct every unintended overlap.
+
+Correct every incorrect product position.
+
+Correct excessive section heights and unnecessary whitespace.
+
+Correct inconsistent typography.
+
+Correct navigation offsets.
+
+Correct travelling-product animation anchors.
+
+Make every section transition smooth.
+
+Maintain our existing approved creative direction.
+
+Maintain the original HappiMe brand identity.
+
+Maintain the realistic 3D product models.
+
+Maintain the cinematic chocolate experience.
+
+Maintain the latest approved section concepts.
+
+Maintain the existing shopping functionality.
+
+Maintain the independently optimised mobile experience.
+
+The website must look exceptionally beautiful at normal 100% browser zoom.
+
+Do not force browser zoom.
+
+Do not force every section into a rigid viewport height.
+
+Do not introduce mandatory slideshow scrolling.
+
+Do not redesign the entire brand.
+
+Do not perform superficial CSS adjustments.
+
+Implement the actual professional layout and animation corrections.
+
+Inspect every section.
+
+Test every important interaction.
+
+Review the complete rendered website.
+
+Refine it.
+
+Correct every discovered problem.
+
+Deliver a beautifully aligned, perfectly proportioned, premium and professionally composed HappiMe website.
+
+BEGIN PROJECT PERFECT FRAME NOW.
+
+QUALITY TARGET: 100/100.
