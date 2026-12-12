@@ -17,6 +17,7 @@ import {
   computeWordmarkFontSizePx,
   getSignatureFooterCopy,
 } from '../utils/footerConfig';
+import { BrandText } from './BrandText';
 
 const EASE_OUT_EXPO = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
@@ -243,7 +244,7 @@ export function Footer({
                     <span className="w-2 h-2 bg-[#F7B5AD]" />
                   </span>
                   <p className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#C7E5EA]">
-                    {copy.eyebrow}
+                    <BrandText text={copy.eyebrow} />
                   </p>
                 </div>
 
@@ -290,7 +291,9 @@ export function Footer({
                   onClick={onDiscoverBites}
                   className="group w-full sm:w-auto min-h-[54px] px-7 sm:px-8 py-3.5 inline-flex items-center justify-center gap-3 bg-[#FFFFFF] text-[#052D36] hover:bg-[#E5F3F5] active:scale-[0.985] text-[12.5px] sm:text-[13px] font-extrabold tracking-[0.1em] uppercase transition-[background-color,transform] duration-200 cursor-pointer"
                 >
-                  <span>{copy.primaryCta}</span>
+                  <span>
+                    <BrandText text={copy.primaryCta} />
+                  </span>
                   <ArrowRight
                     className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                     aria-hidden="true"

@@ -63,8 +63,15 @@ export interface ProductExperienceContent {
   readonly slug: 'calm-bites' | 'period-bites';
   readonly displayWord: 'CALM' | 'PERIOD';
   readonly categoryEyebrow: string;
+  readonly heroHeadlineLines: readonly [string, string];
   readonly heroTagline: string;
   readonly heroDescription: string;
+  readonly storyEyebrow: string;
+  readonly storyHeadlineLines: readonly [string, string];
+  readonly storyBody: string;
+  readonly infoHeadlineLines: readonly [string, string];
+  readonly closingHeadlineLines: readonly string[];
+  readonly closingSupporting: string;
   readonly wrapperPaperLabelSrc: string;
   readonly wrapperArtworkName: string;
   readonly gallery: readonly ProductGalleryFrame[];
@@ -281,10 +288,18 @@ const CALM_EXPERIENCE: ProductExperienceContent = {
   flavourId: 'bergamot',
   slug: 'calm-bites',
   displayWord: 'CALM',
-  categoryEyebrow: 'Product 01 · Dark Chocolate Bites',
-  heroTagline: 'Your little everyday pause.',
+  categoryEyebrow: '01 / A Little Moment For You',
+  heroHeadlineLines: ['When life gets loud,', 'take a little pause.'],
+  heroTagline: 'A little bite. A moment of calm.',
   heroDescription:
-    'Rich dark chocolate with a selected blend of magnesium, calcium, sodium and potassium.',
+    "Between the endless thoughts, busy days and everything on your mind, find a little moment that's entirely yours.",
+  storyEyebrow: 'Everyday Calm Ritual',
+  storyHeadlineLines: ['Between everything,', 'make a moment yours.'],
+  storyBody:
+    'Life rarely slows down on its own. Happy Calm Bites pair the rich taste of dark chocolate with thoughtfully selected minerals for the quiet pauses you choose to keep between plans, work and everything on your mind.',
+  infoHeadlineLines: ['The thought', 'behind every bite.'],
+  closingHeadlineLines: ['The world can wait', 'for a little while.'],
+  closingSupporting: "Enjoy a little chocolate moment that's entirely yours.",
   wrapperPaperLabelSrc: '/assets/chocolate/calm-bite-paper-label.webp',
   wrapperArtworkName: 'Calm Bite',
   gallery: [
@@ -436,10 +451,19 @@ const PERIOD_EXPERIENCE: ProductExperienceContent = {
   flavourId: 'fig',
   slug: 'period-bites',
   displayWord: 'PERIOD',
-  categoryEyebrow: 'Product 02 · Dark Chocolate Bites',
-  heroTagline: 'Your moment. Your chocolate.',
+  categoryEyebrow: '02 / A Little Extra Kindness',
+  heroHeadlineLines: ['Some days ask for', 'a little more kindness.'],
+  heroTagline: 'Little bites. A little extra love.',
   heroDescription:
-    'Rich dark chocolate with a selected blend of magnesium, sodium, potassium and iron.',
+    'For the days that feel a little different, make room for comfort, chocolate and a little extra love for yourself.',
+  storyEyebrow: 'Your Days. Your Pace.',
+  storyHeadlineLines: ['Not every day', 'has to feel the same.'],
+  storyBody:
+    'Some days move at a gentler rhythm, and you do not have to treat them all the same. Happy Period Bites bring together rich dark chocolate and thoughtfully selected minerals for your period-day rituals and personal moments.',
+  infoHeadlineLines: ['Thoughtfully made.', 'Beautifully explained.'],
+  closingHeadlineLines: ['Your period.', 'Your pace.', 'Your little moment.'],
+  closingSupporting:
+    'Whatever today feels like, make a little room for yourself.',
   wrapperPaperLabelSrc: '/assets/chocolate/period-bite-paper-label.webp',
   wrapperArtworkName: 'LOVE YOUR PERIOD DAYS',
   gallery: [

@@ -220,9 +220,16 @@ export function ProductBenefits({
             <p className="font-display font-bold text-[17px] sm:text-[19px] lg:text-[20px] leading-[1.3] tracking-[-0.015em] text-[#073D49]">
               {copy.supportingHeadline}
             </p>
-            <p className="text-[15px] sm:text-[16px] lg:text-[16.5px] leading-[1.64] text-[#475569] max-w-[46ch]">
-              {copy.brandMessage}
-            </p>
+            <div className="space-y-2.5 max-w-[46ch]">
+              {copy.storyParagraphs.slice(0, 2).map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className="text-[15px] sm:text-[16px] lg:text-[16px] leading-[1.64] text-[#475569]"
+                >
+                  <BrandText text={paragraph} />
+                </p>
+              ))}
+            </div>
           </div>
         </header>
 
@@ -316,9 +323,16 @@ export function ProductBenefits({
                 <h3 className="font-display font-extrabold text-[22px] sm:text-[26px] lg:text-[28px] leading-[1.12] tracking-[-0.025em] text-[#073D49] [text-wrap:balance]">
                   {copy.everydayHeading}
                 </h3>
-                <p className="text-[15px] sm:text-[15.5px] leading-[1.64] text-[#475569] max-w-[44ch]">
-                  {copy.everydayBody}
-                </p>
+                <div className="space-y-2 max-w-[44ch]">
+                  {copy.storyParagraphs.slice(2).map((paragraph, idx) => (
+                    <p
+                      key={idx}
+                      className="text-[15px] sm:text-[15.5px] leading-[1.64] text-[#475569]"
+                    >
+                      <BrandText text={paragraph} />
+                    </p>
+                  ))}
+                </div>
               </div>
 
               <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
@@ -398,7 +412,7 @@ export function ProductBenefits({
                       {pillar.title}
                     </h3>
                     <p className="text-[14.5px] sm:text-[15px] leading-[1.62] text-[#475569]">
-                      {pillar.detail}
+                      <BrandText text={pillar.detail} />
                     </p>
                   </div>
                 </div>
@@ -452,6 +466,12 @@ export function ProductBenefits({
               <span className="block w-8 h-[3px] bg-[#0B6477]" />
               <span className="block w-8 h-[3px] bg-[#F7B5AD]" />
             </span>
+            <p
+              data-testid="difference-closing-statement"
+              className="text-[15px] sm:text-[16.5px] font-semibold leading-[1.5] text-[#475569] max-w-[44ch]"
+            >
+              {copy.closingStatement}
+            </p>
             <p className="font-display font-extrabold text-[clamp(1.9rem,7.2vw,2.65rem)] sm:text-[clamp(2.3rem,4.2vw,3.35rem)] leading-[0.98] tracking-[-0.035em] text-[#073D49]">
               <span className="block sm:inline">{copy.closingLineOne} </span>
               <span className="block sm:inline text-[#0B6477]">{copy.closingLineTwo}</span>
@@ -464,7 +484,9 @@ export function ProductBenefits({
             data-testid="difference-discover-cta"
             className="group/cta inline-flex items-center justify-center gap-2.5 self-start md:self-auto min-h-[48px] px-7 py-3 bg-[#073D49] text-[#FFFFFF] text-[12.5px] font-bold tracking-[0.11em] uppercase whitespace-nowrap shrink-0 hover:bg-[#0B6477] transition-colors duration-200 cursor-pointer"
           >
-            <span>{copy.closingCta}</span>
+            <span>
+              <BrandText text={copy.closingCta} />
+            </span>
             <ArrowUpRight
               className="w-4 h-4 [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:group-hover/cta:translate-x-0.5 [@media(hover:hover)]:group-hover/cta:-translate-y-0.5"
               aria-hidden="true"

@@ -3,6 +3,7 @@ import { BRAND_INFO, type FlavourId } from '../data/products';
 import { useHappiMeLocale } from '../data/languageContext';
 import { getHeaderColorState, getThemeWorldId } from '../theme/happimeTheme';
 import type { StageSceneId } from '../utils/stageChoreography';
+import { BrandText } from './BrandText';
 
 interface HeaderProps {
   activeFlavour: FlavourId;
@@ -69,7 +70,7 @@ export function Header({
                   color: active ? colors.ink : colors.mutedInk,
                 }}
               >
-                {item.label}
+                <BrandText text={item.label} />
                 <span
                   aria-hidden="true"
                   className="absolute left-0 right-0 bottom-0 h-[2px] transition-all duration-300"

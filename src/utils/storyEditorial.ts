@@ -9,8 +9,9 @@ export interface StoryInfoColumn {
 
 export interface StoryEditorialContent {
   eyebrow: string;
-  headlineLines: readonly [string, string, string];
+  headlineLines: readonly [string, string];
   description: string;
+  closingLine: string;
   ctaLabel: string;
   infoStrip: readonly [StoryInfoColumn, StoryInfoColumn, StoryInfoColumn];
   panelWordmark: 'CALM' | 'PERIOD';
@@ -102,6 +103,7 @@ export function getStoryEditorialContent(
     eyebrow: productCopy.storyEyebrow,
     headlineLines: productCopy.storyHeadlineLines,
     description: productCopy.storyDescription,
+    closingLine: productCopy.storyClosingLine,
     ctaLabel: productCopy.storyCtaLabel,
     infoStrip: productCopy.storyInfoStrip,
     panelWordmark: tokens.panelWordmark,

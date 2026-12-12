@@ -33,11 +33,14 @@ export interface ProductLocalizedCopy {
   readonly shortName: string;
   readonly subtitle: string;
   readonly heroEyebrow: string;
+  readonly heroHeadlineLines: readonly [string, string];
   readonly heroTagline: string;
   readonly heroDescription: string;
+  readonly heroDiscoverCta: string;
   readonly storyEyebrow: string;
-  readonly storyHeadlineLines: readonly [string, string, string];
+  readonly storyHeadlineLines: readonly [string, string];
   readonly storyDescription: string;
+  readonly storyClosingLine: string;
   readonly storyCtaLabel: string;
   readonly storyInfoStrip: readonly [
     { readonly line1: string; readonly line2: string },
@@ -53,8 +56,10 @@ export interface ProductLocalizedCopy {
     ProductIngredientHighlight,
     ProductIngredientHighlight,
   ];
+  readonly collectionHeadline: string;
   readonly collectionTagline: string;
   readonly collectionDescription: string;
+  readonly collectionExploreCta: string;
   readonly collectionAttributes: readonly string[];
   readonly pairingWorldLabel: string;
   readonly modalIngredientSummary: string;
@@ -87,6 +92,7 @@ export interface HappiMeLocaleBundle {
     readonly name: string;
     readonly location: string;
     readonly tagline: string;
+    readonly philosophy: string;
     readonly description: string;
     readonly marqueeItems: readonly string[];
   };
@@ -114,6 +120,7 @@ export interface HappiMeLocaleBundle {
   readonly discovery: {
     readonly eyebrowPrefix: string;
     readonly headline: string;
+    readonly headlineLines: readonly [string, string];
     readonly subtitle: string;
     readonly selectorGroupAria: string;
   };
@@ -146,6 +153,7 @@ export interface HappiMeLocaleBundle {
   readonly collection: {
     readonly eyebrow: string;
     readonly headline: string;
+    readonly headlineLines: readonly [string, string];
     readonly description: string;
     readonly activeFocus: string;
     readonly setFocus: string;
@@ -185,6 +193,7 @@ export interface HappiMeLocaleBundle {
     readonly eyebrow: string;
     readonly sectionTag: string;
     readonly headline: string;
+    readonly headlineLines: readonly [string, string, string];
     readonly description: string;
     readonly calmWorldLabel: string;
     readonly calmTitle: string;
@@ -203,6 +212,8 @@ export interface HappiMeLocaleBundle {
     readonly headlineLines: readonly [string, string];
     readonly supportingHeadline: string;
     readonly brandMessage: string;
+    readonly storyParagraphs: readonly string[];
+    readonly closingStatement: string;
     readonly captionOne: string;
     readonly captionOneSub: string;
     readonly captionTwo: string;
@@ -269,15 +280,17 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       name: 'HappiMe',
       location: 'India',
       tagline: 'Small Bites. Lasting Happiness.',
+      philosophy:
+        "Life doesn't feel the same every day. Your little moments can still be sweet.",
       description:
-        'At HappiMe, we believe the little moments matter. Our two dark chocolate experiences bring together rich cocoa and selected minerals for everyday moments of self-care.',
+        "Life doesn't feel the same every day. Your little moments can still be sweet.",
       marqueeItems: [
-        'A LITTLE HAPPINESS IN EVERY BITE',
         'SMALL BITES. LASTING HAPPINESS.',
-        'HAPPY CALM BITES',
-        'HAPPY PERIOD BITES',
-        'DARK CHOCOLATE BITES',
-        'HappiMe INDIA',
+        'A LITTLE MOMENT FOR YOU.',
+        'DIFFERENT DAYS. DIFFERENT FEELINGS.',
+        'YOUR DAYS. YOUR PACE.',
+        'MAKE ROOM FOR YOURSELF.',
+        'LITTLE MOMENTS MATTER.',
       ],
     },
     nav: {
@@ -286,7 +299,7 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       discover: 'Discover',
       ritual: 'The Ritual',
       collection: 'Collection',
-      ourStory: 'Our Story',
+      ourStory: 'About HappiMe',
       bag: 'Bag',
       viewing: 'Viewing',
       activeProduct: 'Active Product',
@@ -296,15 +309,17 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
     },
     hero: {
       buyNowPrefix: 'Buy Now',
-      discoverCta: 'Discover the Bites',
+      discoverCta: 'Discover My Calm',
       prevProductAria: 'Previous product',
       nextProductAria: 'Next product',
       selectorRegionAria: 'HappiMe product selector',
     },
     discovery: {
-      eyebrowPrefix: 'Inside Every Bite',
-      headline: 'More Than Just Chocolate.',
-      subtitle: 'Discover what goes into your favourite HappiMe Bites.',
+      eyebrowPrefix: 'THE THOUGHT BEHIND EVERY BITE',
+      headline: 'Good things begin with thoughtful choices.',
+      headlineLines: ['Good things begin', 'with thoughtful choices.'],
+      subtitle:
+        'Every little bite has a story. Discover the ingredients behind yours.',
       selectorGroupAria: 'Select HappiMe dark chocolate product',
     },
     ritual: {
@@ -356,9 +371,10 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
     },
     collection: {
       eyebrow: 'HappiMe Collection · India',
-      headline: 'Two Products. One HappiMe.',
+      headline: 'Two little ways to make the day yours.',
+      headlineLines: ['Two little ways', 'to make the day yours.'],
       description:
-        'Discover two distinctive dark chocolate experiences, each created for your everyday moments.',
+        "Life doesn't feel the same every day. Your little moments can still be sweet.",
       activeFocus: 'Active Focus',
       setFocus: 'Set Focus',
       specsButton: 'Product Details',
@@ -408,70 +424,86 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       },
     },
     finale: {
-      eyebrow: 'HappiMe · Dark Chocolate Bites',
-      sectionTag: 'Two Worlds. One Happiness.',
-      headline: 'Choose Your Happiness.',
+      eyebrow: 'HappiMe · Small Bites. Lasting Happiness.',
+      sectionTag: 'Two Worlds. One HappiMe.',
+      headline: 'Different days. Different feelings. Still beautifully you.',
+      headlineLines: [
+        'Different days.',
+        'Different feelings.',
+        'Still beautifully you.',
+      ],
       description:
-        "Two distinctive dark chocolate experiences. One little moment that's yours.",
+        "Whether you're making room for a quiet moment or adding a little sweetness to a different kind of day, make it yours with HappiMe.",
       calmWorldLabel: '01 · Calm World',
       calmTitle: 'Happy Calm Bites',
-      calmTagline: 'Your little everyday pause.',
-      calmExplore: 'Explore Calm Bites',
+      calmTagline: 'A little pause for your everyday story.',
+      calmExplore: 'Discover My Calm',
       periodWorldLabel: '02 · Period World',
       periodTitle: 'Happy Period Bites',
-      periodTagline: 'Your moment. Your chocolate.',
-      periodExplore: 'Explore Period Bites',
+      periodTagline: 'A little extra love for your different days.',
+      periodExplore: 'Explore My Period Bites',
       signature: 'Small Bites. Lasting Happiness.',
       cta: 'Find Your HappiMe',
     },
     brandStory: {
       eyebrowPrefix: 'About HappiMe',
-      sectionName: 'The HappiMe Difference',
-      headlineLines: ['Small Bites.', 'Thoughtfully Made.'],
-      supportingHeadline: 'Dark chocolate. Selected minerals. Little everyday moments.',
+      sectionName: 'Our Philosophy',
+      headlineLines: ['Because little things', 'mean more than we think.'],
+      supportingHeadline:
+        "Life doesn't feel the same every day. Your little moments can still be sweet.",
       brandMessage:
-        "HappiMe brings together the rich taste of dark chocolate and selected mineral ingredients in two distinctive chocolate experiences, created for life's little moments.",
+        "Life isn't made only of the big moments. It's also made of the quiet pauses, familiar routines, unexpected smiles and little things we do for ourselves.",
+      storyParagraphs: [
+        "Life isn't made only of the big moments. It's also made of the quiet pauses, familiar routines, unexpected smiles and little things we do for ourselves.",
+        'HappiMe is built around an appreciation of those moments.',
+        'With thoughtfully created dark chocolate experiences, we celebrate the different kinds of days that make up everyday life.',
+        'Some moments belong to calm. Some belong to a little extra kindness. Every moment belongs to you.',
+      ],
+      closingStatement:
+        'We believe happiness deserves a little space in every day.',
       captionOne: '01 / The Richness of Dark Chocolate',
       captionOneSub: 'Artistic chocolate photography',
       captionTwo: '02 / Two Distinctive HappiMe Experiences',
       captionTwoSub: 'Happy Calm Bites · Happy Period Bites',
       captionThree: '03 / Little Everyday Moments',
       captionThreeSub: 'Artistic lifestyle representation',
-      everydayHeading: 'Two Formulations. One Standard of Care.',
+      everydayHeading: 'Some moments belong to calm. Some belong to a little extra kindness.',
       everydayBody:
-        'Each HappiMe edition pairs rich dark chocolate with its own selected mineral blend—presented in distinct blue and pink packaging so every choice feels clear and personal.',
+        'HappiMe is built around an appreciation of those moments. With thoughtfully created dark chocolate experiences, we celebrate the different kinds of days that make up everyday life — every moment belongs to you.',
       calmCompositionLabel: '01 · Happy Calm Bites',
-      calmCompositionList: 'Dark Chocolate · Blended Magnesium · Blended Calcium · Sodium & Potassium',
+      calmCompositionList:
+        'Dark Chocolate · Blended Magnesium · Blended Calcium · Sodium & Potassium',
       periodCompositionLabel: '02 · Happy Period Bites',
-      periodCompositionList: 'Dark Chocolate · Blended Magnesium · Sodium & Potassium · Blended Iron',
+      periodCompositionList:
+        'Dark Chocolate · Blended Magnesium · Sodium & Potassium · Blended Iron',
       viewProductInfoCta: 'View product information',
       closingLineOne: 'Small Bites.',
       closingLineTwo: 'Lasting Happiness.',
-      closingCta: 'Discover the Bites',
+      closingCta: 'Explore HappiMe',
       pillars: [
         {
           number: '01',
-          title: 'Little Everyday Moments',
+          title: 'A Little Moment For You',
           detail:
-            "Happiness doesn't always need a big occasion. HappiMe is created for the little moments you make for yourself.",
+            "Happiness doesn't always wait for big occasions. HappiMe is made for the quiet pauses and personal moments that belong to you.",
         },
         {
           number: '02',
-          title: 'Made with Dark Chocolate',
+          title: 'Rich Dark Chocolate',
           detail:
-            'Discover the rich taste of cocoa in delicious dark chocolate bites, created for moments worth enjoying.',
+            'Every HappiMe bite begins with smooth, deeply satisfying dark chocolate made for rituals worth slowing down for.',
         },
         {
           number: '03',
-          title: 'Thoughtfully Selected Minerals',
+          title: 'Made For Different Days',
           detail:
-            'Happy Calm Bites and Happy Period Bites bring together dark chocolate and their own selected mineral blends.',
+            'Some moments belong to calm. Some belong to a little extra kindness. Two distinct dark chocolate experiences for how today feels.',
         },
         {
           number: '04',
-          title: 'Food Quality & Transparency',
+          title: 'Thoughtful Transparency',
           detail:
-            'Discover what goes into your HappiMe Bites through clear ingredient and product information.',
+            'Every little bite has a story. Discover the thoughtfully chosen ingredients and clear product details behind yours.',
         },
       ],
     },
@@ -480,7 +512,7 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       closeAria: 'Close shopping bag',
       emptyHeadline: 'Your bag is empty.',
       emptyDescription:
-        'Discover Happy Calm Bites and Happy Period Bites — two distinctive dark chocolate experiences.',
+        'Discover Happy Calm Bites and Happy Period Bites — two thoughtfully created dark chocolate experiences.',
       addPrefix: 'Add',
       removeLabel: 'Remove',
       subtotalLabel: 'Subtotal (INR)',
@@ -508,15 +540,19 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
         name: 'Happy Calm Bites',
         shortName: 'Calm Bites',
         subtitle: 'Dark Chocolate Bites',
-        heroEyebrow: 'PRODUCT 01 · DARK CHOCOLATE BITES',
-        heroTagline: 'A little pause. A little happiness.',
+        heroEyebrow: '01 / A LITTLE MOMENT FOR YOU',
+        heroHeadlineLines: ['When life gets loud,', 'take a little pause.'],
+        heroTagline: 'A little bite. A moment of calm.',
         heroDescription:
-          'Discover delicious dark chocolate combined with a mineral blend, made for those little everyday moments you take for yourself.',
+          "Between the endless thoughts, busy days and everything on your mind, find a little moment that's entirely yours.",
+        heroDiscoverCta: 'Discover My Calm',
         storyEyebrow: 'HappiMe STORY • PRODUCT 01',
-        storyHeadlineLines: ['Little Bites.', 'Meaningful', 'Moments.'],
+        storyHeadlineLines: ['A little pause', 'changes the pace.'],
         storyDescription:
-          "Happiness doesn't always need a big occasion. HappiMe Calm Bites bring together the rich taste of dark chocolate with a carefully selected mineral blend for life's everyday pauses.",
-        storyCtaLabel: 'DISCOVER CALM BITES',
+          'Life moves quickly. Between the things you have to do and the places you have to be, there is still room for a little moment of your own. Make it yours with the rich taste of dark chocolate and your favourite everyday ritual.',
+        storyClosingLine:
+          'Because not every moment needs to belong to the rest of the world.',
+        storyCtaLabel: 'DISCOVER MY CALM',
         storyInfoStrip: [
           { line1: 'DARK', line2: 'CHOCOLATE' },
           { line1: 'MAGNESIUM', line2: '& CALCIUM' },
@@ -527,9 +563,11 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
         discoveryControlsSubtitle:
           'Dark chocolate combined with blended magnesium, calcium, sodium and potassium.',
         discoveryHighlights: getAuthoritativeIngredientHighlights('bergamot'),
-        collectionTagline: 'Your little everyday pause.',
+        collectionHeadline: 'For the days that never seem to stop.',
+        collectionTagline: 'A little pause in the middle of everything.',
         collectionDescription:
-          'Delicious dark chocolate combined with a mineral blend featuring magnesium, calcium, sodium and potassium.',
+          'Rich dark chocolate for the little moments you choose to keep for yourself.',
+        collectionExploreCta: 'Explore Calm Bites',
         collectionAttributes: [
           'Dark Chocolate',
           'Blended Magnesium',
@@ -555,15 +593,18 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
         name: 'Happy Period Bites',
         shortName: 'Period Bites',
         subtitle: 'Dark Chocolate Bites',
-        heroEyebrow: 'PRODUCT 02 · DARK CHOCOLATE BITES',
-        heroTagline: 'Your moment. Your chocolate.',
+        heroEyebrow: '02 / A LITTLE EXTRA KINDNESS',
+        heroHeadlineLines: ['Some days ask for', 'a little more kindness.'],
+        heroTagline: 'Little bites. A little extra love.',
         heroDescription:
-          'Enjoy a delicious dark chocolate experience with a mineral blend, created for your little moments of self-care during your period.',
+          'For the days that feel a little different, make room for comfort, chocolate and a little extra love for yourself.',
+        heroDiscoverCta: 'Explore My Period Bites',
         storyEyebrow: 'HappiMe STORY • PRODUCT 02',
-        storyHeadlineLines: ['Little Bites.', 'Meaningful', 'Moments.'],
+        storyHeadlineLines: ['Your days.', 'Your pace.'],
         storyDescription:
-          "Happiness doesn't always need a big occasion. HappiMe Period Bites bring together rich dark chocolate and a carefully selected mineral blend for your moments of self-care.",
-        storyCtaLabel: 'DISCOVER PERIOD BITES',
+          "Not every day feels the same, and you don't have to treat them all the same. Take your time, listen to yourself and enjoy the little things that make your day yours.",
+        storyClosingLine: 'A little kindness looks good on every kind of day.',
+        storyCtaLabel: 'EXPLORE MY PERIOD BITES',
         storyInfoStrip: [
           { line1: 'DARK', line2: 'CHOCOLATE' },
           { line1: 'MAGNESIUM', line2: '& IRON' },
@@ -574,9 +615,11 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
         discoveryControlsSubtitle:
           'Dark chocolate combined with blended magnesium, sodium, potassium and iron.',
         discoveryHighlights: getAuthoritativeIngredientHighlights('fig'),
-        collectionTagline: "A chocolate moment that's yours.",
+        collectionHeadline: 'For the days that feel a little different.',
+        collectionTagline: 'A little extra love, just when you feel like it.',
         collectionDescription:
-          'Delicious dark chocolate combined with a mineral blend featuring magnesium, sodium, potassium and iron.',
+          'Thoughtfully created dark chocolate for your period-day rituals and personal moments.',
+        collectionExploreCta: 'Explore Period Bites',
         collectionAttributes: [
           'Dark Chocolate',
           'Blended Magnesium',
@@ -603,16 +646,18 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
     brand: {
       name: 'HappiMe',
       location: 'भारत',
-      tagline: 'छोटी बाइट्स। बड़ी खुशियाँ।',
+      tagline: 'छोटी बाइट्स। गहरी खुशियाँ।',
+      philosophy:
+        'हर दिन एक जैसा नहीं होता। फिर भी आपके छोटे पल मीठे बने रह सकते हैं।',
       description:
-        'HappiMe का मानना है कि छोटे-छोटे पल सबसे खास होते हैं। हमारी दो खास डार्क चॉकलेट बाइट्स स्वादिष्ट कोको और चुने हुए मिनरल्स का मेल हैं।',
+        'हर दिन एक जैसा नहीं होता। HappiMe की डार्क चॉकलेट बाइट्स आपके छोटे पलों को मीठा बनाती हैं।',
       marqueeItems: [
-        'हर बाइट में थोड़ी सी खुशी',
-        'छोटी बाइट्स। बड़ी खुशियाँ।',
-        'HAPPY CALM BITES',
-        'HAPPY PERIOD BITES',
-        'डार्क चॉकलेट बाइट्स',
-        'HappiMe भारत',
+        'छोटी बाइट्स। गहरी खुशियाँ।',
+        'एक छोटा सा पल सिर्फ आपका।',
+        'अलग दिन। अलग एहसास।',
+        'आपके दिन। आपकी रफ़्तार।',
+        'अपने लिए थोड़ी जगह बनाएँ।',
+        'छोटे पल मायने रखते हैं।',
       ],
     },
     nav: {
@@ -621,7 +666,7 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       discover: 'खोजें',
       ritual: 'अनुभव',
       collection: 'कलेक्शन',
-      ourStory: 'हमारे बारे में',
+      ourStory: 'HappiMe के बारे में',
       bag: 'बैग',
       viewing: 'देख रहे हैं',
       activeProduct: 'चुना हुआ प्रोडक्ट',
@@ -631,15 +676,16 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
     },
     hero: {
       buyNowPrefix: 'अभी खरीदें',
-      discoverCta: 'और जानें',
+      discoverCta: 'मेरा सुकून खोजें',
       prevProductAria: 'पिछला प्रोडक्ट',
       nextProductAria: 'अगला प्रोडक्ट',
       selectorRegionAria: 'HappiMe प्रोडक्ट चुनें',
     },
     discovery: {
-      eyebrowPrefix: 'हर बाइट के अंदर',
-      headline: 'सिर्फ चॉकलेट से कुछ ज़्यादा।',
-      subtitle: 'जानिए आपकी पसंदीदा HappiMe Bites में क्या शामिल है।',
+      eyebrowPrefix: 'हर बाइट के पीछे की सोच',
+      headline: 'अच्छी चीज़ें समझदारी से चुने गए विकल्पों से शुरू होती हैं।',
+      headlineLines: ['अच्छी चीज़ें शुरू होती हैं', 'समझदारी से चुने गए विकल्पों से।'],
+      subtitle: 'हर छोटी बाइट की अपनी कहानी है। जानिए आपकी बाइट के पीछे की सामग्री।',
       selectorGroupAria: 'HappiMe डार्क चॉकलेट प्रोडक्ट चुनें',
     },
     ritual: {
@@ -671,7 +717,7 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
           id: 'enjoy',
           number: '03',
           label: 'आनंद लें',
-          heading: 'छोटी बाइट्स। बड़ी खुशियाँ।',
+          heading: 'छोटी बाइट्स। गहरी खुशियाँ।',
           body: 'डार्क चॉकलेट के भरपूर स्वाद का आनंद लें और अपनी पसंदीदा HappiMe बाइट चुनें।',
           targetProgress: 0.74,
         },
@@ -691,9 +737,10 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
     },
     collection: {
       eyebrow: 'HappiMe कलेक्शन · भारत',
-      headline: 'दो प्रोडक्ट्स। एक HappiMe।',
+      headline: 'दिन को अपना बनाने के दो प्यारे अंदाज़।',
+      headlineLines: ['दिन को अपना बनाने के', 'दो प्यारे अंदाज़।'],
       description:
-        'दो खास डार्क चॉकलेट अनुभव, जो आपके रोज़मर्रा के छोटे-छोटे पलों के लिए बनाए गए हैं।',
+        'हर दिन एक जैसा नहीं होता। फिर भी आपके छोटे पल मीठे बने रह सकते हैं।',
       activeFocus: 'चुना हुआ',
       setFocus: 'चुनें',
       specsButton: 'प्रोडक्ट की जानकारी',
@@ -743,70 +790,82 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       },
     },
     finale: {
-      eyebrow: 'HappiMe · डार्क चॉकलेट बाइट्स',
-      sectionTag: 'दो दुनिया। एक खुशी।',
-      headline: 'अपनी खुशी चुनें।',
+      eyebrow: 'HappiMe · छोटी बाइट्स। गहरी खुशियाँ।',
+      sectionTag: 'दो दुनिया। एक HappiMe।',
+      headline: 'अलग दिन। अलग एहसास। फिर भी खूबसूरत आप।',
+      headlineLines: ['अलग दिन।', 'अलग एहसास।', 'फिर भी खूबसूरत आप।'],
       description:
-        'दो खास डार्क चॉकलेट अनुभव। एक छोटा सा पल, जो सिर्फ आपका है।',
+        'चाहे आप अपने लिए एक शांत पल निकाल रही हों या किसी अलग दिन में थोड़ी मिठास जोड़ रही हों — इसे HappiMe के साथ अपना बनाएँ।',
       calmWorldLabel: '01 · Calm वर्ल्ड',
       calmTitle: 'Happy Calm Bites',
-      calmTagline: 'रोज़मर्रा का आपका छोटा सा विराम।',
+      calmTagline: 'आपकी रोज़मर्रा की कहानी का छोटा सा विराम।',
       calmExplore: 'Calm Bites देखें',
       periodWorldLabel: '02 · Period वर्ल्ड',
       periodTitle: 'Happy Period Bites',
-      periodTagline: 'आपका पल। आपकी चॉकलेट।',
+      periodTagline: 'आपके अलग दिनों के लिए थोड़ा ज़्यादा प्यार।',
       periodExplore: 'Period Bites देखें',
-      signature: 'छोटी बाइट्स। बड़ी खुशियाँ।',
+      signature: 'छोटी बाइट्स। गहरी खुशियाँ।',
       cta: 'अपना HappiMe चुनें',
     },
     brandStory: {
       eyebrowPrefix: 'HappiMe के बारे में',
-      sectionName: 'खास पहचान',
-      headlineLines: ['छोटी-सी बाइट।', 'सोच-समझकर बनाई गई।'],
-      supportingHeadline: 'डार्क चॉकलेट, चुने हुए मिनरल्स और रोज़मर्रा के छोटे-छोटे खुशी के पल।',
+      sectionName: 'हमारी सोच',
+      headlineLines: ['क्योंकि छोटी चीज़ें', 'हमारी सोच से ज़्यादा मायने रखती हैं।'],
+      supportingHeadline:
+        'हर दिन एक जैसा नहीं होता। फिर भी आपके छोटे पल मीठे बने रह सकते हैं।',
       brandMessage:
-        'HappiMe डार्क चॉकलेट के भरपूर स्वाद और चुने हुए मिनरल्स को दो खास चॉकलेट अनुभवों में साथ लाता है — आपके रोज़मर्रा के पलों के लिए।',
+        'ज़िंदगी सिर्फ बड़े पलों से नहीं बनती। यह शांत विरामों, जानी-पहचानी आदतों, अनकही मुस्कानों और अपने लिए किए गए छोटे पलों से बनती है।',
+      storyParagraphs: [
+        'ज़िंदगी सिर्फ बड़े पलों से नहीं बनती। यह शांत विरामों, जानी-पहचानी आदतों, अनकही मुस्कानों और अपने लिए किए गए छोटे पलों से बनती है।',
+        'HappiMe उन्हीं पलों की सराहना पर बना है।',
+        'सोच-समझकर बनाए गए डार्क चॉकलेट अनुभवों के साथ हम हर तरह के दिनों का जश्न मनाते हैं।',
+        'कुछ पल सुकून के होते हैं। कुछ पल थोड़े ज़्यादा प्यार के। हर पल सिर्फ आपका है।',
+      ],
+      closingStatement:
+        'हम मानते हैं कि खुशी के लिए हर दिन में थोड़ी जगह होनी चाहिए।',
       captionOne: '01 / डार्क चॉकलेट का भरपूर स्वाद',
       captionOneSub: 'कलात्मक चॉकलेट फोटोग्राफी',
       captionTwo: '02 / HappiMe के दो खास अनुभव',
       captionTwoSub: 'Happy Calm Bites · Happy Period Bites',
       captionThree: '03 / रोज़मर्रा के छोटे पल',
       captionThreeSub: 'कलात्मक लाइफस्टाइल दृश्य',
-      everydayHeading: 'दो अलग मिश्रण। एक ही सोच।',
+      everydayHeading: 'कुछ पल सुकून के। कुछ पल थोड़े ज़्यादा प्यार के।',
       everydayBody:
-        'हर HappiMe अनुभव में डार्क चॉकलेट के साथ अलग चुने हुए मिनरल्स शामिल हैं — नीली और गुलाबी पैकेजिंग में, ताकि आपकी पसंद हमेशा स्पष्ट रहे।',
+        'HappiMe उन्हीं छोटे पलों के लिए बना है — दो अलग डार्क चॉकलेट अनुभव, ताकि हर दिन की आपकी पसंद हमेशा स्पष्ट और अपनी लगे।',
       calmCompositionLabel: '01 · Happy Calm Bites',
-      calmCompositionList: 'डार्क चॉकलेट · मैग्नीशियम · कैल्शियम · सोडियम और पोटैशियम',
+      calmCompositionList:
+        'डार्क चॉकलेट · मैग्नीशियम · कैल्शियम · सोडियम और पोटैशियम',
       periodCompositionLabel: '02 · Happy Period Bites',
-      periodCompositionList: 'डार्क चॉकलेट · मैग्नीशियम · सोडियम और पोटैशियम · आयरन',
+      periodCompositionList:
+        'डार्क चॉकलेट · मैग्नीशियम · सोडियम और पोटैशियम · आयरन',
       viewProductInfoCta: 'प्रोडक्ट की जानकारी देखें',
-      closingLineOne: 'छोटी सी बाइट।',
-      closingLineTwo: 'बड़ी खुशी।',
-      closingCta: 'HappiMe Bites देखें',
+      closingLineOne: 'छोटी बाइट्स।',
+      closingLineTwo: 'गहरी खुशियाँ।',
+      closingCta: 'HappiMe देखें',
       pillars: [
         {
           number: '01',
-          title: 'रोज़मर्रा के खुशी के पल',
+          title: 'एक छोटा पल आपके लिए',
           detail:
-            'खुशी के लिए हमेशा किसी बड़े मौके की ज़रूरत नहीं होती। HappiMe आपके अपने छोटे-छोटे पलों के लिए है।',
+            'खुशी के लिए हमेशा किसी बड़े मौके की ज़रूरत नहीं होती। HappiMe आपके अपने शांत और निजी पलों के लिए है।',
         },
         {
           number: '02',
-          title: 'डार्क चॉकलेट से बनी',
+          title: 'भरपूर डार्क चॉकलेट',
           detail:
-            'कोको के भरपूर स्वाद के साथ स्वादिष्ट डार्क चॉकलेट बाइट्स का आनंद लें।',
+            'कोको के भरपूर स्वाद के साथ स्वादिष्ट डार्क चॉकलेट बाइट्स, उन पलों के लिए जब आप थोड़ा रुकना चाहती हैं।',
         },
         {
           number: '03',
-          title: 'चुने हुए मिनरल्स',
+          title: 'हर अलग दिन के लिए',
           detail:
-            'Happy Calm Bites और Happy Period Bites में डार्क चॉकलेट के साथ अलग-अलग चुने हुए मिनरल्स का मिश्रण है।',
+            'कुछ पल सुकून के होते हैं और कुछ थोड़े ज़्यादा प्यार के। आज जैसा भी दिन हो, उसके लिए एक खास अनुभव।',
         },
         {
           number: '04',
-          title: 'गुणवत्ता और सही जानकारी',
+          title: 'स्पष्ट और पारदर्शी जानकारी',
           detail:
-            'जानिए आपकी HappiMe Bites में क्या शामिल है और प्रोडक्ट से जुड़ी जानकारी आसानी से देखें।',
+            'जानिए आपकी HappiMe Bites में क्या शामिल है और हर प्रोडक्ट की जानकारी आसानी से देखें।',
         },
       ],
     },
@@ -843,14 +902,17 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
         name: 'Happy Calm Bites',
         shortName: 'Calm Bites',
         subtitle: 'डार्क चॉकलेट बाइट्स',
-        heroEyebrow: 'प्रोडक्ट 01 · डार्क चॉकलेट बाइट्स',
-        heroTagline: 'थोड़ा सा समय, थोड़ी सी खुशी।',
+        heroEyebrow: '01 / एक छोटा पल आपके लिए',
+        heroHeadlineLines: ['जब शोर बढ़ जाए,', 'थोड़ा सा रुक जाएँ।'],
+        heroTagline: 'एक छोटी बाइट। सुकून का एक पल।',
         heroDescription:
-          'स्वादिष्ट डार्क चॉकलेट और चुने हुए मिनरल्स का मेल, आपके रोज़मर्रा के छोटे-छोटे पलों के लिए।',
+          'लगातार चलते विचारों और व्यस्त दिनों के बीच, एक छोटा सा पल निकालें जो पूरी तरह आपका हो।',
+        heroDiscoverCta: 'Calm Bites देखें',
         storyEyebrow: 'HappiMe कहानी • प्रोडक्ट 01',
-        storyHeadlineLines: ['छोटी सी बाइट।', 'खुशी के', 'खास पल।'],
+        storyHeadlineLines: ['एक छोटा सा विराम', 'दिन की रफ़्तार बदल देता है।'],
         storyDescription:
-          'खुशी के लिए हमेशा किसी बड़े मौके की ज़रूरत नहीं होती। HappiMe Calm Bites स्वादिष्ट डार्क चॉकलेट और चुने हुए मिनरल्स का मेल है, आपके रोज़मर्रा के खास पलों के लिए।',
+          'ज़िंदगी तेज़ी से चलती है। ज़रूरी कामों और ज़िम्मेदारियों के बीच भी अपने लिए एक छोटे से पल की जगह होती है। डार्क चॉकलेट के भरपूर स्वाद के साथ उस पल को अपना बनाएँ।',
+        storyClosingLine: 'क्योंकि हर पल सिर्फ दुनिया के नाम होना ज़रूरी नहीं।',
         storyCtaLabel: 'CALM BITES देखें',
         storyInfoStrip: [
           { line1: 'डार्क', line2: 'चॉकलेट' },
@@ -897,9 +959,11 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
             description: 'Calm Bites के मिश्रण में शामिल दो मिनरल्स।',
           },
         ],
-        collectionTagline: 'रोज़मर्रा का आपका छोटा सा विराम।',
+        collectionHeadline: 'उन दिनों के लिए जो रुकते ही नहीं।',
+        collectionTagline: 'सब कुछ के बीच आपका छोटा सा विराम।',
         collectionDescription:
-          'स्वादिष्ट डार्क चॉकलेट के साथ मैग्नीशियम, कैल्शियम, सोडियम और पोटैशियम का मिश्रण।',
+          'समृद्ध डार्क चॉकलेट, उन छोटे पलों के लिए जिन्हें आप सिर्फ अपने लिए रखती हैं।',
+        collectionExploreCta: 'Calm Bites देखें',
         collectionAttributes: [
           'डार्क चॉकलेट',
           'मैग्नीशियम',
@@ -925,14 +989,17 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
         name: 'Happy Period Bites',
         shortName: 'Period Bites',
         subtitle: 'डार्क चॉकलेट बाइट्स',
-        heroEyebrow: 'प्रोडक्ट 02 · डार्क चॉकलेट बाइट्स',
-        heroTagline: 'आपका पल, आपकी चॉकलेट।',
+        heroEyebrow: '02 / थोड़ा ज़्यादा प्यार',
+        heroHeadlineLines: ['कुछ दिन माँगते हैं', 'थोड़ी ज़्यादा नरमी।'],
+        heroTagline: 'छोटी बाइट्स। थोड़ा ज़्यादा प्यार।',
         heroDescription:
-          'पीरियड्स के दौरान अपने लिए निकाले गए छोटे-छोटे पलों के लिए डार्क चॉकलेट और मिनरल्स का स्वादिष्ट मेल।',
+          'उन दिनों के लिए जो थोड़े अलग महसूस होते हैं — सुकून, चॉकलेट और अपने लिए थोड़े ज़्यादा प्यार की जगह बनाएँ।',
+        heroDiscoverCta: 'Period Bites देखें',
         storyEyebrow: 'HappiMe कहानी • प्रोडक्ट 02',
-        storyHeadlineLines: ['छोटी सी बाइट।', 'खुशी के', 'खास पल।'],
+        storyHeadlineLines: ['आपके दिन।', 'आपकी रफ़्तार।'],
         storyDescription:
-          'खुशी के लिए हमेशा किसी बड़े मौके की ज़रूरत नहीं होती। HappiMe Period Bites स्वादिष्ट डार्क चॉकलेट और चुने हुए मिनरल्स का मेल है, आपके अपने खास पलों के लिए।',
+          'हर दिन एक जैसा महसूस नहीं होता, और हर दिन को एक जैसा निभाना ज़रूरी भी नहीं। अपना समय लें, खुद की सुनें और उन छोटी चीज़ों का आनंद लें जो दिन को आपका बनाती हैं।',
+        storyClosingLine: 'थोड़ी सी नरमी हर तरह के दिन पर अच्छी लगती है।',
         storyCtaLabel: 'PERIOD BITES देखें',
         storyInfoStrip: [
           { line1: 'डार्क', line2: 'चॉकलेट' },
@@ -979,9 +1046,11 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
               'Period Bites में शामिल चुने हुए मिनरल्स में से एक।',
           },
         ],
-        collectionTagline: 'चॉकलेट का एक पल, सिर्फ आपका।',
+        collectionHeadline: 'उन दिनों के लिए जो थोड़े अलग लगते हैं।',
+        collectionTagline: 'थोड़ा ज़्यादा प्यार, जब भी आपका मन करे।',
         collectionDescription:
-          'स्वादिष्ट डार्क चॉकलेट के साथ मैग्नीशियम, सोडियम, पोटैशियम और आयरन का मिश्रण।',
+          'आपके पीरियड दिनों और निजी पलों के लिए सोच-समझकर बनाई गई डार्क चॉकलेट।',
+        collectionExploreCta: 'Period Bites देखें',
         collectionAttributes: [
           'डार्क चॉकलेट',
           'मैग्नीशियम',

@@ -400,9 +400,10 @@ export function LittleMomentArtwork({
     );
   }
 
-  // 04 — ALL OF ME. (28 Calm + 10 Period = 38 Bites — Signature Dual-World Centrepiece)
-  // Dual Deep Teal (#0B6477) + Peach Pink (#F7B5AD) worlds converging smoothly, giving Calm
-  // proportionally stronger visual presence (reflecting 28:10) without distorting product proportions.
+  // 04 — ALL OF ME. (28 Calm + 20 Period = 48 Bites — 1 Calm Jar + 2 Period Pouches)
+  // Dual Deep Teal (#0B6477) + Peach Pink (#F7B5AD) worlds converging smoothly (~58% / ~42%),
+  // showcasing ONE dominant Happy Calm Bites Jar paired with TWO intentionally staggered
+  // Happy Period Bites Pouches so the 1 Jar + 2 Pouches configuration is unmistakable.
   return (
     <div
       data-testid={`little-moment-artwork-${combination.id}`}
@@ -411,10 +412,10 @@ export function LittleMomentArtwork({
         backgroundColor: '#073D49',
       }}
     >
-      {/* Signature Phase 06: Deep Teal (left ~73%) & Peach Pink (right ~27%) environments converging */}
+      {/* Signature Phase 06: Deep Teal (~58%) & Peach Pink (~42%) environments converging */}
       <div
         aria-hidden="true"
-        className="lm-dual-teal absolute inset-y-0 left-0 w-[76%] pointer-events-none"
+        className="lm-dual-teal absolute inset-y-0 left-0 w-[64%] pointer-events-none"
         style={{
           background:
             'linear-gradient(125deg, #073D49 0%, #0B6477 62%, #137B8F 100%)',
@@ -422,131 +423,112 @@ export function LittleMomentArtwork({
       />
       <div
         aria-hidden="true"
-        className="lm-dual-peach absolute inset-y-0 right-0 w-[39%] pointer-events-none"
+        className="lm-dual-peach absolute inset-y-0 right-0 w-[49%] pointer-events-none"
         style={{
           background:
-            'linear-gradient(135deg, rgba(247, 181, 173, 0.94) 0%, #F7B5AD 45%, #FAD5CF 100%)',
-          clipPath: 'polygon(22% 0%, 100% 0%, 100% 100%, 0% 100%)',
+            'linear-gradient(135deg, rgba(247, 181, 173, 0.96) 0%, #F7B5AD 44%, #FAD5CF 100%)',
+          clipPath: 'polygon(19% 0%, 100% 0%, 100% 100%, 0% 100%)',
         }}
       />
 
-      {/* Luminous studio bridge along the teal/peach horizon */}
+      {/* Luminous studio lighting balancing both worlds */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(50% 68% at 38% 40%, rgba(101, 196, 207, 0.28) 0%, transparent 66%), radial-gradient(40% 60% at 84% 46%, rgba(255, 245, 242, 0.45) 0%, transparent 68%)',
+            'radial-gradient(48% 68% at 30% 42%, rgba(101, 196, 207, 0.28) 0%, transparent 66%), radial-gradient(46% 64% at 78% 44%, rgba(255, 246, 243, 0.5) 0%, transparent 68%)',
         }}
       />
 
       {/* Grounded dual-world ambient shadow */}
       <div
         aria-hidden="true"
-        className="absolute left-1/2 bottom-[6.5%] -translate-x-1/2 w-[84%] h-[11%] rounded-full pointer-events-none"
+        className="absolute left-1/2 bottom-[6%] -translate-x-1/2 w-[86%] h-[11%] rounded-full pointer-events-none"
         style={{
           background:
-            'radial-gradient(closest-side, rgba(5, 32, 40, 0.44) 0%, rgba(72, 33, 40, 0.14) 60%, transparent 100%)',
+            'radial-gradient(closest-side, rgba(5, 32, 40, 0.44) 0%, rgba(72, 33, 40, 0.16) 62%, transparent 100%)',
         }}
       />
 
-      {/* CALM WORLD (28 bites — proportionally stronger ensemble: Pouch + Jar + 3 Foil Bites) */}
+      {/* CALM WORLD (28 bites — ONE dominant Hero Happy Calm Bites Jar) */}
       <div
-        className="lm-piece lm-from-left absolute left-[7%] bottom-[20%] w-[21.5%] z-[2]"
-        style={{ ['--lm-rot' as string]: '-7deg' }}
-      >
-        <img
-          src={calm.pouch}
-          alt="Happy Calm Bites resealable pouch"
-          loading="lazy"
-          decoding="async"
-          className="w-full h-auto object-contain drop-shadow-[0_16px_20px_rgba(3,24,30,0.45)]"
-        />
-      </div>
-
-      <div
-        className="lm-piece lm-from-left absolute left-[24%] bottom-[15%] w-[30.5%] z-[3]"
-        style={{ ['--lm-rot' as string]: '-3.5deg' }}
+        data-testid="all-of-me-calm-jar"
+        className="lm-piece lm-from-left absolute left-[13.5%] bottom-[13.5%] w-[33%] z-[4]"
+        style={{ ['--lm-rot' as string]: '-3.2deg' }}
       >
         <img
           src={calm.jarFallback}
-          alt="Happy Calm Bites transparent jar representing the 28 Calm Bites portion"
+          alt="Happy Calm Bites jar containing 28 individual bites"
           loading="lazy"
           decoding="async"
-          className="w-full h-auto object-contain drop-shadow-[0_20px_26px_rgba(3,24,30,0.52)]"
+          className="w-full h-auto object-contain drop-shadow-[0_22px_28px_rgba(3,24,30,0.52)]"
         />
       </div>
 
+      {/* Restrained Calm foreground foil bite (Calm Bite band) */}
       <div
-        className="lm-piece lm-stagger-1 absolute left-[11.5%] bottom-[8.5%] w-[16%] z-[4]"
-        style={{ ['--lm-rot' as string]: '-10deg' }}
-      >
-        <img
-          src={calm.biteFront}
-          alt="Happy Calm Bites silver foil pack front logo"
-          loading="lazy"
-          decoding="async"
-          className="w-full h-auto object-contain drop-shadow-[0_10px_14px_rgba(3,24,30,0.44)]"
-        />
-      </div>
-
-      <div
-        className="lm-piece lm-stagger-2 absolute left-[28.5%] bottom-[6.5%] w-[20%] z-[5]"
-        style={{ ['--lm-rot' as string]: '-4deg' }}
+        className="lm-piece lm-stagger-1 absolute left-[8%] bottom-[7%] w-[19%] z-[6]"
+        style={{ ['--lm-rot' as string]: '-8deg' }}
       >
         <img
           src={calm.biteAlt}
           alt="Happy Calm Bites silver foil wrapper displaying Calm Bite"
           loading="lazy"
           decoding="async"
-          className="w-full h-auto object-contain drop-shadow-[0_12px_16px_rgba(3,24,30,0.46)]"
+          className="w-full h-auto object-contain drop-shadow-[0_12px_16px_rgba(3,24,30,0.44)]"
         />
       </div>
 
+      {/* PERIOD WORLD (20 bites — TWO intentionally art-directed Happy Period Bites Pouches, 10 bites each) */}
+      {/* Period Pouch 1 (Rear-Inner): elevated slightly higher & tucked behind in natural depth, pink label clearly visible */}
       <div
-        className="lm-piece lm-stagger-2 absolute left-[46%] bottom-[16%] w-[14.5%] z-[4]"
-        style={{ ['--lm-rot' as string]: '6deg' }}
+        data-testid="all-of-me-period-pouch-1"
+        className="lm-piece lm-from-right absolute right-[25%] bottom-[21.5%] w-[24%] z-[3]"
+        style={{ ['--lm-rot' as string]: '-3.5deg' }}
       >
         <img
-          src={calm.biteFront}
-          alt="Additional Happy Calm Bites foil pack"
+          src={period.pouch}
+          alt="First Happy Period Bites resealable pouch containing 10 individual bites"
           loading="lazy"
           decoding="async"
-          className="w-full h-auto object-contain drop-shadow-[0_10px_14px_rgba(3,24,30,0.4)]"
+          className="w-full h-auto object-contain brightness-[0.97] drop-shadow-[0_15px_20px_rgba(72,33,40,0.28)]"
         />
       </div>
 
-      {/* PERIOD WORLD (10 bites — complementary Peach Pink presence: Pouch + Foil Bite, true proportions) */}
+      {/* Period Pouch 2 (Foreground-Outer): stepped cleanly forward & slightly lower with complementary poise */}
       <div
-        className="lm-piece lm-from-right absolute right-[7.5%] bottom-[19%] w-[23.5%] z-[3]"
+        data-testid="all-of-me-period-pouch-2"
+        className="lm-piece lm-from-right absolute right-[6.5%] bottom-[14.5%] w-[25.5%] z-[5]"
         style={{ ['--lm-rot' as string]: '5.5deg' }}
       >
         <img
           src={period.pouch}
-          alt="Happy Period Bites resealable pouch representing the 10 Period Bites portion"
+          alt="Second Happy Period Bites resealable pouch containing 10 individual bites"
           loading="lazy"
           decoding="async"
-          className="w-full h-auto object-contain drop-shadow-[0_16px_20px_rgba(72,33,40,0.3)]"
+          className="w-full h-auto object-contain drop-shadow-[0_18px_24px_rgba(72,33,40,0.34)]"
         />
       </div>
 
+      {/* Restrained Period foreground foil bite (Love Your Period Days band) */}
       <div
-        className="lm-piece lm-stagger-2 absolute right-[11.5%] bottom-[7.5%] w-[20%] z-[5]"
-        style={{ ['--lm-rot' as string]: '7deg' }}
+        className="lm-piece lm-stagger-2 absolute right-[17%] bottom-[6.5%] w-[19%] z-[6]"
+        style={{ ['--lm-rot' as string]: '6.5deg' }}
       >
         <img
           src={period.biteAlt}
           alt="Happy Period Bites silver foil wrapper displaying Love Your Period Days"
           loading="lazy"
           decoding="async"
-          className="w-full h-auto object-contain drop-shadow-[0_12px_16px_rgba(72,33,40,0.28)]"
+          className="w-full h-auto object-contain drop-shadow-[0_12px_16px_rgba(72,33,40,0.3)]"
         />
       </div>
 
-      {/* Bridging dark chocolate square where Calm and Period worlds unite */}
+      {/* Single dark chocolate square bridging Calm and Period worlds */}
       <div
-        className="lm-piece lm-stagger-3 absolute left-[55.5%] bottom-[8.5%] w-[11.2%] z-[6]"
-        style={{ ['--lm-rot' as string]: '-8deg' }}
+        className="lm-piece lm-stagger-3 absolute left-[45.5%] bottom-[7.5%] w-[10.8%] z-[7]"
+        style={{ ['--lm-rot' as string]: '-9deg' }}
       >
         <img
           src={calm.chocolateFrontRight}

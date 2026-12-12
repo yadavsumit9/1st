@@ -82,17 +82,18 @@ export interface SignatureFooterCopy {
 }
 
 const FOOTER_COPY_EN: SignatureFooterCopy = {
-  eyebrow: 'A little happiness in every bite.',
-  headlineLine1: 'Happiness',
-  headlineLine2: 'never ends.',
-  supporting: 'Two chocolate experiences. Countless little moments.',
-  primaryCta: 'Discover the Bites',
+  eyebrow: 'HappiMe · Small Bites. Lasting Happiness.',
+  headlineLine1: 'Before you go,',
+  headlineLine2: 'keep a little happiness close.',
+  supporting:
+    "Life will bring different days. Don't forget to make a little room for the moments that are yours.",
+  primaryCta: 'Explore HappiMe',
   brandSignature: 'Small Bites. Lasting Happiness.',
   calmCaption: 'Happy Calm Bites',
   periodCaption: 'Happy Period Bites',
-  brandIntroHeading: 'HappiMe.',
+  brandIntroHeading: 'HappiMe',
   brandIntroBody:
-    "Discover two distinctive dark chocolate experiences, created for life's little moments.",
+    "Life doesn't feel the same every day. Your little moments can still be sweet.",
   groups: {
     explore: 'Explore',
     shop: 'Shop',
@@ -103,7 +104,7 @@ const FOOTER_COPY_EN: SignatureFooterCopy = {
     { id: 'story', href: '#story', label: 'Product Story' },
     { id: 'discovery', href: '#ingredients', label: 'Chocolate Discovery' },
     { id: 'ritual', href: '#explorer', label: 'The HappiMe Ritual' },
-    { id: 'ourStory', href: '#craftsmanship', label: 'Our Story' },
+    { id: 'ourStory', href: '#craftsmanship', label: 'About HappiMe' },
   ],
   shopLinks: [
     {
@@ -127,7 +128,7 @@ const FOOTER_COPY_EN: SignatureFooterCopy = {
     {
       id: 'pairing',
       action: 'scroll-pairing',
-      label: 'Build Your Pairing',
+      label: 'Collection of Little Moments',
       accent: 'neutral',
     },
   ],
@@ -150,17 +151,18 @@ const FOOTER_COPY_EN: SignatureFooterCopy = {
 };
 
 const FOOTER_COPY_HI: SignatureFooterCopy = {
-  eyebrow: 'हर बाइट में थोड़ी-सी खुशी।',
-  headlineLine1: 'खुशियों का सफ़र',
-  headlineLine2: 'कभी रुकता नहीं।',
-  supporting: 'दो चॉकलेट अनुभव। अनगिनत छोटे पल।',
-  primaryCta: 'बाइट्स देखें',
-  brandSignature: 'छोटे बाइट्स। गहरी खुशियां।',
+  eyebrow: 'HappiMe · छोटे बाइट्स। गहरी खुशियाँ।',
+  headlineLine1: 'जाने से पहले,',
+  headlineLine2: 'थोड़ी-सी खुशी पास रखें।',
+  supporting:
+    'ज़िंदगी अलग-अलग दिन लेकर आएगी। उन पलों के लिए थोड़ी जगह बनाना न भूलें जो सिर्फ आपके हैं।',
+  primaryCta: 'HappiMe देखें',
+  brandSignature: 'छोटे बाइट्स। गहरी खुशियाँ।',
   calmCaption: 'हैप्पी काम बाइट्स',
   periodCaption: 'हैप्पी पीरियड बाइट्स',
-  brandIntroHeading: 'HappiMe.',
+  brandIntroHeading: 'HappiMe',
   brandIntroBody:
-    'रोज़मर्रा के छोटे पलों के लिए बनाए गए दो खास डार्क चॉकलेट अनुभव।',
+    'हर दिन एक जैसा नहीं होता। फिर भी आपके छोटे पल मीठे बने रह सकते हैं।',
   groups: {
     explore: 'एक्सप्लोर',
     shop: 'शॉप',
@@ -170,8 +172,8 @@ const FOOTER_COPY_HI: SignatureFooterCopy = {
     { id: 'overview', href: '#hero', label: 'परिचय' },
     { id: 'story', href: '#story', label: 'उत्पाद कहानी' },
     { id: 'discovery', href: '#ingredients', label: 'चॉकलेट डिस्कवरी' },
-    { id: 'ritual', href: '#explorer', label: 'हैप्पीमी अनुष्ठान' },
-    { id: 'ourStory', href: '#craftsmanship', label: 'हमारी कहानी' },
+    { id: 'ritual', href: '#explorer', label: 'HappiMe अनुष्ठान' },
+    { id: 'ourStory', href: '#craftsmanship', label: 'HappiMe के बारे में' },
   ],
   shopLinks: [
     {

@@ -60,6 +60,12 @@ describe('brandName', () => {
       { text: ' भारत', isBrand: false },
     ]);
 
+    assert.deepEqual(splitBrandText('Two Worlds. One HappiMe.'), [
+      { text: 'Two Worlds. One ', isBrand: false },
+      { text: 'HappiMe', isBrand: true },
+      { text: '.', isBrand: false },
+    ]);
+
     assert.deepEqual(splitBrandText('HAPPY CALM BITES'), [
       { text: 'HAPPY CALM BITES', isBrand: false },
     ]);

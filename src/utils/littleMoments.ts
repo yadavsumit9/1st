@@ -16,6 +16,20 @@ export type LittleMomentVisualWorld =
 export type LittleMomentPricingStatus = 'pending' | 'verified';
 export type LittleMomentPackagingStatus = 'illustrative-preview' | 'verified';
 
+export type LittleMomentUnitType = 'jar' | 'pouch';
+
+export interface LittleMomentPackUnitSpec {
+  readonly unitType: LittleMomentUnitType;
+  readonly unitCount: number;
+  readonly bitesPerUnit: number;
+  readonly totalBites: number;
+}
+
+export interface LittleMomentPackConfiguration {
+  readonly calm: LittleMomentPackUnitSpec;
+  readonly period: LittleMomentPackUnitSpec;
+}
+
 export interface LittleMomentCombinationConfig {
   readonly id: LittleMomentId;
   readonly editorialNumber: '01' | '02' | '03' | '04';
@@ -26,6 +40,10 @@ export interface LittleMomentCombinationConfig {
   readonly secondarySignatureLine?: string;
   readonly calmBites: number;
   readonly periodBites: number;
+  /** Optional confirmed pack structure (e.g. 1 Calm Jar + 2 Period Pouches) */
+  readonly packConfiguration?: LittleMomentPackConfiguration;
+  /** Optional subtle pack clarity microcopy shown when confirmed */
+  readonly packSummary?: string;
   readonly visualWorld: LittleMomentVisualWorld;
   readonly discoveryCtaLabel: string;
   readonly sku: string;
@@ -146,10 +164,25 @@ const RAW_LITTLE_MOMENT_CONFIGS: readonly LittleMomentCombinationConfig[] = [
       'Some days are effortless. Some ask a little more of you. Every version of you deserves the same little kindness.',
     secondarySignatureLine: 'Different feelings. One beautiful you.',
     calmBites: 28,
-    periodBites: 10,
+    periodBites: 20,
+    packConfiguration: {
+      calm: {
+        unitType: 'jar',
+        unitCount: 1,
+        bitesPerUnit: 28,
+        totalBites: 28,
+      },
+      period: {
+        unitType: 'pouch',
+        unitCount: 2,
+        bitesPerUnit: 10,
+        totalBites: 20,
+      },
+    },
+    packSummary: '1 Calm Jar • 2 Period Packs',
     visualWorld: 'dual-signature',
     discoveryCtaLabel: 'Choose My Moment',
-    sku: 'HM-LM-ALLOFME-38',
+    sku: 'HM-LM-ALLOFME-48',
     approvedPricePaise: null,
     pricingStatus: 'pending',
     packagingStatus: 'illustrative-preview',
@@ -238,8 +271,8 @@ export interface LittleMomentOrderSummary {
  * of a single Little Moments combination.
  *
  * Example:
- * - 1 unit of All of Me. = 28 Calm + 10 Period = 38 individual bites.
- * - 2 units of All of Me. = 56 Calm + 20 Period = 76 individual bites.
+ * - 1 unit of All of Me. = 28 Calm (1 jar) + 20 Period (2 pouches × 10) = 48 individual bites.
+ * - 2 units of All of Me. = 56 Calm + 40 Period = 96 individual bites.
  * - Price is strictly unitPricePaise * units (never jar price * individual bites).
  */
 export function computeLittleMomentOrderSummary(

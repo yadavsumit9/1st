@@ -48,7 +48,8 @@ export function ProductCollection({
               <BrandText text={locale.collection.eyebrow} />
             </p>
             <h2 className="font-display font-extrabold text-[clamp(2.1rem,8.4vw,3.55rem)] lg:text-[clamp(2.4rem,3.6vw,3.5rem)] leading-[0.98] tracking-[-0.035em] text-[#073D49] [text-wrap:balance]">
-              {locale.collection.headline}
+              <span className="block">{locale.collection.headlineLines[0]}</span>
+              <span className="block text-[#0B6477]">{locale.collection.headlineLines[1]}</span>
             </h2>
           </div>
 

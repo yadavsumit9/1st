@@ -10,11 +10,14 @@ describe('storyEditorial', () => {
     const calm = getStoryEditorialContent('bergamot', 'en');
     assert.equal(calm.eyebrow, 'HappiMe STORY • PRODUCT 01');
     assert.deepEqual(calm.headlineLines, [
-      'Little Bites.',
-      'Meaningful',
-      'Moments.',
+      'A little pause',
+      'changes the pace.',
     ]);
-    assert.equal(calm.ctaLabel, 'DISCOVER CALM BITES');
+    assert.equal(
+      calm.closingLine,
+      'Because not every moment needs to belong to the rest of the world.',
+    );
+    assert.equal(calm.ctaLabel, 'DISCOVER MY CALM');
     assert.equal(calm.panelWordmark, 'CALM');
     assert.equal(calm.panelIdLine1, 'PRODUCT 01');
     assert.equal(calm.panelIdLine2, 'HAPPY CALM BITES');
@@ -32,12 +35,12 @@ describe('storyEditorial', () => {
   it('maps Period Bites to approved Peach Pink editorial content, accents, and Period mineral strip', () => {
     const period = getStoryEditorialContent('fig', 'en');
     assert.equal(period.eyebrow, 'HappiMe STORY • PRODUCT 02');
-    assert.deepEqual(period.headlineLines, [
-      'Little Bites.',
-      'Meaningful',
-      'Moments.',
-    ]);
-    assert.equal(period.ctaLabel, 'DISCOVER PERIOD BITES');
+    assert.deepEqual(period.headlineLines, ['Your days.', 'Your pace.']);
+    assert.equal(
+      period.closingLine,
+      'A little kindness looks good on every kind of day.',
+    );
+    assert.equal(period.ctaLabel, 'EXPLORE MY PERIOD BITES');
     assert.equal(period.panelWordmark, 'PERIOD');
     assert.equal(period.panelIdLine1, 'PRODUCT 02');
     assert.equal(period.panelIdLine2, 'HAPPY PERIOD BITES');
@@ -79,7 +82,7 @@ describe('storyEditorial', () => {
 
   it('contains zero unsupported medical claims, cocoa percentages, or invented nutrition figures', () => {
     const forbidden =
-      /stress|anxiety|cramp|pain|hormone|pms|relief|inflammation|brain cell|nerve|uterine|mg|mcg|kcal|%\s*cocoa|70%|ashwagandha|cure|treat/i;
+      /stress|anxiety|cramp|pain|hormone|pms|relief|inflammation|brain cell|nerve|uterine|mg|mcg|kcal|%\s*cocoa|70%|ashwagandha|cure|treatment|medical|clinical/i;
     for (const lang of ['en', 'hi'] as const) {
       for (const id of ['bergamot', 'fig'] as const) {
         const c = getStoryEditorialContent(id, lang);
@@ -87,6 +90,7 @@ describe('storyEditorial', () => {
           c.eyebrow,
           ...c.headlineLines,
           c.description,
+          c.closingLine,
           c.ctaLabel,
           c.panelIdLine1,
           c.panelIdLine2,

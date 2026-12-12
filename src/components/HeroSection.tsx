@@ -778,42 +778,51 @@ export function HeroSection({
       {/* Layer 04: Bottom Split Dock — Lower-Left Product Info + Desktop Buy Now | Lower-Right Selector */}
       <div className="relative z-[15] lg:z-30 happime-container px-4 min-[375px]:px-5 sm:px-8 lg:px-10 mt-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3.5 min-[375px]:gap-4 sm:gap-5 lg:gap-8">
-          {/* Lower-Left: Refined Product Name, Headline, Concise Copy & Prominent Buy Now CTA (Desktop) */}
-          <div className="max-w-[435px] lg:max-w-[365px] xl:max-w-[400px] space-y-1.5 min-[375px]:space-y-2 lg:space-y-2.5">
-            <div className="space-y-0.5 sm:space-y-1">
-              <p
-                className="hidden lg:block text-[10.5px] font-bold tracking-[0.16em] uppercase opacity-90"
-                style={{ color: theme.heroMuted }}
-              >
-                {productCopy.heroEyebrow}
-              </p>
-              <div className="flex items-baseline justify-between gap-3 lg:block">
+          {/* Lower-Left: Emotion-First Hero Copy, Product Identity & Prominent Buy Now CTA (Desktop) */}
+          <div className="max-w-[445px] lg:max-w-[405px] xl:max-w-[435px] space-y-2 lg:space-y-2.5">
+            <div
+              key={activeFlavour}
+              className={`space-y-1.5 lg:space-y-2 ${reducedMotion ? '' : 'hero-copy-enter'}`}
+            >
+              <div className="space-y-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p
+                    className="text-[10.5px] sm:text-[11px] font-bold tracking-[0.14em] uppercase opacity-92"
+                    style={{ color: theme.heroMuted }}
+                  >
+                    <span className="hidden lg:inline">{productCopy.heroEyebrow} · </span>
+                    <span>{productCopy.name}</span>
+                  </p>
+                  <span
+                    data-testid="hero-mobile-price"
+                    className="lg:hidden font-display font-extrabold text-[1.4rem] sm:text-[1.68rem] leading-none tracking-[-0.025em] tabular-nums shrink-0"
+                  >
+                    {formatUnitPrice(activeFlavour)}
+                  </span>
+                </div>
+
                 <h1
                   data-testid="hero-flavour-title"
-                  className="font-display font-extrabold text-[clamp(1.7rem,7vw,2.65rem)] lg:text-[clamp(1.85rem,min(2.45vw,3.7vh),2.55rem)] leading-[1.02] tracking-[-0.03em]"
+                  className="font-display font-extrabold text-[clamp(1.52rem,6.1vw,2.25rem)] lg:text-[clamp(1.68rem,min(2.15vw,3.3vh),2.22rem)] leading-[1.06] tracking-[-0.03em]"
                 >
-                  {productCopy.name}
+                  <span className="block">{productCopy.heroHeadlineLines[0]}</span>
+                  <span className="block">{productCopy.heroHeadlineLines[1]}</span>
                 </h1>
-                <span
-                  data-testid="hero-mobile-price"
-                  className="lg:hidden font-display font-extrabold text-[1.45rem] sm:text-[1.75rem] leading-none tracking-[-0.025em] tabular-nums shrink-0"
-                >
-                  {formatUnitPrice(activeFlavour)}
-                </span>
               </div>
-              <p className="font-display text-[15px] min-[375px]:text-[16px] sm:text-[18.5px] lg:text-[16.5px] xl:text-[17.5px] font-bold leading-[1.26]">
+
+              <p
+                className="text-[13px] min-[375px]:text-[13.5px] sm:text-[15px] lg:text-[13.5px] xl:text-[14.5px] leading-[1.48] sm:leading-[1.52] font-medium max-w-[38ch]"
+                style={{ color: theme.heroMuted }}
+              >
+                {productCopy.heroDescription}
+              </p>
+
+              <p className="font-display text-[13px] min-[375px]:text-[13.5px] sm:text-[15px] lg:text-[14px] xl:text-[14.5px] font-bold leading-[1.3] tracking-[-0.01em] opacity-95">
                 {productCopy.heroTagline}
               </p>
             </div>
 
-            <p
-              className="text-[13.5px] min-[375px]:text-[14.5px] sm:text-[15.5px] lg:text-[14.5px] xl:text-[15px] leading-[1.48] sm:leading-[1.54] font-medium max-w-[35ch]"
-              style={{ color: theme.heroMuted }}
-            >
-              {productCopy.heroDescription}
-            </p>
-
-            <div className="flex flex-row flex-wrap items-center gap-4 sm:gap-5 pt-0.5 sm:pt-1">
+            <div className="flex flex-row flex-wrap items-center gap-4 sm:gap-5 pt-0.5">
               {/* Desktop Hero Buy Now CTA (Mobile uses the permanent native bottom Instant Shopping Bar — zero duplicate CTAs) */}
               <button
                 ref={heroCtaRef}
@@ -836,7 +845,8 @@ export function HeroSection({
 
               <a
                 href="#collection"
-                className="inline-flex items-center justify-start gap-1.5 min-h-[44px] lg:min-h-[40px] text-[12.5px] sm:text-[13px] lg:text-[12px] font-bold tracking-[0.08em] uppercase transition-opacity hover:opacity-75"
+                data-testid="hero-discover-cta"
+                className="inline-flex items-center justify-start gap-1.5 min-h-[44px] lg:min-h-[40px] text-[12px] sm:text-[13px] lg:text-[12px] font-bold tracking-[0.08em] uppercase transition-opacity hover:opacity-75"
                 style={{ color: theme.heroInk }}
               >
                 <span
@@ -849,7 +859,7 @@ export function HeroSection({
                     }`,
                   }}
                 >
-                  {locale.hero.discoverCta}
+                  {productCopy.heroDiscoverCta}
                 </span>
                 <ArrowDownRight className="w-4 h-4 lg:w-3.5 lg:h-3.5 shrink-0" aria-hidden="true" />
               </a>

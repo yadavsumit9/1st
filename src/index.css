@@ -256,6 +256,22 @@ body {
   will-change: transform, opacity;
 }
 
+@keyframes heroCopyEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-copy-enter {
+  animation: heroCopyEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
 /* Minimal Hero Product-Switching Circular Arrows: reveal + 2 subtle outward nudges */
 @keyframes heroArrowDiscoverLeft {
   0% {
@@ -1241,6 +1257,7 @@ body {
   .chromatic-radial-reveal,
   .hero-wordmark-enter,
   .hero-wordmark-exit,
+  .hero-copy-enter,
   .hero-arrow-discover-left,
   .hero-arrow-discover-right,
   .choc-float-a,
@@ -1273,6 +1290,7 @@ body {
 .reduced-motion .chromatic-radial-reveal,
 .reduced-motion .hero-wordmark-enter,
 .reduced-motion .hero-wordmark-exit,
+.reduced-motion .hero-copy-enter,
 .reduced-motion .hero-arrow-discover-left,
 .reduced-motion .hero-arrow-discover-right,
 .reduced-motion .choc-float-a,

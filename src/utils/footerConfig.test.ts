@@ -18,8 +18,8 @@ test('EN and HI footer copy define complete 4-zone editorial text and valid dest
   const en = getSignatureFooterCopy('en');
   const hi = getSignatureFooterCopy('hi');
 
-  assert.equal(en.headlineLine1, 'Happiness');
-  assert.equal(en.headlineLine2, 'never ends.');
+  assert.equal(en.headlineLine1, 'Before you go,');
+  assert.equal(en.headlineLine2, 'keep a little happiness close.');
   assert.equal(en.brandSignature, 'Small Bites. Lasting Happiness.');
   assert.equal(en.exploreLinks.length, 5);
   assert.equal(en.shopLinks.length, 4);

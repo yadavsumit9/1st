@@ -83,10 +83,10 @@ export const BRAND_ASSETS = {
 
 export const BRAND_INFO = {
   name: BRAND_NAME,
-  announcement: 'A Little Happiness in Every Bite.',
+  announcement: "Life doesn't feel the same every day. Your little moments can still be sweet.",
   tagline: 'Small Bites. Lasting Happiness.',
   description:
-    "HappiMe brings together the rich taste of dark chocolate and selected mineral ingredients in two distinctive chocolate experiences, created for life's little moments.",
+    "Life isn't made only of the big moments. HappiMe celebrates everyday pauses and personal moments with thoughtfully created dark chocolate experiences.",
   location: 'India',
   copyrightYear: 2026,
 } as const;
@@ -94,27 +94,27 @@ export const BRAND_INFO = {
 export const CRAFTSMANSHIP_PILLARS = [
   {
     number: '01',
-    title: 'Little Everyday Moments',
+    title: 'A Little Moment For You',
     detail:
-      "Happiness doesn't always need a big occasion. HappiMe is created for the little moments you make for yourself.",
+      "Happiness doesn't always wait for big occasions. HappiMe is made for the quiet pauses and personal moments that belong to you.",
   },
   {
     number: '02',
-    title: 'Made with Dark Chocolate',
+    title: 'Rich Dark Chocolate',
     detail:
-      'Discover the rich taste of cocoa in delicious dark chocolate bites, created for moments worth enjoying.',
+      'Every HappiMe bite begins with smooth, deeply satisfying dark chocolate made for rituals worth slowing down for.',
   },
   {
     number: '03',
-    title: 'Thoughtfully Selected Minerals',
+    title: 'Made For Different Days',
     detail:
-      'Happy Calm Bites and Happy Period Bites bring together dark chocolate and their own selected mineral blends.',
+      'Some moments belong to calm. Some belong to a little extra kindness. Two distinct dark chocolate experiences for how today feels.',
   },
   {
     number: '04',
-    title: 'Food Quality & Transparency',
+    title: 'Thoughtful Transparency',
     detail:
-      'Discover what goes into your HappiMe Bites through clear ingredient and product information.',
+      'Every little bite has a story. Discover the thoughtfully chosen ingredients and clear product details behind yours.',
   },
 ] as const;
 
@@ -126,17 +126,17 @@ export const FLAVOURS: Record<FlavourId, FlavourProduct> = {
     name: 'Happy Calm Bites',
     shortName: 'Calm Bites',
     subtitle: 'Dark Chocolate Bites',
-    heroHeadline: 'A little pause. A little happiness.',
+    heroHeadline: 'When life gets loud, take a little pause.',
     heroDescription:
-      'Discover delicious dark chocolate combined with a mineral blend, made for those little everyday moments you take for yourself.',
-    storyBeatOneTitle: 'Little Bites. Meaningful Moments.',
+      "Between the endless thoughts, busy days and everything on your mind, find a little moment that's entirely yours.",
+    storyBeatOneTitle: 'A little pause changes the pace.',
     storyBeatOneBody:
-      "Happiness doesn't always need a big occasion. Sometimes, it begins with a little moment for yourself and the rich taste of dark chocolate.",
-    storyBeatTwoTitle: 'A little pause. A little happiness.',
+      'Life moves quickly. Between the things you have to do and the places you have to be, there is still room for a little moment of your own. Make it yours with the rich taste of dark chocolate and your favourite everyday ritual.',
+    storyBeatTwoTitle: 'A little bite. A moment of calm.',
     storyBeatTwoBody:
-      "HappiMe Calm Bites bring together the rich taste of dark chocolate with a carefully selected mineral blend for life's everyday pauses.",
+      'Because not every moment needs to belong to the rest of the world.',
     collectionDescription:
-      'Delicious dark chocolate combined with a mineral blend featuring magnesium, calcium, sodium and potassium.',
+      'Rich dark chocolate for the little moments you choose to keep for yourself.',
     tastingNotes: [
       'Dark Chocolate',
       'Blended Magnesium',
@@ -201,17 +201,17 @@ export const FLAVOURS: Record<FlavourId, FlavourProduct> = {
     name: 'Happy Period Bites',
     shortName: 'Period Bites',
     subtitle: 'Dark Chocolate Bites',
-    heroHeadline: 'Your moment. Your chocolate.',
+    heroHeadline: 'Some days ask for a little more kindness.',
     heroDescription:
-      'Enjoy a delicious dark chocolate experience with a mineral blend, created for your little moments of self-care during your period.',
-    storyBeatOneTitle: 'Little Bites. Meaningful Moments.',
+      'For the days that feel a little different, make room for comfort, chocolate and a little extra love for yourself.',
+    storyBeatOneTitle: 'Your days. Your pace.',
     storyBeatOneBody:
-      "Happiness doesn't always need a big occasion. Sometimes, it begins with a little moment for yourself and the rich taste of dark chocolate.",
-    storyBeatTwoTitle: 'Your moment. Your chocolate.',
+      "Not every day feels the same, and you don't have to treat them all the same. Take your time, listen to yourself and enjoy the little things that make your day yours.",
+    storyBeatTwoTitle: 'Little bites. A little extra love.',
     storyBeatTwoBody:
-      'HappiMe Period Bites bring together rich dark chocolate and a carefully selected mineral blend for your moments of self-care.',
+      'A little kindness looks good on every kind of day.',
     collectionDescription:
-      'Delicious dark chocolate combined with a mineral blend featuring magnesium, sodium, potassium and iron.',
+      'Thoughtfully created dark chocolate for your period-day rituals and personal moments.',
     tastingNotes: [
       'Dark Chocolate',
       'Blended Magnesium',

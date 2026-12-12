@@ -255,6 +255,7 @@ export interface ProductFamilyCopy {
   readonly headlineLine1: string;
   readonly headlineLine2: string;
   readonly supportingCopy: string;
+  readonly closingLine: string;
   readonly formatsAriaLabel: string;
   readonly formats: readonly PackagingFormatItem[];
   readonly ctaLabel: string;
@@ -283,9 +284,14 @@ export function getProductFamilyCopy(
         { id: 'bergamot', label: 'Calm Bites' },
         { id: 'fig', label: 'Period Bites' },
       ],
-      headlineLine1: 'सिर्फ चॉकलेट',
-      headlineLine2: 'से बढ़कर।',
-      supportingCopy: 'आपके रोज़मर्रा के छोटे पलों के लिए सोच-समझकर पैक की गई बाइट्स।',
+      headlineLine1: 'छोटे पल।',
+      headlineLine2: 'उन्हें अपना बनाने के कई अंदाज़।',
+      supportingCopy: isCalm
+        ? 'घर पर हों, काम के बीच हों या अपने किसी शांत पल में — दिन आपको जहाँ भी ले जाए, अपना छोटा सा चॉकलेट पल साथ रखें।'
+        : 'रोज़ की आदतों से लेकर उन दिनों तक जब आप थोड़ी धीमी रफ़्तार चुनती हैं, एक मीठा चॉकलेट पल हमेशा अपने पास रखें।',
+      closingLine: isCalm
+        ? 'एक पल निकालें। इसे अपना बनाएँ।'
+        : 'अपने लिए थोड़े ज़्यादा प्यार का छोटा सा पल।',
       formatsAriaLabel: 'पैकेजिंग फॉर्मेट देखें',
       formats: [
         {
@@ -337,9 +343,14 @@ export function getProductFamilyCopy(
       { id: 'bergamot', label: 'Calm Bites' },
       { id: 'fig', label: 'Period Bites' },
     ],
-    headlineLine1: 'More Than',
-    headlineLine2: 'Chocolate.',
-    supportingCopy: 'Thoughtfully packed bites for your little everyday moments.',
+    headlineLine1: 'Little moments.',
+    headlineLine2: 'Many ways to make them yours.',
+    supportingCopy: isCalm
+      ? 'At home, between plans or during a quiet moment of your own — enjoy your little bite wherever the day takes you.'
+      : 'From familiar routines to the days you take a little slower, keep a little chocolate moment close to you.',
+    closingLine: isCalm
+      ? 'Take a moment. Make it yours.'
+      : 'Your little moment of extra love.',
     formatsAriaLabel: 'Explore packaging formats',
     formats: [
       {

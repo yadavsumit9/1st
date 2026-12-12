@@ -63,12 +63,14 @@ test('Copy preserves approved headlines, Jar/Pouch/Bite controls, and zero fabri
   const calmHi = getProductFamilyCopy('hi', 'bergamot');
 
   assert.equal(calmEn.eyebrow, 'THE HappiMe COLLECTION');
-  assert.equal(calmEn.headlineLine1, 'More Than');
-  assert.equal(calmEn.headlineLine2, 'Chocolate.');
+  assert.equal(calmEn.headlineLine1, 'Little moments.');
+  assert.equal(calmEn.headlineLine2, 'Many ways to make them yours.');
   assert.equal(
     calmEn.supportingCopy,
-    'Thoughtfully packed bites for your little everyday moments.',
+    'At home, between plans or during a quiet moment of your own — enjoy your little bite wherever the day takes you.',
   );
+  assert.equal(calmEn.closingLine, 'Take a moment. Make it yours.');
+  assert.equal(periodEn.closingLine, 'Your little moment of extra love.');
   assert.equal(calmEn.ctaLabel, 'Explore Calm Bites');
   assert.equal(periodEn.ctaLabel, 'Explore Period Bites');
 

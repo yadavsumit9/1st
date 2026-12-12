@@ -16,7 +16,7 @@ export interface BrandTextSegment {
  * like "Happy Calm Bites" or "Happy Period Bites".
  */
 const BRAND_VARIATION_PATTERN =
-  /(?<![A-Za-z0-9_.\-/])(?:happi\s*me|happy\s*me)(?![A-Za-z0-9_.\-/])/gi;
+  /(?<![A-Za-z0-9_.\-/])(?:happi\s*me|happy\s*me)(?![A-Za-z0-9_\-/]|\.[A-Za-z0-9])/gi;
 
 /**
  * Normalizes any incorrect customer-facing spelling/capitalisation of the brand

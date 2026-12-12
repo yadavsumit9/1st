@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Check, Minus, Plus, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, Check, Minus, Plus, ShoppingBag } from 'lucide-react';
 import type { FlavourId, FlavourProduct } from '../data/products';
 import { useHappiMeLocale } from '../data/languageContext';
 import {
@@ -137,8 +137,12 @@ export function ProductCard({
               {productCopy.name}
             </h3>
 
+            <p className="font-display text-[14.5px] sm:text-[15.5px] lg:text-[14.5px] font-bold leading-[1.3] tracking-[-0.01em] pt-0.5">
+              {productCopy.collectionHeadline}
+            </p>
+
             <p
-              className="text-[13.5px] sm:text-[14.5px] lg:text-[13.5px] font-semibold leading-[1.35]"
+              className="text-[13px] sm:text-[14px] lg:text-[13px] font-semibold leading-[1.35]"
               style={{ color: secondaryInk }}
             >
               {productCopy.collectionTagline}
@@ -337,6 +341,23 @@ export function ProductCard({
                 <Plus className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
+
+            <button
+              type="button"
+              data-testid={`explore-product-${product.id}`}
+              onClick={() => {
+                onFocusFlavour(product.id);
+                onViewDetails(product);
+              }}
+              className="flex-1 min-h-[44px] sm:min-h-[48px] px-4 inline-flex items-center justify-center gap-1.5 text-[11.5px] sm:text-[12px] font-extrabold tracking-[0.07em] uppercase transition-opacity duration-150 hover:opacity-80 cursor-pointer whitespace-nowrap"
+              style={{
+                backgroundColor: controlBg,
+                border: `1px solid ${hairlineColor}`,
+              }}
+            >
+              <span>{productCopy.collectionExploreCta}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </button>
           </div>
 
           {/* Commanding Full-Width Primary Purchase CTA */}

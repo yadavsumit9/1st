@@ -903,20 +903,20 @@ export function ProductDetailsExperience({
 
             {/* RIGHT (5 cols) — Clean Purchase-Focused Column */}
             <div className="lg:col-span-5 min-w-0 space-y-6">
-              {/* Eyebrow + Masked Headline + Short Tagline + Concise Description */}
+              {/* Eyebrow + Masked Emotional Headline + Short Tagline + Concise Description */}
               <div className="space-y-3">
                 <p
-                  className="text-[11px] sm:text-xs font-extrabold tracking-[0.18em] uppercase"
+                  className="text-[11px] sm:text-xs font-extrabold tracking-[0.16em] uppercase"
                   style={{ color: heroEyebrowInk }}
                 >
-                  {experience.categoryEyebrow}
+                  {experience.categoryEyebrow} · {productCopy.name}
                 </p>
 
                 <div className="overflow-hidden pb-1">
                   <h1
                     id="pd-hero-title"
                     data-testid="pd-hero-title"
-                    className="font-display font-extrabold text-[clamp(2.35rem,9vw,3.15rem)] sm:text-[clamp(3.15rem,5.4vw,4.6rem)] leading-[0.95] tracking-[-0.035em] [text-wrap:balance]"
+                    className="font-display font-extrabold text-[clamp(2rem,8vw,2.85rem)] sm:text-[clamp(2.6rem,4.4vw,3.65rem)] leading-[0.99] tracking-[-0.035em] [text-wrap:balance]"
                     style={{
                       opacity: entered ? 1 : 0,
                       transform: entered
@@ -927,19 +927,20 @@ export function ProductDetailsExperience({
                         : `opacity 520ms ${EASE_OUT_EXPO} 120ms, transform 620ms ${EASE_OUT_EXPO} 120ms`,
                     }}
                   >
-                    {productCopy.name}
+                    <span className="block">{experience.heroHeadlineLines[0]}</span>
+                    <span className="block">{experience.heroHeadlineLines[1]}</span>
                   </h1>
                 </div>
 
                 <p
                   data-testid="pd-hero-tagline"
-                  className="font-display font-bold text-[18px] sm:text-[21px] leading-[1.28]"
+                  className="font-display font-bold text-[17px] sm:text-[19.5px] leading-[1.3]"
                 >
                   {experience.heroTagline}
                 </p>
 
                 <p
-                  className="text-[15.5px] sm:text-[16.5px] leading-[1.6] max-w-[40ch]"
+                  className="text-[15px] sm:text-[16px] leading-[1.6] max-w-[42ch]"
                   style={{ color: heroMutedInk }}
                 >
                   {experience.heroDescription}
@@ -1103,21 +1104,24 @@ export function ProductDetailsExperience({
       >
         <div className="happime-container px-4 min-[375px]:px-5 sm:px-8 lg:px-10 space-y-10 sm:space-y-12 lg:space-y-14">
           {/* Editorial Section Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div className="space-y-2.5">
               <p
                 className="text-[11px] sm:text-xs font-extrabold tracking-[0.18em] uppercase"
                 style={{ color: accentColor }}
               >
-                {ui.insideEyebrow}
+                {experience.storyEyebrow}
               </p>
-              <h2 className="font-display font-extrabold text-[clamp(2rem,7.8vw,3.45rem)] leading-[0.98] tracking-[-0.035em] text-[#073D49]">
-                {ui.insideHeadline}
+              <h2 className="font-display font-extrabold text-[clamp(1.95rem,7.5vw,3.3rem)] leading-[0.99] tracking-[-0.035em] text-[#073D49]">
+                <span className="block">{experience.storyHeadlineLines[0]}</span>
+                <span className="block" style={{ color: accentColor }}>
+                  {experience.storyHeadlineLines[1]}
+                </span>
               </h2>
             </div>
 
-            <p className="text-[16px] sm:text-[17.5px] leading-[1.55] text-[#475569] max-w-[36ch] lg:text-right">
-              {ui.insideSupporting}
+            <p className="text-[15.5px] sm:text-[17px] leading-[1.6] text-[#475569] max-w-[42ch] lg:text-right">
+              {experience.storyBody}
             </p>
           </div>
 
@@ -1262,8 +1266,11 @@ export function ProductDetailsExperience({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Masthead + Always-Visible Compact Essential Summary */}
             <div className="lg:col-span-4 min-w-0 space-y-5">
-              <h2 className="font-display font-extrabold text-[clamp(2rem,7.2vw,3.15rem)] leading-[0.98] tracking-[-0.035em] text-[#073D49]">
-                {ui.detailsHeadline}
+              <h2 className="font-display font-extrabold text-[clamp(1.95rem,7vw,3.05rem)] leading-[0.99] tracking-[-0.035em] text-[#073D49]">
+                <span className="block">{experience.infoHeadlineLines[0]}</span>
+                <span className="block" style={{ color: accentColor }}>
+                  {experience.infoHeadlineLines[1]}
+                </span>
               </h2>
 
               <ul className="space-y-2.5 pt-1">
@@ -1471,6 +1478,34 @@ export function ProductDetailsExperience({
               })}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          PRODUCT EMOTIONAL CLOSING STATEMENT
+         ================================================================ */}
+      <section
+        data-testid="pd-emotional-closing"
+        className="py-12 sm:py-16 bg-[#FFFFFF] text-[#073D49] border-t border-[#E2E8F0]"
+      >
+        <div className="happime-container px-4 min-[375px]:px-5 sm:px-8 lg:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-2.5">
+            <span className="inline-flex items-center" aria-hidden="true">
+              <span
+                className="block w-8 h-[3px]"
+                style={{ backgroundColor: accentColor }}
+              />
+            </span>
+            <h2 className="font-display font-extrabold text-[clamp(1.95rem,7.4vw,3.2rem)] leading-[0.99] tracking-[-0.035em] text-[#073D49]">
+              <span className="block">{experience.closingHeadlineLines[0]}</span>
+              <span className="block" style={{ color: accentColor }}>
+                {experience.closingHeadlineLines[1]}
+              </span>
+            </h2>
+          </div>
+          <p className="text-[15.5px] sm:text-[17px] leading-[1.6] text-[#475569] max-w-[40ch] lg:text-right">
+            {experience.closingSupporting}
+          </p>
         </div>
       </section>
 

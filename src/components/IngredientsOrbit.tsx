@@ -721,11 +721,12 @@ export function IngredientsOrbit({
           >
             <BrandText text={locale.discovery.eyebrowPrefix} /> · {productCopy.editionLabel}
           </p>
-          <h2 className="font-display font-extrabold text-[clamp(1.85rem,7.5vw,2.65rem)] lg:text-[clamp(1.65rem,min(2.2vw,3.3vh),2.25rem)] leading-[1.03] tracking-[-0.03em] headline-balance">
-            {locale.discovery.headline}
+          <h2 className="font-display font-extrabold text-[clamp(1.75rem,7.2vw,2.55rem)] lg:text-[clamp(1.65rem,min(2.15vw,3.2vh),2.2rem)] leading-[1.05] tracking-[-0.03em] headline-balance">
+            <span className="block">{locale.discovery.headlineLines[0]}</span>
+            <span className="block">{locale.discovery.headlineLines[1]}</span>
           </h2>
           <p
-            className="text-[13.5px] sm:text-sm lg:text-[12.5px] xl:text-[13.5px] leading-[1.46] max-w-[42ch] mx-auto"
+            className="text-[13.5px] sm:text-sm lg:text-[12.5px] xl:text-[13.5px] leading-[1.46] max-w-[44ch] mx-auto"
             style={{ color: theme.ingredientMuted }}
           >
             {locale.discovery.subtitle}

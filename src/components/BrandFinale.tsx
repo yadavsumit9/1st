@@ -195,12 +195,14 @@ export function BrandFinale({
           </p>
           <h2
             id="finale-heading"
-            className="mt-2 font-display font-extrabold text-[clamp(2rem,8.2vw,3.3rem)] lg:text-[clamp(2.35rem,3.6vw,3.7rem)] leading-[0.96] tracking-[-0.04em] text-[#FFFFFF] max-w-[18ch]"
+            className="mt-2 font-display font-extrabold text-[clamp(1.9rem,7.8vw,3.1rem)] lg:text-[clamp(2.25rem,3.3vw,3.35rem)] leading-[0.98] tracking-[-0.04em] text-[#FFFFFF] max-w-[22ch]"
           >
-            {locale.finale.headline}
+            <span className="block">{locale.finale.headlineLines[0]}</span>
+            <span className="block">{locale.finale.headlineLines[1]}</span>
+            <span className="block text-[#F7B5AD]">{locale.finale.headlineLines[2]}</span>
           </h2>
-          <p className="mt-2 sm:mt-2.5 text-[13px] sm:text-[14.5px] lg:text-[14.5px] leading-[1.5] text-[#E5F3F5] max-w-[50ch]">
-            {locale.finale.description}
+          <p className="mt-2.5 text-[13px] sm:text-[14.5px] lg:text-[14.5px] leading-[1.54] text-[#E5F3F5] max-w-[50ch]">
+            <BrandText text={locale.finale.description} />
           </p>
         </div>
 
@@ -436,7 +438,7 @@ export function BrandFinale({
         >
           <div>
             <p className="text-[10px] sm:text-[10.5px] font-bold tracking-[0.22em] uppercase text-[#A4E5EC]">
-              {locale.finale.sectionTag}
+              <BrandText text={locale.finale.sectionTag} />
             </p>
             <p className="mt-0.5 font-display font-extrabold text-[1.32rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-[1.06] tracking-[-0.03em] text-[#FFFFFF]">
               {locale.finale.signature}

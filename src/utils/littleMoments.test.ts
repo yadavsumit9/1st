@@ -94,7 +94,7 @@ test('catalog defines exactly four combinations with exact names, labels, taglin
   assert.equal(c3.isLargestCollection, true);
   assert.equal(c3.isSignatureCenterpiece, false);
 
-  // 04 — All of Me.
+  // 04 — All of Me. (1 Calm Jar = 28 bites + 2 Period Pouches × 10 = 20 bites => 48 Bites)
   assert.equal(c4.editorialNumber, '04');
   assert.equal(c4.collectionLabel, 'THE SIGNATURE COLLECTION');
   assert.equal(c4.name, 'All of Me.');
@@ -108,12 +108,18 @@ test('catalog defines exactly four combinations with exact names, labels, taglin
   );
   assert.equal(c4.secondarySignatureLine, 'Different feelings. One beautiful you.');
   assert.equal(c4.calmBites, 28);
-  assert.equal(c4.periodBites, 10);
-  assert.equal(c4.totalBites, 38);
-  assert.ok(Math.abs(c4.calmProportion - 28 / 38) < 1e-6);
-  assert.ok(Math.abs(c4.periodProportion - 10 / 38) < 1e-6);
-  assert.equal(Number((c4.calmProportion * 100).toFixed(1)), 73.7);
-  assert.equal(Number((c4.periodProportion * 100).toFixed(1)), 26.3);
+  assert.equal(c4.periodBites, 20);
+  assert.equal(c4.totalBites, 48);
+  assert.equal(c4.sku, 'HM-LM-ALLOFME-48');
+  assert.equal(c4.packSummary, '1 Calm Jar • 2 Period Packs');
+  assert.deepEqual(c4.packConfiguration, {
+    calm: { unitType: 'jar', unitCount: 1, bitesPerUnit: 28, totalBites: 28 },
+    period: { unitType: 'pouch', unitCount: 2, bitesPerUnit: 10, totalBites: 20 },
+  });
+  assert.ok(Math.abs(c4.calmProportion - 28 / 48) < 1e-6);
+  assert.ok(Math.abs(c4.periodProportion - 20 / 48) < 1e-6);
+  assert.equal(Number((c4.calmProportion * 100).toFixed(1)), 58.3);
+  assert.equal(Number((c4.periodProportion * 100).toFixed(1)), 41.7);
   assert.equal(c4.isLargestCollection, false);
   assert.equal(c4.isSignatureCenterpiece, true);
 });
@@ -136,15 +142,15 @@ test('pricing stays honestly pending with zero invented prices and blocks unsupp
 test('unit multiplication scales individual bite counts and verified combination prices accurately without jar-price multiplication', () => {
   const oneAllOfMe = computeLittleMomentOrderSummary('all-of-me', 1);
   assert.equal(oneAllOfMe.totalCalmBites, 28);
-  assert.equal(oneAllOfMe.totalPeriodBites, 10);
-  assert.equal(oneAllOfMe.totalBites, 38);
+  assert.equal(oneAllOfMe.totalPeriodBites, 20);
+  assert.equal(oneAllOfMe.totalBites, 48);
   assert.equal(oneAllOfMe.lineTotalPaise, null);
   assert.equal(oneAllOfMe.isPurchasable, false);
 
   const twoAllOfMe = computeLittleMomentOrderSummary('all-of-me', 2);
   assert.equal(twoAllOfMe.totalCalmBites, 56);
-  assert.equal(twoAllOfMe.totalPeriodBites, 20);
-  assert.equal(twoAllOfMe.totalBites, 76);
+  assert.equal(twoAllOfMe.totalPeriodBites, 40);
+  assert.equal(twoAllOfMe.totalBites, 96);
 
   // Simulate future verified combination pricing to verify full cart & checkout math readiness
   const verifiedCatalog = buildLittleMomentCatalog(
@@ -169,8 +175,8 @@ test('unit multiplication scales individual bite counts and verified combination
   const summary = summarizeLittleMomentCart(added2.items, verifiedCatalog);
   assert.equal(summary.totalCombinationUnits, 2);
   assert.equal(summary.totalCalmBites, 56);
-  assert.equal(summary.totalPeriodBites, 20);
-  assert.equal(summary.totalBites, 76);
+  assert.equal(summary.totalPeriodBites, 40);
+  assert.equal(summary.totalBites, 96);
   assert.equal(summary.subtotalPaise, 179800);
   assert.equal(summary.subtotalDisplay, '₹1,798');
 

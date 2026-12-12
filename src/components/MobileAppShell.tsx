@@ -99,7 +99,7 @@ export function MobileAppShell({
   const targetProduct = FLAVOURS[shellState.targetFlavourId];
 
   const contextLabel = isLittleMomentsMode
-    ? `${shellState.littleMomentName ?? 'All of Me.'} · ${shellState.littleMomentTotalBites ?? 38} Bites`
+    ? `${shellState.littleMomentName ?? 'All of Me.'} · ${shellState.littleMomentTotalBites ?? 48} Bites`
     : shellState.purchaseMode === 'bundle-builder'
       ? shellState.totalPacks > 0
         ? language === 'hi'

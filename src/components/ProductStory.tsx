@@ -193,7 +193,7 @@ export function ProductStory({
 
             <h2
               data-testid="story-headline"
-              className="font-display font-extrabold text-[clamp(2rem,9.2vw,2.85rem)] lg:text-[clamp(2.45rem,min(3.35vw,5.4vh),3.75rem)] leading-[1.01] tracking-[-0.038em]"
+              className="font-display font-extrabold text-[clamp(2rem,9.2vw,2.85rem)] lg:text-[clamp(2.45rem,min(3.35vw,5.4vh),3.75rem)] leading-[1.03] tracking-[-0.038em]"
             >
               <span
                 className="block lg:whitespace-nowrap transition-colors duration-500"
@@ -203,15 +203,9 @@ export function ProductStory({
               </span>
               <span
                 className="block lg:whitespace-nowrap transition-colors duration-500"
-                style={{ color: content.colors.headlinePrimary }}
-              >
-                {content.headlineLines[1]}
-              </span>
-              <span
-                className="block lg:whitespace-nowrap transition-colors duration-500"
                 style={{ color: content.colors.headlineAccent }}
               >
-                {content.headlineLines[2]}
+                {content.headlineLines[1]}
               </span>
             </h2>
           </div>
@@ -318,16 +312,22 @@ export function ProductStory({
 
             {/* Layer 05 (z-30): Supporting Description, Rounded Pill CTA & Minimal 3-Column Strip */}
             <div className="relative z-[15] lg:z-30 lg:col-start-1 lg:row-start-2 lg:self-start space-y-5 sm:space-y-7 lg:space-y-5 xl:space-y-6">
-            <p
-              data-testid="story-description"
-              className="text-[14.5px] min-[375px]:text-[15px] sm:text-[16px] lg:text-[15px] xl:text-[16px] leading-[1.56] sm:leading-[1.58] font-normal max-w-[42ch] transition-colors duration-500"
-              style={{
-                color: content.colors.description,
-                ...revealStyle(140),
-              }}
-            >
-              {content.description}
-            </p>
+            <div className="space-y-3" style={revealStyle(140)}>
+              <p
+                data-testid="story-description"
+                className="text-[14.5px] min-[375px]:text-[15px] sm:text-[16px] lg:text-[15px] xl:text-[16px] leading-[1.56] sm:leading-[1.58] font-normal max-w-[44ch] transition-colors duration-500"
+                style={{ color: content.colors.description }}
+              >
+                {content.description}
+              </p>
+              <p
+                data-testid="story-closing-line"
+                className="font-display font-bold text-[15px] sm:text-[16.5px] lg:text-[15.5px] xl:text-[16.5px] leading-[1.36] tracking-[-0.015em] max-w-[40ch] transition-colors duration-500"
+                style={{ color: content.colors.headlinePrimary }}
+              >
+                {content.closingLine}
+              </p>
+            </div>
 
             <div style={revealStyle(210)}>
               <a

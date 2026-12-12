@@ -457,57 +457,69 @@ export function HappiMePairingBuilder({
                 >
                   {/* Large tabular individual bite counts + accessible colour & text labels */}
                   <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-                    <div
-                      className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums"
-                      aria-label={`${combo.calmBites} Happy Calm Bites plus ${combo.periodBites} Happy Period Bites`}
-                    >
-                      <span className="inline-flex items-baseline gap-1.5">
-                        <span
-                          aria-hidden="true"
-                          className="w-2 h-2 rounded-full self-center shrink-0"
-                          style={{ backgroundColor: theme.barCalmBg }}
-                        />
-                        <span
-                          className="font-display font-extrabold text-[1.45rem] sm:text-[1.6rem] leading-none"
-                          style={{ color: theme.calmCountColor }}
-                        >
-                          {combo.calmBites}
-                        </span>
-                        <span
-                          className="text-[11px] sm:text-[11.5px] font-extrabold tracking-[0.11em] uppercase"
-                          style={{ color: theme.calmCountColor }}
-                        >
-                          Calm
-                        </span>
-                      </span>
-
-                      <span
-                        aria-hidden="true"
-                        className="text-[14px] font-bold opacity-55"
-                        style={{ color: theme.titleColor }}
+                    <div className="space-y-1">
+                      <div
+                        className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums"
+                        aria-label={`${combo.calmBites} Happy Calm Bites plus ${combo.periodBites} Happy Period Bites`}
                       >
-                        +
-                      </span>
+                        <span className="inline-flex items-baseline gap-1.5">
+                          <span
+                            aria-hidden="true"
+                            className="w-2 h-2 rounded-full self-center shrink-0"
+                            style={{ backgroundColor: theme.barCalmBg }}
+                          />
+                          <span
+                            className="font-display font-extrabold text-[1.45rem] sm:text-[1.6rem] leading-none"
+                            style={{ color: theme.calmCountColor }}
+                          >
+                            {combo.calmBites}
+                          </span>
+                          <span
+                            className="text-[11px] sm:text-[11.5px] font-extrabold tracking-[0.11em] uppercase"
+                            style={{ color: theme.calmCountColor }}
+                          >
+                            Calm
+                          </span>
+                        </span>
 
-                      <span className="inline-flex items-baseline gap-1.5">
                         <span
                           aria-hidden="true"
-                          className="w-2 h-2 rounded-full self-center shrink-0"
-                          style={{ backgroundColor: theme.barPeriodBg }}
-                        />
-                        <span
-                          className="font-display font-extrabold text-[1.45rem] sm:text-[1.6rem] leading-none"
-                          style={{ color: theme.periodCountColor }}
+                          className="text-[14px] font-bold opacity-55"
+                          style={{ color: theme.titleColor }}
                         >
-                          {combo.periodBites}
+                          +
                         </span>
-                        <span
-                          className="text-[11px] sm:text-[11.5px] font-extrabold tracking-[0.11em] uppercase"
-                          style={{ color: theme.periodCountColor }}
+
+                        <span className="inline-flex items-baseline gap-1.5">
+                          <span
+                            aria-hidden="true"
+                            className="w-2 h-2 rounded-full self-center shrink-0"
+                            style={{ backgroundColor: theme.barPeriodBg }}
+                          />
+                          <span
+                            className="font-display font-extrabold text-[1.45rem] sm:text-[1.6rem] leading-none"
+                            style={{ color: theme.periodCountColor }}
+                          >
+                            {combo.periodBites}
+                          </span>
+                          <span
+                            className="text-[11px] sm:text-[11.5px] font-extrabold tracking-[0.11em] uppercase"
+                            style={{ color: theme.periodCountColor }}
+                          >
+                            Period
+                          </span>
+                        </span>
+                      </div>
+
+                      {combo.packSummary && (
+                        <p
+                          data-testid={`little-moment-pack-summary-${combo.id}`}
+                          className="text-[11.5px] font-semibold tracking-[0.02em]"
+                          style={{ color: theme.priceSubColor }}
                         >
-                          Period
-                        </span>
-                      </span>
+                          {combo.packSummary}
+                        </p>
+                      )}
                     </div>
 
                     <div className="text-left sm:text-right tabular-nums">
@@ -672,6 +684,12 @@ export function HappiMePairingBuilder({
               <strong className="font-extrabold text-[#052D36]">
                 {activeSummary.totalBites} Individual Bites
               </strong>
+              {activeCombination.packSummary ? (
+                <span className="text-[#4B6B75]">
+                  {' '}
+                  ({activeCombination.packSummary})
+                </span>
+              ) : null}
             </p>
 
             <p className="text-[12px] leading-[1.55] text-[#5B727B]">

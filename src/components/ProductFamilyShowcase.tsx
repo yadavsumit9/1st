@@ -1390,10 +1390,10 @@ export function ProductFamilyShowcase({
               />
             </div>
 
-            {/* 3. Commanding Editorial Headline ("More Than / Chocolate.") */}
+            {/* 3. Commanding Editorial Headline ("Little moments. / Many ways to make them yours.") */}
             <h2
               data-testid="family-headline"
-              className="relative z-[30] font-display font-extrabold headline-balance text-[clamp(2.35rem,10.5vw,3.15rem)] sm:text-[clamp(2.9rem,6vw,3.75rem)] lg:text-[clamp(2.9rem,4vw,4.25rem)] leading-[0.94] tracking-[-0.038em]"
+              className="relative z-[30] font-display font-extrabold headline-balance text-[clamp(2.05rem,9.2vw,2.85rem)] sm:text-[clamp(2.55rem,5.4vw,3.35rem)] lg:text-[clamp(2.35rem,3.15vw,3.3rem)] leading-[0.98] tracking-[-0.036em]"
               style={{
                 opacity: revealed ? 1 : 0,
                 transform:
@@ -1409,12 +1409,10 @@ export function ProductFamilyShowcase({
               </span>
             </h2>
 
-            {/* 4. Concise Supporting Line */}
-            <p
-              data-testid="family-description"
-              className="relative z-[30] text-[15.5px] sm:text-[16.5px] lg:text-[16px] leading-[1.58] font-medium max-w-[32ch]"
+            {/* 4. Concise Supporting Line & Emotional Closing Line */}
+            <div
+              className="relative z-[30] space-y-2 max-w-[34ch]"
               style={{
-                color: palette.mutedInk,
                 opacity: revealed ? 1 : 0,
                 transform:
                   revealed || reducedMotion ? 'none' : 'translate3d(0, 12px, 0)',
@@ -1423,8 +1421,21 @@ export function ProductFamilyShowcase({
                   : `opacity 500ms ${CINEMATIC_EASE} 120ms, transform 580ms ${CINEMATIC_EASE} 120ms`,
               }}
             >
-              {copy.supportingCopy}
-            </p>
+              <p
+                data-testid="family-description"
+                className="text-[15px] sm:text-[16px] lg:text-[15.5px] leading-[1.56] font-medium"
+                style={{ color: palette.mutedInk }}
+              >
+                {copy.supportingCopy}
+              </p>
+              <p
+                data-testid="family-closing-line"
+                className="font-display text-[14px] sm:text-[15px] lg:text-[14.5px] font-bold leading-[1.35] tracking-[-0.01em]"
+                style={{ color: palette.accentInk }}
+              >
+                {copy.closingLine}
+              </p>
+            </div>
 
             {/* 5 (Mobile & Tablet Portrait Only). Dedicated Full-Width Floating Product Stage */}
             {renderProductFamilyStage('compact')}

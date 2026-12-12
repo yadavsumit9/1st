@@ -78,24 +78,35 @@ describe('aboutDifference — The HappiMe Difference motion, assets & compliance
     const en = HAPPIME_CONTENT.en.brandStory;
     const hi = HAPPIME_CONTENT.hi.brandStory;
 
-    assert.deepEqual(en.headlineLines, ['Small Bites.', 'Thoughtfully Made.']);
-    assert.deepEqual(hi.headlineLines, ['छोटी-सी बाइट।', 'सोच-समझकर बनाई गई।']);
+    assert.deepEqual(en.headlineLines, [
+      'Because little things',
+      'mean more than we think.',
+    ]);
+    assert.deepEqual(hi.headlineLines, [
+      'क्योंकि छोटी चीज़ें',
+      'हमारी सोच से ज़्यादा मायने रखती हैं।',
+    ]);
+    assert.equal(
+      en.closingStatement,
+      'We believe happiness deserves a little space in every day.',
+    );
+    assert.equal(en.storyParagraphs.length, 4);
     assert.deepEqual(
       en.pillars.map((p) => p.title),
       [
-        'Little Everyday Moments',
-        'Made with Dark Chocolate',
-        'Thoughtfully Selected Minerals',
-        'Food Quality & Transparency',
+        'A Little Moment For You',
+        'Rich Dark Chocolate',
+        'Made For Different Days',
+        'Thoughtful Transparency',
       ],
     );
     assert.deepEqual(
       hi.pillars.map((p) => p.title),
       [
-        'रोज़मर्रा के खुशी के पल',
-        'डार्क चॉकलेट से बनी',
-        'चुने हुए मिनरल्स',
-        'गुणवत्ता और सही जानकारी',
+        'एक छोटा पल आपके लिए',
+        'भरपूर डार्क चॉकलेट',
+        'हर अलग दिन के लिए',
+        'स्पष्ट और पारदर्शी जानकारी',
       ],
     );
 

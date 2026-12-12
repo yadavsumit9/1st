@@ -170,7 +170,9 @@ test('mobile app shell reflects Little Moments combination with honest Price Pen
   assert.equal(lmState.activeTab, 'combos');
   assert.equal(lmState.purchaseMode, 'little-moments');
   assert.equal(lmState.littleMomentName, 'All of Me.');
-  assert.equal(lmState.littleMomentTotalBites, 38);
+  assert.equal(lmState.littleMomentTotalBites, 48);
+  assert.equal(lmState.bundleCalmQty, 28);
+  assert.equal(lmState.bundlePeriodQty, 20);
   assert.equal(lmState.totalPaise, null);
   assert.equal(lmState.totalDisplay, 'Price Pending');
   assert.equal(lmState.actionDisabled, true);
