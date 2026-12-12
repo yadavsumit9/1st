@@ -19,6 +19,10 @@ import {
   resolveMobileAppShellState,
   type MobileNavTab,
 } from './utils/mobileAppShell';
+import {
+  DEFAULT_LITTLE_MOMENT_ID,
+  type LittleMomentId,
+} from './utils/littleMoments';
 import type { QualityTier } from './utils/mobilePerformance';
 import {
   getFlavourIdFromProductSlug,
@@ -83,6 +87,8 @@ export default function App() {
     calmQty: 1,
     periodQty: 1,
   });
+  const [selectedLittleMomentId, setSelectedLittleMomentId] =
+    useState<LittleMomentId>(DEFAULT_LITTLE_MOMENT_ID);
 
   const [webglAvailable, setWebglAvailable] = useState(true);
   const [modelsReady, setModelsReady] = useState(false);
@@ -485,6 +491,7 @@ export default function App() {
         pairingInView,
         pairingCalmQty: pairingSelection.calmQty,
         pairingPeriodQty: pairingSelection.periodQty,
+        selectedLittleMomentId,
         cartOpen,
         checkoutOpen,
         mobileMenuOpen: mobileMenuOpen || detailLightboxOpen,
@@ -499,6 +506,7 @@ export default function App() {
       pairingInView,
       pairingSelection.calmQty,
       pairingSelection.periodQty,
+      selectedLittleMomentId,
       cartOpen,
       checkoutOpen,
       mobileMenuOpen,
@@ -508,6 +516,12 @@ export default function App() {
   );
 
   const handleShellAddToBag = useCallback(() => {
+    if (
+      mobileShellState.purchaseMode === 'little-moments' &&
+      mobileShellState.actionDisabled
+    ) {
+      return;
+    }
     if (mobileShellState.purchaseMode === 'bundle-builder') {
       handleAddDuo(
         mobileShellState.bundleCalmQty,
@@ -526,6 +540,12 @@ export default function App() {
   }, [handleAddDuo, handleAddToCart, mobileShellState]);
 
   const handleShellBuyNow = useCallback(() => {
+    if (
+      mobileShellState.purchaseMode === 'little-moments' &&
+      mobileShellState.actionDisabled
+    ) {
+      return;
+    }
     if (mobileShellState.purchaseMode === 'bundle-builder') {
       handleBuyNowBundle(
         mobileShellState.bundleCalmQty,
@@ -640,6 +660,7 @@ export default function App() {
             onAddDuo={handleAddDuo}
             onOpenProductDetails={handleOpenProductDetails}
             onPairingSelectionChange={setPairingSelection}
+            onLittleMomentChange={setSelectedLittleMomentId}
             onPairingInViewChange={setPairingInView}
           />
 

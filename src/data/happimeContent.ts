@@ -1,4 +1,5 @@
 import type { FlavourId } from './products';
+import { getAuthoritativeIngredientHighlights } from './clientIngredientHighlights';
 
 export type LanguageCode = 'en' | 'hi';
 
@@ -525,43 +526,7 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
         storyPanelIdLine2: 'HAPPY CALM BITES',
         discoveryControlsSubtitle:
           'Dark chocolate combined with blended magnesium, calcium, sodium and potassium.',
-        discoveryHighlights: [
-          {
-            id: 'calm-dark-chocolate',
-            number: '01',
-            slot: 'upper-left',
-            marker: 'cocoa',
-            title: 'Dark Chocolate',
-            description:
-              'The rich taste of cocoa forms the heart of every HappiMe Calm Bite.',
-          },
-          {
-            id: 'calm-blended-magnesium',
-            number: '02',
-            slot: 'lower-left',
-            marker: 'magnesium',
-            title: 'Blended Magnesium',
-            description:
-              'Magnesium is one of the selected minerals in the Calm Bites formulation.',
-          },
-          {
-            id: 'calm-blended-calcium',
-            number: '03',
-            slot: 'upper-right',
-            marker: 'calcium',
-            title: 'Blended Calcium',
-            description: "Calcium forms part of the product's mineral blend.",
-          },
-          {
-            id: 'calm-sodium-potassium',
-            number: '04',
-            slot: 'lower-right',
-            marker: 'electrolytes',
-            title: 'Sodium & Potassium',
-            description:
-              'Two minerals included together in the Calm Bites formulation.',
-          },
-        ],
+        discoveryHighlights: getAuthoritativeIngredientHighlights('bergamot'),
         collectionTagline: 'Your little everyday pause.',
         collectionDescription:
           'Delicious dark chocolate combined with a mineral blend featuring magnesium, calcium, sodium and potassium.',
@@ -608,43 +573,7 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
         storyPanelIdLine2: 'HAPPY PERIOD BITES',
         discoveryControlsSubtitle:
           'Dark chocolate combined with blended magnesium, sodium, potassium and iron.',
-        discoveryHighlights: [
-          {
-            id: 'period-dark-chocolate',
-            number: '01',
-            slot: 'upper-left',
-            marker: 'cocoa',
-            title: 'Dark Chocolate',
-            description: 'A rich and delicious cocoa-based chocolate experience.',
-          },
-          {
-            id: 'period-blended-magnesium',
-            number: '02',
-            slot: 'lower-left',
-            marker: 'magnesium',
-            title: 'Blended Magnesium',
-            description:
-              'Magnesium forms part of the selected mineral blend in Period Bites.',
-          },
-          {
-            id: 'period-sodium-potassium',
-            number: '03',
-            slot: 'upper-right',
-            marker: 'electrolytes',
-            title: 'Sodium & Potassium',
-            description:
-              'Two minerals included together in the Period Bites formulation.',
-          },
-          {
-            id: 'period-blended-iron',
-            number: '04',
-            slot: 'lower-right',
-            marker: 'iron',
-            title: 'Blended Iron',
-            description:
-              'Iron is one of the selected minerals in the Period Bites formulation.',
-          },
-        ],
+        discoveryHighlights: getAuthoritativeIngredientHighlights('fig'),
         collectionTagline: "A chocolate moment that's yours.",
         collectionDescription:
           'Delicious dark chocolate combined with a mineral blend featuring magnesium, sodium, potassium and iron.',

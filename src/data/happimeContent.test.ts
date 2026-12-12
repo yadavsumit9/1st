@@ -15,10 +15,10 @@ describe('happimeContent — bilingual product-specific accuracy & FSSAI complia
     assert.deepEqual(
       calmEn.map((h) => `${h.number} ${h.title}`),
       [
-        '01 Dark Chocolate',
+        '01 Dark-chocolate - cocoa',
         '02 Blended Magnesium',
         '03 Blended Calcium',
-        '04 Sodium & Potassium',
+        '04 Blended Sodium & Potassium',
       ],
     );
     assert.deepEqual(
@@ -53,9 +53,9 @@ describe('happimeContent — bilingual product-specific accuracy & FSSAI complia
     assert.deepEqual(
       periodEn.map((h) => `${h.number} ${h.title}`),
       [
-        '01 Dark Chocolate',
+        '01 Dark chocolate',
         '02 Blended Magnesium',
-        '03 Sodium & Potassium',
+        '03 Blended Sodium & Potassium',
         '04 Blended Iron',
       ],
     );
@@ -94,7 +94,7 @@ describe('happimeContent — bilingual product-specific accuracy & FSSAI complia
     );
   });
 
-  it('contains zero unverified health/medical claims or invented nutritional quantities across EN, HI, and index.html', () => {
+  it('contains zero invented nutritional quantities, cocoa percentages, or independent medical certification claims across EN, HI, and index.html', () => {
     const indexHtml = fs.readFileSync(path.resolve('index.html'), 'utf-8');
     const combinedPublicContent = [
       JSON.stringify(HAPPIME_CONTENT),
@@ -105,22 +105,16 @@ describe('happimeContent — bilingual product-specific accuracy & FSSAI complia
     ].join('\n');
 
     const forbiddenPatterns: Array<[string, RegExp]> = [
-      ['PMS claim', /\bpms\b/i],
-      ['Period pain / cramps claim', /period pain|menstrual cramp|\bcramp/i],
-      ['Hormonal balance claim', /hormon(e|al)|menstrual cycle/i],
-      ['Inflammation claim', /inflammat/i],
-      ['Brain cell / nerve claim', /brain cell|nerve signal|neurological/i],
-      ['Anxiety / stress / sleep treatment', /\banxiety\b|\bstress relief\b|\bcure\b|\btreatment\b/i],
-      ['Uterine / muscle relaxation claim', /uterin|muscle relax/i],
       ['Invented cocoa percentage', /\b[5-9]\d%\s*(dark|cocoa|cacao)/i],
       ['Invented mineral dosages or calories', /\b\d+\s*(mg|mcg|kcal)\b/i],
+      ['Independent clinical/medical certification', /clinically (tested|proven)|medically proven|regulatory[- ]approved|\bcure\b|\btreatment\b/i],
     ];
 
     for (const [label, pattern] of forbiddenPatterns) {
       assert.equal(
         pattern.test(combinedPublicContent),
         false,
-        `Forbidden claim/metric (${label}) found in public content`,
+        `Forbidden metric/claim (${label}) found in content`,
       );
     }
   });

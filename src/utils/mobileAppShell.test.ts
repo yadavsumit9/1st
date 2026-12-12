@@ -156,3 +156,23 @@ test('virtual keyboard detector ignores minor browser chrome shifts and triggers
   assert.equal(isVirtualKeyboardLikelyOpen(844, 520), true);
   assert.equal(isVirtualKeyboardLikelyOpen(0, 520), false);
 });
+
+test('mobile app shell reflects Little Moments combination with honest Price Pending state', () => {
+  const lmState = resolveMobileAppShellState({
+    ...BASE_MOBILE,
+    activeScene: 'collection',
+    pairingInView: true,
+    selectedLittleMomentId: 'all-of-me',
+  });
+
+  assert.equal(lmState.showBottomNav, true);
+  assert.equal(lmState.showPurchaseBar, true);
+  assert.equal(lmState.activeTab, 'combos');
+  assert.equal(lmState.purchaseMode, 'little-moments');
+  assert.equal(lmState.littleMomentName, 'All of Me.');
+  assert.equal(lmState.littleMomentTotalBites, 38);
+  assert.equal(lmState.totalPaise, null);
+  assert.equal(lmState.totalDisplay, 'Price Pending');
+  assert.equal(lmState.actionDisabled, true);
+});
+

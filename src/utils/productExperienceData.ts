@@ -1,5 +1,6 @@
 import type { FlavourId } from '../data/products';
 import type { LanguageCode } from '../data/happimeContent';
+import { getAuthoritativeIngredientHighlights } from '../data/clientIngredientHighlights';
 
 export type ProductDetailSectionId =
   | 'overview'
@@ -320,28 +321,11 @@ const CALM_EXPERIENCE: ProductExperienceContent = {
       objectFit: 'contain',
     },
   ],
-  ingredients: [
-    {
-      index: '01',
-      title: 'Dark Chocolate',
-      description: 'Rich cocoa forms the smooth heart of every Calm Bite.',
-    },
-    {
-      index: '02',
-      title: 'Magnesium',
-      description: 'Blended into the dark chocolate as part of the Calm mineral mix.',
-    },
-    {
-      index: '03',
-      title: 'Calcium',
-      description: 'Distinct to Happy Calm Bites within the selected mineral blend.',
-    },
-    {
-      index: '04',
-      title: 'Sodium & Potassium',
-      description: 'Balanced together to complete the four-part Calm Bites blend.',
-    },
-  ],
+  ingredients: getAuthoritativeIngredientHighlights('bergamot').map((item) => ({
+    index: item.number,
+    title: item.title,
+    description: item.description,
+  })),
   completeIngredientsDeclaration:
     'Dark chocolate with blended magnesium, calcium, sodium and potassium. Complete statutory ingredient wording in descending order awaits final verified packaging approval prior to public sale.',
   allergenNotice:
@@ -492,28 +476,11 @@ const PERIOD_EXPERIENCE: ProductExperienceContent = {
       objectFit: 'contain',
     },
   ],
-  ingredients: [
-    {
-      index: '01',
-      title: 'Dark Chocolate',
-      description: 'Rich cocoa crafted for a smooth, rewarding dark chocolate bite.',
-    },
-    {
-      index: '02',
-      title: 'Magnesium',
-      description: 'Part of the selected mineral blend crafted into every Period Bite.',
-    },
-    {
-      index: '03',
-      title: 'Sodium & Potassium',
-      description: 'Paired together within the Happy Period Bites mineral blend.',
-    },
-    {
-      index: '04',
-      title: 'Iron',
-      description: 'Distinct to Happy Period Bites, completing this edition’s blend.',
-    },
-  ],
+  ingredients: getAuthoritativeIngredientHighlights('fig').map((item) => ({
+    index: item.number,
+    title: item.title,
+    description: item.description,
+  })),
   completeIngredientsDeclaration:
     'Dark chocolate with blended magnesium, sodium, potassium and iron. Complete statutory ingredient wording in descending order awaits final verified packaging approval prior to public sale.',
   allergenNotice:

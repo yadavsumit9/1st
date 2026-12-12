@@ -4,6 +4,7 @@ import {
 } from '../theme/happimeTheme';
 import { BRAND_NAME } from '../utils/brandName';
 import { getUnitPricePaise } from '../utils/pricing';
+import { getAuthoritativeIngredientHighlights } from './clientIngredientHighlights';
 
 export type FlavourId = 'bergamot' | 'fig';
 
@@ -164,51 +165,26 @@ export const FLAVOURS: Record<FlavourId, FlavourProduct> = {
       batchCode: 'PRODUCT 01 · CALM BITES',
       editionNumber: 'N° 01',
     },
-    ingredients: [
-      {
-        id: 'calm-dark-chocolate',
-        name: 'Dark Chocolate',
-        origin: 'Product 01',
-        role: 'Highlight 01',
-        description:
-          'The rich taste of cocoa forms the heart of every HappiMe Calm Bite.',
-        harvestNote: 'Dark chocolate base',
-        angleDeg: -145,
-        cropPosition: '40% 62%',
+    ingredients: getAuthoritativeIngredientHighlights('bergamot').map(
+      (item, idx) => {
+        const meta = [
+          { harvestNote: 'Dark chocolate base', angleDeg: -145, cropPosition: '40% 62%' },
+          { harvestNote: 'Selected mineral', angleDeg: 145, cropPosition: '56% 42%' },
+          { harvestNote: 'Selected mineral', angleDeg: -35, cropPosition: '82% 70%' },
+          { harvestNote: 'Selected minerals', angleDeg: 35, cropPosition: '20% 80%' },
+        ][idx];
+        return {
+          id: item.id,
+          name: item.title,
+          origin: 'Product 01',
+          role: `Highlight ${item.number}`,
+          description: item.description,
+          harvestNote: meta.harvestNote,
+          angleDeg: meta.angleDeg,
+          cropPosition: meta.cropPosition,
+        };
       },
-      {
-        id: 'calm-blended-magnesium',
-        name: 'Blended Magnesium',
-        origin: 'Product 01',
-        role: 'Highlight 02',
-        description:
-          'Magnesium is one of the selected minerals in the Calm Bites formulation.',
-        harvestNote: 'Selected mineral',
-        angleDeg: 145,
-        cropPosition: '56% 42%',
-      },
-      {
-        id: 'calm-blended-calcium',
-        name: 'Blended Calcium',
-        origin: 'Product 01',
-        role: 'Highlight 03',
-        description: "Calcium forms part of the product's mineral blend.",
-        harvestNote: 'Selected mineral',
-        angleDeg: -35,
-        cropPosition: '82% 70%',
-      },
-      {
-        id: 'calm-sodium-potassium',
-        name: 'Sodium & Potassium',
-        origin: 'Product 01',
-        role: 'Highlight 04',
-        description:
-          'Two minerals included together in the Calm Bites formulation.',
-        harvestNote: 'Selected minerals',
-        angleDeg: 35,
-        cropPosition: '20% 80%',
-      },
-    ],
+    ),
     backLabelSpecs: {
       botanicalsLine:
         'Key ingredient highlights: Dark Chocolate, Blended Magnesium, Blended Calcium, Sodium & Potassium. Complete legal ingredient declaration pending final packaging approval.',
@@ -264,51 +240,26 @@ export const FLAVOURS: Record<FlavourId, FlavourProduct> = {
       batchCode: 'PRODUCT 02 · PERIOD BITES',
       editionNumber: 'N° 02',
     },
-    ingredients: [
-      {
-        id: 'period-dark-chocolate',
-        name: 'Dark Chocolate',
-        origin: 'Product 02',
-        role: 'Highlight 01',
-        description: 'A rich and delicious cocoa-based chocolate experience.',
-        harvestNote: 'Dark chocolate base',
-        angleDeg: -145,
-        cropPosition: '50% 48%',
+    ingredients: getAuthoritativeIngredientHighlights('fig').map(
+      (item, idx) => {
+        const meta = [
+          { harvestNote: 'Dark chocolate base', angleDeg: -145, cropPosition: '50% 48%' },
+          { harvestNote: 'Selected mineral', angleDeg: 145, cropPosition: '68% 68%' },
+          { harvestNote: 'Selected minerals', angleDeg: -35, cropPosition: '28% 66%' },
+          { harvestNote: 'Selected mineral', angleDeg: 35, cropPosition: '84% 52%' },
+        ][idx];
+        return {
+          id: item.id,
+          name: item.title,
+          origin: 'Product 02',
+          role: `Highlight ${item.number}`,
+          description: item.description,
+          harvestNote: meta.harvestNote,
+          angleDeg: meta.angleDeg,
+          cropPosition: meta.cropPosition,
+        };
       },
-      {
-        id: 'period-blended-magnesium',
-        name: 'Blended Magnesium',
-        origin: 'Product 02',
-        role: 'Highlight 02',
-        description:
-          'Magnesium forms part of the selected mineral blend in Period Bites.',
-        harvestNote: 'Selected mineral',
-        angleDeg: 145,
-        cropPosition: '68% 68%',
-      },
-      {
-        id: 'period-sodium-potassium',
-        name: 'Sodium & Potassium',
-        origin: 'Product 02',
-        role: 'Highlight 03',
-        description:
-          'Two minerals included together in the Period Bites formulation.',
-        harvestNote: 'Selected minerals',
-        angleDeg: -35,
-        cropPosition: '28% 66%',
-      },
-      {
-        id: 'period-blended-iron',
-        name: 'Blended Iron',
-        origin: 'Product 02',
-        role: 'Highlight 04',
-        description:
-          'Iron is one of the selected minerals in the Period Bites formulation.',
-        harvestNote: 'Selected mineral',
-        angleDeg: 35,
-        cropPosition: '84% 52%',
-      },
-    ],
+    ),
     backLabelSpecs: {
       botanicalsLine:
         'Key ingredient highlights: Dark Chocolate, Blended Magnesium, Sodium & Potassium, Blended Iron. Complete legal ingredient declaration pending final packaging approval.',

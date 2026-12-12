@@ -985,6 +985,249 @@ body {
   animation-play-state: paused !important;
 }
 
+/* Section 03 — Subtle 280ms synchronized ingredient text transition on Calm <-> Period switch */
+@keyframes discoveryHighlightEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.discovery-highlight-enter {
+  animation: discoveryHighlightEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* THE HappiMe COLLECTION OF LITTLE MOMENTS — Container-query responsive grid & GPU Choreography */
+.little-moments-shell {
+  container-type: inline-size;
+  container-name: little-moments;
+}
+
+.little-moments-inner {
+  padding: 24px 16px 26px;
+}
+
+.little-moments-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+@container little-moments (min-width: 440px) {
+  .little-moments-inner {
+    padding: 32px 24px 34px;
+  }
+  .little-moments-grid {
+    gap: 24px;
+  }
+}
+
+@container little-moments (min-width: 820px) {
+  .little-moments-inner {
+    padding: 44px 36px 42px;
+  }
+  .little-moments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+@container little-moments (min-width: 1200px) {
+  .little-moments-inner {
+    padding: 52px 48px 46px;
+  }
+  .little-moments-grid {
+    gap: 32px;
+  }
+}
+
+/* Phase 01 — Masked Editorial Masthead Reveal */
+.lm-section-waiting .lm-reveal-eyebrow,
+.lm-section-waiting .lm-reveal-copy {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.lm-section-waiting .lm-mask-text-1,
+.lm-section-waiting .lm-mask-text-2 {
+  opacity: 0;
+  transform: translate3d(0, 102%, 0);
+}
+
+.lm-section-revealed .lm-reveal-eyebrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lm-section-revealed .lm-mask-text-1 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 70ms,
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 70ms;
+}
+
+.lm-section-revealed .lm-mask-text-2 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) 170ms,
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1) 170ms;
+}
+
+.lm-section-revealed .lm-reveal-copy {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+}
+
+/* Phase 02 & Phase 06 — Coordinated Product Pairing Convergence */
+.lm-art-stage .lm-piece {
+  transform: rotate(var(--lm-rot, 0deg));
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.lm-art-waiting .lm-from-left {
+  opacity: 0;
+  transform: translate3d(-24px, 12px, 0) rotate(calc(var(--lm-rot, 0deg) - 4deg));
+}
+
+.lm-art-waiting .lm-from-right {
+  opacity: 0;
+  transform: translate3d(24px, 12px, 0) rotate(calc(var(--lm-rot, 0deg) + 4deg));
+}
+
+.lm-art-waiting .lm-stagger-1,
+.lm-art-waiting .lm-stagger-2,
+.lm-art-waiting .lm-stagger-3 {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.94) rotate(var(--lm-rot, 0deg));
+}
+
+.lm-art-revealed .lm-from-left {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(var(--lm-rot, 0deg));
+  transition-delay: calc(var(--lm-card-delay, 0ms) + 80ms);
+}
+
+.lm-art-revealed .lm-from-right {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(var(--lm-rot, 0deg));
+  transition-delay: calc(var(--lm-card-delay, 0ms) + 140ms);
+}
+
+.lm-art-revealed .lm-stagger-1 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(var(--lm-rot, 0deg));
+  transition-delay: calc(var(--lm-card-delay, 0ms) + 210ms);
+}
+
+.lm-art-revealed .lm-stagger-2 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(var(--lm-rot, 0deg));
+  transition-delay: calc(var(--lm-card-delay, 0ms) + 290ms);
+}
+
+.lm-art-revealed .lm-stagger-3 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(var(--lm-rot, 0deg));
+  transition-delay: calc(var(--lm-card-delay, 0ms) + 370ms);
+}
+
+/* Phase 06 — All of Me. Dual-World Environment Convergence */
+.lm-art-signature .lm-dual-teal,
+.lm-art-signature .lm-dual-peach {
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lm-art-signature.lm-art-waiting .lm-dual-teal {
+  transform: translate3d(-16px, 0, 0);
+}
+
+.lm-art-signature.lm-art-waiting .lm-dual-peach {
+  transform: translate3d(18px, 0, 0);
+}
+
+.lm-art-signature.lm-art-revealed .lm-dual-teal,
+.lm-art-signature.lm-art-revealed .lm-dual-peach {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Phase 04 — Animated Pairing Proportion Bar (GPU scaleX, zero layout shift) */
+.lm-bar-fill-calm {
+  transform-origin: left center;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--lm-card-delay, 0ms) + 220ms);
+}
+
+.lm-bar-fill-period {
+  transform-origin: right center;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--lm-card-delay, 0ms) + 280ms);
+}
+
+.lm-section-waiting .lm-bar-fill-calm,
+.lm-section-waiting .lm-bar-fill-period {
+  transform: scaleX(0);
+}
+
+.lm-section-revealed .lm-bar-fill-calm,
+.lm-section-revealed .lm-bar-fill-period {
+  transform: scaleX(1);
+}
+
+/* Phase 05 — Restrained Interactive Hover / Selected Micro-Depth (never resizes card!) */
+@media (hover: hover) and (pointer: fine) {
+  .lm-card:hover .lm-art-revealed .lm-from-left {
+    transform: translate3d(0, -4px, 0) rotate(calc(var(--lm-rot, 0deg) + 1deg));
+    transition-duration: 280ms;
+    transition-delay: 0ms;
+  }
+
+  .lm-card:hover .lm-art-revealed .lm-from-right {
+    transform: translate3d(0, -4px, 0) rotate(calc(var(--lm-rot, 0deg) - 1deg));
+    transition-duration: 280ms;
+    transition-delay: 0ms;
+  }
+
+  .lm-card:hover .lm-art-revealed .lm-stagger-1,
+  .lm-card:hover .lm-art-revealed .lm-stagger-2,
+  .lm-card:hover .lm-art-revealed .lm-stagger-3 {
+    transform: translate3d(0, -5px, 0) scale(1.02) rotate(var(--lm-rot, 0deg));
+    transition-duration: 260ms;
+    transition-delay: 0ms;
+  }
+}
+
+/* Reduced-motion / static mode keeps every element crisply visible at final rest */
+.lm-reduced-motion .lm-reveal-eyebrow,
+.lm-reduced-motion .lm-reveal-copy,
+.lm-reduced-motion .lm-mask-text-1,
+.lm-reduced-motion .lm-mask-text-2,
+.lm-art-static .lm-piece,
+.lm-art-static .lm-dual-teal,
+.lm-art-static .lm-dual-peach,
+.lm-reduced-motion .lm-bar-fill-calm,
+.lm-reduced-motion .lm-bar-fill-period {
+  opacity: 1 !important;
+  transform: rotate(var(--lm-rot, 0deg)) !important;
+  transition: none !important;
+}
+
+.lm-reduced-motion .lm-bar-fill-calm,
+.lm-reduced-motion .lm-bar-fill-period {
+  transform: scaleX(1) !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
@@ -1015,7 +1258,8 @@ body {
   .family-float-bite-alt,
   .family-float-choco-slow,
   .family-float-choco-counter,
-  .family-ribbon-breath {
+  .family-ribbon-breath,
+  .discovery-highlight-enter {
     animation: none !important;
   }
   *,
@@ -1046,6 +1290,7 @@ body {
 .reduced-motion .family-float-bite-alt,
 .reduced-motion .family-float-choco-slow,
 .reduced-motion .family-float-choco-counter,
-.reduced-motion .family-ribbon-breath {
+.reduced-motion .family-ribbon-breath,
+.reduced-motion .discovery-highlight-enter {
   animation: none !important;
 }

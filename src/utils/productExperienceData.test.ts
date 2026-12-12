@@ -30,10 +30,10 @@ test('Calm Bites and Period Bites keep strictly separate 4-ingredient formulatio
   assert.equal(calm.wrapperArtworkName, 'Calm Bite');
   assert.equal(period.wrapperArtworkName, 'LOVE YOUR PERIOD DAYS');
 
-  assert.ok(calm.ingredients.some((i) => i.title === 'Calcium'));
-  assert.ok(!calm.ingredients.some((i) => i.title === 'Iron'));
-  assert.ok(period.ingredients.some((i) => i.title === 'Iron'));
-  assert.ok(!period.ingredients.some((i) => i.title === 'Calcium'));
+  assert.ok(calm.ingredients.some((i) => i.title === 'Blended Calcium'));
+  assert.ok(!calm.ingredients.some((i) => /iron/i.test(i.title)));
+  assert.ok(period.ingredients.some((i) => i.title === 'Blended Iron'));
+  assert.ok(!period.ingredients.some((i) => /calcium/i.test(i.title)));
 
   assert.ok(period.packSpecs.some((s) => s.value === '21526031003344'));
 });

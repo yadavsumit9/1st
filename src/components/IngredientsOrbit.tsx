@@ -732,18 +732,20 @@ export function IngredientsOrbit({
           </p>
         </header>
 
-        {/* ZONE B — CENTRAL CINEMATIC EXPERIENCE (Desktop: 21% Left Info | ~58% Dedicated Product & Chocolate Stage | 21% Right Info) */}
+        {/* ZONE B — CENTRAL CINEMATIC EXPERIENCE (Desktop: 24.5% Left Info | ~51% Dedicated Product & Chocolate Stage | 24.5% Right Info) */}
         <div
           data-discovery-zone="stage"
-          className="hidden lg:grid lg:grid-cols-[minmax(195px,21%)_1fr_minmax(195px,21%)] gap-5 xl:gap-8 items-stretch flex-1 min-h-0"
+          className="hidden lg:grid lg:grid-cols-[minmax(232px,24.5%)_1fr_minmax(232px,24.5%)] gap-4 xl:gap-7 items-stretch flex-1 min-h-0"
         >
           {/* Left Editorial Column: 01 & 02 */}
-          <div className="min-w-0 flex flex-col justify-between py-5 xl:py-7">
+          <div className="min-w-0 flex flex-col justify-between gap-6 xl:gap-8 py-4 xl:py-6">
             {leftPoints.map((item) => (
               <article
-                key={item.id}
+                key={`${activeFlavour}-${item.id}`}
                 data-testid={`discovery-point-${item.number}`}
-                className="pt-3 space-y-1.5 max-w-[232px] xl:max-w-[248px]"
+                className={`pt-3 space-y-1.5 w-full max-w-[268px] xl:max-w-[292px] ${
+                  reducedMotion ? '' : 'discovery-highlight-enter'
+                }`}
                 style={{ borderTop: `1.5px solid ${theme.ingredientHairline}` }}
               >
                 <div className="flex items-center gap-2">
@@ -758,11 +760,11 @@ export function IngredientsOrbit({
                     {item.number}
                   </p>
                 </div>
-                <h3 className="font-display text-[18px] xl:text-[20px] font-extrabold leading-[1.12] tracking-[-0.02em]">
+                <h3 className="font-display text-[17px] xl:text-[19px] font-extrabold leading-[1.16] tracking-[-0.02em] break-words">
                   {item.title}
                 </h3>
                 <p
-                  className="text-[13px] xl:text-[13.5px] leading-[1.52]"
+                  className="text-[13px] xl:text-[13.5px] leading-[1.54] break-words"
                   style={{ color: theme.ingredientMuted }}
                 >
                   {item.description}
@@ -776,7 +778,7 @@ export function IngredientsOrbit({
             ref={centerZoneRef}
             data-testid="discovery-center-zone"
             aria-hidden="true"
-            className={`relative min-w-0 lg:min-h-[clamp(350px,52svh,540px)] pointer-events-none ${
+            className={`relative min-w-0 lg:min-h-[clamp(370px,52svh,550px)] pointer-events-none ${
               debugZones ? 'outline outline-2 outline-dashed outline-emerald-300' : ''
             }`}
           />
@@ -784,13 +786,15 @@ export function IngredientsOrbit({
           {/* Right Editorial Column: 03 & 04 */}
           <div
             data-discovery-zone="right-col"
-            className="min-w-0 flex flex-col justify-between py-5 xl:py-7"
+            className="min-w-0 flex flex-col justify-between gap-6 xl:gap-8 py-4 xl:py-6"
           >
             {rightPoints.map((item) => (
               <article
-                key={item.id}
+                key={`${activeFlavour}-${item.id}`}
                 data-testid={`discovery-point-${item.number}`}
-                className="pt-3 space-y-1.5 max-w-[232px] xl:max-w-[248px] ml-auto"
+                className={`pt-3 space-y-1.5 w-full max-w-[268px] xl:max-w-[292px] ml-auto ${
+                  reducedMotion ? '' : 'discovery-highlight-enter'
+                }`}
                 style={{ borderTop: `1.5px solid ${theme.ingredientHairline}` }}
               >
                 <div className="flex items-center gap-2">
@@ -805,11 +809,11 @@ export function IngredientsOrbit({
                     {item.number}
                   </p>
                 </div>
-                <h3 className="font-display text-[18px] xl:text-[20px] font-extrabold leading-[1.12] tracking-[-0.02em]">
+                <h3 className="font-display text-[17px] xl:text-[19px] font-extrabold leading-[1.16] tracking-[-0.02em] break-words">
                   {item.title}
                 </h3>
                 <p
-                  className="text-[13px] xl:text-[13.5px] leading-[1.52]"
+                  className="text-[13px] xl:text-[13.5px] leading-[1.54] break-words"
                   style={{ color: theme.ingredientMuted }}
                 >
                   {item.description}
@@ -1010,12 +1014,14 @@ export function IngredientsOrbit({
         </div>
 
         {/* Mobile & Tablet Clean 4-Point Product-Specific Ingredient Highlights Grid Below Stage */}
-        <div className="relative z-30 lg:hidden grid grid-cols-1 min-[420px]:grid-cols-2 gap-x-5 sm:gap-x-6 gap-y-5 mt-7 sm:mt-9">
+        <div className="relative z-30 lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-x-6 md:gap-x-8 gap-y-6 mt-7 sm:mt-9">
           {highlights.map((item) => (
             <article
-              key={`mobile-${item.id}`}
+              key={`${activeFlavour}-mobile-${item.id}`}
               data-testid={`discovery-mobile-point-${item.number}`}
-              className="flex flex-col gap-1 pt-3 pb-0.5"
+              className={`min-w-0 flex flex-col gap-1.5 pt-3.5 pb-0.5 ${
+                reducedMotion ? '' : 'discovery-highlight-enter'
+              }`}
               style={{ borderTop: `1.5px solid ${theme.ingredientHairline}` }}
             >
               <div className="flex items-center gap-2">
@@ -1030,11 +1036,11 @@ export function IngredientsOrbit({
                   {item.number}
                 </p>
               </div>
-              <h3 className="font-display text-[17px] sm:text-xl font-extrabold leading-tight">
+              <h3 className="font-display text-[17.5px] sm:text-[19px] font-extrabold leading-[1.18] tracking-[-0.015em] break-words">
                 {item.title}
               </h3>
               <p
-                className="text-[13px] sm:text-sm leading-[1.52]"
+                className="text-[13.5px] sm:text-[14.5px] leading-[1.56] break-words"
                 style={{ color: theme.ingredientMuted }}
               >
                 {item.description}

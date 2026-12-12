@@ -1,5 +1,9 @@
 import type { FlavourId } from '../data/products';
 import {
+  computeLittleMomentOrderSummary,
+  type LittleMomentId,
+} from './littleMoments';
+import {
   calculateBundleTotalPaise,
   calculateLineTotalPaise,
   formatPricePaise,
@@ -13,6 +17,7 @@ export type MobilePurchaseBarMode =
   | 'homepage-product'
   | 'pdp-product'
   | 'bundle-builder'
+  | 'little-moments'
   | 'hidden';
 
 export interface MobileAppShellInputs {
@@ -24,6 +29,7 @@ export interface MobileAppShellInputs {
   pairingInView: boolean;
   pairingCalmQty: number;
   pairingPeriodQty: number;
+  selectedLittleMomentId?: LittleMomentId | null;
   cartOpen: boolean;
   checkoutOpen: boolean;
   mobileMenuOpen: boolean;
@@ -44,6 +50,8 @@ export interface MobileAppShellState {
   totalPaise: number | null;
   totalDisplay: string;
   actionDisabled: boolean;
+  littleMomentName?: string;
+  littleMomentTotalBites?: number;
 }
 
 /**
@@ -181,7 +189,32 @@ export function resolveMobileAppShellState(
     };
   }
 
-  // Context 2: Inside Bundle / Pairing Builder — live combined total
+  // Context 2A: Inside THE HappiMe COLLECTION OF LITTLE MOMENTS (individual bite combinations)
+  if (inputs.pairingInView && inputs.selectedLittleMomentId) {
+    const summary = computeLittleMomentOrderSummary(
+      inputs.selectedLittleMomentId,
+      1,
+    );
+    return {
+      isMobileShellActive: true,
+      showBottomNav: true,
+      showPurchaseBar: true,
+      activeTab,
+      purchaseMode: 'little-moments',
+      targetFlavourId: inputs.activeFlavour,
+      targetQuantity: summary.units,
+      bundleCalmQty: summary.totalCalmBites,
+      bundlePeriodQty: summary.totalPeriodBites,
+      totalPacks: summary.units,
+      totalPaise: summary.lineTotalPaise,
+      totalDisplay: summary.lineTotalDisplay,
+      actionDisabled: !summary.isPurchasable,
+      littleMomentName: summary.name,
+      littleMomentTotalBites: summary.totalBites,
+    };
+  }
+
+  // Context 2B: Legacy Bundle Builder fallback (when selectedLittleMomentId is omitted)
   if (inputs.pairingInView) {
     const calmQty = Math.max(0, Math.min(12, Math.floor(inputs.pairingCalmQty || 0)));
     const periodQty = Math.max(0, Math.min(12, Math.floor(inputs.pairingPeriodQty || 0)));

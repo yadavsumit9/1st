@@ -1,105 +1,242 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Minus, Plus, ShoppingBag } from 'lucide-react';
-import { FLAVOURS, type FlavourId } from '../data/products';
-import { useHappiMeLocale } from '../data/languageContext';
-import { BRAND_NAME } from '../utils/brandName';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Check, ShoppingBag } from 'lucide-react';
+import { type FlavourId } from '../data/products';
 import { BrandText } from './BrandText';
-import { HAPPIME_NEUTRALS } from '../theme/happimeTheme';
+import { LittleMomentArtwork } from './LittleMomentArtwork';
 import {
-  formatUnitPrice,
-  HAPPIME_PRICING_CONFIG,
-} from '../utils/pricing';
-import {
-  MAX_PAIRING_QTY,
-  MIN_PAIRING_QTY,
-  buildPairingPreviewSlots,
-  computePairingSelectionState,
-  getEnrichedPairingPresets,
-} from '../utils/pairingBuilder';
-import { BottleFallbackSvg } from './BottleFallbackSvg';
-
-const EASE_OUT_EXPO = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  DEFAULT_LITTLE_MOMENT_ID,
+  LITTLE_MOMENTS_COMBINATIONS,
+  LITTLE_MOMENTS_MASTHEAD,
+  computeLittleMomentOrderSummary,
+  getLittleMomentById,
+  type LittleMomentCombination,
+  type LittleMomentId,
+} from '../utils/littleMoments';
 
 interface HappiMePairingBuilderProps {
-  snapshots: Record<FlavourId, string> | null;
+  snapshots?: Record<FlavourId, string> | null;
   reducedMotion?: boolean;
-  onAddDuo: (calmQty: number, periodQty: number) => void;
+  onAddDuo?: (bergamotQty: number, figQty: number) => void;
   onSelectionChange?: (selection: { calmQty: number; periodQty: number }) => void;
+  onLittleMomentChange?: (combinationId: LittleMomentId) => void;
   onInViewChange?: (inView: boolean) => void;
 }
 
+interface CardThemeTokens {
+  surfaceStyle: React.CSSProperties;
+  borderColor: string;
+  selectedBorderColor: string;
+  numberColor: string;
+  labelColor: string;
+  titleColor: string;
+  taglineColor: string;
+  supportingColor: string;
+  calmCountColor: string;
+  periodCountColor: string;
+  totalBitesColor: string;
+  dividerColor: string;
+  barTrackBg: string;
+  barCalmBg: string;
+  barPeriodBg: string;
+  priceColor: string;
+  priceSubColor: string;
+  selectBtnBg: string;
+  selectBtnFg: string;
+  selectBtnBorder: string;
+  selectBtnActiveBg: string;
+  selectBtnActiveFg: string;
+  purchaseBtnBg: string;
+  purchaseBtnFg: string;
+  purchaseBtnBorder: string;
+  focusRingColor: string;
+}
+
+function getCardThemeTokens(
+  combo: LittleMomentCombination,
+): CardThemeTokens {
+  switch (combo.visualWorld) {
+    case 'soft-teal':
+      return {
+        surfaceStyle: {
+          backgroundColor: '#EDF6F7',
+        },
+        borderColor: 'rgba(11, 100, 119, 0.16)',
+        selectedBorderColor: '#0B6477',
+        numberColor: '#0B6477',
+        labelColor: '#0B6477',
+        titleColor: '#052D36',
+        taglineColor: '#073D49',
+        supportingColor: '#365862',
+        calmCountColor: '#0B6477',
+        periodCountColor: '#8B3E47',
+        totalBitesColor: '#073D49',
+        dividerColor: 'rgba(11, 100, 119, 0.14)',
+        barTrackBg: 'rgba(7, 61, 73, 0.1)',
+        barCalmBg: '#0B6477',
+        barPeriodBg: '#E69A92',
+        priceColor: '#073D49',
+        priceSubColor: '#456771',
+        selectBtnBg: '#FFFFFF',
+        selectBtnFg: '#073D49',
+        selectBtnBorder: 'rgba(11, 100, 119, 0.28)',
+        selectBtnActiveBg: '#0B6477',
+        selectBtnActiveFg: '#FFFFFF',
+        purchaseBtnBg: 'rgba(7, 61, 73, 0.08)',
+        purchaseBtnFg: '#28525D',
+        purchaseBtnBorder: 'rgba(7, 61, 73, 0.16)',
+        focusRingColor: '#0B6477',
+      };
+
+    case 'soft-peach':
+      return {
+        surfaceStyle: {
+          backgroundColor: '#FFF2EE',
+        },
+        borderColor: 'rgba(180, 102, 100, 0.22)',
+        selectedBorderColor: '#632E36',
+        numberColor: '#632E36',
+        labelColor: '#7C3B44',
+        titleColor: '#482128',
+        taglineColor: '#5B2B33',
+        supportingColor: '#75464D',
+        calmCountColor: '#0B6477',
+        periodCountColor: '#8A3A44',
+        totalBitesColor: '#482128',
+        dividerColor: 'rgba(99, 46, 54, 0.14)',
+        barTrackBg: 'rgba(99, 46, 54, 0.1)',
+        barCalmBg: '#0B6477',
+        barPeriodBg: '#DF8E86',
+        priceColor: '#482128',
+        priceSubColor: '#7C4B52',
+        selectBtnBg: '#FFFFFF',
+        selectBtnFg: '#482128',
+        selectBtnBorder: 'rgba(99, 46, 54, 0.28)',
+        selectBtnActiveBg: '#632E36',
+        selectBtnActiveFg: '#FFFFFF',
+        purchaseBtnBg: 'rgba(99, 46, 54, 0.08)',
+        purchaseBtnFg: '#5B2B33',
+        purchaseBtnBorder: 'rgba(99, 46, 54, 0.16)',
+        focusRingColor: '#632E36',
+      };
+
+    case 'rich-teal':
+      return {
+        surfaceStyle: {
+          background:
+            'linear-gradient(155deg, #094D5C 0%, #073D49 58%, #052D36 100%)',
+        },
+        borderColor: 'rgba(101, 196, 207, 0.24)',
+        selectedBorderColor: '#65C4CF',
+        numberColor: '#65C4CF',
+        labelColor: '#A8E6ED',
+        titleColor: '#FFFFFF',
+        taglineColor: '#EFF9FA',
+        supportingColor: '#C2DFE3',
+        calmCountColor: '#7FD7E0',
+        periodCountColor: '#FAD0C9',
+        totalBitesColor: '#FFFFFF',
+        dividerColor: 'rgba(229, 243, 245, 0.16)',
+        barTrackBg: 'rgba(255, 255, 255, 0.14)',
+        barCalmBg: '#65C4CF',
+        barPeriodBg: '#F7B5AD',
+        priceColor: '#FFFFFF',
+        priceSubColor: '#B8DCE1',
+        selectBtnBg: 'rgba(255, 255, 255, 0.1)',
+        selectBtnFg: '#FFFFFF',
+        selectBtnBorder: 'rgba(168, 230, 237, 0.36)',
+        selectBtnActiveBg: '#FFFFFF',
+        selectBtnActiveFg: '#052D36',
+        purchaseBtnBg: 'rgba(255, 255, 255, 0.08)',
+        purchaseBtnFg: '#D6ECEF',
+        purchaseBtnBorder: 'rgba(229, 243, 245, 0.18)',
+        focusRingColor: '#65C4CF',
+      };
+
+    case 'dual-signature':
+    default:
+      return {
+        surfaceStyle: {
+          background:
+            'linear-gradient(142deg, #063540 0%, #0A5465 54%, #3D4250 80%, #632E36 100%)',
+        },
+        borderColor: 'rgba(247, 181, 173, 0.34)',
+        selectedBorderColor: '#F7B5AD',
+        numberColor: '#F7B5AD',
+        labelColor: '#FAD5CF',
+        titleColor: '#FFFFFF',
+        taglineColor: '#FAF4F2',
+        supportingColor: '#D9E8EA',
+        calmCountColor: '#8BE0E8',
+        periodCountColor: '#FBCAC3',
+        totalBitesColor: '#FFFFFF',
+        dividerColor: 'rgba(255, 240, 235, 0.18)',
+        barTrackBg: 'rgba(255, 255, 255, 0.16)',
+        barCalmBg: '#65C4CF',
+        barPeriodBg: '#F7B5AD',
+        priceColor: '#FFFFFF',
+        priceSubColor: '#F5D4CE',
+        selectBtnBg: 'rgba(255, 255, 255, 0.12)',
+        selectBtnFg: '#FFFFFF',
+        selectBtnBorder: 'rgba(247, 181, 173, 0.45)',
+        selectBtnActiveBg: '#F7B5AD',
+        selectBtnActiveFg: '#482128',
+        purchaseBtnBg: 'rgba(255, 255, 255, 0.1)',
+        purchaseBtnFg: '#FCE9E5',
+        purchaseBtnBorder: 'rgba(250, 213, 207, 0.24)',
+        focusRingColor: '#F7B5AD',
+      };
+  }
+}
+
 export function HappiMePairingBuilder({
-  snapshots,
   reducedMotion = false,
-  onAddDuo,
-  onSelectionChange,
+  onLittleMomentChange,
   onInViewChange,
 }: HappiMePairingBuilderProps) {
-  const { language, locale } = useHappiMeLocale();
-  const isHindi = language === 'hi';
-
-  const [calmQty, setCalmQty] = useState(1);
-  const [periodQty, setPeriodQty] = useState(1);
-  const [calmTick, setCalmTick] = useState(0);
-  const [periodTick, setPeriodTick] = useState(0);
-  const [totalTick, setTotalTick] = useState(0);
-  const [addedSuccess, setAddedSuccess] = useState(false);
-  const [entered, setEntered] = useState(reducedMotion);
-
   const sectionRef = useRef<HTMLDivElement>(null);
-  const feedbackTimerRef = useRef<number | null>(null);
-
-  const presets = useMemo(() => getEnrichedPairingPresets(), []);
-  const state = useMemo(
-    () => computePairingSelectionState(calmQty, periodQty),
-    [calmQty, periodQty],
+  const [selectedId, setSelectedId] = useState<LittleMomentId>(
+    DEFAULT_LITTLE_MOMENT_ID,
   );
-  const previewSlots = useMemo(
-    () => buildPairingPreviewSlots(calmQty, periodQty),
-    [calmQty, periodQty],
-  );
+  const [hasEnteredView, setHasEnteredView] = useState(reducedMotion);
+  const [liveAnnouncement, setLiveAnnouncement] = useState('');
 
+  // One-shot IntersectionObserver for Little Moments Choreography (never restarts continuously)
   useEffect(() => {
-    if (reducedMotion) {
-      setEntered(true);
-      return;
-    }
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
-      setEntered(true);
+      setHasEnteredView(true);
       return;
     }
-    const observer = new IntersectionObserver(
+
+    const revealObserver = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setEntered(true);
-          observer.disconnect();
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEnteredView(true);
+          revealObserver.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
     );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [reducedMotion]);
 
-  useEffect(() => {
-    onSelectionChange?.({ calmQty, periodQty });
-  }, [calmQty, periodQty, onSelectionChange]);
+    revealObserver.observe(el);
+    return () => revealObserver.disconnect();
+  }, []);
 
+  // Track active viewport presence for MobileAppShell "Combos" tab highlight
   useEffect(() => {
+    if (!onInViewChange) return;
     const el = sectionRef.current;
-    if (!el || !onInViewChange || typeof IntersectionObserver === 'undefined') {
-      return;
-    }
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (entry) {
-          onInViewChange(entry.isIntersecting);
-        }
+        if (!entry) return;
+        onInViewChange(entry.isIntersecting && entry.intersectionRatio >= 0.12);
       },
-      { threshold: 0.22, rootMargin: '-12% 0px -18% 0px' },
+      { threshold: [0, 0.12, 0.25] },
     );
+
     observer.observe(el);
     return () => {
       observer.disconnect();
@@ -107,604 +244,481 @@ export function HappiMePairingBuilder({
     };
   }, [onInViewChange]);
 
+  // Publish active selected combination upward (e.g. MobileAppShell context)
   useEffect(() => {
-    return () => {
-      if (feedbackTimerRef.current !== null) {
-        window.clearTimeout(feedbackTimerRef.current);
-      }
-    };
-  }, []);
+    onLittleMomentChange?.(selectedId);
+  }, [onLittleMomentChange, selectedId]);
 
-  const updateCalm = (next: number) => {
-    const clamped = Math.max(MIN_PAIRING_QTY, Math.min(MAX_PAIRING_QTY, next));
-    if (clamped === calmQty) return;
-    setCalmQty(clamped);
-    setCalmTick((t) => t + 1);
-    setTotalTick((t) => t + 1);
-    setAddedSuccess(false);
+  const activeCombination = getLittleMomentById(selectedId);
+  const activeSummary = computeLittleMomentOrderSummary(selectedId, 1);
+
+  const handleSelectCombination = (combo: LittleMomentCombination) => {
+    setSelectedId(combo.id);
+    setLiveAnnouncement(
+      `Selected ${combo.name} — ${combo.calmBites} Happy Calm Bites and ${combo.periodBites} Happy Period Bites, ${combo.totalBites} individual bites total. ${combo.priceDisplay}.`,
+    );
   };
 
-  const updatePeriod = (next: number) => {
-    const clamped = Math.max(MIN_PAIRING_QTY, Math.min(MAX_PAIRING_QTY, next));
-    if (clamped === periodQty) return;
-    setPeriodQty(clamped);
-    setPeriodTick((t) => t + 1);
-    setTotalTick((t) => t + 1);
-    setAddedSuccess(false);
-  };
-
-  const applyPreset = (nextCalm: number, nextPeriod: number) => {
-    if (nextCalm !== calmQty) {
-      setCalmQty(nextCalm);
-      setCalmTick((t) => t + 1);
-    }
-    if (nextPeriod !== periodQty) {
-      setPeriodQty(nextPeriod);
-      setPeriodTick((t) => t + 1);
-    }
-    if (nextCalm !== calmQty || nextPeriod !== periodQty) {
-      setTotalTick((t) => t + 1);
-    }
-    setAddedSuccess(false);
-  };
-
-  const handleAddSelection = () => {
-    if (state.isEmpty) return;
-    onAddDuo(state.calmQty, state.periodQty);
-    setAddedSuccess(true);
-    if (feedbackTimerRef.current !== null) {
-      window.clearTimeout(feedbackTimerRef.current);
-    }
-    feedbackTimerRef.current = window.setTimeout(() => {
-      setAddedSuccess(false);
-    }, 2400);
-  };
-
-  const calmImage = snapshots?.bergamot || FLAVOURS.bergamot.stillLifeImage;
-  const periodImage = snapshots?.fig || FLAVOURS.fig.stillLifeImage;
-
-  const enterStyle = (delayMs: number) =>
-    reducedMotion
-      ? undefined
-      : {
-          opacity: entered ? 1 : 0,
-          transform: entered
-            ? 'translate3d(0, 0, 0)'
-            : 'translate3d(0, 14px, 0)',
-          transition: `opacity 520ms ${EASE_OUT_EXPO} ${delayMs}ms, transform 580ms ${EASE_OUT_EXPO} ${delayMs}ms`,
-        };
+  const revealed = reducedMotion || hasEnteredView;
 
   return (
     <div
-      id="pairing-builder"
       ref={sectionRef}
+      id="pairing-builder"
       data-testid="collection-pairing-module"
-      className="pairing-builder-shell scroll-mt-[76px] relative bg-[#073D49] text-[#FFFFFF] border border-[#125563]"
+      data-selected-combination={selectedId}
+      className={`little-moments-shell scroll-mt-[76px] relative rounded-[26px] sm:rounded-[34px] bg-[#FBFBF9] border border-[#E3EAEC] text-[#073D49] overflow-x-clip ${
+        revealed ? 'lm-section-revealed' : 'lm-section-waiting'
+      } ${reducedMotion ? 'lm-reduced-motion' : ''}`}
     >
-      {/* Dual-Colour Top Architectural Boundary Hairline (Deep Teal + Peach Pink) */}
-      <div
-        aria-hidden="true"
-        className="h-[5px] w-full grid grid-cols-2 overflow-hidden"
-      >
-        <div
-          className="origin-left"
-          style={{
-            backgroundColor: HAPPIME_NEUTRALS.calmTeal,
-            transform: entered ? 'scaleX(1)' : 'scaleX(0)',
-            transition: reducedMotion
-              ? 'none'
-              : `transform 580ms ${EASE_OUT_EXPO}`,
-          }}
-        />
-        <div
-          className="origin-right"
-          style={{
-            backgroundColor: HAPPIME_NEUTRALS.periodPeach,
-            transform: entered ? 'scaleX(1)' : 'scaleX(0)',
-            transition: reducedMotion
-              ? 'none'
-              : `transform 580ms ${EASE_OUT_EXPO} 60ms`,
-          }}
-        />
+      {/* Screen-reader announcement for combination selection changes */}
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {liveAnnouncement}
       </div>
 
-      {/* Container-Query Responsive Master Grid (3-col >= 1140px | 2-col 760..1139px | 1-col < 760px) */}
-      <div className="pairing-builder-grid">
-        {/* ==============================================================
-            ZONE A + ZONE B — BRAND INTRODUCTION & RECOMMENDED COMBINATIONS
-           ============================================================== */}
-        <div className="pairing-zone-intro min-w-0 flex flex-col justify-between gap-6">
-          {/* ZONE A: Brand Introduction */}
-          <div className="space-y-3" style={enterStyle(40)}>
-            <p className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#65C4CF]">
-              <BrandText
-                text={isHindi ? `द ${BRAND_NAME} पेयरिंग` : `THE ${BRAND_NAME} PAIRING`}
-              />
+      <div className="little-moments-inner">
+        {/* PHASE 01 — EMOTIONAL EDITORIAL MASTHEAD */}
+        <header className="pb-8 sm:pb-10 lg:pb-12 border-b border-[#DDE6E8] flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
+          <div className="space-y-3 sm:space-y-3.5 max-w-[660px]">
+            <p className="lm-reveal-eyebrow text-[11px] sm:text-xs font-extrabold tracking-[0.18em] uppercase text-[#0B6477]">
+              <BrandText text={LITTLE_MOMENTS_MASTHEAD.eyebrow} />
             </p>
-            <h3
-              data-testid="pairing-headline"
-              className="font-display font-extrabold text-[clamp(1.9rem,6.4vw,3.1rem)] leading-[0.99] tracking-[-0.035em] text-[#FFFFFF] [text-wrap:balance]"
-            >
-              {isHindi ? 'अपनी खुशी खुद चुनें।' : 'Build Your Happiness.'}
+
+            <h3 className="font-display font-extrabold text-[clamp(1.68rem,6.3vw,2.15rem)] sm:text-[clamp(2.25rem,5vw,3.15rem)] lg:text-[clamp(2.45rem,3.6vw,3.45rem)] leading-[1.06] sm:leading-[1.03] tracking-[-0.035em] text-[#052D36] [text-wrap:balance]">
+              <span className="lm-mask-line block overflow-hidden">
+                <span className="lm-mask-text-1 block">
+                  {LITTLE_MOMENTS_MASTHEAD.headlineLine1}
+                </span>
+              </span>
+              <span className="lm-mask-line block overflow-hidden">
+                <span className="lm-mask-text-2 block text-[#0B6477]">
+                  {LITTLE_MOMENTS_MASTHEAD.headlineLine2}
+                </span>
+              </span>
             </h3>
-            <p className="font-display text-[16px] sm:text-[17.5px] font-bold leading-[1.32] text-[#E5F3F5]">
-              {isHindi
-                ? 'दो चॉकलेट अनुभव। आपका सही संयोजन।'
-                : 'Two chocolate experiences. Your perfect combination.'}
-            </p>
-            <p className="text-[14.5px] sm:text-[15.5px] leading-[1.6] text-[#C8E4E8] max-w-[44ch]">
-              {isHindi
-                ? 'अपनी पसंदीदा HappiMe Bites चुनें, अपना कॉम्बिनेशन बनाएं और घर लाएं थोड़ी और खुशी।'
-                : 'Choose your favourite HappiMe Bites, create your own combination and bring home a little more happiness.'}
-            </p>
           </div>
 
-          {/* ZONE B: Recommended Combinations */}
-          <div className="space-y-3" style={enterStyle(110)}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[11px] font-extrabold tracking-[0.15em] uppercase text-[#A4E5EC]">
-                {isHindi ? 'सुझाए गए कॉम्बिनेशन' : 'Recommended Combinations'}
-              </p>
-              {state.isCustomCombination && (
-                <span
-                  data-testid="pairing-custom-indicator"
-                  className="text-[11px] font-extrabold tracking-[0.12em] uppercase text-[#F7B5AD]"
-                >
-                  {isHindi ? 'कस्टम कॉम्बिनेशन' : 'Custom Combination'}
-                </span>
-              )}
-            </div>
-
-            <div
-              role="group"
-              aria-label="Recommended HappiMe combinations"
-              className="pairing-presets-grid"
-            >
-              {presets.map((preset) => {
-                const isSelected = state.activePresetId === preset.id;
-                const presetLabel = locale.collection.presetLabels[preset.id];
-
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    data-testid={`pairing-preset-${preset.id}`}
-                    onClick={() =>
-                      applyPreset(preset.bergamotQty, preset.figQty)
-                    }
-                    className={`min-w-0 w-full text-left p-3.5 sm:p-4 border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.985] cursor-pointer flex flex-col justify-between gap-2.5 ${
-                      isSelected
-                        ? 'bg-[#FFFFFF] text-[#073D49] border-[#FFFFFF]'
-                        : 'bg-[#094957] text-[#FFFFFF] border-[#166070] hover:border-[#65C4CF]'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2 min-w-0">
-                      <span className="font-display font-extrabold text-[15px] sm:text-[15.5px] leading-[1.2] break-words">
-                        {presetLabel.desktop}
-                      </span>
-                      <span
-                        className={`font-display font-extrabold text-[14.5px] sm:text-[15px] tabular-nums shrink-0 ${
-                          isSelected ? 'text-[#0B6477]' : 'text-[#FFFFFF]'
-                        }`}
-                      >
-                        {preset.totalDisplay}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      {/* Visual Deep Teal + Peach Pink Dot Indicators representing exact quantities */}
-                      <span
-                        className="inline-flex items-center gap-1.5"
-                        aria-hidden="true"
-                      >
-                        {Array.from({ length: preset.bergamotQty }).map(
-                          (_, i) => (
-                            <span
-                              key={`c-${i}`}
-                              className="w-2.5 h-2.5 rounded-full"
-                              style={{
-                                backgroundColor: isSelected
-                                  ? '#0B6477'
-                                  : '#65C4CF',
-                              }}
-                            />
-                          ),
-                        )}
-                        {Array.from({ length: preset.figQty }).map((_, i) => (
-                          <span
-                            key={`p-${i}`}
-                            className="w-2.5 h-2.5 rounded-full"
-                            style={{
-                              backgroundColor: isSelected
-                                ? '#632E36'
-                                : '#F7B5AD',
-                            }}
-                          />
-                        ))}
-                      </span>
-
-                      <span
-                        className={`text-[11.5px] font-bold leading-tight tabular-nums ${
-                          isSelected ? 'text-[#475569]' : 'text-[#A4E5EC]'
-                        }`}
-                      >
-                        {preset.bergamotQty} Calm · {preset.figQty} Period
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="lm-reveal-copy space-y-2.5 max-w-[460px] lg:text-right">
+            <p className="text-[14.5px] sm:text-[15.5px] leading-[1.6] text-[#35545E]">
+              {LITTLE_MOMENTS_MASTHEAD.supportingDescription}
+            </p>
+            <p className="text-[13px] sm:text-[13.5px] font-bold tracking-[0.01em] text-[#632E36]">
+              {LITTLE_MOMENTS_MASTHEAD.signatureLine}
+            </p>
           </div>
-        </div>
+        </header>
 
-        {/* ==============================================================
-            ZONE C — CUSTOM BUNDLE BUILDER (Two Structured Product Modules)
-           ============================================================== */}
+        {/* FOUR INDIVIDUALLY ART-DIRECTED COMBINATIONS — 2×2 EDITORIAL GRID ON DESKTOP, FULL-WIDTH STACK ON MOBILE */}
         <div
-          className="pairing-zone-products min-w-0 flex flex-col justify-center gap-4"
-          style={enterStyle(180)}
+          role="region"
+          aria-label="Four HappiMe Little Moments chocolate combinations"
+          className="little-moments-grid pt-8 sm:pt-10 lg:pt-12"
         >
-          {/* PRODUCT 01 — HAPPY CALM BITES */}
-          <article
-            data-testid="pairing-row-bergamot"
-            className="pairing-product-row min-w-0 bg-[#094957] border border-[#166070] p-4 sm:p-5"
-          >
-            <div className="pairing-row-identity min-w-0 flex items-center gap-4">
-              {/* Authentic Calm Jar in Deep Teal Studio Frame */}
-              <div
-                className="w-[68px] h-[84px] sm:w-[76px] sm:h-[92px] shrink-0 flex items-center justify-center p-2 relative overflow-hidden"
+          {LITTLE_MOMENTS_COMBINATIONS.map((combo, index) => {
+            const isSelected = combo.id === selectedId;
+            const theme = getCardThemeTokens(combo);
+            const calmPct = Number((combo.calmProportion * 100).toFixed(2));
+            const periodPct = Number((combo.periodProportion * 100).toFixed(2));
+
+            return (
+              <article
+                key={combo.id}
+                data-testid={`little-moment-card-${combo.id}`}
+                data-selected={isSelected ? 'true' : 'false'}
+                className="lm-card group relative flex flex-col justify-between rounded-[24px] sm:rounded-[28px] p-5 min-[420px]:p-6 sm:p-7 transition-[border-color,box-shadow] duration-300"
                 style={{
-                  background:
-                    'linear-gradient(160deg, #16899B 0%, #0B6477 65%, #074C5B 100%)',
+                  ...theme.surfaceStyle,
+                  border: `1.5px solid ${
+                    isSelected ? theme.selectedBorderColor : theme.borderColor
+                  }`,
+                  boxShadow: isSelected
+                    ? combo.visualWorld === 'rich-teal' ||
+                      combo.visualWorld === 'dual-signature'
+                      ? '0 22px 44px -22px rgba(5, 45, 54, 0.52)'
+                      : '0 22px 42px -22px rgba(7, 61, 73, 0.24)'
+                    : '0 10px 26px -20px rgba(7, 61, 73, 0.16)',
+                  ['--lm-card-delay' as string]: `${index * 90}ms`,
                 }}
               >
-                {calmImage ? (
-                  <img
-                    src={calmImage}
-                    alt="Happy Calm Bites jar"
-                    className="w-full h-full object-contain drop-shadow-[0_8px_14px_rgba(5,45,54,0.45)]"
-                  />
-                ) : (
-                  <BottleFallbackSvg flavourId="bergamot" />
+                {/* Signature top dual-colour proportional hairline on All of Me. */}
+                {combo.isSignatureCenterpiece && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-0 inset-x-7 h-[3px] flex overflow-hidden rounded-b-full opacity-95"
+                  >
+                    <span
+                      style={{
+                        width: `${calmPct}%`,
+                        backgroundColor: '#65C4CF',
+                      }}
+                    />
+                    <span
+                      style={{
+                        width: `${periodPct}%`,
+                        backgroundColor: '#F7B5AD',
+                      }}
+                    />
+                  </div>
                 )}
-              </div>
 
-              <div className="min-w-0 flex-1 space-y-1">
-                <p className="text-[10.5px] font-extrabold tracking-[0.14em] uppercase text-[#65C4CF]">
-                  01 · {isHindi ? 'काम वर्ल्ड' : 'Calm World'}
-                </p>
-                <h4
-                  data-testid="pairing-product-name-bergamot"
-                  className="font-display font-extrabold text-[18px] sm:text-[20px] leading-[1.15] text-[#FFFFFF] break-words"
-                >
-                  {FLAVOURS.bergamot.name}
-                </h4>
-                <p className="text-[13.5px] font-semibold text-[#C8E4E8] tabular-nums">
-                  {formatUnitPrice('bergamot')} {locale.collection.perPackSuffix}
-                </p>
-              </div>
-            </div>
+                <div className="space-y-5 sm:space-y-6">
+                  {/* Editorial Number & Collection Label (clean unboxed typographic hierarchy) */}
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <div className="flex items-baseline gap-1.5 sm:gap-2 min-w-0">
+                      <span
+                        className="font-display font-extrabold text-[12px] sm:text-[14px] tracking-[0.06em] tabular-nums shrink-0"
+                        style={{ color: theme.numberColor }}
+                      >
+                        {combo.editorialNumber}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-[10.5px] opacity-45 shrink-0"
+                        style={{ color: theme.labelColor }}
+                      >
+                        /
+                      </span>
+                      <span
+                        className="text-[9.5px] min-[400px]:text-[10px] sm:text-[11px] font-extrabold tracking-[0.09em] sm:tracking-[0.16em] uppercase leading-[1.35]"
+                        style={{ color: theme.labelColor }}
+                      >
+                        {combo.collectionLabel}
+                      </span>
+                    </div>
 
-            {/* Dedicated Non-Overlapping Controls & Subtotal Strip */}
-            <div className="pairing-row-controls min-w-0 flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-[#166070]">
-              <div className="min-w-0">
-                <p className="text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#A4E5EC]">
-                  {isHindi ? 'उप-योग' : 'Subtotal'}
-                </p>
-                <p
-                  data-testid="pairing-subtotal-bergamot"
-                  className="font-display font-extrabold text-[17px] sm:text-[18px] tabular-nums text-[#FFFFFF]"
-                >
-                  {state.calmQty > 0 ? state.calmSubtotalDisplay : '₹0'}
-                </p>
-              </div>
+                    {/* Clear distinction for largest collection by bite count (never "Best Value") */}
+                    {combo.isLargestCollection && (
+                      <span
+                        className="text-[9.5px] sm:text-[10.5px] font-bold tracking-[0.08em] sm:tracking-[0.12em] uppercase whitespace-nowrap shrink-0"
+                        style={{ color: '#F7B5AD' }}
+                      >
+                        Largest Collection
+                      </span>
+                    )}
 
-              <div className="inline-flex items-center bg-[#073D49] border border-[#1E7586] shrink-0">
-                <button
-                  type="button"
-                  disabled={state.calmQty <= MIN_PAIRING_QTY}
-                  onClick={() => updateCalm(state.calmQty - 1)}
-                  aria-label="Decrease Happy Calm Bites quantity in bundle"
-                  data-testid="duo-bergamot-minus"
-                  className="w-11 h-11 inline-flex items-center justify-center text-[#FFFFFF] hover:bg-[#0B6477] active:scale-95 transition-[background-color,transform] duration-150 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <Minus className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <span
-                  key={`calm-${calmTick}`}
-                  data-testid="duo-bergamot-qty"
-                  aria-live="polite"
-                  className="w-11 text-center font-display text-[16px] font-extrabold tabular-nums text-[#FFFFFF] pairing-qty-tick"
-                >
-                  {state.calmQty}
-                </span>
-                <button
-                  type="button"
-                  disabled={state.calmQty >= MAX_PAIRING_QTY}
-                  onClick={() => updateCalm(state.calmQty + 1)}
-                  aria-label="Increase Happy Calm Bites quantity in bundle"
-                  data-testid="duo-bergamot-plus"
-                  className="w-11 h-11 inline-flex items-center justify-center text-[#FFFFFF] hover:bg-[#0B6477] active:scale-95 transition-[background-color,transform] duration-150 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <Plus className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </article>
+                    {/* Subtle active indicator */}
+                    {isSelected && !combo.isLargestCollection && (
+                      <span
+                        className="inline-flex items-center gap-1 text-[9.5px] sm:text-[10.5px] font-extrabold tracking-[0.08em] sm:tracking-[0.12em] uppercase whitespace-nowrap shrink-0"
+                        style={{ color: theme.numberColor }}
+                      >
+                        <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
+                        <span>Selected</span>
+                      </span>
+                    )}
+                  </div>
 
-          {/* PRODUCT 02 — HAPPY PERIOD BITES */}
-          <article
-            data-testid="pairing-row-fig"
-            className="pairing-product-row min-w-0 bg-[#094957] border border-[#166070] p-4 sm:p-5"
-          >
-            <div className="pairing-row-identity min-w-0 flex items-center gap-4">
-              {/* Authentic Period Jar in Peach Pink Studio Frame */}
-              <div
-                className="w-[68px] h-[84px] sm:w-[76px] sm:h-[92px] shrink-0 flex items-center justify-center p-2 relative overflow-hidden"
-                style={{
-                  background:
-                    'linear-gradient(160deg, #FAD5CF 0%, #F7B5AD 65%, #EC9D94 100%)',
-                }}
-              >
-                {periodImage ? (
-                  <img
-                    src={periodImage}
-                    alt="Happy Period Bites jar"
-                    className="w-full h-full object-contain drop-shadow-[0_8px_14px_rgba(72,33,40,0.34)]"
+                  {/* Art-Directed Authentic Product Composition */}
+                  <LittleMomentArtwork
+                    combination={combo}
+                    isRevealed={revealed}
+                    isSelected={isSelected}
+                    reducedMotion={reducedMotion}
                   />
-                ) : (
-                  <BottleFallbackSvg flavourId="fig" />
-                )}
-              </div>
 
-              <div className="min-w-0 flex-1 space-y-1">
-                <p className="text-[10.5px] font-extrabold tracking-[0.14em] uppercase text-[#F7B5AD]">
-                  02 · {isHindi ? 'पीरियड वर्ल्ड' : 'Period World'}
-                </p>
-                <h4
-                  data-testid="pairing-product-name-fig"
-                  className="font-display font-extrabold text-[18px] sm:text-[20px] leading-[1.15] text-[#FFFFFF] break-words"
-                >
-                  {FLAVOURS.fig.name}
-                </h4>
-                <p className="text-[13.5px] font-semibold text-[#C8E4E8] tabular-nums">
-                  {formatUnitPrice('fig')} {locale.collection.perPackSuffix}
-                </p>
-              </div>
-            </div>
+                  {/* Emotional Name, Main Tagline & Refined Supporting Copy */}
+                  <div className="space-y-2.5 sm:space-y-3">
+                    <h4
+                      className="lm-card-title font-display font-extrabold text-[clamp(1.65rem,5vw,2.25rem)] sm:text-[clamp(1.85rem,2.5vw,2.35rem)] leading-[1.06] tracking-[-0.03em]"
+                      style={{ color: theme.titleColor }}
+                    >
+                      {combo.name}
+                    </h4>
 
-            {/* Dedicated Non-Overlapping Controls & Subtotal Strip */}
-            <div className="pairing-row-controls min-w-0 flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-[#166070]">
-              <div className="min-w-0">
-                <p className="text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#FAD5CF]">
-                  {isHindi ? 'उप-योग' : 'Subtotal'}
-                </p>
-                <p
-                  data-testid="pairing-subtotal-fig"
-                  className="font-display font-extrabold text-[17px] sm:text-[18px] tabular-nums text-[#FFFFFF]"
-                >
-                  {state.periodQty > 0 ? state.periodSubtotalDisplay : '₹0'}
-                </p>
-              </div>
+                    <p
+                      className="text-[15px] sm:text-[16px] leading-[1.5] font-semibold"
+                      style={{ color: theme.taglineColor }}
+                    >
+                      {combo.tagline}
+                    </p>
 
-              <div className="inline-flex items-center bg-[#073D49] border border-[#1E7586] shrink-0">
-                <button
-                  type="button"
-                  disabled={state.periodQty <= MIN_PAIRING_QTY}
-                  onClick={() => updatePeriod(state.periodQty - 1)}
-                  aria-label="Decrease Happy Period Bites quantity in bundle"
-                  data-testid="duo-fig-minus"
-                  className="w-11 h-11 inline-flex items-center justify-center text-[#FFFFFF] hover:bg-[#632E36] active:scale-95 transition-[background-color,transform] duration-150 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+                    <p
+                      className="text-[13.5px] sm:text-[14px] leading-[1.58]"
+                      style={{ color: theme.supportingColor }}
+                    >
+                      {combo.supportingCopy}
+                    </p>
+
+                    {combo.secondarySignatureLine && (
+                      <p
+                        className="pt-0.5 text-[13px] sm:text-[13.5px] font-bold tracking-[0.02em]"
+                        style={{ color: '#FAD5CF' }}
+                      >
+                        {combo.secondarySignatureLine}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* PHASE 04 — SIGNATURE QUANTITY DESIGN + PAIRING PROPORTION BAR + CONTROLS */}
+                <div
+                  className="mt-6 pt-5 space-y-4"
+                  style={{ borderTop: `1px solid ${theme.dividerColor}` }}
                 >
-                  <Minus className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <span
-                  key={`period-${periodTick}`}
-                  data-testid="duo-fig-qty"
-                  aria-live="polite"
-                  className="w-11 text-center font-display text-[16px] font-extrabold tabular-nums text-[#FFFFFF] pairing-qty-tick"
-                >
-                  {state.periodQty}
-                </span>
-                <button
-                  type="button"
-                  disabled={state.periodQty >= MAX_PAIRING_QTY}
-                  onClick={() => updatePeriod(state.periodQty + 1)}
-                  aria-label="Increase Happy Period Bites quantity in bundle"
-                  data-testid="duo-fig-plus"
-                  className="w-11 h-11 inline-flex items-center justify-center text-[#FFFFFF] hover:bg-[#632E36] active:scale-95 transition-[background-color,transform] duration-150 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <Plus className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </article>
+                  {/* Large tabular individual bite counts + accessible colour & text labels */}
+                  <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                    <div
+                      className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums"
+                      aria-label={`${combo.calmBites} Happy Calm Bites plus ${combo.periodBites} Happy Period Bites`}
+                    >
+                      <span className="inline-flex items-baseline gap-1.5">
+                        <span
+                          aria-hidden="true"
+                          className="w-2 h-2 rounded-full self-center shrink-0"
+                          style={{ backgroundColor: theme.barCalmBg }}
+                        />
+                        <span
+                          className="font-display font-extrabold text-[1.45rem] sm:text-[1.6rem] leading-none"
+                          style={{ color: theme.calmCountColor }}
+                        >
+                          {combo.calmBites}
+                        </span>
+                        <span
+                          className="text-[11px] sm:text-[11.5px] font-extrabold tracking-[0.11em] uppercase"
+                          style={{ color: theme.calmCountColor }}
+                        >
+                          Calm
+                        </span>
+                      </span>
+
+                      <span
+                        aria-hidden="true"
+                        className="text-[14px] font-bold opacity-55"
+                        style={{ color: theme.titleColor }}
+                      >
+                        +
+                      </span>
+
+                      <span className="inline-flex items-baseline gap-1.5">
+                        <span
+                          aria-hidden="true"
+                          className="w-2 h-2 rounded-full self-center shrink-0"
+                          style={{ backgroundColor: theme.barPeriodBg }}
+                        />
+                        <span
+                          className="font-display font-extrabold text-[1.45rem] sm:text-[1.6rem] leading-none"
+                          style={{ color: theme.periodCountColor }}
+                        >
+                          {combo.periodBites}
+                        </span>
+                        <span
+                          className="text-[11px] sm:text-[11.5px] font-extrabold tracking-[0.11em] uppercase"
+                          style={{ color: theme.periodCountColor }}
+                        >
+                          Period
+                        </span>
+                      </span>
+                    </div>
+
+                    <div className="text-left sm:text-right tabular-nums">
+                      <span
+                        data-testid={`little-moment-total-${combo.id}`}
+                        className="font-display font-extrabold text-[1.05rem] sm:text-[1.12rem] tracking-[-0.015em]"
+                        style={{ color: theme.totalBitesColor }}
+                      >
+                        {combo.totalBites} Bites
+                      </span>
+                      <span
+                        className="block text-[10px] font-bold tracking-[0.13em] uppercase"
+                        style={{ color: theme.priceSubColor }}
+                      >
+                        Individual Bites
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Animated Pairing Proportion Bar (informational visual, accurate ratio) */}
+                  <div
+                    role="img"
+                    aria-label={`Pairing balance: ${combo.calmBites} Calm Bites and ${combo.periodBites} Period Bites out of ${combo.totalBites} total bites`}
+                    className="w-full h-[6px] rounded-full overflow-hidden flex gap-[2px]"
+                    style={{ backgroundColor: theme.barTrackBg }}
+                  >
+                    <span
+                      data-testid={`little-moment-bar-calm-${combo.id}`}
+                      className="lm-bar-fill-calm block h-full rounded-l-full"
+                      style={{
+                        width: `${calmPct}%`,
+                        backgroundColor: theme.barCalmBg,
+                      }}
+                    />
+                    <span
+                      data-testid={`little-moment-bar-period-${combo.id}`}
+                      className="lm-bar-fill-period block h-full rounded-r-full"
+                      style={{
+                        width: `${periodPct}%`,
+                        backgroundColor: theme.barPeriodBg,
+                      }}
+                    />
+                  </div>
+
+                  {/* Verified Price / Honest Pending State + Pill-Shaped Selection & Purchase Controls */}
+                  <div className="pt-1 flex flex-col min-[460px]:flex-row min-[460px]:items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p
+                        data-testid={`little-moment-price-${combo.id}`}
+                        className="text-[14px] sm:text-[14.5px] font-extrabold tracking-[-0.01em] tabular-nums"
+                        style={{ color: theme.priceColor }}
+                      >
+                        {combo.priceDisplay}
+                      </p>
+                      <p
+                        className="text-[11px] font-semibold"
+                        style={{ color: theme.priceSubColor }}
+                      >
+                        {combo.isPurchasable
+                          ? 'Verified combination price'
+                          : 'Launch pricing soon'}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {/* Selection CTA (Discovery) — Pill-Shaped */}
+                      <button
+                        type="button"
+                        data-testid={`little-moment-select-${combo.id}`}
+                        aria-pressed={isSelected}
+                        onClick={() => handleSelectCombination(combo)}
+                        className="lm-pill-btn min-h-[44px] px-4 rounded-full inline-flex items-center justify-center gap-1.5 text-[12px] font-extrabold tracking-[0.015em] whitespace-nowrap cursor-pointer transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2"
+                        style={{
+                          backgroundColor: isSelected
+                            ? theme.selectBtnActiveBg
+                            : theme.selectBtnBg,
+                          color: isSelected
+                            ? theme.selectBtnActiveFg
+                            : theme.selectBtnFg,
+                          border: `1px solid ${
+                            isSelected
+                              ? theme.selectBtnActiveBg
+                              : theme.selectBtnBorder
+                          }`,
+                          outlineColor: theme.focusRingColor,
+                        }}
+                      >
+                        {isSelected ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Selected</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>{combo.discoveryCtaLabel}</span>
+                            <ArrowRight
+                              className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          </>
+                        )}
+                      </button>
+
+                      {/* Shopping Action CTA — Distinguishable & Honest (disabled until verified combination price exists) */}
+                      <button
+                        type="button"
+                        data-testid={`little-moment-buy-${combo.id}`}
+                        disabled={!combo.isPurchasable}
+                        aria-disabled={!combo.isPurchasable}
+                        title={
+                          combo.isPurchasable
+                            ? `Add ${combo.name} to Bag`
+                            : 'Pricing and packaging for this combination are pending confirmation.'
+                        }
+                        className="min-h-[44px] px-4 rounded-full inline-flex items-center justify-center gap-1.5 text-[12px] sm:text-[12.5px] font-extrabold tracking-[0.02em] whitespace-nowrap transition-[opacity,transform] duration-200 disabled:opacity-75 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2"
+                        style={{
+                          backgroundColor: theme.purchaseBtnBg,
+                          color: theme.purchaseBtnFg,
+                          border: `1px solid ${theme.purchaseBtnBorder}`,
+                          outlineColor: theme.focusRingColor,
+                        }}
+                      >
+                        <ShoppingBag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>
+                          {combo.isPurchasable
+                            ? 'Add to Bag'
+                            : LITTLE_MOMENTS_MASTHEAD.pricingPendingSublabel}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
-        {/* ==============================================================
-            ZONE D — LIVE PURCHASE SUMMARY (Clean White Surface Contrast)
-           ============================================================== */}
-        <aside
-          aria-label="Your HappiMe combination summary"
-          data-testid="pairing-summary-card"
-          className="pairing-zone-summary min-w-0 bg-[#FFFFFF] text-[#073D49] p-5 sm:p-6 flex flex-col justify-between gap-5"
-          style={enterStyle(250)}
+        {/* COMPACT IN-FLOW CONTEXTUAL SELECTION SUMMARY (Never competes with fixed MobileAppShell) */}
+        <div
+          data-testid="little-moments-selection-summary"
+          className="mt-8 sm:mt-10 pt-6 sm:pt-7 border-t border-[#DDE6E8] flex flex-col lg:flex-row lg:items-center justify-between gap-5"
         >
-          <div className="space-y-5">
-            {/* Summary Masthead */}
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3.5 border-b border-[#E2E8F0]">
-              <p className="text-[11px] font-extrabold tracking-[0.15em] uppercase text-[#0B6477]">
-                <BrandText
-                  text={
-                    isHindi
-                      ? `आपका ${BRAND_NAME} कॉम्बिनेशन`
-                      : `YOUR ${BRAND_NAME} COMBINATION`
-                  }
-                />
-              </p>
+          <div className="space-y-1.5 max-w-[680px]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="text-[10.5px] font-extrabold tracking-[0.16em] uppercase text-[#0B6477]">
+                Selected Moment · {activeCombination.editorialNumber}
+              </span>
               <span
-                data-testid="pairing-pack-count"
-                className="text-xs font-extrabold tracking-[0.06em] uppercase text-[#475569] tabular-nums"
+                data-testid="little-moments-summary-name"
+                className="font-display font-extrabold text-[1.15rem] sm:text-[1.28rem] text-[#052D36]"
               >
-                {state.totalPacks}{' '}
-                {state.totalPacks === 1
-                  ? locale.collection.packSingular
-                  : locale.collection.packPlural}
+                {activeSummary.name}
               </span>
             </div>
 
-            {/* Live Animated Authentic Jar Lineup Preview */}
-            <div
-              data-testid="pairing-live-preview"
-              className="min-h-[88px] px-3 py-3 bg-[#F7FAFA] border border-[#E2E8F0] flex items-center justify-center"
+            <p
+              data-testid="little-moments-summary-breakdown"
+              className="text-[13.5px] sm:text-[14px] font-semibold text-[#33525C] tabular-nums"
             >
-              {previewSlots.length === 0 ? (
-                <p className="text-xs font-semibold text-[#64748B] text-center">
-                  {isHindi
-                    ? 'अपना कॉम्बिनेशन बनाने के लिए कम से कम 1 पैक चुनें।'
-                    : 'Select at least 1 pack to preview your combination.'}
-                </p>
-              ) : (
-                <div className="flex flex-wrap items-end justify-center gap-2">
-                  {previewSlots.map((slot) => {
-                    const isCalmSlot = slot.flavourId === 'bergamot';
-                    return (
-                      <div
-                        key={slot.id}
-                        className="relative w-11 h-14 sm:w-12 sm:h-16 flex items-center justify-center p-1 pairing-jar-pop"
-                        style={{
-                          backgroundColor: isCalmSlot
-                            ? 'rgba(11, 100, 119, 0.12)'
-                            : 'rgba(247, 181, 173, 0.34)',
-                        }}
-                      >
-                        <img
-                          src={isCalmSlot ? calmImage : periodImage}
-                          alt=""
-                          aria-hidden="true"
-                          className="w-full h-full object-contain"
-                        />
-                        {slot.overflowCount > 0 && (
-                          <span
-                            className="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 inline-flex items-center justify-center text-[10px] font-extrabold text-[#FFFFFF] tabular-nums"
-                            style={{
-                              backgroundColor: isCalmSlot
-                                ? '#0B6477'
-                                : '#632E36',
-                            }}
-                          >
-                            +{slot.overflowCount}
-                          </span>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+              {activeSummary.totalCalmBites} Happy Calm Bites +{' '}
+              {activeSummary.totalPeriodBites} Happy Period Bites ·{' '}
+              <strong className="font-extrabold text-[#052D36]">
+                {activeSummary.totalBites} Individual Bites
+              </strong>
+            </p>
 
-            {/* Per-Product Breakdown */}
-            <div className="space-y-2 text-[13.5px]">
-              <div className="flex items-center justify-between gap-3">
-                <span className="flex items-center gap-2 font-semibold text-[#073D49] min-w-0">
-                  <span
-                    aria-hidden="true"
-                    className="w-2.5 h-2.5 rounded-full shrink-0 bg-[#0B6477]"
-                  />
-                  <span className="break-words">{FLAVOURS.bergamot.name}</span>
-                </span>
-                <span className="font-bold tabular-nums text-[#475569] shrink-0">
-                  {state.calmQty} × {formatUnitPrice('bergamot')}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-3">
-                <span className="flex items-center gap-2 font-semibold text-[#073D49] min-w-0">
-                  <span
-                    aria-hidden="true"
-                    className="w-2.5 h-2.5 rounded-full shrink-0 bg-[#F7B5AD] border border-[#632E36]/30"
-                  />
-                  <span className="break-words">{FLAVOURS.fig.name}</span>
-                </span>
-                <span className="font-bold tabular-nums text-[#475569] shrink-0">
-                  {state.periodQty} × {formatUnitPrice('fig')}
-                </span>
-              </div>
-            </div>
-
-            {/* Large Combined INR Total */}
-            <div className="pt-4 border-t border-[#E2E8F0]">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#475569]">
-                  {isHindi ? 'कुल मूल्य' : 'Combined Total'}
-                </span>
-                {!HAPPIME_PRICING_CONFIG.pricingApproved && (
-                  <span className="text-[10px] font-bold tracking-[0.1em] uppercase text-[#64748B]">
-                    {locale.collection.previewPriceBadge}
-                  </span>
-                )}
-              </div>
-
-              <p
-                key={`total-${totalTick}`}
-                data-testid="duo-total-price"
-                aria-live="polite"
-                className="font-display font-extrabold text-[clamp(2rem,6.8vw,2.85rem)] leading-[1.05] tracking-[-0.03em] tabular-nums text-[#073D49] mt-1 pairing-qty-tick"
-              >
-                {state.combinedTotalDisplay}
-              </p>
-            </div>
+            <p className="text-[12px] leading-[1.55] text-[#5B727B]">
+              <BrandText text={LITTLE_MOMENTS_MASTHEAD.packagingNotice} />
+            </p>
           </div>
 
-          {/* Primary Purchase Action + Confirmed Success Feedback */}
-          <div className="space-y-2.5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
+            <div className="sm:text-right">
+              <p
+                data-testid="little-moments-summary-price"
+                className="text-[14px] font-extrabold text-[#052D36] tabular-nums"
+              >
+                {activeSummary.lineTotalDisplay}
+              </p>
+              <p className="text-[11px] font-semibold text-[#5B727B]">
+                {activeSummary.isPurchasable
+                  ? '1 Combination Unit'
+                  : 'Launch pricing to be confirmed'}
+              </p>
+            </div>
+
             <button
               type="button"
-              disabled={state.isEmpty}
-              aria-disabled={state.isEmpty}
-              onClick={handleAddSelection}
-              data-testid="add-duo-btn"
-              className="w-full min-h-[56px] px-5 py-3.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] font-extrabold tracking-[0.08em] uppercase bg-[#0B6477] text-[#FFFFFF] hover:bg-[#073D49] transition-[background-color,transform] duration-200 active:scale-[0.985] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed text-center tabular-nums"
+              data-testid="little-moments-summary-cta"
+              disabled={!activeSummary.isPurchasable}
+              aria-disabled={!activeSummary.isPurchasable}
+              className="min-h-[48px] px-6 rounded-full inline-flex items-center justify-center gap-2 text-[13px] font-extrabold tracking-[0.02em] whitespace-nowrap transition-[opacity,transform] duration-200 disabled:opacity-75 disabled:cursor-not-allowed"
+              style={{
+                backgroundColor: activeSummary.isPurchasable
+                  ? '#073D49'
+                  : '#E6EFF1',
+                color: activeSummary.isPurchasable ? '#FFFFFF' : '#2E545F',
+                border: activeSummary.isPurchasable
+                  ? '1px solid #073D49'
+                  : '1px solid #C8D9DD',
+              }}
             >
-              {addedSuccess ? (
-                <>
-                  <Check className="w-4 h-4 shrink-0 text-[#65C4CF]" aria-hidden="true" />
-                  <span>
-                    {isHindi
-                      ? 'बैग में जोड़ा गया'
-                      : 'Added to Bag'}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>
-                    {isHindi ? 'बैग में जोड़ें' : 'Add Selection to Bag'}
-                  </span>
-                  {!state.isEmpty && (
-                    <span className="font-display font-extrabold">
-                      — {state.combinedTotalDisplay}
-                    </span>
-                  )}
-                </>
-              )}
+              <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>
+                {activeSummary.isPurchasable
+                  ? 'Add Combination to Bag'
+                  : 'Price Pending · Coming Soon'}
+              </span>
             </button>
-
-            {addedSuccess && (
-              <p
-                role="status"
-                data-testid="pairing-added-confirmation"
-                className="text-xs font-bold text-center text-[#0B6477]"
-              >
-                {isHindi
-                  ? 'आपका HappiMe कॉम्बिनेशन बैग में जुड़ गया है।'
-                  : 'Your HappiMe combination is in the bag.'}
-              </p>
-            )}
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );

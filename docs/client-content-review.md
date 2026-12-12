@@ -20,47 +20,48 @@
 
 ---
 
-## 2. Archived Client-Proposed Claims — Product 01: Happy Calm Bites
+## 2. Latest Client Handwritten Ingredient Content (Client-Review Version) — Product 01: Happy Calm Bites
 
-The client provided the following four original statements for **Happy Calm Bites**. These are preserved here verbatim strictly for internal review and regulatory substantiation:
+Implemented verbatim in the internal client-review preview (`src/data/clientIngredientHighlights.ts`, `ACTIVE_INGREDIENT_CONTENT_MODE = 'client-review'`). Retained neutral verified-public copy remains preserved side-by-side in `VERIFIED_PUBLIC_INGREDIENT_HIGHLIGHTS` for public release prior to regulatory clearance.
 
-1. **Dark Chocolate**
-   > *"Dark chocolate is rich in flavanols that helps protect brain cells and supports healthier nerves."*
-   - **Review Status:** Held — implies neuroprotective / physiological organ-structure function; requires FSSAI claim verification and substantiated flavanol threshold data before any public claim can be considered.
+1. **01 — Dark-chocolate - cocoa**
+   > *"rich in polyphenols and minerals which support brain function."*
+   - **Review Status:** Client-review preview only — proposed brain-function / polyphenol claim requires verified cocoa/polyphenol quantities, formulation substantiation, and FSSAI food-advertising clearance before public launch.
 
-2. **Blended Magnesium**
-   > *"Magnesium supports nerve relaxation and helps keep the mind calm and balanced."*
-   - **Review Status:** Held — implies neurological / mental-state health effect; requires verified mineral form, per-serving quantity (% RDA), and FSSAI substantiation.
+2. **02 — Blended Magnesium**
+   > *"Mg helps to calm overactive nerve signaling & protects brain cells from overstimulation"*
+   - **Review Status:** Client-review preview only — proposed neurological / nerve-signaling claim requires verified magnesium form, exact mg per serving (% RDA), scientific substantiation, and FSSAI regulatory clearance before public launch.
 
-3. **Blended Calcium**
-   > *"Calcium helps nerves send calm signals instead of stress responses."*
-   - **Review Status:** Held — implies stress-response modulation / physiological claim; requires regulatory review and substantiated dosage data.
+3. **03 — Blended Calcium**
+   > *"helps to control nerve excitability."*
+   - **Review Status:** Client-review preview only — proposed physiological nerve-excitability claim requires verified calcium form, quantity per serving (% RDA), and FSSAI clearance before public launch.
 
-4. **Sodium & Potassium**
-   > *"Sodium & potassium work together to maintain smooth nerve communication and keep the mind steady."*
-   - **Review Status:** Held — implies nerve-signalling / cognitive steadiness claim; requires verified mineral levels and FSSAI compliance check.
+4. **04 — Blended Sodium & Potassium**
+   > *"Generates & relets nerve signals in brain."*
+   - **TRANSCRIPTION UNCERTAINTY (ACTION REQUIRED):** The handwritten word **`relets`** is unclear and may have been intended as **`relays`**. Preserved verbatim in this internal client-review preview; obtain explicit client confirmation before editing or publishing.
+   - **Review Status:** Client-review preview only — proposed neurological claim requires verified electrolyte quantities and FSSAI regulatory clearance before public launch.
 
 ---
 
-## 3. Archived Client-Proposed Claims — Product 02: Happy Period Bites
+## 3. Latest Client Handwritten Ingredient Content (Client-Review Version) — Product 02: Happy Period Bites
 
-The client provided the following four original statements for **Happy Period Bites**. These are preserved here verbatim strictly for internal review and regulatory substantiation:
+Implemented verbatim in the internal client-review preview (`src/data/clientIngredientHighlights.ts`).
 
-1. **Dark Chocolate**
-   > *"Dark chocolate helps soothe mood swings, reduce inflammation, and ease menstrual discomfort naturally."*
-   - **Review Status:** Held — implies anti-inflammatory and menstrual-symptom relief; treated as an unsubstantiated health / therapeutic claim under FSSAI Advertising and Claims Regulations until legally cleared.
+1. **01 — Dark chocolate**
+   > *"helps in muscle relaxation, reduce inflammation & circulation"*
+   - **Review Status:** Client-review preview only — proposed muscle-relaxation, anti-inflammatory, and circulation claims require formulation substantiation and FSSAI Advertising & Claims regulatory review before public commercial publication.
 
-2. **Blended Magnesium**
-   > *"Magnesium helps relax uterine muscles and eases period cramps and tension."*
-   - **Review Status:** Held — implies physiological muscle relaxation and cramp/pain relief (therapeutic/medical territory); strictly withheld from public publication.
+2. **02 — Blended Magnesium**
+   > *"helps to relax uterine muscles, easing premenstrual symptoms."*
+   - **Review Status:** Client-review preview only — proposed uterine-muscle relaxation and premenstrual symptom claim enters therapeutic/physiological claim territory and requires formal scientific substantiation and regulatory clearance before public launch.
 
-3. **Sodium & Potassium**
-   > *"Sodium & potassium help balance fluids, reduce bloating, and keep energy steady during periods."*
-   - **Review Status:** Held — implies symptom relief (bloating) and physiological fluid/energy regulation; requires verified electrolyte levels and FSSAI substantiation.
+3. **03 — Blended Sodium & Potassium**
+   > *"Helps to regulate uterine contractions and relaxations & hormone signaling."*
+   - **Review Status:** Client-review preview only — proposed uterine-contraction and hormone-signaling claim requires verified electrolyte quantities, substantiation, and regulatory clearance before public launch.
 
-4. **Blended Iron**
-   > *"Iron helps replenish lost nutrients and supports healthy energy levels during menstruation."*
-   - **Review Status:** Held — implies menstrual nutrient replenishment and energy benefit; requires verified bioavailable iron compound, exact mg per serving (% RDA), and FSSAI claim approval.
+4. **04 — Blended Iron**
+   > *"Helps to maintain cycle regularity and hormone balance."*
+   - **Review Status:** Client-review preview only — proposed menstrual-cycle and hormone-balance claim requires verified iron compound, per-serving % RDA, substantiation, and FSSAI regulatory clearance before public launch.
 
 ---
 

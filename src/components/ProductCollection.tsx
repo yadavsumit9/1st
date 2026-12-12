@@ -3,6 +3,7 @@ import { useHappiMeLocale } from '../data/languageContext';
 import { ProductCard } from './ProductCard';
 import { HappiMePairingBuilder } from './HappiMePairingBuilder';
 import { BrandText } from './BrandText';
+import type { LittleMomentId } from '../utils/littleMoments';
 
 interface ProductCollectionProps {
   activeFlavour: FlavourId;
@@ -14,6 +15,7 @@ interface ProductCollectionProps {
   onAddDuo: (bergamotQty: number, figQty: number) => void;
   onOpenProductDetails: (id: FlavourId) => void;
   onPairingSelectionChange?: (selection: { calmQty: number; periodQty: number }) => void;
+  onLittleMomentChange?: (combinationId: LittleMomentId) => void;
   onPairingInViewChange?: (inView: boolean) => void;
 }
 
@@ -27,6 +29,7 @@ export function ProductCollection({
   onAddDuo,
   onOpenProductDetails,
   onPairingSelectionChange,
+  onLittleMomentChange,
   onPairingInViewChange,
 }: ProductCollectionProps) {
   const { locale } = useHappiMeLocale();
@@ -113,12 +116,13 @@ export function ProductCollection({
           })}
         </div>
 
-        {/* Redesigned Container-Query HappiMe Pairing & Bundle Builder */}
+        {/* THE HappiMe COLLECTION OF LITTLE MOMENTS */}
         <HappiMePairingBuilder
           snapshots={snapshots}
           reducedMotion={reducedMotion}
           onAddDuo={onAddDuo}
           onSelectionChange={onPairingSelectionChange}
+          onLittleMomentChange={onLittleMomentChange}
           onInViewChange={onPairingInViewChange}
         />
       </div>
