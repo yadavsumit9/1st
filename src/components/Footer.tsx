@@ -11,7 +11,7 @@ import { useHappiMeLocale } from '../data/languageContext';
 import { HAPPIME_NEUTRALS } from '../theme/happimeTheme';
 import { HAPPIME_FALLBACK_RENDERS } from '../three/happimeAssetLoader';
 import { HAPPIME_PRICING_CONFIG } from '../utils/pricing';
-import type { ProductDetailSectionId } from '../utils/productExperienceData';
+import type { ProductInfoAccordionId } from '../utils/productExperienceData';
 import {
   HAPPIME_VERIFIED_BUSINESS,
   computeWordmarkFontSizePx,
@@ -29,10 +29,8 @@ interface FooterProps {
   snapshots: Record<FlavourId, string> | null;
   onSetReducedMotion: (reduced: boolean) => void;
   onDiscoverBites: () => void;
-  onOpenProductDetails: (
-    id: FlavourId,
-    section?: ProductDetailSectionId | null,
-  ) => void;
+  onSelectProductInCollection: (id: FlavourId) => void;
+  onOpenProductInfo: (section: ProductInfoAccordionId, flavourId?: FlavourId) => void;
   onScrollToPairing: () => void;
 }
 
@@ -41,7 +39,8 @@ export function Footer({
   reducedMotion,
   snapshots,
   onDiscoverBites,
-  onOpenProductDetails,
+  onSelectProductInCollection,
+  onOpenProductInfo,
   onScrollToPairing,
 }: FooterProps) {
   const { language } = useHappiMeLocale();
@@ -146,9 +145,9 @@ export function Footer({
     action: 'open-calm' | 'open-period' | 'scroll-collection' | 'scroll-pairing',
   ) => {
     if (action === 'open-calm') {
-      onOpenProductDetails('bergamot', null);
+      onSelectProductInCollection('bergamot');
     } else if (action === 'open-period') {
-      onOpenProductDetails('fig', null);
+      onSelectProductInCollection('fig');
     } else if (action === 'scroll-collection') {
       onDiscoverBites();
     } else {
@@ -311,8 +310,8 @@ export function Footer({
               <button
                 type="button"
                 data-testid="footer-product-calm"
-                onClick={() => onOpenProductDetails('bergamot', null)}
-                aria-label={`${copy.calmCaption} — View product details`}
+                onClick={() => onSelectProductInCollection('bergamot')}
+                aria-label={`${copy.calmCaption} — Shop in collection`}
                 className="footer-jar-card group relative min-w-0 flex flex-col justify-between text-left border border-[#16899B]/65 overflow-hidden p-3.5 sm:p-5 lg:p-6 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#65C4CF]"
                 style={{
                   backgroundColor: HAPPIME_NEUTRALS.calmTeal,
@@ -377,8 +376,8 @@ export function Footer({
               <button
                 type="button"
                 data-testid="footer-product-period"
-                onClick={() => onOpenProductDetails('fig', null)}
-                aria-label={`${copy.periodCaption} — View product details`}
+                onClick={() => onSelectProductInCollection('fig')}
+                aria-label={`${copy.periodCaption} — Shop in collection`}
                 className="footer-jar-card group relative min-w-0 flex flex-col justify-between text-left border border-[#FAD5CF]/65 overflow-hidden p-3.5 sm:p-5 lg:p-6 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFFFFF]"
                 style={{
                   backgroundColor: HAPPIME_NEUTRALS.periodPeach,
@@ -539,7 +538,7 @@ export function Footer({
                   <button
                     type="button"
                     data-testid="footer-support-product-info"
-                    onClick={() => onOpenProductDetails(activeFlavour, 'pack-storage')}
+                    onClick={() => onOpenProductInfo('pack-storage', activeFlavour)}
                     className="footer-link-item text-left text-[14px] font-medium text-[#E5F3F5] hover:text-[#65C4CF] cursor-pointer"
                   >
                     {copy.support.productInfoLink}
@@ -549,7 +548,7 @@ export function Footer({
                   <button
                     type="button"
                     data-testid="footer-support-faqs"
-                    onClick={() => onOpenProductDetails(activeFlavour, 'faqs')}
+                    onClick={() => onOpenProductInfo('faqs', activeFlavour)}
                     className="footer-link-item text-left text-[14px] font-medium text-[#E5F3F5] hover:text-[#F7B5AD] cursor-pointer"
                   >
                     {copy.support.faqsLink}
@@ -736,7 +735,7 @@ export function Footer({
                           type="button"
                           tabIndex={openAccordions.support ? 0 : -1}
                           onClick={() =>
-                            onOpenProductDetails(activeFlavour, 'pack-storage')
+                            onOpenProductInfo('pack-storage', activeFlavour)
                           }
                           className="w-full min-h-[44px] flex items-center text-left text-[14.5px] font-medium text-[#E5F3F5] cursor-pointer"
                         >
@@ -747,9 +746,7 @@ export function Footer({
                         <button
                           type="button"
                           tabIndex={openAccordions.support ? 0 : -1}
-                          onClick={() =>
-                            onOpenProductDetails(activeFlavour, 'faqs')
-                          }
+                          onClick={() => onOpenProductInfo('faqs', activeFlavour)}
                           className="w-full min-h-[44px] flex items-center text-left text-[14.5px] font-medium text-[#E5F3F5] cursor-pointer"
                         >
                           {copy.support.faqsLink}

@@ -591,32 +591,45 @@ export function HappiMePairingBuilder({
                         data-testid={`little-moment-select-${combo.id}`}
                         aria-pressed={isSelected}
                         onClick={() => handleSelectCombination(combo)}
-                        className="lm-pill-btn min-h-[44px] px-4 rounded-full inline-flex items-center justify-center gap-1.5 text-[12px] font-extrabold tracking-[0.015em] whitespace-nowrap cursor-pointer transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2"
-                        style={{
-                          backgroundColor: isSelected
-                            ? theme.selectBtnActiveBg
-                            : theme.selectBtnBg,
-                          color: isSelected
-                            ? theme.selectBtnActiveFg
-                            : theme.selectBtnFg,
-                          border: `1px solid ${
-                            isSelected
+                        className="hm-btn-primary min-h-[44px] px-4.5 rounded-full inline-flex items-center justify-center gap-1.5 text-[12px] font-extrabold tracking-[0.02em] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
+                        style={
+                          {
+                            '--hm-btn-bg': isSelected
                               ? theme.selectBtnActiveBg
-                              : theme.selectBtnBorder
-                          }`,
-                          outlineColor: theme.focusRingColor,
-                        }}
+                              : theme.selectBtnBg,
+                            '--hm-btn-fg': isSelected
+                              ? theme.selectBtnActiveFg
+                              : theme.selectBtnFg,
+                            '--hm-btn-hover-bg': isSelected
+                              ? theme.selectBtnActiveBg
+                              : theme.selectBtnBg,
+                            '--hm-btn-shadow': isSelected
+                              ? '0 10px 22px -12px rgba(5, 45, 54, 0.36)'
+                              : 'none',
+                            border: `1.5px solid ${
+                              isSelected
+                                ? theme.selectBtnActiveBg
+                                : theme.selectBtnBorder
+                            }`,
+                            outlineColor: theme.focusRingColor,
+                          } as React.CSSProperties
+                        }
                       >
                         {isSelected ? (
                           <>
-                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <Check
+                              key={`check-${combo.id}`}
+                              className="hm-check-pop w-3.5 h-3.5 shrink-0"
+                              strokeWidth={2.5}
+                              aria-hidden="true"
+                            />
                             <span>Selected</span>
                           </>
                         ) : (
                           <>
                             <span>{combo.discoveryCtaLabel}</span>
                             <ArrowRight
-                              className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                              className="hm-arrow-glide-right w-3.5 h-3.5 shrink-0"
                               aria-hidden="true"
                             />
                           </>
@@ -634,13 +647,16 @@ export function HappiMePairingBuilder({
                             ? `Add ${combo.name} to Bag`
                             : 'Pricing and packaging for this combination are pending confirmation.'
                         }
-                        className="min-h-[44px] px-4 rounded-full inline-flex items-center justify-center gap-1.5 text-[12px] sm:text-[12.5px] font-extrabold tracking-[0.02em] whitespace-nowrap transition-[opacity,transform] duration-200 disabled:opacity-75 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2"
-                        style={{
-                          backgroundColor: theme.purchaseBtnBg,
-                          color: theme.purchaseBtnFg,
-                          border: `1px solid ${theme.purchaseBtnBorder}`,
-                          outlineColor: theme.focusRingColor,
-                        }}
+                        className="hm-btn-primary min-h-[44px] px-4.5 rounded-full inline-flex items-center justify-center gap-1.5 text-[12px] sm:text-[12.5px] font-extrabold tracking-[0.02em] whitespace-nowrap disabled:opacity-75 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2"
+                        style={
+                          {
+                            '--hm-btn-bg': theme.purchaseBtnBg,
+                            '--hm-btn-fg': theme.purchaseBtnFg,
+                            '--hm-btn-hover-bg': theme.purchaseBtnBg,
+                            border: `1.5px solid ${theme.purchaseBtnBorder}`,
+                            outlineColor: theme.focusRingColor,
+                          } as React.CSSProperties
+                        }
                       >
                         <ShoppingBag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>

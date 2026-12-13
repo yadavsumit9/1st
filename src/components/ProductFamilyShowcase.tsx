@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { type FlavourId } from '../data/products';
 import { useHappiMeLocale } from '../data/languageContext';
 import {
@@ -22,6 +21,7 @@ import {
 } from '../utils/productFamilyShowcase';
 import { BottleFallbackSvg } from './BottleFallbackSvg';
 import { BrandText } from './BrandText';
+import { SoftMotionPrimaryButton } from './SoftMotionButton';
 
 export interface ProductFamilyShowcaseProps {
   activeFlavour: FlavourId;
@@ -1462,7 +1462,7 @@ export function ProductFamilyShowcase({
                       onFocus={() => handleFormatHover(format.id)}
                       onBlur={() => handleFormatHover(null)}
                       onClick={() => handleFormatSelect(format.id)}
-                      className="group relative min-h-[68px] px-2.5 py-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-[background-color,border-color,color,transform] duration-250 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2"
+                      className="group relative min-h-[68px] px-2.5 py-2.5 rounded-[18px] flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-[background-color,border-color,color,transform] duration-250 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2"
                       style={{
                         backgroundColor: isEmphasized
                           ? palette.controlActiveBg
@@ -1526,23 +1526,18 @@ export function ProductFamilyShowcase({
               </div>
             </div>
 
-            {/* 7. Primary Rounded Product CTA -> Active Product Details Experience */}
+            {/* 7. Primary Rounded Capsule CTA -> Active Product Section */}
             <div className="relative z-[30] w-full sm:w-auto pt-1">
-              <button
-                type="button"
+              <SoftMotionPrimaryButton
+                surface={activeFlavour === 'bergamot' ? 'calm-surface' : 'period-surface'}
+                size="lg"
+                withArrowChip
                 onClick={() => onExploreProduct(activeFlavour)}
-                data-testid="family-explore-cta"
-                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-full inline-flex items-center justify-center gap-2.5 text-[13.5px] sm:text-[14px] font-extrabold tracking-[0.02em] whitespace-nowrap cursor-pointer transition-[transform,opacity,background-color] duration-200 hover:opacity-92 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-3"
-                style={{
-                  backgroundColor: palette.ctaBg,
-                  color: palette.ctaFg,
-                  boxShadow: palette.ctaShadow,
-                  outlineColor: palette.focusRing,
-                }}
+                testId="family-explore-cta"
+                className="w-full sm:w-auto"
               >
-                <span>{copy.ctaLabel}</span>
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+                {copy.ctaLabel}
+              </SoftMotionPrimaryButton>
             </div>
           </div>
 

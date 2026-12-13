@@ -23,22 +23,14 @@ import {
   type BottleProjectionSnapshot,
 } from '../utils/chocolateSymphony';
 import {
-  DISCOVERY_EDITORIAL_PALETTE,
   formatDiscoveryEyebrow,
-  getDiscoveryEditorialTone,
-  getDiscoverySelectorSlideIndex,
-  resolveDiscoveryPurchaseAction,
-  type DiscoveryPurchaseIntent,
+  getDiscoverySectionPalette,
+  type DiscoverySectionPalette,
 } from '../utils/chocolateDiscoveryEditorial';
-import {
-  DEFAULT_PACK_SIZE,
-  getVariantForFlavourAndPack,
-  type PackSize,
-} from '../utils/productVariants';
-import { formatPricePaise } from '../utils/pricing';
 import type { QualityTier } from '../utils/mobilePerformance';
 import { BottleFallbackSvg } from './BottleFallbackSvg';
 import { BrandText } from './BrandText';
+import { SoftMotionSegmentedControl } from './SoftMotionButton';
 
 interface IngredientsOrbitProps {
   activeFlavour: FlavourId;
@@ -48,13 +40,7 @@ interface IngredientsOrbitProps {
   modelsReady?: boolean;
   qualityTier?: QualityTier;
   snapshots: Record<FlavourId, string> | null;
-  hasExplicitPackSelection?: boolean;
-  selectedPackSize?: PackSize;
-  selectedQuantity?: number;
   onSelectFlavour: (id: FlavourId) => void;
-  onAddToCart?: (id: FlavourId, qty: number, packSize: PackSize) => void;
-  onBuyNow?: (id: FlavourId, qty: number, packSize: PackSize) => void;
-  onOpenPackSelection?: (id: FlavourId) => void;
 }
 
 const MOBILE_PIECES = CHOCOLATE_PIECES.filter((p) => p.showOnMobile);
@@ -62,7 +48,7 @@ const MOBILE_DROPLETS = CHOCOLATE_DROPLETS.filter((d) => d.showOnMobile);
 
 function IngredientMarkerIcon({
   kind,
-  color = '#FFFFFF',
+  color = '#65C4CF',
 }: {
   kind: IngredientMarkerKind;
   color?: string;
@@ -76,7 +62,7 @@ function IngredientMarkerIcon({
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
-          className="shrink-0 discovery-ingredient-icon"
+          className="shrink-0"
         >
           <rect
             x="2"
@@ -85,9 +71,9 @@ function IngredientMarkerIcon({
             height="12"
             rx="2"
             stroke={color}
-            strokeWidth="1.45"
+            strokeWidth="1.5"
           />
-          <path d="M8 2V14M2 8H14" stroke={color} strokeWidth="1.2" />
+          <path d="M8 2V14M2 8H14" stroke={color} strokeWidth="1.25" />
         </svg>
       );
     case 'magnesium':
@@ -98,15 +84,15 @@ function IngredientMarkerIcon({
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
-          className="shrink-0 discovery-ingredient-icon"
+          className="shrink-0"
         >
           <polygon
             points="8,1.5 14,5 14,11 8,14.5 2,11 2,5"
             stroke={color}
-            strokeWidth="1.4"
+            strokeWidth="1.45"
             strokeLinejoin="round"
           />
-          <circle cx="8" cy="8" r="1.9" fill={color} />
+          <circle cx="8" cy="8" r="2" fill={color} />
         </svg>
       );
     case 'calcium':
@@ -117,18 +103,18 @@ function IngredientMarkerIcon({
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
-          className="shrink-0 discovery-ingredient-icon"
+          className="shrink-0"
         >
           <path
             d="M8 1.6L14.4 8L8 14.4L1.6 8L8 1.6Z"
             stroke={color}
-            strokeWidth="1.4"
+            strokeWidth="1.45"
             strokeLinejoin="round"
           />
           <path
             d="M8 5L11 8L8 11L5 8L8 5Z"
             fill={color}
-            fillOpacity="0.65"
+            fillOpacity="0.72"
           />
         </svg>
       );
@@ -140,10 +126,10 @@ function IngredientMarkerIcon({
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
-          className="shrink-0 discovery-ingredient-icon"
+          className="shrink-0"
         >
-          <circle cx="5.6" cy="8" r="3.4" stroke={color} strokeWidth="1.4" />
-          <circle cx="10.4" cy="8" r="3.4" stroke={color} strokeWidth="1.4" />
+          <circle cx="5.6" cy="8" r="3.4" stroke={color} strokeWidth="1.45" />
+          <circle cx="10.4" cy="8" r="3.4" stroke={color} strokeWidth="1.45" />
         </svg>
       );
     case 'iron':
@@ -154,73 +140,42 @@ function IngredientMarkerIcon({
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
-          className="shrink-0 discovery-ingredient-icon"
+          className="shrink-0"
         >
           <path
             d="M8 1.8C8 1.8 13.1 7.1 13.1 10.2C13.1 12.8 10.8 14.4 8 14.4C5.2 14.4 2.9 12.8 2.9 10.2C2.9 7.1 8 1.8 8 1.8Z"
             stroke={color}
-            strokeWidth="1.4"
+            strokeWidth="1.45"
             strokeLinejoin="round"
           />
-          <circle cx="8" cy="10.1" r="1.4" fill={color} />
+          <circle cx="8" cy="10.1" r="1.45" fill={color} />
         </svg>
       );
   }
 }
 
-function ShoppingBagOutlineIcon() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <path
-        d="M4.25 6.75H15.75L16.75 16.5C16.82 17.18 16.29 17.75 15.61 17.75H4.39C3.71 17.75 3.18 17.18 3.25 16.5L4.25 6.75Z"
-        stroke="currentColor"
-        strokeWidth="1.65"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M7 6.75V5.5C7 3.84 8.34 2.5 10 2.5C11.66 2.5 13 3.84 13 5.5V6.75"
-        stroke="currentColor"
-        strokeWidth="1.65"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function EditorialIngredientBlock({
+function IngredientHighlightBlock({
   item,
   activeFlavour,
-  titleColor,
-  capsuleBg,
+  palette,
   reducedMotion,
   staggerMs,
-  fromX = 0,
   testIdPrefix,
 }: {
   item: ProductIngredientHighlight;
   activeFlavour: FlavourId;
-  titleColor: string;
-  capsuleBg: string;
+  palette: DiscoverySectionPalette;
   reducedMotion: boolean;
   staggerMs: number;
-  fromX?: number;
   testIdPrefix: string;
 }) {
   return (
     <article
       data-testid={`${testIdPrefix}-${item.number}`}
-      className="discovery-ingredient-block discovery-phase-item min-w-0 flex flex-col items-start text-left"
+      className="discovery-point-item min-w-0 flex flex-col items-start text-left py-1"
       style={
         {
-          '--disc-item-delay': `${staggerMs}ms`,
-          '--disc-item-x': `${fromX}px`,
+          '--disc-point-delay': `${staggerMs}ms`,
         } as CSSProperties
       }
     >
@@ -230,40 +185,47 @@ function EditorialIngredientBlock({
           reducedMotion ? '' : 'discovery-highlight-enter'
         }`}
       >
-        {/* Small Rounded Deep Teal Identifier Capsule: [01 · Minimal White Line Icon] */}
+        {/* Small, refined number + icon accent treatment (no cards or heavy boxes) */}
         <div
-          className="discovery-ingredient-capsule inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-white select-none"
-          style={{ backgroundColor: capsuleBg }}
+          className="inline-flex items-center gap-2 rounded-full border px-2.5 py-1 select-none chromatic-transition"
+          style={{
+            backgroundColor: palette.pointBadgeBg,
+            borderColor: palette.pointBadgeBorder,
+          }}
         >
-          <span className="text-[11px] font-bold tracking-[0.12em] leading-none tabular-nums">
+          <span
+            className="text-[11px] font-extrabold tracking-[0.14em] leading-none tabular-nums"
+            style={{ color: palette.pointNumber }}
+          >
             {item.number}
           </span>
           <span
             aria-hidden="true"
-            className="w-[3px] h-[3px] rounded-full bg-white/60 shrink-0"
+            className="w-[1px] h-2.5 shrink-0"
+            style={{ backgroundColor: palette.pointSeparator }}
           />
-          <IngredientMarkerIcon kind={item.marker} color="#FFFFFF" />
+          <IngredientMarkerIcon kind={item.marker} color={palette.pointAccent} />
         </div>
 
-        {/* Restrained Desktop Hover Accent Rule */}
-        <span
-          aria-hidden="true"
-          className="hidden lg:block discovery-ingredient-accent-rule h-[1.5px] w-10 mt-2.5 rounded-full"
-          style={{ backgroundColor: DISCOVERY_EDITORIAL_PALETTE.peachStroke }}
-        />
-
-        {/* Editorial Serif Ingredient Title (Exact Client-Supplied Title) */}
+        {/* Bolder, prominent ingredient heading (verbatim client copy) */}
         <h3
-          className="discovery-editorial-serif discovery-ingredient-title mt-3 lg:mt-2 text-[22px] sm:text-[24px] lg:text-[22px] xl:text-[25px] font-semibold leading-[1.12] tracking-[-0.01em] break-words"
-          style={{ color: titleColor }}
+          className="font-display font-extrabold mt-3 text-[19.5px] sm:text-[20.5px] lg:text-[19.5px] xl:text-[21.5px] leading-[1.18] tracking-[-0.02em] break-words chromatic-transition"
+          style={{ color: palette.pointHeading }}
         >
           {item.title}
         </h3>
 
-        {/* Exact Client-Supplied Description (Preserved Word for Word, Natural Wrapping) */}
+        {/* Subtle accent line beneath heading */}
+        <span
+          aria-hidden="true"
+          className="discovery-point-accent block h-[2px] w-8 rounded-full mt-2 chromatic-transition"
+          style={{ backgroundColor: palette.pointAccent }}
+        />
+
+        {/* High-contrast readable ingredient description (verbatim client copy) */}
         <p
-          className="mt-1.5 text-[13.5px] sm:text-[14px] lg:text-[13px] xl:text-[13.8px] leading-[1.56] break-words"
-          style={{ color: DISCOVERY_EDITORIAL_PALETTE.bodyInk }}
+          className="mt-2.5 text-[13.5px] sm:text-[14px] lg:text-[13.2px] xl:text-[13.8px] font-medium leading-[1.58] break-words chromatic-transition"
+          style={{ color: palette.pointDescription }}
         >
           {item.description}
         </p>
@@ -284,15 +246,9 @@ export function IngredientsOrbit({
   modelsReady = true,
   qualityTier = 'high',
   snapshots,
-  hasExplicitPackSelection = false,
-  selectedPackSize = DEFAULT_PACK_SIZE,
-  selectedQuantity = 1,
   onSelectFlavour,
-  onAddToCart,
-  onBuyNow,
-  onOpenPackSelection,
 }: IngredientsOrbitProps) {
-  const { locale, language } = useHappiMeLocale();
+  const { locale } = useHappiMeLocale();
   const product = FLAVOURS[activeFlavour];
   const productCopy = locale.products[activeFlavour];
   const highlights = productCopy.discoveryHighlights;
@@ -302,18 +258,11 @@ export function IngredientsOrbit({
   const rightPoints = highlights.filter(
     (pt) => pt.slot === 'upper-right' || pt.slot === 'lower-right',
   );
-  const editorialTone = getDiscoveryEditorialTone(activeFlavour);
-  const slideIndex = getDiscoverySelectorSlideIndex(activeFlavour);
+  const palette = getDiscoverySectionPalette(activeFlavour);
   const eyebrowText = formatDiscoveryEyebrow(
     locale.discovery.eyebrowPrefix,
     productCopy.editionLabel,
   );
-  const activeVariant = getVariantForFlavourAndPack(
-    activeFlavour,
-    selectedPackSize,
-  );
-  const activeVariantPrice =
-    activeVariant.approvedPricePaise ?? activeVariant.previewPricePaise;
 
   const mobilePieceLimit =
     qualityTier === 'lightweight' ? 2 : MOBILE_PIECES.length;
@@ -348,7 +297,7 @@ export function IngredientsOrbit({
   const pauseMobileFloatRef = useRef(pauseMobileFloat);
   pauseMobileFloatRef.current = pauseMobileFloat;
 
-  // Coordinated 8-phase section arrival trigger (never blocks interaction or delays content)
+  // Lightweight one-shot viewport-entry reveal for the four ingredient highlights
   useEffect(() => {
     if (reducedMotion) {
       setSectionRevealed(true);
@@ -387,9 +336,6 @@ export function IngredientsOrbit({
       const isDesktop = vw >= 1024;
       const isReduced = reducedMotionRef.current;
 
-      // Measure progress from the dedicated product stage itself (Zone B) so p = 0.50
-      // occurs when the product stage is dead-center in the viewport and chocolate reveals
-      // & clears cleanly inside the stage without ever hitting horizontal section borders.
       const stageRect = isDesktop
         ? centerZoneRef.current?.getBoundingClientRect() ?? secRect
         : mobileStageRef.current?.getBoundingClientRect() ?? secRect;
@@ -400,7 +346,6 @@ export function IngredientsOrbit({
       sectionEl.dataset.chocolatePhase = state.phase;
       sectionEl.dataset.chocolateProgress = localP.toFixed(3);
 
-      // Keep desktop layers strictly hidden when outside Section 03 or on mobile/tablet
       const rearLayer = rearLayerRef.current;
       const frontLayer = frontLayerRef.current;
 
@@ -424,9 +369,6 @@ export function IngredientsOrbit({
             ? centerRect.top + centerRect.height * 0.5
             : secRect.top + secRect.height * 0.52;
 
-          // Anchor to the travelling 3D product's live projected bounds while strictly
-          // clamping inside Zone B's safe interior so chocolate NEVER drifts into Zone A
-          // (headline), Zone C (controls), vertical dividers, or left/right ingredient columns.
           const useLiveProjection =
             projection !== null &&
             projection.opacity > 0.05 &&
@@ -494,7 +436,7 @@ export function IngredientsOrbit({
             )}deg)`;
           }
 
-          // 2. Foreground curved dark chocolate ribbon (z-25, cradles lower outer base — strictly above Zone C!)
+          // 2. Foreground curved dark chocolate ribbon (z-25, cradles lower outer base)
           const ribbonWrap = frontRibbonWrapRef.current;
           const ribbonImg = frontRibbonImgRef.current;
           if (ribbonWrap && ribbonImg) {
@@ -522,7 +464,7 @@ export function IngredientsOrbit({
             )}% 0% 0%)`;
           }
 
-          // 3. Art-directed floating dark chocolate squares (strictly clamped within Zone B bounds)
+          // 3. Art-directed floating dark chocolate squares (clamped within Zone B bounds)
           for (const piece of CHOCOLATE_PIECES) {
             const el = desktopPieceRefs.current[piece.id];
             const floatEl = desktopPieceFloatRefs.current[piece.id];
@@ -690,34 +632,12 @@ export function IngredientsOrbit({
     };
   }, [activeFlavour, reducedMotion]);
 
-  const handlePurchaseTrigger = (intent: DiscoveryPurchaseIntent) => {
-    const resolution = resolveDiscoveryPurchaseAction({
-      intent,
-      flavourId: activeFlavour,
-      hasExplicitPackSelection,
-      selectedPackSize,
-      selectedQuantity,
-    });
-
-    if (resolution.type === 'open-pack-selection') {
-      onOpenPackSelection?.(resolution.flavourId);
-      return;
-    }
-
-    if (resolution.type === 'add-to-bag') {
-      onAddToCart?.(resolution.flavourId, resolution.quantity, resolution.packSize);
-      return;
-    }
-
-    onBuyNow?.(resolution.flavourId, resolution.quantity, resolution.packSize);
-  };
-
   const activeSnapshot = snapshots?.[activeFlavour];
-  const arrivalStateClass = reducedMotion
-    ? 'discovery-reduced-motion'
+  const revealClass = reducedMotion
+    ? 'discovery-section-reduced'
     : sectionRevealed
-      ? 'discovery-revealed'
-      : 'discovery-waiting';
+      ? 'discovery-section-revealed'
+      : 'discovery-section-waiting';
 
   const debugZones =
     import.meta.env.DEV &&
@@ -730,59 +650,20 @@ export function IngredientsOrbit({
       ref={sectionRef}
       data-stage-scene="ingredients"
       data-testid="discovery-chocolate-section"
-      data-editorial-design="variation-01"
-      className={`relative scroll-mt-[56px] sm:scroll-mt-[62px] py-12 sm:py-16 lg:py-0 lg:pt-[70px] xl:pt-[74px] lg:pb-6 xl:pb-7 lg:min-h-[clamp(720px,100svh,1040px)] lg:flex lg:flex-col lg:justify-between overflow-x-clip overflow-y-clip ${arrivalStateClass}`}
+      className={`chromatic-transition relative scroll-mt-[56px] sm:scroll-mt-[62px] py-12 sm:py-16 lg:py-0 lg:pt-[70px] xl:pt-[74px] lg:pb-6 xl:pb-7 lg:min-h-[clamp(720px,100svh,1040px)] lg:flex lg:flex-col lg:justify-between overflow-x-clip overflow-y-clip ${revealClass}`}
       style={{
-        backgroundColor: DISCOVERY_EDITORIAL_PALETTE.canvasIvory,
-        color: DISCOVERY_EDITORIAL_PALETTE.darkTeal,
+        backgroundColor: palette.background,
+        color: palette.ink,
       }}
     >
-      {/* LAYER 01: Approved Organic Editorial Corner Accents (Strictly Non-Interactive & Outside Reading Safe Zones) */}
+      {/* Subtle Original Central Ambient Atmosphere Glow Behind the Product */}
       <div
         aria-hidden="true"
-        data-testid="discovery-corner-accents"
-        className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden"
-      >
-        {/* TOP RIGHT: Refined Peach Pink Organic Curve + Thin Decorative Curved Line */}
-        <svg
-          viewBox="0 0 420 360"
-          fill="none"
-          className="absolute top-0 right-0 w-[160px] sm:w-[240px] lg:w-[300px] xl:w-[360px] h-auto"
-        >
-          <path
-            d="M118 0C128 74 166 132 232 164C294 194 358 206 420 258V0H118Z"
-            fill={DISCOVERY_EDITORIAL_PALETTE.peachPink}
-            fillOpacity="0.46"
-          />
-          <path
-            d="M84 0C98 92 146 158 220 192C290 224 354 238 420 296"
-            stroke={DISCOVERY_EDITORIAL_PALETTE.peachStroke}
-            strokeWidth="1.25"
-            strokeOpacity="0.72"
-            strokeLinecap="round"
-          />
-        </svg>
-
-        {/* BOTTOM LEFT: Sophisticated Deep Teal Organic Curve + Thin Decorative Curved Line */}
-        <svg
-          viewBox="0 0 420 360"
-          fill="none"
-          className="absolute bottom-0 left-0 w-[165px] sm:w-[245px] lg:w-[310px] xl:w-[375px] h-auto"
-        >
-          <path
-            d="M0 108C66 144 134 158 194 196C256 236 292 292 312 360H0V108Z"
-            fill={DISCOVERY_EDITORIAL_PALETTE.deepTeal}
-            fillOpacity="0.22"
-          />
-          <path
-            d="M0 74C78 112 152 130 218 174C284 218 326 282 348 360"
-            stroke={DISCOVERY_EDITORIAL_PALETTE.deepTeal}
-            strokeWidth="1.25"
-            strokeOpacity="0.42"
-            strokeLinecap="round"
-          />
-        </svg>
-      </div>
+        className="absolute inset-0 pointer-events-none select-none z-0 chromatic-transition"
+        style={{
+          background: `radial-gradient(circle at 50% 52%, ${palette.ambientGlow} 0%, rgba(0, 0, 0, 0) 62%)`,
+        }}
+      />
 
       {/* DESKTOP LAYERS 02 & 03: Rear Dark Chocolate Pieces, Droplets & Main Sculptural Splash (Strictly BEHIND z-20 3D Product) */}
       <div
@@ -804,7 +685,7 @@ export function IngredientsOrbit({
           onError={handleAssetError}
           className="absolute top-0 left-0 object-contain will-change-transform"
           style={{
-            filter: 'drop-shadow(0 24px 32px rgba(45, 25, 18, 0.24))',
+            filter: 'drop-shadow(0 24px 32px rgba(24, 12, 8, 0.34))',
           }}
         />
 
@@ -836,8 +717,8 @@ export function IngredientsOrbit({
                 className="w-full h-full object-contain"
                 style={{
                   filter: piece.depthBrightness
-                    ? `brightness(${piece.depthBrightness}) drop-shadow(0 12px 18px rgba(45, 25, 18, 0.22))`
-                    : 'drop-shadow(0 16px 22px rgba(45, 25, 18, 0.28))',
+                    ? `brightness(${piece.depthBrightness}) drop-shadow(0 12px 18px rgba(24, 12, 8, 0.30))`
+                    : 'drop-shadow(0 16px 22px rgba(24, 12, 8, 0.36))',
                 }}
               />
             </div>
@@ -863,7 +744,7 @@ export function IngredientsOrbit({
               onError={handleAssetError}
               className="w-full h-full object-contain"
               style={{
-                filter: 'drop-shadow(0 8px 12px rgba(45, 25, 18, 0.24))',
+                filter: 'drop-shadow(0 8px 12px rgba(24, 12, 8, 0.32))',
               }}
             />
           </div>
@@ -885,7 +766,7 @@ export function IngredientsOrbit({
           className="absolute top-0 left-0 will-change-transform"
           style={{
             opacity: 0,
-            filter: 'drop-shadow(0 14px 18px rgba(45, 25, 18, 0.28))',
+            filter: 'drop-shadow(0 14px 18px rgba(24, 12, 8, 0.36))',
           }}
         >
           <img
@@ -925,7 +806,7 @@ export function IngredientsOrbit({
                 onError={handleAssetError}
                 className="w-full h-full object-contain"
                 style={{
-                  filter: 'drop-shadow(0 20px 26px rgba(45, 25, 18, 0.34))',
+                  filter: 'drop-shadow(0 20px 26px rgba(24, 12, 8, 0.42))',
                 }}
               />
             </div>
@@ -951,16 +832,16 @@ export function IngredientsOrbit({
               onError={handleAssetError}
               className="w-full h-full object-contain"
               style={{
-                filter: 'drop-shadow(0 10px 14px rgba(45, 25, 18, 0.28))',
+                filter: 'drop-shadow(0 10px 14px rgba(24, 12, 8, 0.34))',
               }}
             />
           </div>
         ))}
       </div>
 
-      {/* LAYER 07: Three-Zone Document Flow (Zone A Editorial Header | Zone B 3-Col Stage | Zone C Summary & Controls) */}
+      {/* THREE-ZONE DOCUMENT FLOW (Zone A Original Header | Zone B 3-Col Stage | Zone C Original Summary & Switcher) */}
       <div className="relative lg:z-30 happime-container px-4 min-[375px]:px-5 sm:px-8 lg:px-8 xl:px-10 lg:flex-1 lg:flex lg:flex-col lg:justify-between lg:min-h-0">
-        {/* ZONE A — EDITORIAL HEADER (Dedicated normal-flow block strictly above Zone B) */}
+        {/* ZONE A — ORIGINAL HEADER */}
         <header
           data-discovery-zone="header"
           data-testid="discovery-header-zone"
@@ -968,138 +849,66 @@ export function IngredientsOrbit({
             debugZones ? 'outline outline-2 outline-dashed outline-cyan-300' : ''
           }`}
         >
-          {/* Phase 01: Eyebrow Framed by Thin Decorative Horizontal Lines */}
-          <div className="discovery-phase-eyebrow flex items-center justify-center gap-3 sm:gap-4 mb-2 sm:mb-2.5 lg:mb-1.5">
-            <span
-              aria-hidden="true"
-              className="discovery-eyebrow-rule h-[1px] w-7 sm:w-12 lg:w-16 origin-right shrink-0"
-              style={{ backgroundColor: editorialTone.eyebrowRuleColor }}
-            />
-            <p
-              data-testid="discovery-eyebrow"
-              className="text-[10px] sm:text-[11px] font-bold tracking-[0.16em] sm:tracking-[0.18em] uppercase leading-snug"
-              style={{ color: DISCOVERY_EDITORIAL_PALETTE.deepTeal }}
-            >
-              <BrandText text={eyebrowText} />
-            </p>
-            <span
-              aria-hidden="true"
-              className="discovery-eyebrow-rule h-[1px] w-7 sm:w-12 lg:w-16 origin-left shrink-0"
-              style={{ backgroundColor: editorialTone.eyebrowRuleColor }}
-            />
-          </div>
-
-          {/* Phases 02 & 03: Editorial Serif Headline + Refined Italic Emphasis + Animated Peach Pink Underline */}
-          <h2
-            className="discovery-editorial-serif text-[clamp(2.05rem,8.4vw,2.95rem)] lg:text-[clamp(2.25rem,min(3vw,4.5vh),3.2rem)] leading-[1.03] tracking-[-0.015em] headline-balance"
-            style={{ color: DISCOVERY_EDITORIAL_PALETTE.deepTeal }}
+          <p
+            data-testid="discovery-eyebrow"
+            className="text-[10.5px] sm:text-[11.5px] font-bold tracking-[0.18em] uppercase leading-snug mb-2 sm:mb-2.5 lg:mb-1.5 chromatic-transition"
+            style={{ color: palette.eyebrowInk }}
           >
-            <span className="block overflow-hidden pb-0.5">
-              <span className="block discovery-mask-line-1 font-semibold">
-                {locale.discovery.headlineLines[0]}
-              </span>
-            </span>
-            <span className="block overflow-hidden pb-2">
-              <span className="inline-block relative discovery-mask-line-2 italic font-medium">
-                {locale.discovery.headlineLines[1]}
-                {/* Hand-Drawn-Style Peach Pink Underline Beneath Meaningful Phrase */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 320 14"
-                  fill="none"
-                  preserveAspectRatio="none"
-                  className="absolute left-0 -bottom-1.5 w-full h-[9px] sm:h-[11px] pointer-events-none"
-                >
-                  <path
-                    d="M4 9.5C72 3.2 184 2.4 316 8.2"
-                    stroke={DISCOVERY_EDITORIAL_PALETTE.peachPink}
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                    className="discovery-underline-path"
-                  />
-                </svg>
-              </span>
-            </span>
+            <BrandText text={eyebrowText} />
+          </p>
+
+          <h2
+            className="font-display font-extrabold text-[clamp(2rem,8vw,2.85rem)] lg:text-[clamp(2.2rem,min(2.95vw,4.3vh),3.1rem)] leading-[1.06] tracking-[-0.025em] headline-balance chromatic-transition"
+            style={{ color: palette.ink }}
+          >
+            <span className="block">{locale.discovery.headlineLines[0]}</span>
+            <span className="block">{locale.discovery.headlineLines[1]}</span>
           </h2>
 
-          {/* Supporting Description */}
           <p
-            className="discovery-phase-subtitle mt-1.5 sm:mt-2 lg:mt-1 text-[13.5px] sm:text-[14.5px] lg:text-[13.5px] xl:text-[14px] leading-[1.48] max-w-[60ch] mx-auto"
-            style={{ color: DISCOVERY_EDITORIAL_PALETTE.subtitleInk }}
+            className="mt-2 sm:mt-2.5 lg:mt-1.5 text-[13.5px] sm:text-[14.5px] lg:text-[13.8px] leading-[1.52] max-w-[58ch] mx-auto chromatic-transition"
+            style={{ color: palette.subtitleInk }}
           >
             {locale.discovery.subtitle}
           </p>
         </header>
 
-        {/* ZONE B — DESKTOP 3-COLUMN SYMMETRICAL EDITORIAL COMPOSITION (~26% Left | ~48% Center Stage | ~26% Right) */}
+        {/* ZONE B — ORIGINAL DESKTOP 3-COLUMN STAGE (Left 01/02 | Center Bottle & Chocolate Stage | Right 03/04) */}
         <div
           data-discovery-zone="stage"
           className="hidden lg:grid lg:grid-cols-[minmax(250px,26%)_1fr_minmax(250px,26%)] gap-5 xl:gap-8 items-stretch flex-1 min-h-0 max-w-[1340px] w-full mx-auto"
         >
-          {/* LEFT EDITORIAL COLUMN: Ingredients 01 & 02 + Symmetrical Architectural Vertical & Horizontal Dividers */}
-          <div className="relative min-w-0 pr-6 xl:pr-8 py-2 xl:py-3 flex flex-col justify-center">
-            {/* Architectural Vertical Divider on Inner Edge (Strictly Outside Center Bottle Safe Zone) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute top-2 bottom-2 right-0 flex flex-col items-center justify-between"
-            >
-              <span
-                className="discovery-divider-dot w-[6px] h-[6px] rounded-full shrink-0 -translate-x-[2.5px]"
-                style={{ backgroundColor: editorialTone.activeDotColor }}
-              />
-              <span
-                className="discovery-divider-v flex-1 w-[1px] origin-top"
-                style={{ backgroundColor: DISCOVERY_EDITORIAL_PALETTE.dividerLine }}
-              />
-              <span
-                className="discovery-divider-dot w-[6px] h-[6px] rounded-full shrink-0 -translate-x-[2.5px]"
-                style={{ backgroundColor: editorialTone.activeDotColor }}
-              />
-            </div>
-
+          {/* LEFT COLUMN: Highlighted Ingredients 01 & 02 */}
+          <div className="relative min-w-0 pr-2 xl:pr-4 py-1.5 xl:py-2 flex flex-col justify-center">
             <div className="grid grid-rows-[1fr_auto_1fr] items-center gap-y-4 xl:gap-y-5 h-full w-full max-w-[296px]">
               <div className="flex flex-col justify-center">
                 {leftPoints[0] && (
-                  <EditorialIngredientBlock
+                  <IngredientHighlightBlock
                     item={leftPoints[0]}
                     activeFlavour={activeFlavour}
-                    titleColor={editorialTone.titleColor}
-                    capsuleBg={editorialTone.capsuleBg}
+                    palette={palette}
                     reducedMotion={reducedMotion}
-                    staggerMs={260}
-                    fromX={-10}
+                    staggerMs={60}
                     testIdPrefix="discovery-point"
                   />
                 )}
               </div>
 
-              {/* Delicate Horizontal Divider + Peach Pink T-Junction Accent (Locked to Exact Midpoint) */}
+              {/* Refined Horizontal Divider Between 01 & 02 */}
               <div
                 aria-hidden="true"
-                className="relative flex items-center pointer-events-none select-none -mr-6 xl:-mr-8"
-              >
-                <span
-                  className="discovery-divider-h block h-[1px] flex-1 origin-left"
-                  style={{
-                    backgroundColor: DISCOVERY_EDITORIAL_PALETTE.dividerHorizontal,
-                  }}
-                />
-                <span
-                  className="discovery-divider-dot w-[7px] h-[7px] rounded-full shrink-0 translate-x-[3px]"
-                  style={{ backgroundColor: editorialTone.activeDotColor }}
-                />
-              </div>
+                className="h-[1px] w-full pointer-events-none select-none chromatic-transition"
+                style={{ background: palette.dividerGradient }}
+              />
 
               <div className="flex flex-col justify-center">
                 {leftPoints[1] && (
-                  <EditorialIngredientBlock
+                  <IngredientHighlightBlock
                     item={leftPoints[1]}
                     activeFlavour={activeFlavour}
-                    titleColor={editorialTone.titleColor}
-                    capsuleBg={editorialTone.capsuleBg}
+                    palette={palette}
                     reducedMotion={reducedMotion}
-                    staggerMs={340}
-                    fromX={-10}
+                    staggerMs={130}
                     testIdPrefix="discovery-point"
                   />
                 )}
@@ -1112,87 +921,51 @@ export function IngredientsOrbit({
             ref={centerZoneRef}
             data-testid="discovery-center-zone"
             aria-hidden="true"
-            className={`relative min-w-0 lg:min-h-[clamp(330px,42svh,475px)] pointer-events-none flex items-end justify-center ${
+            className={`relative min-w-0 lg:min-h-[clamp(320px,40svh,465px)] pointer-events-none flex items-end justify-center ${
               debugZones ? 'outline outline-2 outline-dashed outline-emerald-300' : ''
             }`}
           >
-            {/* Subtle Art-Directed Contact Shadow Anchoring Bottle onto Warm Ivory Canvas */}
+            {/* Subtle Contact Shadow Anchoring Bottle */}
             <div
-              className="w-[180px] xl:w-[215px] h-[22px] rounded-full mb-3 opacity-50"
-              style={{
-                background:
-                  'radial-gradient(ellipse at center, rgba(61, 34, 27, 0.22) 0%, rgba(61, 34, 27, 0.06) 56%, rgba(61, 34, 27, 0) 100%)',
-              }}
+              className="w-[180px] xl:w-[215px] h-[22px] rounded-full mb-2.5 opacity-60 chromatic-transition"
+              style={{ background: palette.contactShadow }}
             />
           </div>
 
-          {/* RIGHT EDITORIAL COLUMN: Ingredients 03 & 04 + Mirror-Symmetrical Architectural Dividers */}
+          {/* RIGHT COLUMN: Highlighted Ingredients 03 & 04 */}
           <div
             data-discovery-zone="right-col"
-            className="relative min-w-0 pl-6 xl:pl-8 py-2 xl:py-3 flex flex-col justify-center"
+            className="relative min-w-0 pl-2 xl:pl-4 py-1.5 xl:py-2 flex flex-col justify-center"
           >
-            {/* Architectural Vertical Divider on Inner Edge (Strictly Outside Center Bottle Safe Zone) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute top-2 bottom-2 left-0 flex flex-col items-center justify-between"
-            >
-              <span
-                className="discovery-divider-dot w-[6px] h-[6px] rounded-full shrink-0 translate-x-[2.5px]"
-                style={{ backgroundColor: editorialTone.activeDotColor }}
-              />
-              <span
-                className="discovery-divider-v flex-1 w-[1px] origin-top"
-                style={{ backgroundColor: DISCOVERY_EDITORIAL_PALETTE.dividerLine }}
-              />
-              <span
-                className="discovery-divider-dot w-[6px] h-[6px] rounded-full shrink-0 translate-x-[2.5px]"
-                style={{ backgroundColor: editorialTone.activeDotColor }}
-              />
-            </div>
-
             <div className="grid grid-rows-[1fr_auto_1fr] items-center gap-y-4 xl:gap-y-5 h-full w-full max-w-[296px] ml-auto">
               <div className="flex flex-col justify-center">
                 {rightPoints[0] && (
-                  <EditorialIngredientBlock
+                  <IngredientHighlightBlock
                     item={rightPoints[0]}
                     activeFlavour={activeFlavour}
-                    titleColor={editorialTone.titleColor}
-                    capsuleBg={editorialTone.capsuleBg}
+                    palette={palette}
                     reducedMotion={reducedMotion}
-                    staggerMs={300}
-                    fromX={10}
+                    staggerMs={200}
                     testIdPrefix="discovery-point"
                   />
                 )}
               </div>
 
-              {/* Delicate Horizontal Divider + Peach Pink T-Junction Accent (Locked to Exact Midpoint) */}
+              {/* Refined Horizontal Divider Between 03 & 04 */}
               <div
                 aria-hidden="true"
-                className="relative flex items-center pointer-events-none select-none -ml-6 xl:-ml-8"
-              >
-                <span
-                  className="discovery-divider-dot w-[7px] h-[7px] rounded-full shrink-0 -translate-x-[3px]"
-                  style={{ backgroundColor: editorialTone.activeDotColor }}
-                />
-                <span
-                  className="discovery-divider-h block h-[1px] flex-1 origin-right"
-                  style={{
-                    backgroundColor: DISCOVERY_EDITORIAL_PALETTE.dividerHorizontal,
-                  }}
-                />
-              </div>
+                className="h-[1px] w-full pointer-events-none select-none chromatic-transition"
+                style={{ background: palette.dividerGradient }}
+              />
 
               <div className="flex flex-col justify-center">
                 {rightPoints[1] && (
-                  <EditorialIngredientBlock
+                  <IngredientHighlightBlock
                     item={rightPoints[1]}
                     activeFlavour={activeFlavour}
-                    titleColor={editorialTone.titleColor}
-                    capsuleBg={editorialTone.capsuleBg}
+                    palette={palette}
                     reducedMotion={reducedMotion}
-                    staggerMs={380}
-                    fromX={10}
+                    staggerMs={270}
                     testIdPrefix="discovery-point"
                   />
                 )}
@@ -1201,7 +974,7 @@ export function IngredientsOrbit({
           </div>
         </div>
 
-        {/* MOBILE & TABLET STEP 04: Dedicated Separately Art-Directed Central Chocolate & Bottle Stage */}
+        {/* MOBILE & TABLET CENTRAL CHOCOLATE & BOTTLE STAGE */}
         <div className="lg:hidden">
           <div
             ref={mobileStageRef}
@@ -1209,14 +982,11 @@ export function IngredientsOrbit({
             data-testid="discovery-mobile-chocolate-stage"
             className="relative h-[275px] min-[375px]:h-[310px] sm:h-[370px] w-full flex items-center justify-center my-2 sm:my-3 select-none"
           >
-            {/* Subtle Warm Ivory Contact Shadow */}
+            {/* Subtle Contact Shadow */}
             <div
               aria-hidden="true"
-              className="absolute bottom-3 w-[150px] sm:w-[190px] h-[20px] rounded-full pointer-events-none z-[10]"
-              style={{
-                background:
-                  'radial-gradient(ellipse at center, rgba(61, 34, 27, 0.22) 0%, rgba(61, 34, 27, 0) 75%)',
-              }}
+              className="absolute bottom-3 w-[150px] sm:w-[190px] h-[20px] rounded-full pointer-events-none z-[10] chromatic-transition"
+              style={{ background: palette.contactShadow }}
             />
 
             {/* Compact Rear Liquid Dark Chocolate Splash (Strictly BEHIND z-20 3D jar) */}
@@ -1231,7 +1001,7 @@ export function IngredientsOrbit({
               aria-hidden="true"
               className="absolute z-[15] w-[264px] min-[375px]:w-[298px] sm:w-[360px] max-w-[90%] h-auto object-contain pointer-events-none will-change-transform"
               style={{
-                filter: 'drop-shadow(0 16px 22px rgba(45, 25, 18, 0.26))',
+                filter: 'drop-shadow(0 16px 22px rgba(24, 12, 8, 0.34))',
               }}
             />
 
@@ -1266,7 +1036,7 @@ export function IngredientsOrbit({
                     onError={handleAssetError}
                     className="w-full h-full object-contain"
                     style={{
-                      filter: 'drop-shadow(0 12px 16px rgba(45, 25, 18, 0.3))',
+                      filter: 'drop-shadow(0 12px 16px rgba(24, 12, 8, 0.36))',
                     }}
                   />
                 </div>
@@ -1311,7 +1081,7 @@ export function IngredientsOrbit({
                     referrerPolicy="no-referrer"
                     className="h-full w-auto object-contain"
                     style={{
-                      filter: 'drop-shadow(0 18px 26px rgba(45, 25, 18, 0.28))',
+                      filter: 'drop-shadow(0 18px 26px rgba(24, 12, 8, 0.34))',
                     }}
                   />
                 ) : (
@@ -1328,7 +1098,7 @@ export function IngredientsOrbit({
               aria-hidden="true"
               className="absolute z-[25] bottom-0 sm:bottom-[4px] -translate-x-2 w-[156px] min-[375px]:w-[170px] sm:w-[202px] pointer-events-none"
               style={{
-                filter: 'drop-shadow(0 12px 16px rgba(45, 25, 18, 0.28))',
+                filter: 'drop-shadow(0 12px 16px rgba(24, 12, 8, 0.34))',
               }}
             >
               <img
@@ -1343,85 +1113,9 @@ export function IngredientsOrbit({
               />
             </div>
           </div>
-        </div>
 
-        {/* ZONE C — CENTRAL PRODUCT SUMMARY, SEGMENTED SWITCHER, MOBILE INGREDIENTS & PURCHASING CONTROLS */}
-        <div
-          data-discovery-zone="controls"
-          data-testid="discovery-controls-zone"
-          className={`discovery-phase-controls relative z-30 pt-4 sm:pt-5 lg:pt-1.5 xl:pt-2 w-full max-w-[560px] mx-auto flex flex-col items-center text-center ${
-            debugZones ? 'outline outline-2 outline-dashed outline-amber-300' : ''
-          }`}
-        >
-          {/* Steps 05 & 06: Active Product Name (Editorial Serif) & Verified Summary */}
-          <div
-            key={`summary-${activeFlavour}`}
-            className={`order-1 flex flex-col items-center gap-0.5 ${
-              reducedMotion ? '' : 'discovery-highlight-enter'
-            }`}
-          >
-            <h3
-              data-testid="discovery-product-name"
-              className="discovery-editorial-serif font-semibold text-[26px] sm:text-[28px] lg:text-[25px] xl:text-[28px] leading-[1.08] tracking-[-0.01em]"
-              style={{ color: editorialTone.productNameColor }}
-            >
-              {productCopy.name}
-            </h3>
-            <p
-              data-testid="discovery-product-summary"
-              className="text-[13px] sm:text-[13.5px] lg:text-[12.8px] leading-[1.46] max-w-[54ch]"
-              style={{ color: DISCOVERY_EDITORIAL_PALETTE.subtitleInk }}
-            >
-              {productCopy.discoveryControlsSubtitle}
-            </p>
-          </div>
-
-          {/* Step 07: Unified Pill-Shaped Segmented Product Switcher (Smoothly Sliding Deep Teal Active Pill) */}
-          <div className="order-2 mt-4 lg:mt-2.5 w-full flex justify-center">
-            <div
-              role="group"
-              aria-label={locale.discovery.selectorGroupAria}
-              data-testid="discovery-segmented-switcher"
-              className="relative inline-grid grid-cols-2 items-center p-1 rounded-full border-[1.5px] w-full max-w-[368px] sm:w-[376px]"
-              style={{
-                backgroundColor: DISCOVERY_EDITORIAL_PALETTE.capsuleIvory,
-                borderColor: DISCOVERY_EDITORIAL_PALETTE.deepTeal,
-              }}
-            >
-              {/* Smoothly Sliding Deep Teal Active Pill Background (300ms ease-out) */}
-              <span
-                aria-hidden="true"
-                className="discovery-pill-slider pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full"
-                style={{
-                  backgroundColor: DISCOVERY_EDITORIAL_PALETTE.deepTeal,
-                  transform: `translate3d(${slideIndex * 100}%, 0, 0)`,
-                }}
-              />
-              {FLAVOUR_LIST.map((flavour) => {
-                const selected = flavour.id === activeFlavour;
-                return (
-                  <button
-                    key={flavour.id}
-                    type="button"
-                    onClick={() => onSelectFlavour(flavour.id)}
-                    aria-pressed={selected}
-                    data-testid={`discovery-switch-${flavour.id}`}
-                    className="relative z-10 min-h-[44px] lg:min-h-[38px] px-2.5 min-[360px]:px-3.5 sm:px-4 rounded-full text-[10.5px] min-[360px]:text-[11px] sm:text-[11.5px] font-bold tracking-[0.07em] sm:tracking-[0.09em] uppercase whitespace-nowrap transition-colors duration-200 cursor-pointer flex items-center justify-center"
-                    style={{
-                      color: selected
-                        ? '#FFFFFF'
-                        : DISCOVERY_EDITORIAL_PALETTE.deepTeal,
-                    }}
-                  >
-                    {flavour.indexLabel} — {flavour.shortName}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Mobile & Tablet Step 08: Dedicated Editorial Four Ingredient Blocks (Single-Col Narrow Phone -> 2-Col Tablet) */}
-          <div className="order-3 lg:hidden w-full mt-7 sm:mt-8 text-left">
+          {/* MOBILE & TABLET FOUR HIGHLIGHTED INGREDIENT POINTS */}
+          <div className="w-full max-w-[680px] mx-auto mt-6 sm:mt-7 text-left">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-0 sm:gap-y-6">
               {highlights.map((item, idx) => (
                 <div
@@ -1432,80 +1126,73 @@ export function IngredientsOrbit({
                       : ''
                   } ${idx >= 2 ? 'sm:pt-6 sm:border-t' : ''}`}
                   style={{
-                    borderColor: DISCOVERY_EDITORIAL_PALETTE.dividerHorizontal,
+                    borderColor: palette.dividerSolid,
                   }}
                 >
-                  <EditorialIngredientBlock
+                  <IngredientHighlightBlock
                     item={item}
                     activeFlavour={activeFlavour}
-                    titleColor={editorialTone.titleColor}
-                    capsuleBg={editorialTone.capsuleBg}
+                    palette={palette}
                     reducedMotion={reducedMotion}
-                    staggerMs={120 + idx * 60}
+                    staggerMs={60 + idx * 70}
                     testIdPrefix="discovery-mobile-point"
                   />
                 </div>
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Step 09 (Mobile) / Bottom Row (Desktop): Matching Rounded Capsule Purchasing Buttons */}
-          <div className="order-4 mt-7 sm:mt-8 lg:mt-2.5 w-full flex flex-col items-center gap-1.5">
-            <div className="flex flex-col min-[360px]:flex-row items-stretch min-[360px]:items-center justify-center gap-2.5 sm:gap-3 w-full max-w-[368px] sm:max-w-none sm:w-auto">
-              <button
-                type="button"
-                onClick={() => handlePurchaseTrigger('add-to-bag')}
-                data-testid="discovery-add-to-bag"
-                aria-label={
-                  hasExplicitPackSelection
-                    ? `${locale.collection.addToBagPrefix} — ${productCopy.name} (${activeVariant.packSize} Bites)`
-                    : `${locale.collection.addToBagPrefix} — ${productCopy.name} (${language === 'hi' ? 'पैक चुनें' : 'Select pack size'})`
-                }
-                className="min-h-[46px] lg:min-h-[42px] flex-1 sm:flex-initial sm:min-w-[164px] px-5 sm:px-7 rounded-full border-[1.5px] inline-flex items-center justify-center gap-2 text-[12.5px] sm:text-[13px] font-bold tracking-[0.03em] whitespace-nowrap transition-all duration-200 hover:bg-[#0B6477]/8 active:scale-[0.98] cursor-pointer"
-                style={{
-                  borderColor: DISCOVERY_EDITORIAL_PALETTE.deepTeal,
-                  backgroundColor: DISCOVERY_EDITORIAL_PALETTE.capsuleIvory,
-                  color: DISCOVERY_EDITORIAL_PALETTE.deepTeal,
-                }}
-              >
-                <ShoppingBagOutlineIcon />
-                <span>{locale.collection.addToBagPrefix}</span>
-              </button>
+        {/* ZONE C — ORIGINAL BOTTOM PRODUCT SUMMARY & PRODUCT-SWITCHING CONTROLS */}
+        <div
+          data-discovery-zone="controls"
+          data-testid="discovery-controls-zone"
+          className={`relative z-30 pt-8 sm:pt-9 lg:pt-2 xl:pt-2.5 w-full max-w-[560px] mx-auto flex flex-col items-center text-center ${
+            debugZones ? 'outline outline-2 outline-dashed outline-amber-300' : ''
+          }`}
+        >
+          <div
+            key={`summary-${activeFlavour}`}
+            className={`flex flex-col items-center gap-1 ${
+              reducedMotion ? '' : 'discovery-highlight-enter'
+            }`}
+          >
+            <h3
+              data-testid="discovery-product-name"
+              className="font-display font-bold text-[22px] sm:text-[24px] lg:text-[21px] xl:text-[23px] leading-[1.15] tracking-[-0.02em] chromatic-transition"
+              style={{ color: palette.ink }}
+            >
+              {productCopy.name}
+            </h3>
+            <p
+              data-testid="discovery-product-summary"
+              className="text-[13px] sm:text-[13.5px] lg:text-[13px] leading-[1.48] max-w-[54ch] chromatic-transition"
+              style={{ color: palette.subtitleInk }}
+            >
+              {productCopy.discoveryControlsSubtitle}
+            </p>
+          </div>
 
-              <button
-                type="button"
-                onClick={() => handlePurchaseTrigger('buy-now')}
-                data-testid="discovery-buy-now"
-                aria-label={
-                  hasExplicitPackSelection
-                    ? `${locale.hero.buyNowPrefix} — ${productCopy.name} (${activeVariant.packSize} Bites)`
-                    : `${locale.hero.buyNowPrefix} — ${productCopy.name} (${language === 'hi' ? 'पैक चुनें' : 'Select pack size'})`
-                }
-                className="discovery-buy-btn min-h-[46px] lg:min-h-[42px] flex-1 sm:flex-initial sm:min-w-[164px] px-5 sm:px-7 rounded-full border-[1.5px] inline-flex items-center justify-center gap-2 text-[12.5px] sm:text-[13px] font-bold tracking-[0.03em] text-white whitespace-nowrap transition-all duration-200 hover:brightness-95 active:scale-[0.98] cursor-pointer"
-                style={{
-                  borderColor: DISCOVERY_EDITORIAL_PALETTE.deepTeal,
-                  backgroundColor: DISCOVERY_EDITORIAL_PALETTE.deepTeal,
-                  boxShadow: '0 10px 22px -12px rgba(7, 61, 73, 0.52)',
-                }}
-              >
-                <span>{locale.hero.buyNowPrefix}</span>
-                <span aria-hidden="true" className="discovery-cta-arrow text-[14px] leading-none">
-                  →
-                </span>
-              </button>
-            </div>
-
-            {hasExplicitPackSelection && activeVariantPrice !== null && (
-              <p
-                data-testid="discovery-selected-variant-cue"
-                className="text-[11.5px] font-medium tracking-[0.02em]"
-                style={{ color: DISCOVERY_EDITORIAL_PALETTE.subtitleInk }}
-              >
-                {activeVariant.packSize} {language === 'hi' ? 'बाइट्स' : 'Bites'} ·{' '}
-                {language === 'hi' ? activeVariant.packNameHi : activeVariant.packName} ·{' '}
-                {formatPricePaise(activeVariantPrice)}
-              </p>
-            )}
+          <div className="mt-4 lg:mt-3 w-full max-w-[330px]">
+            <SoftMotionSegmentedControl
+              testId="discovery-product-switcher"
+              ariaLabel={locale.discovery.selectorGroupAria}
+              surface={activeFlavour === 'bergamot' ? 'calm-surface' : 'period-surface'}
+              value={activeFlavour}
+              onChange={onSelectFlavour}
+              reducedMotion={reducedMotion}
+              size="sm"
+              fullWidth
+              options={FLAVOUR_LIST.map((flavour) => ({
+                id: flavour.id,
+                testId: `discovery-switch-${flavour.id}`,
+                label: (
+                  <span className="text-[11px] sm:text-[11.5px] font-extrabold tracking-[0.07em] uppercase tabular-nums">
+                    {flavour.indexLabel} — {flavour.shortName}
+                  </span>
+                ),
+              }))}
+            />
           </div>
         </div>
       </div>

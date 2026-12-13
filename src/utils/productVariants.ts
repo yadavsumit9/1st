@@ -80,7 +80,6 @@ export interface BoutiqueWorldCopy {
   readonly productName: string;
   readonly hookLines: readonly [string, string];
   readonly supportingTagline: string;
-  readonly productRoute: string;
 }
 
 export interface BoutiqueSectionCopy {
@@ -96,8 +95,6 @@ export interface BoutiqueSectionCopy {
   readonly addToBagLabel: string;
   readonly addedToBagLabel: string;
   readonly buyNowLabel: string;
-  readonly exploreDetailsLabel: string;
-  readonly viewDetailsCue: string;
   readonly previewPriceLabel: string;
   readonly pricePendingLabel: string;
   readonly comingSoonLabel: string;
@@ -558,8 +555,6 @@ export function getBoutiqueSectionCopy(lang: LanguageCode): BoutiqueSectionCopy 
       addToBagLabel: 'बैग में जोड़ें',
       addedToBagLabel: 'बैग में जोड़ा गया',
       buyNowLabel: 'अभी खरीदें',
-      exploreDetailsLabel: 'प्रोडक्ट विवरण देखें',
-      viewDetailsCue: 'विवरण देखें',
       previewPriceLabel: 'प्रीव्यू कीमत · अंतिम खुदरा मूल्य स्वीकृति के अधीन',
       pricePendingLabel: 'कीमत जल्द आ रही है',
       comingSoonLabel: 'जल्द उपलब्ध',
@@ -575,7 +570,6 @@ export function getBoutiqueSectionCopy(lang: LanguageCode): BoutiqueSectionCopy 
           hookLines: ['जब ज़िंदगी का शोर बढ़ जाए,', 'अपने लिए थोड़ी जगह बनाएँ।'],
           supportingTagline:
             'कभी न रुकने वाली दुनिया में, एक छोटा सा पल जो सिर्फ आपका है।',
-          productRoute: '/?product=calm-bites',
         },
         fig: {
           flavourId: 'fig',
@@ -586,7 +580,6 @@ export function getBoutiqueSectionCopy(lang: LanguageCode): BoutiqueSectionCopy 
           hookLines: ['आज जैसा भी महसूस हो,', 'अपने प्रति थोड़ी और दयालु रहें।'],
           supportingTagline:
             'उन दिनों के लिए जो अलग महसूस होते हैं, थोड़ी सी कोमलता बहुत मायने रखती है।',
-          productRoute: '/?product=period-bites',
         },
       },
     };
@@ -609,8 +602,6 @@ export function getBoutiqueSectionCopy(lang: LanguageCode): BoutiqueSectionCopy 
     addToBagLabel: 'Add to Bag',
     addedToBagLabel: 'Added to Bag',
     buyNowLabel: 'Buy Now',
-    exploreDetailsLabel: 'Explore Product Details',
-    viewDetailsCue: 'Explore Details',
     previewPriceLabel: 'Preview Price · Final retail pricing awaits approval',
     pricePendingLabel: 'Price Pending',
     comingSoonLabel: 'Coming Soon',
@@ -626,7 +617,6 @@ export function getBoutiqueSectionCopy(lang: LanguageCode): BoutiqueSectionCopy 
         hookLines: ['When life gets loud,', 'make a little room for you.'],
         supportingTagline:
           'For a world that never stops, a little moment that belongs to you.',
-        productRoute: '/?product=calm-bites',
       },
       fig: {
         flavourId: 'fig',
@@ -637,7 +627,6 @@ export function getBoutiqueSectionCopy(lang: LanguageCode): BoutiqueSectionCopy 
         hookLines: ['However today feels,', 'be a little kinder to yourself.'],
         supportingTagline:
           'For the days that feel different, a little kindness goes a long way.',
-        productRoute: '/?product=period-bites',
       },
     },
   };

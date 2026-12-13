@@ -18,7 +18,6 @@ export type MobileNavTab = 'home' | 'shop' | 'combos' | 'bag';
 
 export type MobilePurchaseBarMode =
   | 'homepage-product'
-  | 'pdp-product'
   | 'bundle-builder'
   | 'little-moments'
   | 'hidden';
@@ -31,8 +30,6 @@ export interface MobileAppShellInputs {
   selectedPackByFlavour?: Partial<Record<FlavourId, PackSize>>;
   /** Selected pack quantity per product world in the boutique (defaults to 1). */
   selectedQtyByFlavour?: Partial<Record<FlavourId, number>>;
-  detailProductId: FlavourId | null;
-  detailQuantity: number;
   pairingInView: boolean;
   pairingCalmQty: number;
   pairingPeriodQty: number;
@@ -89,15 +86,11 @@ export function isVirtualKeyboardLikelyOpen(
 export function resolveActiveMobileTab(params: {
   activeScene: StageSceneId;
   pairingInView: boolean;
-  detailProductId: FlavourId | null;
   cartOpen: boolean;
   checkoutOpen: boolean;
 }): MobileNavTab {
   if (params.cartOpen || params.checkoutOpen) {
     return 'bag';
-  }
-  if (params.detailProductId !== null) {
-    return 'shop';
   }
   if (params.pairingInView) {
     return 'combos';
@@ -119,12 +112,11 @@ export function resolveMobileAppShellState(
   const activeTab = resolveActiveMobileTab({
     activeScene: inputs.activeScene,
     pairingInView: inputs.pairingInView,
-    detailProductId: inputs.detailProductId,
     cartOpen: inputs.cartOpen,
     checkoutOpen: inputs.checkoutOpen,
   });
 
-  const safeFlavour = inputs.detailProductId ?? inputs.activeFlavour;
+  const safeFlavour = inputs.activeFlavour;
   const targetPackSize: PackSize =
     inputs.selectedPackByFlavour?.[safeFlavour] ?? DEFAULT_PACK_SIZE;
   const targetVariant = getVariantForFlavourAndPack(safeFlavour, targetPackSize);
@@ -187,35 +179,7 @@ export function resolveMobileAppShellState(
     };
   }
 
-  // Context 1: Product Details Experience — locked to viewed product, selected pack & live qty
-  if (inputs.detailProductId !== null) {
-    const qty = Math.max(1, Math.min(24, Math.floor(inputs.detailQuantity || 1)));
-    const totalPaise = calculateVariantLineTotalPaise(
-      targetVariant.variantId,
-      qty,
-    );
-    return {
-      isMobileShellActive: true,
-      showBottomNav: true,
-      showPurchaseBar: true,
-      activeTab,
-      purchaseMode: 'pdp-product',
-      targetFlavourId: inputs.detailProductId,
-      targetVariantId: targetVariant.variantId,
-      targetPackSize: targetVariant.packSize,
-      targetPackName: targetVariant.packName,
-      targetQuantity: qty,
-      bundleCalmQty: inputs.pairingCalmQty,
-      bundlePeriodQty: inputs.pairingPeriodQty,
-      totalPacks: qty,
-      totalPaise,
-      totalDisplay:
-        totalPaise !== null ? formatPricePaise(totalPaise) : 'Price Pending',
-      actionDisabled: !targetVariant.purchaseEligible || totalPaise === null,
-    };
-  }
-
-  // Context 2A: Inside THE HappiMe COLLECTION OF LITTLE MOMENTS (individual bite combinations)
+  // Context 1A: Inside THE HappiMe COLLECTION OF LITTLE MOMENTS (individual bite combinations)
   if (inputs.pairingInView && inputs.selectedLittleMomentId) {
     const summary = computeLittleMomentOrderSummary(
       inputs.selectedLittleMomentId,

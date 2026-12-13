@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, MapPin, Phone, X } from 'lucide-react';
+import { MapPin, Phone, X } from 'lucide-react';
 import {
   BRAND_INFO,
   FLAVOURS,
@@ -15,7 +15,6 @@ interface MobileNavigationProps {
   activeFlavour: FlavourId;
   activeScene?: StageSceneId;
   onSelectFlavour: (id: FlavourId) => void;
-  onOpenProductDetails?: (id: FlavourId) => void;
   onClose: () => void;
 }
 
@@ -24,7 +23,6 @@ export function MobileNavigation({
   activeFlavour,
   activeScene = 'hero',
   onSelectFlavour,
-  onOpenProductDetails,
   onClose,
 }: MobileNavigationProps) {
   const { language, setLanguage, locale } = useHappiMeLocale();
@@ -159,7 +157,7 @@ export function MobileNavigation({
             })}
           </nav>
 
-          {/* Direct Shop & Product Details Shortcuts */}
+          {/* Direct Active Product Switcher */}
           <div className="mt-5 space-y-2">
             <p
               className="text-[11px] font-bold tracking-[0.14em] uppercase"
@@ -172,9 +170,16 @@ export function MobileNavigation({
                 const selected = flavour.id === activeFlavour;
                 const copy = locale.products[flavour.id];
                 return (
-                  <div
+                  <button
                     key={flavour.id}
-                    className="flex items-stretch"
+                    type="button"
+                    onClick={() => {
+                      onSelectFlavour(flavour.id);
+                      onClose();
+                    }}
+                    aria-pressed={selected}
+                    data-testid={`mobile-nav-select-${flavour.id}`}
+                    className="w-full min-h-[48px] px-3.5 flex items-center justify-between gap-2 text-left text-xs font-extrabold tracking-[0.05em] uppercase cursor-pointer"
                     style={{
                       backgroundColor: selected
                         ? theme.heroCtaBg
@@ -185,51 +190,19 @@ export function MobileNavigation({
                       }`,
                     }}
                   >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSelectFlavour(flavour.id);
-                        onClose();
-                      }}
-                      aria-pressed={selected}
-                      data-testid={`mobile-nav-select-${flavour.id}`}
-                      className="flex-1 min-h-[48px] px-3.5 flex items-center justify-between gap-2 text-left text-xs font-extrabold tracking-[0.05em] uppercase cursor-pointer"
-                    >
-                      <span className="flex items-center gap-2.5 min-w-0">
-                        <span
-                          className="w-2.5 h-2.5 shrink-0"
-                          style={{
-                            backgroundColor: flavour.theme.swatchHex,
-                            border: `1px solid ${
-                              selected ? theme.heroCtaFg : theme.heroInk
-                            }`,
-                          }}
-                        />
-                        <span className="leading-snug">{copy.name}</span>
-                      </span>
-                    </button>
-
-                    {onOpenProductDetails && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onSelectFlavour(flavour.id);
-                          onOpenProductDetails(flavour.id);
-                        }}
-                        data-testid={`mobile-nav-details-${flavour.id}`}
-                        aria-label={`View details for ${copy.name}`}
-                        className="min-h-[48px] px-3 inline-flex items-center gap-1 text-[10.5px] font-extrabold tracking-[0.08em] uppercase cursor-pointer shrink-0 transition-opacity hover:opacity-75"
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className="w-2.5 h-2.5 shrink-0"
                         style={{
-                          borderLeft: `1px solid ${
-                            selected ? 'rgba(7, 61, 73, 0.18)' : theme.heroRingBorder
+                          backgroundColor: flavour.theme.swatchHex,
+                          border: `1px solid ${
+                            selected ? theme.heroCtaFg : theme.heroInk
                           }`,
                         }}
-                      >
-                        <span>{locale.collection.specsButton}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      </button>
-                    )}
-                  </div>
+                      />
+                      <span className="leading-snug">{copy.name}</span>
+                    </span>
+                  </button>
                 );
               })}
             </div>

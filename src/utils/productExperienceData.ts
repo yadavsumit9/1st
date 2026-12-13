@@ -1,35 +1,13 @@
 import type { FlavourId } from '../data/products';
 import type { LanguageCode } from '../data/happimeContent';
 import { getAuthoritativeIngredientHighlights } from '../data/clientIngredientHighlights';
+import type { PackSize } from './productVariants';
 
-export type ProductDetailSectionId =
-  | 'overview'
-  | 'ingredients'
-  | 'details'
-  | 'pack-storage'
-  | 'faqs';
-
-export type LittleDetailsAccordionId =
+export type ProductInfoAccordionId =
   | 'ingredients-allergens'
   | 'nutrition'
   | 'pack-storage'
   | 'faqs';
-
-export interface ProductDetailNavItem {
-  readonly id: 'overview' | 'ingredients' | 'details';
-  readonly label: string;
-}
-
-export type GalleryFrameKind = 'hero-duo' | 'wrapper' | 'chocolate' | 'label';
-
-export interface ProductGalleryFrame {
-  readonly id: string;
-  readonly kind: GalleryFrameKind;
-  readonly label: string;
-  readonly imageSrc: string;
-  readonly alt: string;
-  readonly objectFit: 'contain' | 'cover';
-}
 
 export interface ProductIngredientPoint {
   readonly index: string;
@@ -61,20 +39,7 @@ export interface ProductFaqItem {
 export interface ProductExperienceContent {
   readonly flavourId: FlavourId;
   readonly slug: 'calm-bites' | 'period-bites';
-  readonly displayWord: 'CALM' | 'PERIOD';
-  readonly categoryEyebrow: string;
-  readonly heroHeadlineLines: readonly [string, string];
-  readonly heroTagline: string;
-  readonly heroDescription: string;
-  readonly storyEyebrow: string;
-  readonly storyHeadlineLines: readonly [string, string];
-  readonly storyBody: string;
-  readonly infoHeadlineLines: readonly [string, string];
-  readonly closingHeadlineLines: readonly string[];
-  readonly closingSupporting: string;
-  readonly wrapperPaperLabelSrc: string;
-  readonly wrapperArtworkName: string;
-  readonly gallery: readonly ProductGalleryFrame[];
+  readonly productName: string;
   readonly ingredients: readonly ProductIngredientPoint[];
   readonly completeIngredientsDeclaration: string;
   readonly allergenNotice: string;
@@ -100,6 +65,7 @@ export function getFlavourIdFromProductSlug(
   const normalized = slug.trim().toLowerCase();
   if (
     normalized === 'calm-bites' ||
+    normalized === 'happy-calm-bites' ||
     normalized === 'calm' ||
     normalized === 'bergamot'
   ) {
@@ -107,6 +73,7 @@ export function getFlavourIdFromProductSlug(
   }
   if (
     normalized === 'period-bites' ||
+    normalized === 'happy-period-bites' ||
     normalized === 'period' ||
     normalized === 'fig'
   ) {
@@ -115,227 +82,115 @@ export function getFlavourIdFromProductSlug(
   return null;
 }
 
+export interface LegacyProductRedirectTarget {
+  readonly flavourId: FlavourId;
+  readonly packSize: PackSize | null;
+}
+
 /**
- * Resolves any incoming section jump (including Footer deep links like 'pack-storage'
- * or 'faqs') into the clean 4-section architecture + target accordion group.
+ * Cleanly redirects previously accessible Product Details URLs
+ * (`?product=calm-bites`, `?product=period-bites&pack=15`, `/products/calm-bites`,
+ * `/products/period-bites`, etc.) directly to the matching product inside the
+ * primary `#collection` experience with zero 404s.
  */
-export function resolveInitialDetailTarget(
-  section: ProductDetailSectionId | null | undefined,
-): {
-  sectionId: 'overview' | 'ingredients' | 'details';
-  accordionId: LittleDetailsAccordionId | null;
-} {
-  if (section === 'ingredients') {
-    return { sectionId: 'ingredients', accordionId: null };
+export function parseLegacyProductRedirect(
+  search: string,
+  pathname = '/',
+): LegacyProductRedirectTarget | null {
+  const params = new URLSearchParams(search);
+  const querySlug = params.get('product');
+  const queryFlavour = getFlavourIdFromProductSlug(querySlug);
+  const rawPack = params.get('pack')?.trim();
+  const packSize: PackSize | null =
+    rawPack === '10' ? 10 : rawPack === '15' ? 15 : rawPack === '28' ? 28 : null;
+
+  if (queryFlavour) {
+    return { flavourId: queryFlavour, packSize };
   }
-  if (section === 'pack-storage') {
-    return { sectionId: 'details', accordionId: 'pack-storage' };
+
+  const cleanPath = pathname.replace(/\/+$/, '');
+  const segments = cleanPath.split('/').filter(Boolean);
+  if (segments.length > 0) {
+    const lastSegment = segments[segments.length - 1];
+    const pathFlavour = getFlavourIdFromProductSlug(lastSegment);
+    if (pathFlavour) {
+      return { flavourId: pathFlavour, packSize };
+    }
   }
-  if (section === 'faqs') {
-    return { sectionId: 'details', accordionId: 'faqs' };
-  }
-  if (section === 'details') {
-    return { sectionId: 'details', accordionId: 'ingredients-allergens' };
-  }
-  return { sectionId: 'overview', accordionId: null };
+
+  return null;
 }
 
-export function getProductDetailNavItems(
-  language: LanguageCode,
-): readonly ProductDetailNavItem[] {
-  if (language === 'hi') {
-    return [
-      { id: 'overview', label: 'परिचय' },
-      { id: 'ingredients', label: 'सामग्री' },
-      { id: 'details', label: 'विवरण' },
-    ];
-  }
-  return [
-    { id: 'overview', label: 'Overview' },
-    { id: 'ingredients', label: 'Ingredients' },
-    { id: 'details', label: 'Details' },
-  ];
-}
-
-export interface ProductDetailsUiCopy {
-  readonly backToCollection: string;
-  readonly backShort: string;
-  readonly closeAria: string;
-  readonly bagLabel: string;
-  readonly quantityLabel: string;
-  readonly addToBagPrefix: string;
-  readonly addedToBagLabel: string;
-  readonly previewPriceNote: string;
-  readonly quickLinks: {
-    readonly ingredients: string;
-    readonly nutritionPack: string;
-    readonly faqs: string;
-  };
-  readonly enlargeAria: string;
-  readonly closeLightboxAria: string;
-  readonly prevFrameAria: string;
-  readonly nextFrameAria: string;
-  readonly insideEyebrow: string;
-  readonly insideHeadline: string;
-  readonly insideSupporting: string;
-  readonly unwrapActionSealed: string;
-  readonly unwrapActionOpen: string;
-  readonly unwrapCaptionPrefix: string;
-  readonly detailsHeadline: string;
-  readonly detailsAccordionTitles: Record<LittleDetailsAccordionId, string>;
+export interface ProductInformationUiCopy {
+  readonly eyebrow: string;
+  readonly heading: string;
+  readonly supporting: string;
+  readonly productSwitchAria: string;
+  readonly accordionTitles: Record<ProductInfoAccordionId, string>;
+  readonly keyHighlightsLabel: string;
+  readonly completeDeclarationLabel: string;
+  readonly allergensLabel: string;
   readonly nutritionCols: {
     readonly nutrient: string;
     readonly per100g: string;
     readonly perServing: string;
   };
-  readonly allergensLabel: string;
-  readonly discoverOtherEyebrow: string;
-  readonly exploreOtherPrefix: string;
-  readonly stickyBarAdd: string;
 }
 
-export function getProductDetailsUiCopy(
+export function getProductInformationUiCopy(
   language: LanguageCode,
-): ProductDetailsUiCopy {
+): ProductInformationUiCopy {
   if (language === 'hi') {
     return {
-      backToCollection: 'कलेक्शन पर वापस जाएं',
-      backShort: 'वापस',
-      closeAria: 'प्रोडक्ट विवरण बंद करें',
-      bagLabel: 'बैग',
-      quantityLabel: 'मात्रा',
-      addToBagPrefix: 'बैग में जोड़ें',
-      addedToBagLabel: 'बैग में जोड़ा गया',
-      previewPriceNote: 'प्रीव्यू मूल्य · अंतिम खुदरा मूल्य स्वीकृति के अधीन',
-      quickLinks: {
-        ingredients: 'सामग्री',
-        nutritionPack: 'पोषण और पैक',
-        faqs: 'सवाल-जवाब',
-      },
-      enlargeAria: 'तस्वीर बड़ी देखें',
-      closeLightboxAria: 'बड़ी तस्वीर बंद करें',
-      prevFrameAria: 'पिछली तस्वीर',
-      nextFrameAria: 'अगली तस्वीर',
-      insideEyebrow: 'हर बाइट की खूबी',
-      insideHeadline: 'Inside Every Bite.',
-      insideSupporting: 'समृद्ध डार्क चॉकलेट। चुनिंदा मिनरल्स।',
-      unwrapActionSealed: 'पैक देखें',
-      unwrapActionOpen: 'खोलें',
-      unwrapCaptionPrefix: 'कलात्मक अनरैप अनुक्रम',
-      detailsHeadline: 'The Little Details.',
-      detailsAccordionTitles: {
-        'ingredients-allergens': 'पूर्ण सामग्री और एलर्जेन',
+      eyebrow: 'उत्पाद जानकारी और पारदर्शिता',
+      heading: 'The Little Details.',
+      supporting:
+        'सामग्री, एलर्जेन, पोषण तालिका, पैक और स्टोरेज विवरण और सामान्य प्रश्न — सीधे यहीं।',
+      productSwitchAria: 'उत्पाद जानकारी चुनें',
+      accordionTitles: {
+        'ingredients-allergens': 'सामग्री और एलर्जेन',
         nutrition: 'पोषण जानकारी',
-        'pack-storage': 'पैक और स्टोरेज',
+        'pack-storage': 'पैक, स्टोरेज और सेवन',
         faqs: 'अक्सर पूछे जाने वाले प्रश्न',
       },
+      keyHighlightsLabel: 'प्रमुख सामग्री विवरण',
+      completeDeclarationLabel: 'पूर्ण सामग्री घोषणा',
+      allergensLabel: 'एलर्जेन जानकारी',
       nutritionCols: {
         nutrient: 'पोषक तत्व',
         per100g: 'प्रति 100 ग्राम',
         perServing: 'प्रति सर्विंग',
       },
-      allergensLabel: 'एलर्जेन जानकारी',
-      discoverOtherEyebrow: 'हैप्पीमी का दूसरा अनुभव देखें',
-      exploreOtherPrefix: 'देखें',
-      stickyBarAdd: 'बैग में जोड़ें',
     };
   }
 
   return {
-    backToCollection: 'Back to Collection',
-    backShort: 'Back',
-    closeAria: 'Close product details',
-    bagLabel: 'Bag',
-    quantityLabel: 'Quantity',
-    addToBagPrefix: 'Add to Bag',
-    addedToBagLabel: 'Added to Bag',
-    previewPriceNote: 'Preview INR price · Final retail pricing awaits approval',
-    quickLinks: {
-      ingredients: 'Ingredients',
-      nutritionPack: 'Nutrition & Pack',
-      faqs: 'FAQs',
-    },
-    enlargeAria: 'Enlarge product image',
-    closeLightboxAria: 'Close enlarged view',
-    prevFrameAria: 'Previous image',
-    nextFrameAria: 'Next image',
-    insideEyebrow: 'The Goodness Inside',
-    insideHeadline: 'Inside Every Bite.',
-    insideSupporting: 'Rich dark chocolate. Thoughtfully selected minerals.',
-    unwrapActionSealed: 'Sealed',
-    unwrapActionOpen: 'Unwrap',
-    unwrapCaptionPrefix: 'Artistic unwrap sequence',
-    detailsHeadline: 'The Little Details.',
-    detailsAccordionTitles: {
-      'ingredients-allergens': 'Complete Ingredients & Allergens',
+    eyebrow: 'Product Information & Transparency',
+    heading: 'The Little Details.',
+    supporting:
+      'Complete ingredients, allergen disclosures, nutritional information, storage & pack details, and FAQs — right here.',
+    productSwitchAria: 'Choose product information',
+    accordionTitles: {
+      'ingredients-allergens': 'Ingredients & Allergens',
       nutrition: 'Nutritional Information',
-      'pack-storage': 'Pack & Storage',
+      'pack-storage': 'Pack, Storage & Consumption',
       faqs: 'Frequently Asked Questions',
     },
+    keyHighlightsLabel: 'Key Ingredient Highlights',
+    completeDeclarationLabel: 'Complete Ingredients Declaration',
+    allergensLabel: 'Allergen Information',
     nutritionCols: {
       nutrient: 'Nutrient',
       per100g: 'Per 100 g',
       perServing: 'Per Serving',
     },
-    allergensLabel: 'Allergens',
-    discoverOtherEyebrow: 'Discover the Other Side of HappiMe',
-    exploreOtherPrefix: 'Explore',
-    stickyBarAdd: 'Add to Bag',
   };
 }
 
 const CALM_EXPERIENCE: ProductExperienceContent = {
   flavourId: 'bergamot',
   slug: 'calm-bites',
-  displayWord: 'CALM',
-  categoryEyebrow: '01 / A Little Moment For You',
-  heroHeadlineLines: ['When life gets loud,', 'take a little pause.'],
-  heroTagline: 'A little bite. A moment of calm.',
-  heroDescription:
-    "Between the endless thoughts, busy days and everything on your mind, find a little moment that's entirely yours.",
-  storyEyebrow: 'Everyday Calm Ritual',
-  storyHeadlineLines: ['Between everything,', 'make a moment yours.'],
-  storyBody:
-    'Life rarely slows down on its own. Happy Calm Bites pair the rich taste of dark chocolate with thoughtfully selected minerals for the quiet pauses you choose to keep between plans, work and everything on your mind.',
-  infoHeadlineLines: ['The thought', 'behind every bite.'],
-  closingHeadlineLines: ['The world can wait', 'for a little while.'],
-  closingSupporting: "Enjoy a little chocolate moment that's entirely yours.",
-  wrapperPaperLabelSrc: '/assets/chocolate/calm-bite-paper-label.webp',
-  wrapperArtworkName: 'Calm Bite',
-  gallery: [
-    {
-      id: 'calm-hero-duo',
-      kind: 'hero-duo',
-      label: 'Jar',
-      imageSrc: '/assets/product-family/calm-bottle-official.webp',
-      alt: 'Happy Calm Bites transparent bottle with Deep Teal label, Dark Teal sealing strip, and authentic Calm Bite foil-wrapped chocolate beside it',
-      objectFit: 'contain',
-    },
-    {
-      id: 'calm-wrapper',
-      kind: 'wrapper',
-      label: 'Wrapper',
-      imageSrc: '/assets/chocolate/calm-bite-paper-label.webp',
-      alt: 'Authentic Happy Calm Bites individual square silver foil chocolate wrapped in white paper band printed with Calm Bite',
-      objectFit: 'contain',
-    },
-    {
-      id: 'calm-chocolate',
-      kind: 'chocolate',
-      label: 'Chocolate',
-      imageSrc: '/assets/product-family/calm-chocolate-backdrop.webp',
-      alt: 'Rich dark chocolate bites photographed on Calm Bites Deep Teal backdrop',
-      objectFit: 'cover',
-    },
-    {
-      id: 'calm-label',
-      kind: 'label',
-      label: 'Family',
-      imageSrc: '/assets/product-family/calm-family-packshot.webp',
-      alt: 'Official Happy Calm Bites Deep Teal product family featuring transparent bottle, resealable pouch, silver foil bites, and dark chocolate',
-      objectFit: 'contain',
-    },
-  ],
+  productName: 'Happy Calm Bites',
   ingredients: getAuthoritativeIngredientHighlights('bergamot').map((item) => ({
     index: item.number,
     title: item.title,
@@ -384,27 +239,30 @@ const CALM_EXPERIENCE: ProductExperienceContent = {
   ],
   packSummaryPoints: [
     'Dark Chocolate Bites',
-    'Individually Foil & Paper Wrapped',
+    '10-Bite Pouch · 15-Bite & 28-Bite Plastic Jars',
     'Magnesium · Calcium · Sodium & Potassium',
   ],
   packSpecs: [
     {
       id: 'format',
-      label: 'Packaging Format',
-      value: 'Clear screw-cap jar with individually silver-foil and Calm Bite paper-wrapped bites',
+      label: 'Packaging Formats',
+      value:
+        '10 Bites Trial Pack (Resealable Pouch), 15 Bites Little Ritual Pack (Plastic Jar), and 28 Bites Everyday Pack (Plastic Jar) — each bite individually silver-foil and Calm Bite paper wrapped.',
+      verified: true,
+    },
+    {
+      id: 'consumption',
+      label: 'Consumption Guidance',
+      value:
+        'Enjoy as a mindful dark chocolate bite whenever you want a calm pause. Official daily serving guidance will match final approved packaging.',
       verified: true,
     },
     {
       id: 'storage',
       label: 'Storage',
-      value: 'Store in a cool, dry place away from direct heat and sunlight. Keep jar tightly closed.',
+      value:
+        'Store in a cool, dry place away from direct heat and sunlight. Keep pouch zipped or jar tightly closed.',
       verified: true,
-    },
-    {
-      id: 'net-weight',
-      label: 'Net Weight & Bite Count',
-      value: 'Pending final verified packaging confirmation',
-      verified: false,
     },
     {
       id: 'shelf-life',
@@ -415,7 +273,8 @@ const CALM_EXPERIENCE: ProductExperienceContent = {
     {
       id: 'contact',
       label: 'Customer Support',
-      value: '2/a Saikrupa Plaza, Datta Colony, Shahu Nagar, Jalgaon - 425 001 · +91 80554 11114',
+      value:
+        '2/a Saikrupa Plaza, Datta Colony, Shahu Nagar, Jalgaon - 425 001 · +91 80554 11114',
       verified: true,
     },
   ],
@@ -436,13 +295,13 @@ const CALM_EXPERIENCE: ProductExperienceContent = {
       id: 'packaging',
       question: 'How are the chocolate bites packaged?',
       answer:
-        'Every bite is sealed in embossed silver foil and banded with a white Calm Bite paper sleeve inside a clear reusable screw-cap jar.',
+        'Every bite is sealed in embossed silver foil and banded with a white Calm Bite paper sleeve — available in a 10-bite resealable pouch or 15-bite and 28-bite clear screw-cap jars.',
     },
     {
       id: 'storage',
       question: 'How should the chocolates be stored?',
       answer:
-        'Keep the jar tightly closed in a cool, dry place away from direct sunlight so every dark chocolate bite stays fresh and snappy.',
+        'Keep the pouch or jar tightly closed in a cool, dry place away from direct sunlight so every dark chocolate bite stays fresh and snappy.',
     },
   ],
 };
@@ -450,56 +309,7 @@ const CALM_EXPERIENCE: ProductExperienceContent = {
 const PERIOD_EXPERIENCE: ProductExperienceContent = {
   flavourId: 'fig',
   slug: 'period-bites',
-  displayWord: 'PERIOD',
-  categoryEyebrow: '02 / A Little Extra Kindness',
-  heroHeadlineLines: ['Some days ask for', 'a little more kindness.'],
-  heroTagline: 'Little bites. A little extra love.',
-  heroDescription:
-    'For the days that feel a little different, make room for comfort, chocolate and a little extra love for yourself.',
-  storyEyebrow: 'Your Days. Your Pace.',
-  storyHeadlineLines: ['Not every day', 'has to feel the same.'],
-  storyBody:
-    'Some days move at a gentler rhythm, and you do not have to treat them all the same. Happy Period Bites bring together rich dark chocolate and thoughtfully selected minerals for your period-day rituals and personal moments.',
-  infoHeadlineLines: ['Thoughtfully made.', 'Beautifully explained.'],
-  closingHeadlineLines: ['Your period.', 'Your pace.', 'Your little moment.'],
-  closingSupporting:
-    'Whatever today feels like, make a little room for yourself.',
-  wrapperPaperLabelSrc: '/assets/chocolate/period-bite-paper-label.webp',
-  wrapperArtworkName: 'LOVE YOUR PERIOD DAYS',
-  gallery: [
-    {
-      id: 'period-hero-duo',
-      kind: 'hero-duo',
-      label: 'Jar',
-      imageSrc: '/assets/product-family/period-bottle-official.webp',
-      alt: 'Happy Period Bites transparent bottle with signature pink label, pink sealing strip, and authentic LOVE YOUR PERIOD DAYS foil-wrapped chocolate beside it',
-      objectFit: 'contain',
-    },
-    {
-      id: 'period-wrapper',
-      kind: 'wrapper',
-      label: 'Wrapper',
-      imageSrc: '/assets/chocolate/period-bite-paper-label.webp',
-      alt: 'Authentic Happy Period Bites individual square silver foil chocolate wrapped in white paper band printed with LOVE YOUR PERIOD DAYS',
-      objectFit: 'contain',
-    },
-    {
-      id: 'period-chocolate',
-      kind: 'chocolate',
-      label: 'Chocolate',
-      imageSrc: '/src/assets/images/chocolate_period_campaign_1796511005464.jpg',
-      alt: 'Rich dark chocolate bites photographed on Period Bites signature pink backdrop',
-      objectFit: 'cover',
-    },
-    {
-      id: 'period-label',
-      kind: 'label',
-      label: 'Label',
-      imageSrc: '/assets/aistudio/period_label_0bdbe198.png',
-      alt: 'Original Happy Period Bites wrap-around jar packaging artwork showing FSSAI Lic No. 21526031003344',
-      objectFit: 'contain',
-    },
-  ],
+  productName: 'Happy Period Bites',
   ingredients: getAuthoritativeIngredientHighlights('fig').map((item) => ({
     index: item.number,
     title: item.title,
@@ -554,8 +364,9 @@ const PERIOD_EXPERIENCE: ProductExperienceContent = {
   packSpecs: [
     {
       id: 'format',
-      label: 'Packaging Format',
-      value: 'Clear screw-cap jar with pink safety seal and LOVE YOUR PERIOD DAYS foil-wrapped bites',
+      label: 'Packaging Formats',
+      value:
+        '10 Bites Trial Pack (Resealable Pouch), 15 Bites Little Ritual Pack (Plastic Jar), and 28 Bites Everyday Pack (Plastic Jar) — each bite individually silver-foil and LOVE YOUR PERIOD DAYS paper wrapped.',
       verified: true,
     },
     {
@@ -571,21 +382,24 @@ const PERIOD_EXPERIENCE: ProductExperienceContent = {
       verified: true,
     },
     {
-      id: 'storage',
-      label: 'Storage',
-      value: 'Store in a cool, dry place away from direct heat and sunlight. Keep jar tightly closed.',
+      id: 'consumption',
+      label: 'Consumption Guidance',
+      value:
+        'Enjoy as a gentle dark chocolate ritual on days that ask for extra kindness. Official daily serving guidance will match final approved packaging.',
       verified: true,
     },
     {
-      id: 'net-weight',
-      label: 'Net Weight & Bite Count',
-      value: 'Pending final verified packaging confirmation',
-      verified: false,
+      id: 'storage',
+      label: 'Storage',
+      value:
+        'Store in a cool, dry place away from direct heat and sunlight. Keep pouch zipped or jar tightly closed.',
+      verified: true,
     },
     {
       id: 'contact',
       label: 'Manufacturer & Contact',
-      value: '2/a Saikrupa Plaza, Datta Colony, Shahu Nagar, Jalgaon - 425 001 · +91 80554 11114',
+      value:
+        '2/a Saikrupa Plaza, Datta Colony, Shahu Nagar, Jalgaon - 425 001 · +91 80554 11114',
       verified: true,
     },
   ],
@@ -606,7 +420,7 @@ const PERIOD_EXPERIENCE: ProductExperienceContent = {
       id: 'packaging',
       question: 'How are the chocolate bites packaged?',
       answer:
-        'Each bite is individually wrapped in embossed silver foil and finished with a white LOVE YOUR PERIOD DAYS paper band inside a clear screw-cap jar.',
+        'Each bite is individually wrapped in embossed silver foil and finished with a white LOVE YOUR PERIOD DAYS paper band — available in a 10-bite resealable pouch or 15-bite and 28-bite clear screw-cap jars.',
     },
     {
       id: 'storage',

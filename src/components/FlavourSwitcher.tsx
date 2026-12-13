@@ -3,16 +3,18 @@ import {
   FLAVOUR_LIST,
   type FlavourId,
 } from '../data/products';
-
 import { useHappiMeLocale } from '../data/languageContext';
+import { SoftMotionSegmentedControl } from './SoftMotionButton';
 
 interface FlavourSwitcherProps {
   activeFlavour: FlavourId;
+  reducedMotion?: boolean;
   onSelect: (id: FlavourId) => void;
 }
 
 export function FlavourSwitcher({
   activeFlavour,
+  reducedMotion = false,
   onSelect,
 }: FlavourSwitcherProps) {
   const { locale } = useHappiMeLocale();
@@ -20,15 +22,19 @@ export function FlavourSwitcher({
   const theme = activeProduct.theme;
   const isCalm = theme.id === 'calm';
 
-  const activeFillBg = isCalm ? '#FFFFFF' : '#632E36';
-  const activeFillFg = isCalm ? '#073D49' : '#FFFFFF';
-  const outlineBorder = isCalm
-    ? 'rgba(255, 255, 255, 0.44)'
-    : 'rgba(99, 46, 54, 0.36)';
+  const options = FLAVOUR_LIST.map((flavour) => ({
+    id: flavour.id,
+    testId: `flavour-switch-${flavour.id}`,
+    label: (
+      <span className="font-display text-[11.5px] min-[360px]:text-[12px] sm:text-[13px] lg:text-[12px] xl:text-[12.5px] font-bold tracking-[-0.01em] tabular-nums truncate">
+        {flavour.indexLabel} — {flavour.shortName}
+      </span>
+    ),
+  }));
 
   return (
     <div
-      className="w-full lg:w-[292px] xl:w-[312px] space-y-2 sm:space-y-2.5 lg:space-y-2.5"
+      className="w-full lg:w-[308px] xl:w-[330px] space-y-2 sm:space-y-2.5"
       role="region"
       aria-label={locale.hero.selectorRegionAria}
     >
@@ -44,33 +50,17 @@ export function FlavourSwitcher({
         </span>
       </div>
 
-      {/* Two Clean Product Selection Tiles: 01 — Calm Bites | 02 — Period Bites */}
-      <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:gap-2">
-        {FLAVOUR_LIST.map((flavour) => {
-          const isSelected = flavour.id === activeFlavour;
-          return (
-            <button
-              key={flavour.id}
-              type="button"
-              onClick={() => onSelect(flavour.id)}
-              aria-pressed={isSelected}
-              data-testid={`flavour-switch-${flavour.id}`}
-              className="min-h-[46px] sm:min-h-[48px] lg:min-h-[42px] xl:min-h-[44px] px-2 min-[360px]:px-3 sm:px-3.5 lg:px-3 py-2 lg:py-2 text-left transition-[background-color,color,border-color,opacity,transform] duration-200 hover:opacity-90 active:scale-[0.985] cursor-pointer flex items-center justify-center sm:justify-start whitespace-nowrap"
-              style={{
-                backgroundColor: isSelected ? activeFillBg : 'transparent',
-                color: isSelected ? activeFillFg : theme.heroInk,
-                border: `1.5px solid ${
-                  isSelected ? activeFillBg : outlineBorder
-                }`,
-              }}
-            >
-              <span className="font-display text-[11.5px] min-[360px]:text-[12.5px] sm:text-[14px] lg:text-[12.5px] xl:text-[13px] font-bold tracking-[-0.01em] tabular-nums truncate">
-                {flavour.indexLabel} — {flavour.shortName}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      {/* Unified Rounded Segmented Control with Smooth Sliding Active Pill */}
+      <SoftMotionSegmentedControl
+        options={options}
+        value={activeFlavour}
+        onChange={onSelect}
+        surface={isCalm ? 'calm-surface' : 'period-surface'}
+        ariaLabel={locale.hero.selectorRegionAria}
+        reducedMotion={reducedMotion}
+        size="md"
+        fullWidth
+      />
     </div>
   );
 }

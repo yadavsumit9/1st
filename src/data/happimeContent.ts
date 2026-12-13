@@ -130,7 +130,6 @@ export interface HappiMeLocaleBundle {
     readonly supportingLine1: string;
     readonly supportingLine2: string;
     readonly discoverCta: string;
-    readonly productDetailsCta: string;
     readonly stageDisclosureSuffix: string;
     readonly chapters: readonly [
       RitualLocalizedChapter,
@@ -328,7 +327,6 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       supportingLine1: 'A little dark chocolate.',
       supportingLine2: "A moment that's entirely yours.",
       discoverCta: 'Discover the Bites',
-      productDetailsCta: 'Product Details',
       stageDisclosureSuffix: 'Artistic Unwrap Visualisation',
       chapters: [
         {
@@ -694,7 +692,6 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       supportingLine1: 'थोड़ी सी डार्क चॉकलेट।',
       supportingLine2: 'एक पल, जो सिर्फ आपका है।',
       discoverCta: 'बाइट्स देखें',
-      productDetailsCta: 'प्रोडक्ट की जानकारी',
       stageDisclosureSuffix: 'कलात्मक दृश्य प्रस्तुति',
       chapters: [
         {

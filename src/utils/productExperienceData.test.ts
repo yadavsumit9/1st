@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {
   PRODUCT_SLUG_BY_FLAVOUR,
   getFlavourIdFromProductSlug,
-  getProductDetailNavItems,
   getProductExperienceContent,
-  resolveInitialDetailTarget,
+  getProductInformationUiCopy,
+  parseLegacyProductRedirect,
 } from './productExperienceData';
 import { calculateLineTotalPaise, formatUnitPrice } from './pricing';
 
@@ -17,18 +17,39 @@ test('product slug mapping resolves calm-bites and period-bites independently', 
   assert.equal(getFlavourIdFromProductSlug('unknown'), null);
 });
 
-test('Calm Bites and Period Bites keep strictly separate 4-ingredient formulations, wrappers, and 4-frame galleries', () => {
+test('legacy Product Details URLs redirect cleanly to the matching product and optional pack size', () => {
+  assert.deepEqual(parseLegacyProductRedirect('?product=calm-bites', '/'), {
+    flavourId: 'bergamot',
+    packSize: null,
+  });
+  assert.deepEqual(
+    parseLegacyProductRedirect('?product=period-bites&pack=15', '/'),
+    {
+      flavourId: 'fig',
+      packSize: 15,
+    },
+  );
+  assert.deepEqual(parseLegacyProductRedirect('', '/products/calm-bites'), {
+    flavourId: 'bergamot',
+    packSize: null,
+  });
+  assert.deepEqual(
+    parseLegacyProductRedirect('?pack=10', '/products/period-bites/'),
+    {
+      flavourId: 'fig',
+      packSize: 10,
+    },
+  );
+  assert.equal(parseLegacyProductRedirect('', '/'), null);
+  assert.equal(parseLegacyProductRedirect('?product=unknown', '/'), null);
+});
+
+test('Calm Bites and Period Bites preserve strictly separate 4-ingredient formulations and verified FSSAI details', () => {
   const calm = getProductExperienceContent('bergamot');
   const period = getProductExperienceContent('fig');
 
-  assert.equal(calm.gallery.length, 4);
-  assert.equal(period.gallery.length, 4);
   assert.equal(calm.ingredients.length, 4);
   assert.equal(period.ingredients.length, 4);
-
-  assert.notEqual(calm.wrapperPaperLabelSrc, period.wrapperPaperLabelSrc);
-  assert.equal(calm.wrapperArtworkName, 'Calm Bite');
-  assert.equal(period.wrapperArtworkName, 'LOVE YOUR PERIOD DAYS');
 
   assert.ok(calm.ingredients.some((i) => i.title === 'Blended Calcium'));
   assert.ok(!calm.ingredients.some((i) => /iron/i.test(i.title)));
@@ -36,6 +57,8 @@ test('Calm Bites and Period Bites keep strictly separate 4-ingredient formulatio
   assert.ok(!period.ingredients.some((i) => /calcium/i.test(i.title)));
 
   assert.ok(period.packSpecs.some((s) => s.value === '21526031003344'));
+  assert.ok(calm.faqs.length >= 4);
+  assert.ok(period.faqs.length >= 4);
 });
 
 test('nutrition declarations contain zero fabricated numeric values and reflect distinct minerals', () => {
@@ -61,25 +84,16 @@ test('nutrition declarations contain zero fabricated numeric values and reflect 
   assert.ok(period.nutritionRows.some((r) => r.nutrient.includes('Iron')));
 });
 
-test('simplified internal navigation has 3 items in EN & HI and maps deep links to matching Details accordions', () => {
-  const enNav = getProductDetailNavItems('en');
-  const hiNav = getProductDetailNavItems('hi');
+test('inline Product Information UI copy provides complete EN & HI disclosures for all 4 accordion panels', () => {
+  const en = getProductInformationUiCopy('en');
+  const hi = getProductInformationUiCopy('hi');
 
-  assert.equal(enNav.length, 3);
-  assert.equal(hiNav.length, 3);
-  assert.deepEqual(
-    enNav.map((n) => n.id),
-    ['overview', 'ingredients', 'details'],
-  );
-
-  assert.deepEqual(resolveInitialDetailTarget('pack-storage'), {
-    sectionId: 'details',
-    accordionId: 'pack-storage',
-  });
-  assert.deepEqual(resolveInitialDetailTarget('faqs'), {
-    sectionId: 'details',
-    accordionId: 'faqs',
-  });
+  for (const copy of [en, hi]) {
+    assert.ok(copy.accordionTitles['ingredients-allergens'].length > 0);
+    assert.ok(copy.accordionTitles.nutrition.length > 0);
+    assert.ok(copy.accordionTitles['pack-storage'].length > 0);
+    assert.ok(copy.accordionTitles.faqs.length > 0);
+  }
 });
 
 test('configured INR product pricing calculates quantity totals accurately for both products', () => {

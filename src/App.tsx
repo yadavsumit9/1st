@@ -26,15 +26,13 @@ import {
 import {
   DEFAULT_PACK_SIZE,
   getVariantForFlavourAndPack,
-  parsePackSizeParam,
   type PackSize,
   type ProductVariantId,
 } from './utils/productVariants';
 import type { QualityTier } from './utils/mobilePerformance';
 import {
-  getFlavourIdFromProductSlug,
-  PRODUCT_SLUG_BY_FLAVOUR,
-  type ProductDetailSectionId,
+  parseLegacyProductRedirect,
+  type ProductInfoAccordionId,
 } from './utils/productExperienceData';
 import { HAPPIME_FALLBACK_RENDERS } from './three/happimeAssetLoader';
 import { Header } from './components/Header';
@@ -47,16 +45,32 @@ import { IngredientsOrbit } from './components/IngredientsOrbit';
 import { ProductBenefits } from './components/ProductBenefits';
 import { ProductFamilyShowcase } from './components/ProductFamilyShowcase';
 import { ProductCollection } from './components/ProductCollection';
+import type { ProductInfoSectionRequest } from './components/ProductInformationDisclosure';
 import { BrandFinale } from './components/BrandFinale';
 import { Footer } from './components/Footer';
 import { LanguageProvider } from './data/languageContext';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutSheet } from './components/CheckoutSheet';
-import { ProductDetailsExperience } from './components/ProductDetailsExperience';
 import { AddToBagToast, type BagToastPayload } from './components/AddToBagToast';
 
+function readInitialLegacyTarget() {
+  if (typeof window === 'undefined') return null;
+  try {
+    return parseLegacyProductRedirect(
+      window.location.search,
+      window.location.pathname,
+    );
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
-  const [activeFlavour, setActiveFlavour] = useState<FlavourId>('bergamot');
+  const initialLegacyTargetRef = useRef(readInitialLegacyTarget());
+
+  const [activeFlavour, setActiveFlavour] = useState<FlavourId>(
+    () => initialLegacyTargetRef.current?.flavourId ?? 'bergamot',
+  );
   const [activeScene, setActiveScene] = useState<StageSceneId>('hero');
   const [ingredientBurst, setIngredientBurst] = useState(0);
   const [collectionHandoffAlpha, setCollectionHandoffAlpha] = useState(1);
@@ -73,21 +87,10 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [detailProductId, setDetailProductId] = useState<FlavourId | null>(() => {
-    if (typeof window === 'undefined') return null;
-    try {
-      const slug = new URLSearchParams(window.location.search).get('product');
-      return getFlavourIdFromProductSlug(slug);
-    } catch {
-      return null;
-    }
-  });
-  const [detailInitialSection, setDetailInitialSection] =
-    useState<ProductDetailSectionId | null>(null);
-  const [detailQuantity, setDetailQuantity] = useState(1);
-  const [detailLightboxOpen, setDetailLightboxOpen] = useState(false);
-  const savedScrollYRef = useRef<number | null>(null);
-  const savedFocusRef = useRef<HTMLElement | null>(null);
+
+  const [productInfoRequest, setProductInfoRequest] =
+    useState<ProductInfoSectionRequest | null>(null);
+  const productInfoNonceRef = useRef(0);
 
   const [pairingInView, setPairingInView] = useState(false);
   const [pairingSelection, setPairingSelection] = useState({
@@ -105,17 +108,9 @@ export default function App() {
       bergamot: DEFAULT_PACK_SIZE,
       fig: DEFAULT_PACK_SIZE,
     };
-    if (typeof window !== 'undefined') {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const slugFlavour = getFlavourIdFromProductSlug(params.get('product'));
-        const urlPack = parsePackSizeParam(params.get('pack'));
-        if (slugFlavour && urlPack) {
-          initial[slugFlavour] = urlPack;
-        }
-      } catch {
-        // Ignore URL parsing errors
-      }
+    const legacy = initialLegacyTargetRef.current;
+    if (legacy?.packSize) {
+      initial[legacy.flavourId] = legacy.packSize;
     }
     return initial;
   });
@@ -236,6 +231,80 @@ export default function App() {
   const handleSelectFlavour = useCallback((id: FlavourId) => {
     setActiveFlavour(id);
   }, []);
+
+  const scrollToProductInCollection = useCallback(
+    (id: FlavourId, packSize?: PackSize, instant = false) => {
+      setActiveFlavour(id);
+      if (packSize) {
+        setSelectedPackByFlavour((prev) =>
+          prev[id] === packSize ? prev : { ...prev, [id]: packSize },
+        );
+      }
+      setMobileMenuOpen(false);
+      const behavior: ScrollBehavior =
+        instant || reducedMotion ? 'auto' : 'smooth';
+      window.requestAnimationFrame(() => {
+        const panel = document.querySelector<HTMLElement>(
+          `[data-testid="boutique-world-${id}"]`,
+        );
+        if (panel) {
+          panel.scrollIntoView({ behavior, block: 'start' });
+        } else {
+          document.getElementById('collection')?.scrollIntoView({ behavior });
+        }
+      });
+    },
+    [reducedMotion],
+  );
+
+  // Redirect any previously accessible Product Details URL cleanly to the primary product collection
+  useEffect(() => {
+    const cleanLegacyUrl = () => {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('product');
+        url.searchParams.delete('pack');
+        const nextSearch = url.searchParams.toString();
+        const nextUrl = `/${nextSearch ? `?${nextSearch}` : ''}#collection`;
+        window.history.replaceState({}, '', nextUrl);
+      } catch {
+        // Ignore history API restrictions in sandboxed environments
+      }
+    };
+
+    const initialTarget = initialLegacyTargetRef.current;
+    if (initialTarget) {
+      initialLegacyTargetRef.current = null;
+      cleanLegacyUrl();
+      scrollToProductInCollection(
+        initialTarget.flavourId,
+        initialTarget.packSize ?? undefined,
+        true,
+      );
+    }
+
+    const onPopState = () => {
+      try {
+        const legacy = parseLegacyProductRedirect(
+          window.location.search,
+          window.location.pathname,
+        );
+        if (legacy) {
+          cleanLegacyUrl();
+          scrollToProductInCollection(
+            legacy.flavourId,
+            legacy.packSize ?? undefined,
+            false,
+          );
+        }
+      } catch {
+        // Ignore URL parsing errors
+      }
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [scrollToProductInCollection]);
 
   const showBagToast = useCallback((next: Omit<BagToastPayload, 'seq'>) => {
     toastSeqRef.current += 1;
@@ -372,113 +441,6 @@ export default function App() {
     setSnapshots(rendered);
   }, []);
 
-  // Support browser Back/Forward navigation for ?product=calm-bites|period-bites
-  useEffect(() => {
-    const onPopState = () => {
-      try {
-        const slug = new URLSearchParams(window.location.search).get('product');
-        const nextId = getFlavourIdFromProductSlug(slug);
-        setDetailProductId(nextId);
-        if (!nextId && savedScrollYRef.current !== null) {
-          const targetY = savedScrollYRef.current;
-          savedScrollYRef.current = null;
-          window.requestAnimationFrame(() => {
-            window.scrollTo({ top: targetY, behavior: 'auto' });
-          });
-        }
-      } catch {
-        setDetailProductId(null);
-      }
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  const clearProductUrlParam = useCallback(() => {
-    try {
-      const url = new URL(window.location.href);
-      if (url.searchParams.has('product')) {
-        url.searchParams.delete('product');
-        const nextUrl =
-          url.pathname +
-          (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') +
-          url.hash;
-        window.history.replaceState({}, '', nextUrl);
-      }
-    } catch {
-      // Ignore history API restrictions
-    }
-  }, []);
-
-  const handleOpenProductDetails = useCallback(
-    (
-      id: FlavourId,
-      section: ProductDetailSectionId | null = null,
-      packSize?: PackSize,
-    ) => {
-      if (packSize) {
-        setSelectedPackByFlavour((prev) =>
-          prev[id] === packSize ? prev : { ...prev, [id]: packSize },
-        );
-      }
-      setDetailProductId((current) => {
-        if (current === null) {
-          savedScrollYRef.current = window.scrollY;
-          savedFocusRef.current =
-            document.activeElement instanceof HTMLElement
-              ? document.activeElement
-              : null;
-        }
-        return id;
-      });
-      setDetailQuantity(1);
-      setDetailInitialSection(section);
-      setMobileMenuOpen(false);
-      setCheckoutOpen(false);
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('product', PRODUCT_SLUG_BY_FLAVOUR[id]);
-        if (packSize) {
-          url.searchParams.set('pack', String(packSize));
-        }
-        window.history.pushState({ happimeProduct: id }, '', url.toString());
-      } catch {
-        // Ignore history API restrictions in sandboxed iframes
-      }
-    },
-    [],
-  );
-
-  const handleSwitchDetailProduct = useCallback((id: FlavourId) => {
-    setDetailProductId(id);
-    setDetailQuantity(1);
-    setDetailInitialSection(null);
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('product', PRODUCT_SLUG_BY_FLAVOUR[id]);
-      window.history.replaceState({ happimeProduct: id }, '', url.toString());
-    } catch {
-      // Ignore history API restrictions
-    }
-  }, []);
-
-  const handleCloseProductDetails = useCallback(() => {
-    setDetailProductId(null);
-    setDetailInitialSection(null);
-    setDetailLightboxOpen(false);
-    clearProductUrlParam();
-    const targetY = savedScrollYRef.current;
-    const targetFocus = savedFocusRef.current;
-    savedScrollYRef.current = null;
-    savedFocusRef.current = null;
-    window.requestAnimationFrame(() => {
-      if (targetY !== null) {
-        window.scrollTo({ top: targetY, behavior: 'auto' });
-      }
-      targetFocus?.focus?.({ preventScroll: true });
-    });
-  }, [clearProductUrlParam]);
-
   const scrollToCollection = useCallback(() => {
     document.getElementById('collection')?.scrollIntoView({
       behavior: reducedMotion ? 'auto' : 'smooth',
@@ -490,6 +452,25 @@ export default function App() {
       behavior: reducedMotion ? 'auto' : 'smooth',
     });
   }, [reducedMotion]);
+
+  const handleOpenProductInfo = useCallback(
+    (section: ProductInfoAccordionId = 'pack-storage', flavourId?: FlavourId) => {
+      productInfoNonceRef.current += 1;
+      setProductInfoRequest({
+        section,
+        flavourId,
+        nonce: productInfoNonceRef.current,
+      });
+      setMobileMenuOpen(false);
+      window.requestAnimationFrame(() => {
+        document.getElementById('product-information')?.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      });
+    },
+    [reducedMotion],
+  );
 
   const openCartDrawer = useCallback(() => {
     dismissBagToast();
@@ -509,42 +490,22 @@ export default function App() {
       setCheckoutOpen(false);
       setMobileMenuOpen(false);
 
-      const wasInPdp = detailProductId !== null;
-      if (wasInPdp) {
-        savedScrollYRef.current = null;
-        savedFocusRef.current = null;
-        setDetailProductId(null);
-        setDetailInitialSection(null);
-        setDetailLightboxOpen(false);
-        clearProductUrlParam();
-      }
-
-      const performScroll = () => {
-        if (tab === 'home') {
-          window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? 'auto' : 'smooth',
-          });
-        } else if (tab === 'shop') {
-          document.getElementById('collection')?.scrollIntoView({
-            behavior: reducedMotion ? 'auto' : 'smooth',
-          });
-        } else if (tab === 'combos') {
-          document.getElementById('pairing-builder')?.scrollIntoView({
-            behavior: reducedMotion ? 'auto' : 'smooth',
-          });
-        }
-      };
-
-      if (wasInPdp) {
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(performScroll);
+      if (tab === 'home') {
+        window.scrollTo({
+          top: 0,
+          behavior: reducedMotion ? 'auto' : 'smooth',
         });
-      } else {
-        performScroll();
+      } else if (tab === 'shop') {
+        document.getElementById('collection')?.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        });
+      } else if (tab === 'combos') {
+        document.getElementById('pairing-builder')?.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        });
       }
     },
-    [clearProductUrlParam, detailProductId, openCartDrawer, reducedMotion],
+    [openCartDrawer, reducedMotion],
   );
 
   const cartCount = getCartCount(cartItems);
@@ -563,15 +524,13 @@ export default function App() {
         activeFlavour,
         selectedPackByFlavour,
         selectedQtyByFlavour,
-        detailProductId,
-        detailQuantity,
         pairingInView,
         pairingCalmQty: pairingSelection.calmQty,
         pairingPeriodQty: pairingSelection.periodQty,
         selectedLittleMomentId,
         cartOpen,
         checkoutOpen,
-        mobileMenuOpen: mobileMenuOpen || detailLightboxOpen,
+        mobileMenuOpen,
         keyboardOpen,
       }),
     [
@@ -580,8 +539,6 @@ export default function App() {
       activeFlavour,
       selectedPackByFlavour,
       selectedQtyByFlavour,
-      detailProductId,
-      detailQuantity,
       pairingInView,
       pairingSelection.calmQty,
       pairingSelection.periodQty,
@@ -589,7 +546,6 @@ export default function App() {
       cartOpen,
       checkoutOpen,
       mobileMenuOpen,
-      detailLightboxOpen,
       keyboardOpen,
     ],
   );
@@ -645,7 +601,6 @@ export default function App() {
         <ProductStage
           activeFlavour={activeFlavour}
           reducedMotion={reducedMotion}
-          suspended={detailProductId !== null}
           onSelectFlavour={handleSelectFlavour}
           onSceneChange={setActiveScene}
           onIngredientBurstChange={setIngredientBurst}
@@ -672,7 +627,6 @@ export default function App() {
           activeFlavour={activeFlavour}
           activeScene={activeScene}
           onSelectFlavour={handleSelectFlavour}
-          onOpenProductDetails={(id) => handleOpenProductDetails(id, null)}
           onClose={() => setMobileMenuOpen(false)}
         />
 
@@ -714,7 +668,7 @@ export default function App() {
             webglAvailable={webglAvailable}
             modelsReady={modelsReady}
             onSelectFlavour={handleSelectFlavour}
-            onExploreProduct={(id) => handleOpenProductDetails(id, null)}
+            onExploreProduct={(id) => scrollToProductInCollection(id)}
           />
 
           <ProductCollection
@@ -724,15 +678,13 @@ export default function App() {
             collectionHandoffAlpha={collectionHandoffAlpha}
             reducedMotion={reducedMotion}
             snapshots={snapshots}
+            productInfoRequest={productInfoRequest}
             onSelectFlavour={handleSelectFlavour}
             onSelectPackSize={handleSelectPackSize}
             onChangePackQuantity={handleChangePackQuantity}
             onAddToCart={handleAddToCart}
             onBuyNow={handleBuyNowSingle}
             onAddDuo={handleAddDuo}
-            onOpenProductDetails={(id, packSize) =>
-              handleOpenProductDetails(id, null, packSize)
-            }
             onPairingSelectionChange={setPairingSelection}
             onLittleMomentChange={setSelectedLittleMomentId}
             onPairingInViewChange={setPairingInView}
@@ -752,7 +704,7 @@ export default function App() {
             onSelectFlavour={handleSelectFlavour}
             onDiscoverBites={scrollToCollection}
             onOpenProductInfo={() =>
-              handleOpenProductDetails(activeFlavour, 'pack-storage')
+              handleOpenProductInfo('ingredients-allergens', activeFlavour)
             }
           />
         </main>
@@ -763,30 +715,9 @@ export default function App() {
           snapshots={snapshots}
           onSetReducedMotion={setReducedMotion}
           onDiscoverBites={scrollToCollection}
-          onOpenProductDetails={handleOpenProductDetails}
+          onSelectProductInCollection={(id) => scrollToProductInCollection(id)}
+          onOpenProductInfo={handleOpenProductInfo}
           onScrollToPairing={scrollToPairing}
-        />
-
-        {/* Full-Screen Accessible Product Details Experience (Calm Bites & Period Bites) */}
-        <ProductDetailsExperience
-          productId={detailProductId}
-          selectedPackSize={
-            detailProductId
-              ? selectedPackByFlavour[detailProductId]
-              : DEFAULT_PACK_SIZE
-          }
-          initialSection={detailInitialSection}
-          cartCount={cartCount}
-          cartOpen={cartOpen}
-          reducedMotion={reducedMotion}
-          snapshots={snapshots}
-          onClose={handleCloseProductDetails}
-          onSwitchProduct={handleSwitchDetailProduct}
-          onSelectPackSize={handleSelectPackSize}
-          onAddToCart={handleAddToCart}
-          onOpenCart={openCartDrawer}
-          onQuantityChange={setDetailQuantity}
-          onLightboxChange={setDetailLightboxOpen}
         />
 
         {/* Authoritative Mobile-Only Native Application Shell (Context Purchase Bar + Permanent Bottom Nav) */}

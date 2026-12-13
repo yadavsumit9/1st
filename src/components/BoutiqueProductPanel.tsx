@@ -9,7 +9,6 @@ import {
 } from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   Minus,
   Plus,
@@ -46,7 +45,6 @@ interface BoutiqueProductPanelProps {
   onChangeQuantity: (flavourId: FlavourId, qty: number) => void;
   onAddToCart: (flavourId: FlavourId, quantity: number, packSize: PackSize) => void;
   onBuyNow: (flavourId: FlavourId, quantity: number, packSize: PackSize) => void;
-  onExploreDetails: (flavourId: FlavourId, packSize: PackSize) => void;
 }
 
 const WORLD_PALETTES = {
@@ -137,7 +135,6 @@ export function BoutiqueProductPanel({
   onChangeQuantity,
   onAddToCart,
   onBuyNow,
-  onExploreDetails,
 }: BoutiqueProductPanelProps) {
   const { language } = useHappiMeLocale();
   const isHindi = language === 'hi';
@@ -177,7 +174,7 @@ export function BoutiqueProductPanel({
   }, [selectedPackSize]);
 
   const handleStagePointerMove = useCallback(
-    (e: PointerEvent<HTMLButtonElement>) => {
+    (e: PointerEvent<HTMLDivElement>) => {
       if (reducedMotion || !sectionInView || e.pointerType !== 'mouse') return;
       const rect = e.currentTarget.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
@@ -337,14 +334,11 @@ export function BoutiqueProductPanel({
           data-collection-anchor={flavourId}
           className="relative flex flex-col"
         >
-          <button
-            type="button"
-            data-testid={`boutique-stage-trigger-${flavourId}`}
-            onClick={() => onExploreDetails(flavourId, selectedPackSize)}
+          <div
+            data-testid={`boutique-stage-${flavourId}`}
             onPointerMove={handleStagePointerMove}
             onPointerLeave={handleStagePointerLeave}
-            aria-label={`${copy.exploreDetailsLabel} — ${worldCopy.productName}, ${selectedPackSize} ${copy.individualBitesLabel}`}
-            className="boutique-stage-trigger group relative w-full aspect-[4/3.45] sm:aspect-[16/12.2] min-h-[268px] sm:min-h-[320px] lg:min-h-[350px] flex items-center justify-center overflow-hidden rounded-[22px] cursor-pointer text-left focus-visible:outline-2"
+            className="relative w-full aspect-[4/3.45] sm:aspect-[16/12.2] min-h-[268px] sm:min-h-[320px] lg:min-h-[350px] flex items-center justify-center overflow-hidden rounded-[22px] text-left"
             style={{
               backgroundColor: isCalm
                 ? 'rgba(5, 45, 54, 0.20)'
@@ -584,20 +578,7 @@ export function BoutiqueProductPanel({
                 />
               </div>
             </div>
-
-            {/* Minimal Hover/Focus Discovery Cue in Open Upper-Right Space (Never Obstructs Packaging) */}
-            <span
-              className="boutique-stage-cue pointer-events-none absolute right-3 top-3 z-30 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[10px] font-extrabold tracking-[0.09em] uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-[opacity,transform] duration-200"
-              style={{
-                backgroundColor: palette.cueBg,
-                border: `1px solid ${palette.cueBorder}`,
-                color: palette.cueInk,
-              }}
-            >
-              <span>{copy.viewDetailsCue}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            </span>
-          </button>
+          </div>
 
           {/* Honest Packaging Status Note when Illustrative / Pending Confirmation */}
           <div className="mt-2.5 min-h-[20px] flex items-center justify-between gap-2 text-[11px] leading-snug">
@@ -874,7 +855,7 @@ export function BoutiqueProductPanel({
             </div>
           </div>
 
-          {/* Capsule Purchase Button Hierarchy (Primary Add to Bag -> Secondary Buy Now -> Tertiary Explore Details) */}
+          {/* Capsule Purchase Button Hierarchy (Primary Add to Bag -> Secondary Buy Now) */}
           <div className="space-y-2.5 pt-1 mt-auto">
             {/* PRIMARY CAPSULE CTA */}
             <button
@@ -919,38 +900,22 @@ export function BoutiqueProductPanel({
               </span>
             </button>
 
-            {/* SECONDARY BUY NOW + TERTIARY EXPLORE PRODUCT DETAILS */}
-            <div className="grid grid-cols-1 min-[460px]:grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                data-testid={`boutique-buy-now-${flavourId}`}
-                disabled={!canPurchase}
-                onClick={handleBuyNowClick}
-                className="w-full min-h-[48px] px-4 py-2.5 rounded-full inline-flex items-center justify-center gap-2 text-[11.5px] sm:text-[12px] font-extrabold tracking-[0.09em] uppercase transition-[transform,opacity] duration-150 active:scale-[0.985] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
-                style={{
-                  backgroundColor: palette.secondaryBtnBg,
-                  color: palette.secondaryBtnFg,
-                  border: `1px solid ${palette.secondaryBtnBorder}`,
-                }}
-              >
-                <span>{copy.buyNowLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                data-testid={`boutique-explore-details-${flavourId}`}
-                onClick={() => onExploreDetails(flavourId, selectedPackSize)}
-                className="w-full min-h-[48px] px-4 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 text-[11.5px] sm:text-[12px] font-bold tracking-[0.04em] transition-opacity duration-150 hover:opacity-80 cursor-pointer whitespace-nowrap"
-                style={{
-                  color: palette.tertiaryLinkInk,
-                  border: `1px solid ${palette.divider}`,
-                }}
-              >
-                <span>{copy.exploreDetailsLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              </button>
-            </div>
+            {/* SECONDARY FULL-WIDTH BUY NOW CAPSULE */}
+            <button
+              type="button"
+              data-testid={`boutique-buy-now-${flavourId}`}
+              disabled={!canPurchase}
+              onClick={handleBuyNowClick}
+              className="boutique-cta-btn w-full min-h-[48px] px-5 py-2.5 rounded-full inline-flex items-center justify-center gap-2 text-[11.5px] sm:text-[12px] font-extrabold tracking-[0.09em] uppercase transition-[transform,opacity] duration-150 active:scale-[0.985] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
+              style={{
+                backgroundColor: palette.secondaryBtnBg,
+                color: palette.secondaryBtnFg,
+                border: `1px solid ${palette.secondaryBtnBorder}`,
+              }}
+            >
+              <span>{copy.buyNowLabel}</span>
+              <ArrowRight className="boutique-cta-arrow w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>

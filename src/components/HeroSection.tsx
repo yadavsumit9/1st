@@ -9,7 +9,7 @@ import {
   type RefObject,
   type TouchEvent,
 } from 'react';
-import { ArrowDownRight, Check } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import {
   FLAVOURS,
   getOtherFlavourId,
@@ -25,6 +25,7 @@ import {
 } from '../utils/heroInteraction';
 import { FlavourSwitcher } from './FlavourSwitcher';
 import { BottleFallbackSvg } from './BottleFallbackSvg';
+import { SoftMotionPrimaryButton } from './SoftMotionButton';
 
 interface HeroSectionProps {
   activeFlavour: FlavourId;
@@ -566,9 +567,7 @@ export function HeroSection({
     };
   }, [activeFlavour, reducedMotion]);
 
-  const primaryCtaClasses = isCalm
-    ? 'bg-[#FFFFFF] text-[#073D49] hover:bg-[#E5F3F5]'
-    : 'bg-[#632E36] text-[#FFFFFF] hover:bg-[#482128]';
+  const heroSurface = isCalm ? 'calm-surface' : 'period-surface';
 
   const renderAnimatedWordmark = (
     testId?: string,
@@ -822,31 +821,29 @@ export function HeroSection({
               </p>
             </div>
 
-            <div className="flex flex-row flex-wrap items-center gap-4 sm:gap-5 pt-0.5">
-              {/* Desktop Hero Buy Now CTA (Mobile uses the permanent native bottom Instant Shopping Bar — zero duplicate CTAs) */}
-              <button
+            <div className="flex flex-row flex-wrap items-center gap-4 sm:gap-5 pt-1">
+              {/* Desktop Hero Buy Now Capsule CTA (Mobile uses permanent native bottom Instant Shopping Bar — zero duplicate CTAs) */}
+              <SoftMotionPrimaryButton
                 ref={heroCtaRef}
-                type="button"
+                surface={heroSurface}
+                size="md"
+                withArrowChip
+                added={addedFeedback}
                 onClick={handleHeroBuyClick}
-                data-testid="hero-quick-add"
-                className={`hidden lg:inline-flex items-center justify-center gap-2 lg:min-h-[44px] xl:min-h-[46px] lg:px-6 lg:text-[12.5px] font-extrabold tracking-[0.08em] uppercase tabular-nums transition-[background-color,transform] duration-200 active:scale-[0.985] cursor-pointer ${primaryCtaClasses}`}
+                testId="hero-quick-add"
+                className="hidden lg:inline-flex"
               >
-                {addedFeedback ? (
-                  <>
-                    <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>{language === 'hi' ? 'बैग में जोड़ा गया' : 'Added to Bag'}</span>
-                  </>
-                ) : (
-                  <span>
-                    {locale.hero.buyNowPrefix} — {formatUnitPrice(activeFlavour)}
-                  </span>
-                )}
-              </button>
+                {addedFeedback
+                  ? language === 'hi'
+                    ? 'बैग में जोड़ा गया'
+                    : 'Added to Bag'
+                  : `${locale.hero.buyNowPrefix} — ${formatUnitPrice(activeFlavour)}`}
+              </SoftMotionPrimaryButton>
 
               <a
                 href="#collection"
                 data-testid="hero-discover-cta"
-                className="inline-flex items-center justify-start gap-1.5 min-h-[44px] lg:min-h-[40px] text-[12px] sm:text-[13px] lg:text-[12px] font-bold tracking-[0.08em] uppercase transition-opacity hover:opacity-75"
+                className="group inline-flex items-center justify-start gap-1.5 min-h-[44px] lg:min-h-[40px] text-[12px] sm:text-[13px] lg:text-[12px] font-bold tracking-[0.08em] uppercase transition-opacity hover:opacity-80"
                 style={{ color: theme.heroInk }}
               >
                 <span
@@ -861,15 +858,19 @@ export function HeroSection({
                 >
                   {productCopy.heroDiscoverCta}
                 </span>
-                <ArrowDownRight className="w-4 h-4 lg:w-3.5 lg:h-3.5 shrink-0" aria-hidden="true" />
+                <ArrowDownRight
+                  className="w-4 h-4 lg:w-3.5 lg:h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>
 
-          {/* Lower-Right: Minimalist Product Selector (Counter + Calm/Period Tiles only) */}
+          {/* Lower-Right: Minimalist Rounded Segmented Product Selector (Counter + Calm/Period) */}
           <div className="w-full lg:w-auto">
             <FlavourSwitcher
               activeFlavour={activeFlavour}
+              reducedMotion={reducedMotion}
               onSelect={triggerFlavourSwitch}
             />
           </div>

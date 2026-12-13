@@ -42,6 +42,20 @@ test('maps product slots stably to Deep Teal Calm (#0B6477) and centralized Peac
   assert.equal(HAPPIME_BRAND_PALETTE.period.primary, '#F7B5AD');
   assert.equal(getThemeForSlot('bergamot').heroBg, '#0B6477');
   assert.equal(getThemeForSlot('fig').heroBg, HAPPIME_BRAND_PALETTE.period.primary);
+
+  // Sliding marquee colour synchronization follows the authoritative product theme
+  const calm = getThemeForSlot('bergamot');
+  assert.equal(calm.ribbonBg, '#073D49');
+  assert.equal(calm.ribbonFg, '#FFFFFF');
+  assert.equal(calm.ribbonAccent, '#65C4CF');
+  assert.equal(calm.ribbonSecondaryAccent, '#F7B5AD');
+
+  const period = getThemeForSlot('fig');
+  assert.equal(period.ribbonBg, '#632E36');
+  assert.equal(period.ribbonFg, '#FFFFFF');
+  assert.equal(period.ribbonAccent, '#F7B5AD');
+  assert.equal(period.ribbonSecondaryAccent, '#FAD5CF');
+  assert.notEqual(period.ribbonBg, calm.ribbonBg);
 });
 
 test('defines all 22 required semantic CSS variables for both Calm and Period worlds', () => {
@@ -86,9 +100,11 @@ test('enforces WCAG AA >= 4.5:1 text contrast on all primary Calm, Period, and N
     ['Soft Teal on Calm Hero #0B6477', HAPPIME_THEMES.calm.heroMuted, HAPPIME_THEMES.calm.heroBg],
     ['Readable Light Teal on Calm Hero #0B6477', HAPPIME_BRAND_PALETTE.calm.readableAccent, HAPPIME_THEMES.calm.heroBg],
     ['Dark Teal on Calm CTA #FFFFFF', HAPPIME_THEMES.calm.heroCtaFg, HAPPIME_THEMES.calm.heroCtaBg],
+    ['White on Calm Marquee #073D49', HAPPIME_THEMES.calm.ribbonFg, HAPPIME_THEMES.calm.ribbonBg],
     ['Dark Rose on Period Hero #F7B5AD', HAPPIME_THEMES.period.heroInk, HAPPIME_THEMES.period.heroBg],
     ['Deep Rose on Period Hero #F7B5AD', HAPPIME_THEMES.period.heroMuted, HAPPIME_THEMES.period.heroBg],
     ['White on Period CTA #632E36', HAPPIME_THEMES.period.heroCtaFg, HAPPIME_THEMES.period.heroCtaBg],
+    ['White on Period Marquee #632E36', HAPPIME_THEMES.period.ribbonFg, HAPPIME_THEMES.period.ribbonBg],
     ['Dark Teal on Calm Soft Teal #E5F3F5', HAPPIME_NEUTRALS.calmDarkTeal, HAPPIME_NEUTRALS.calmSoftBg],
     ['Deep Rose on Period Soft Peach #FFF0EB', HAPPIME_NEUTRALS.periodDeepRose, HAPPIME_NEUTRALS.periodSoftPeach],
     ['Primary Text on White', HAPPIME_NEUTRALS.primaryText, HAPPIME_NEUTRALS.white],

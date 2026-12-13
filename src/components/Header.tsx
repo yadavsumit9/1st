@@ -85,23 +85,27 @@ export function Header({
         </nav>
 
         {/* Zone 3: Bag Action & Mobile Drawer Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenCart}
             data-testid="header-cart-button"
-            className="inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] lg:min-h-[38px] px-2.5 min-[390px]:px-3.5 sm:px-4 lg:px-3.5 text-[12px] sm:text-[13px] lg:text-[11.5px] font-bold tracking-[0.07em] uppercase whitespace-nowrap chromatic-transition hover:opacity-90 cursor-pointer"
-            style={{
-              backgroundColor: colors.ctaBg,
-              color: colors.ctaFg,
-            }}
+            className="hm-btn-primary inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] lg:min-h-[40px] px-3.5 min-[390px]:px-4 sm:px-4.5 lg:px-4 rounded-full text-[12px] sm:text-[12.5px] lg:text-[11.5px] font-extrabold tracking-[0.07em] uppercase whitespace-nowrap chromatic-transition cursor-pointer"
+            style={
+              {
+                '--hm-btn-bg': colors.ctaBg,
+                '--hm-btn-fg': colors.ctaFg,
+                '--hm-btn-hover-bg': colors.ctaBg,
+                '--hm-btn-shadow': '0 10px 22px -14px rgba(5, 45, 54, 0.36)',
+              } as React.CSSProperties
+            }
             aria-label={`${locale.cart.title}, ${cartCount}`}
           >
-            <ShoppingBag className="w-4 h-4 lg:w-3.5 lg:h-3.5" aria-hidden="true" />
+            <ShoppingBag className="w-4 h-4 lg:w-3.5 lg:h-3.5 shrink-0" aria-hidden="true" />
             <span>{locale.nav.bag}</span>
             <span
               data-testid="header-cart-count"
-              className="tabular-nums opacity-85"
+              className="tabular-nums opacity-90"
             >
               ({cartCount})
             </span>
@@ -111,11 +115,17 @@ export function Header({
             type="button"
             onClick={onOpenMobileMenu}
             data-testid="mobile-menu-button"
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 cursor-pointer transition-opacity hover:opacity-75"
-            style={{
-              border: `1.5px solid ${colors.menuBorderColor}`,
-              color: colors.ink,
-            }}
+            className="hm-btn-icon lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full cursor-pointer"
+            style={
+              {
+                '--hm-icon-bg': 'transparent',
+                '--hm-icon-fg': colors.ink,
+                '--hm-icon-border': colors.menuBorderColor,
+                '--hm-icon-hover-bg': 'rgba(255, 255, 255, 0.12)',
+                '--hm-icon-hover-fg': colors.ink,
+                '--hm-icon-hover-border': colors.ink,
+              } as React.CSSProperties
+            }
             aria-label={locale.nav.openMenuAria}
           >
             <Menu className="w-5 h-5" aria-hidden="true" />

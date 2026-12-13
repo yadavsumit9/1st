@@ -115,6 +115,8 @@ export interface HappiMeWorldPalette {
   ribbonFg: string;
   ribbonAccent: string;
   ribbonSecondaryAccent: string;
+  ribbonBorder: string;
+  ribbonShadow: string;
   // Editorial Story section
   storyHeadline: string;
   storyAccent: string;
@@ -192,6 +194,9 @@ export const HAPPIME_THEMES: Record<HappiMeThemeId, HappiMeWorldPalette> = {
     ribbonFg: NEUTRAL.white,
     ribbonAccent: CALM.lightAccent,
     ribbonSecondaryAccent: PERIOD.primary,
+    ribbonBorder: 'rgba(255, 255, 255, 0.14)',
+    ribbonShadow:
+      '0 12px 28px -10px rgba(5, 45, 54, 0.30), 0 -6px 18px -8px rgba(5, 45, 54, 0.20)',
     storyHeadline: CALM.dark,
     storyAccent: CALM.primary,
     storySurface: CALM.softBg,
@@ -275,10 +280,13 @@ export const HAPPIME_THEMES: Record<HappiMeThemeId, HappiMeWorldPalette> = {
     heroCtaBg: PERIOD.deepRose,
     heroCtaFg: NEUTRAL.white,
     heroCtaHoverBg: PERIOD.darkRose,
-    ribbonBg: CALM.dark,
+    ribbonBg: PERIOD.deepRose,
     ribbonFg: NEUTRAL.white,
     ribbonAccent: PERIOD.primary,
-    ribbonSecondaryAccent: CALM.lightAccent,
+    ribbonSecondaryAccent: PERIOD.lightTint,
+    ribbonBorder: 'rgba(250, 213, 207, 0.22)',
+    ribbonShadow:
+      '0 12px 28px -10px rgba(72, 33, 40, 0.34), 0 -6px 18px -8px rgba(72, 33, 40, 0.22)',
     storyHeadline: PERIOD.deepRose,
     storyAccent: PERIOD.darkRose,
     storySurface: PERIOD.softBg,

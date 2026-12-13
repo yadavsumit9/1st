@@ -7,6 +7,10 @@ import {
 } from '../utils/productVariants';
 import { BoutiqueProductPanel } from './BoutiqueProductPanel';
 import { HappiMePairingBuilder } from './HappiMePairingBuilder';
+import {
+  ProductInformationDisclosure,
+  type ProductInfoSectionRequest,
+} from './ProductInformationDisclosure';
 import { BrandText } from './BrandText';
 import type { LittleMomentId } from '../utils/littleMoments';
 
@@ -17,13 +21,13 @@ interface ProductCollectionProps {
   collectionHandoffAlpha: number;
   reducedMotion?: boolean;
   snapshots: Record<FlavourId, string> | null;
+  productInfoRequest?: ProductInfoSectionRequest | null;
   onSelectFlavour: (id: FlavourId) => void;
   onSelectPackSize: (id: FlavourId, packSize: PackSize) => void;
   onChangePackQuantity: (id: FlavourId, quantity: number) => void;
   onAddToCart: (id: FlavourId, quantity: number, packSize?: PackSize) => void;
   onBuyNow: (id: FlavourId, quantity: number, packSize?: PackSize) => void;
   onAddDuo: (bergamotQty: number, figQty: number) => void;
-  onOpenProductDetails: (id: FlavourId, packSize?: PackSize) => void;
   onPairingSelectionChange?: (selection: { calmQty: number; periodQty: number }) => void;
   onLittleMomentChange?: (combinationId: LittleMomentId) => void;
   onPairingInViewChange?: (inView: boolean) => void;
@@ -36,13 +40,13 @@ export function ProductCollection({
   collectionHandoffAlpha,
   reducedMotion = false,
   snapshots,
+  productInfoRequest = null,
   onSelectFlavour,
   onSelectPackSize,
   onChangePackQuantity,
   onAddToCart,
   onBuyNow,
   onAddDuo,
-  onOpenProductDetails,
   onPairingSelectionChange,
   onLittleMomentChange,
   onPairingInViewChange,
@@ -164,7 +168,6 @@ export function ProductCollection({
                   onChangeQuantity={onChangePackQuantity}
                   onAddToCart={onAddToCart}
                   onBuyNow={onBuyNow}
-                  onExploreDetails={onOpenProductDetails}
                 />
               );
             })}
@@ -181,6 +184,14 @@ export function ProductCollection({
           onSelectionChange={onPairingSelectionChange}
           onLittleMomentChange={onLittleMomentChange}
           onInViewChange={onPairingInViewChange}
+        />
+
+        {/* ================================================================
+            ESSENTIAL PRODUCT INFORMATION & DISCLOSURES (Inline & Accessible)
+           ================================================================ */}
+        <ProductInformationDisclosure
+          activeFlavour={activeFlavour}
+          request={productInfoRequest}
         />
       </div>
     </section>

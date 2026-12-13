@@ -11,8 +11,6 @@ const BASE_MOBILE: MobileAppShellInputs = {
   viewportWidth: 390,
   activeScene: 'hero',
   activeFlavour: 'bergamot',
-  detailProductId: null,
-  detailQuantity: 1,
   pairingInView: false,
   pairingCalmQty: 1,
   pairingPeriodQty: 1,
@@ -65,24 +63,6 @@ test('mobile app shell shows permanent bottom nav + active homepage product acro
   assert.equal(collectionView.purchaseMode, 'homepage-product');
 });
 
-test('mobile app shell adapts purchase bar to Product Details product and live quantity', () => {
-  const pdpState = resolveMobileAppShellState({
-    ...BASE_MOBILE,
-    activeFlavour: 'bergamot',
-    detailProductId: 'fig',
-    detailQuantity: 2,
-  });
-
-  assert.equal(pdpState.showBottomNav, true);
-  assert.equal(pdpState.showPurchaseBar, true);
-  assert.equal(pdpState.activeTab, 'shop');
-  assert.equal(pdpState.purchaseMode, 'pdp-product');
-  assert.equal(pdpState.targetFlavourId, 'fig');
-  assert.equal(pdpState.targetQuantity, 2);
-  assert.equal(pdpState.totalPaise, 299800);
-  assert.equal(pdpState.totalDisplay, '₹2,998');
-});
-
 test('mobile app shell adapts purchase bar to live Bundle Builder selection and disables empty bundle', () => {
   const bundleState = resolveMobileAppShellState({
     ...BASE_MOBILE,
@@ -133,7 +113,6 @@ test('mobile app shell suspends cleanly during Cart, Checkout, Menu Drawer, or v
     resolveActiveMobileTab({
       activeScene: 'story',
       pairingInView: false,
-      detailProductId: null,
       cartOpen: true,
       checkoutOpen: false,
     }),
@@ -143,7 +122,6 @@ test('mobile app shell suspends cleanly during Cart, Checkout, Menu Drawer, or v
     resolveActiveMobileTab({
       activeScene: 'story',
       pairingInView: false,
-      detailProductId: null,
       cartOpen: false,
       checkoutOpen: true,
     }),
@@ -222,5 +200,3 @@ test('mobile app shell tracks selected boutique pack sizes with confirmed INR to
   assert.equal(periodEveryday.totalDisplay, '₹2,998');
   assert.equal(periodEveryday.actionDisabled, false);
 });
-
-

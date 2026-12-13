@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { FLAVOURS, type FlavourId } from '../data/products';
 import { useHappiMeLocale } from '../data/languageContext';
 import { getStoryEditorialContent } from '../utils/storyEditorial';
 import { buildMarqueeGroupItems } from '../utils/marqueeGeometry';
 import { BrandText } from './BrandText';
 import { BottleFallbackSvg } from './BottleFallbackSvg';
+import { SoftMotionPrimaryButton } from './SoftMotionButton';
 
 interface ProductStoryProps {
   activeFlavour: FlavourId;
@@ -106,9 +106,7 @@ export function ProductStory({
           transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
         };
 
-  const ctaClasses = isCalm
-    ? 'bg-[#0B6477] hover:bg-[#073D49] text-[#FFFFFF]'
-    : 'bg-[#632E36] hover:bg-[#482128] text-[#FFFFFF]';
+  const ctaSurface = isCalm ? 'neutral-calm' : 'neutral-period';
 
   const outgoingContent = wordmarkTransition
     ? getStoryEditorialContent(wordmarkTransition.outgoing, language)
@@ -125,10 +123,14 @@ export function ProductStory({
         <div className="happime-marquee-clip">
           <div
             data-testid="story-marquee-ribbon"
+            data-theme-mode={theme.id}
             className="happime-marquee-ribbon chromatic-transition"
             style={{
               backgroundColor: theme.ribbonBg,
               color: theme.ribbonFg,
+              borderTopColor: theme.ribbonBorder,
+              borderBottomColor: theme.ribbonBorder,
+              boxShadow: theme.ribbonShadow,
             }}
           >
             <div className="flagship-ribbon-track">
@@ -330,17 +332,16 @@ export function ProductStory({
             </div>
 
             <div style={revealStyle(210)}>
-              <a
+              <SoftMotionPrimaryButton
                 href="#collection"
-                data-testid="story-discover-cta"
-                className={`group inline-flex items-center justify-center gap-3 w-full sm:w-auto min-h-[50px] sm:min-h-[52px] lg:min-h-[48px] xl:min-h-[52px] px-7 sm:px-10 lg:px-7 xl:px-8 rounded-full text-[12.5px] sm:text-[13px] lg:text-[12.5px] font-semibold tracking-[0.12em] uppercase transition-[background-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[1px] active:scale-[0.985] ${ctaClasses}`}
+                surface={ctaSurface}
+                size="lg"
+                withArrowChip
+                testId="story-discover-cta"
+                className="w-full sm:w-auto"
               >
-                <span>{content.ctaLabel}</span>
-                <ArrowRight
-                  className="w-4 h-4 lg:w-3.5 lg:h-3.5 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </a>
+                {content.ctaLabel}
+              </SoftMotionPrimaryButton>
             </div>
 
             {/* Minimal Three-Column Information Strip with Subtle Horizontal & Vertical Dividers */}
