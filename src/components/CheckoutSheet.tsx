@@ -18,15 +18,22 @@ import { HAPPIME_VERIFIED_BUSINESS } from '../utils/footerConfig';
 import {
   getCartCount,
   getCartSubtotalPaise,
+  getCartTotalIndividualBites,
+  resolveCartItemVariantId,
   type CartItem,
 } from '../utils/cartLogic';
 import {
-  formatLineTotal,
   formatPricePaise,
-  formatUnitPrice,
-  HAPPIME_PRICING_CONFIG,
   isLiveCheckoutAllowed,
 } from '../utils/pricing';
+import {
+  calculateVariantTotalBites,
+  formatVariantLineTotal,
+  formatVariantUnitPrice,
+  getProductVariant,
+  getVariantThumbnailSrc,
+  type ProductVariantId,
+} from '../utils/productVariants';
 import { BottleFallbackSvg } from './BottleFallbackSvg';
 
 interface CheckoutSheetProps {
@@ -35,8 +42,8 @@ interface CheckoutSheetProps {
   snapshots: Record<FlavourId, string> | null;
   onClose: () => void;
   onBackToBag: () => void;
-  onUpdateQty: (flavourId: FlavourId, qty: number) => void;
-  onRemove: (flavourId: FlavourId) => void;
+  onUpdateQty: (key: FlavourId | ProductVariantId, qty: number) => void;
+  onRemove: (key: FlavourId | ProductVariantId) => void;
 }
 
 export function CheckoutSheet({
@@ -66,6 +73,7 @@ export function CheckoutSheet({
 
   const subtotalPaise = getCartSubtotalPaise(items);
   const totalPacks = getCartCount(items);
+  const totalBites = getCartTotalIndividualBites(items);
   const liveCheckoutEnabled = isLiveCheckoutAllowed() && items.length > 0;
   const formattedSubtotal =
     subtotalPaise !== null ? formatPricePaise(subtotalPaise) : '—';
@@ -99,7 +107,7 @@ export function CheckoutSheet({
               type="button"
               data-testid="checkout-back-to-bag"
               onClick={onBackToBag}
-              className="w-11 h-11 -ml-2 inline-flex items-center justify-center text-[#073D49] hover:bg-[#E5F3F5] transition-colors cursor-pointer shrink-0"
+              className="w-11 h-11 -ml-2 rounded-full inline-flex items-center justify-center text-[#073D49] hover:bg-[#E5F3F5] transition-colors cursor-pointer shrink-0"
               aria-label={isHindi ? 'बैग पर वापस जाएं' : 'Back to Shopping Bag'}
             >
               <ArrowLeft className="w-5 h-5" aria-hidden="true" />
@@ -107,11 +115,7 @@ export function CheckoutSheet({
             <div className="min-w-0">
               <p className="text-[10.5px] font-extrabold tracking-[0.14em] uppercase text-[#0B6477]">
                 <BrandText
-                  text={
-                    isHindi
-                      ? 'HappiMe चेकआउट प्रीव्यू'
-                      : 'HappiMe Checkout Preview'
-                  }
+                  text={isHindi ? 'HappiMe चेकआउट' : 'HappiMe Checkout'}
                 />
               </p>
               <h2 className="font-display text-lg sm:text-xl font-extrabold tracking-[-0.02em] text-[#073D49]">
@@ -125,7 +129,7 @@ export function CheckoutSheet({
             type="button"
             data-testid="checkout-close"
             onClick={onClose}
-            className="w-11 h-11 inline-flex items-center justify-center border border-[#E2E8F0] text-[#073D49] hover:bg-[#073D49] hover:text-[#FFFFFF] transition-colors cursor-pointer shrink-0"
+            className="w-11 h-11 rounded-full inline-flex items-center justify-center border border-[#E2E8F0] text-[#073D49] hover:bg-[#073D49] hover:text-[#FFFFFF] transition-colors cursor-pointer shrink-0"
             aria-label={isHindi ? 'ऑर्डर समीक्षा बंद करें' : 'Close Order Summary'}
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -134,11 +138,11 @@ export function CheckoutSheet({
 
         {/* Scrollable Review Content */}
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-5">
-          {/* Honest Preview Pricing & Payment Status Banner */}
-          {!HAPPIME_PRICING_CONFIG.pricingApproved && (
+          {/* Honest Payment Gateway Status Banner (Confirmed INR Prices Shown) */}
+          {!isLiveCheckoutAllowed() && (
             <div
               data-testid="checkout-preview-notice"
-              className="p-3.5 bg-[#E5F3F5] border border-[#C4E2E7] flex items-start gap-2.5"
+              className="p-3.5 rounded-xl bg-[#E5F3F5] border border-[#C4E2E7] flex items-start gap-2.5"
             >
               <Info
                 className="w-4 h-4 text-[#0B6477] shrink-0 mt-0.5"
@@ -147,13 +151,13 @@ export function CheckoutSheet({
               <div className="space-y-1 text-[12.5px] leading-[1.5] text-[#073D49]">
                 <p className="font-extrabold">
                   {isHindi
-                    ? 'प्रीव्यू चेकआउट — ऑनलाइन भुगतान अभी सक्रिय नहीं है'
-                    : 'Preview Checkout — Live Payment Gateway Not Yet Active'}
+                    ? 'ऑर्डर समीक्षा — लाइव पेमेंट गेटवे अभी सक्रिय नहीं'
+                    : 'Order Summary — Live Payment Gateway Pending'}
                 </p>
                 <p className="text-[#334155]">
                   {isHindi
-                    ? 'आप अपने चुने गए HappiMe पैक और कुल INR राशि की पूरी समीक्षा कर सकते हैं। लाइव पेमेंट चेकआउट अंतिम मूल्य निर्धारण और गेटवे एकीकरण के बाद सक्रिय होगा।'
-                    : 'Review your selected HappiMe items and INR subtotal below. No payment is charged in this preview storefront until final INR pricing and live payment processing are connected.'}
+                    ? 'नीचे HappiMe की पुष्ट INR खुदरा कीमतें दिखाई गई हैं। लाइव पेमेंट गेटवे और शिपिंग एकीकरण पूरा होने तक कोई शुल्क नहीं लिया जाता।'
+                    : 'Confirmed HappiMe INR retail prices are shown below. No payment is charged until live Indian payment gateway and shipping checkout are connected.'}
                 </p>
               </div>
             </div>
@@ -162,7 +166,7 @@ export function CheckoutSheet({
           {/* Selected Products List */}
           {items.length === 0 ? (
             <div className="py-14 flex flex-col items-center justify-center text-center space-y-3">
-              <div className="w-14 h-14 bg-[#F7FAFA] flex items-center justify-center text-[#073D49]">
+              <div className="w-14 h-14 rounded-full bg-[#F7FAFA] flex items-center justify-center text-[#073D49]">
                 <ShoppingBag className="w-6 h-6" aria-hidden="true" />
               </div>
               <p className="font-display font-bold text-lg text-[#073D49]">
@@ -171,7 +175,7 @@ export function CheckoutSheet({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] px-5 bg-[#073D49] text-[#FFFFFF] text-xs font-extrabold tracking-[0.1em] uppercase cursor-pointer"
+                className="min-h-[44px] px-6 rounded-full bg-[#073D49] text-[#FFFFFF] text-xs font-extrabold tracking-[0.1em] uppercase cursor-pointer"
               >
                 {isHindi ? 'खरीदारी जारी रखें' : 'Continue Shopping'}
               </button>
@@ -181,8 +185,8 @@ export function CheckoutSheet({
               <div className="flex items-center justify-between">
                 <h3 className="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#475569]">
                   {isHindi
-                    ? `चुने गए आइटम (${totalPacks})`
-                    : `Selected Items (${totalPacks} ${totalPacks === 1 ? 'Pack' : 'Packs'})`}
+                    ? `चुने गए आइटम (${totalPacks} पैक · ${totalBites} बाइट्स)`
+                    : `Selected Items (${totalPacks} ${totalPacks === 1 ? 'Pack' : 'Packs'} · ${totalBites} Bites)`}
                 </h3>
                 <button
                   type="button"
@@ -197,22 +201,25 @@ export function CheckoutSheet({
                 {items.map((item) => {
                   const product = FLAVOURS[item.flavourId];
                   const productCopy = locale.products[item.flavourId];
-                  const snapshotUrl = snapshots?.[item.flavourId];
+                  const variantId = resolveCartItemVariantId(item);
+                  const variant = getProductVariant(variantId);
+                  const thumbSrc = getVariantThumbnailSrc(variant, snapshots);
+                  const lineBites = calculateVariantTotalBites(variantId, item.quantity);
                   const isCalm = product.theme.id === 'calm';
                   return (
                     <li
-                      key={item.flavourId}
-                      data-testid={`checkout-item-${item.flavourId}`}
-                      className="flex gap-3.5 p-3.5 bg-[#FCFBF9] border border-[#E2E8F0]"
+                      key={variantId}
+                      data-testid={`checkout-item-${variantId}`}
+                      className="flex gap-3.5 p-3.5 rounded-2xl bg-[#FCFBF9] border border-[#E2E8F0]"
                     >
                       <div
-                        className="w-16 h-20 shrink-0 flex items-center justify-center p-1.5"
+                        className="w-16 h-20 rounded-xl shrink-0 flex items-center justify-center p-1.5"
                         style={{ backgroundColor: product.theme.posterBg }}
                       >
-                        {snapshotUrl ? (
+                        {thumbSrc ? (
                           <img
-                            src={snapshotUrl}
-                            alt={productCopy.name}
+                            src={thumbSrc}
+                            alt={`${productCopy.name} — ${variant.packSize} Bites`}
                             className="w-full h-full object-contain"
                           />
                         ) : (
@@ -229,21 +236,23 @@ export function CheckoutSheet({
                               className="text-[10px] font-extrabold tracking-[0.12em] uppercase"
                               style={{ color: isCalm ? '#0B6477' : '#632E36' }}
                             >
-                              {productCopy.editionLabel}
+                              {variant.packSize} {isHindi ? 'बाइट्स' : 'Bites'} ·{' '}
+                              {isHindi ? variant.packNameHi : variant.packName}
                             </p>
                             <p className="font-display font-extrabold text-[15px] leading-snug text-[#073D49]">
                               {productCopy.name}
                             </p>
                             <p className="text-[12px] font-semibold text-[#64748B] tabular-nums">
-                              {formatUnitPrice(item.flavourId)}{' '}
-                              {isHindi ? 'प्रति पैक' : 'each'}
+                              {formatVariantUnitPrice(variantId, language)}{' '}
+                              {isHindi ? 'प्रति पैक' : 'per pack'} · {lineBites}{' '}
+                              {isHindi ? 'बाइट्स' : 'bites'}
                             </p>
                           </div>
 
                           <button
                             type="button"
-                            onClick={() => onRemove(item.flavourId)}
-                            aria-label={`Remove ${productCopy.name} from order`}
+                            onClick={() => onRemove(variantId)}
+                            aria-label={`Remove ${productCopy.name} ${variant.packSize}-bite pack from order`}
                             className="w-9 h-9 -mr-1 inline-flex items-center justify-center text-[#64748B] hover:text-[#632E36] transition-colors cursor-pointer shrink-0"
                           >
                             <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -251,19 +260,19 @@ export function CheckoutSheet({
                         </div>
 
                         <div className="mt-2.5 flex items-center justify-between gap-2">
-                          <div className="inline-flex items-center border border-[#CBD5E1] bg-[#FFFFFF]">
+                          <div className="inline-flex items-center rounded-full border border-[#CBD5E1] bg-[#FFFFFF] p-0.5">
                             <button
                               type="button"
                               onClick={() =>
-                                onUpdateQty(item.flavourId, item.quantity - 1)
+                                onUpdateQty(variantId, item.quantity - 1)
                               }
-                              aria-label={`Decrease ${productCopy.name} quantity`}
-                              className="w-9 h-9 inline-flex items-center justify-center hover:bg-[#F1F5F9] cursor-pointer"
+                              aria-label={`Decrease ${productCopy.name} ${variant.packSize}-bite quantity`}
+                              className="w-9 h-9 rounded-full inline-flex items-center justify-center hover:bg-[#F1F5F9] cursor-pointer"
                             >
                               <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                             <span
-                              data-testid={`checkout-qty-${item.flavourId}`}
+                              data-testid={`checkout-qty-${variantId}`}
                               className="w-8 text-center text-xs font-extrabold tabular-nums"
                             >
                               {item.quantity}
@@ -271,20 +280,20 @@ export function CheckoutSheet({
                             <button
                               type="button"
                               onClick={() =>
-                                onUpdateQty(item.flavourId, item.quantity + 1)
+                                onUpdateQty(variantId, item.quantity + 1)
                               }
-                              aria-label={`Increase ${productCopy.name} quantity`}
-                              className="w-9 h-9 inline-flex items-center justify-center hover:bg-[#F1F5F9] cursor-pointer"
+                              aria-label={`Increase ${productCopy.name} ${variant.packSize}-bite quantity`}
+                              className="w-9 h-9 rounded-full inline-flex items-center justify-center hover:bg-[#F1F5F9] cursor-pointer"
                             >
                               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                           </div>
 
                           <span
-                            data-testid={`checkout-line-total-${item.flavourId}`}
+                            data-testid={`checkout-line-total-${variantId}`}
                             className="font-display font-extrabold text-[15px] text-[#073D49] tabular-nums"
                           >
-                            {formatLineTotal(item.flavourId, item.quantity)}
+                            {formatVariantLineTotal(variantId, item.quantity, language)}
                           </span>
                         </div>
                       </div>

@@ -23,6 +23,13 @@ import {
   DEFAULT_LITTLE_MOMENT_ID,
   type LittleMomentId,
 } from './utils/littleMoments';
+import {
+  DEFAULT_PACK_SIZE,
+  getVariantForFlavourAndPack,
+  parsePackSizeParam,
+  type PackSize,
+  type ProductVariantId,
+} from './utils/productVariants';
 import type { QualityTier } from './utils/mobilePerformance';
 import {
   getFlavourIdFromProductSlug,
@@ -89,6 +96,36 @@ export default function App() {
   });
   const [selectedLittleMomentId, setSelectedLittleMomentId] =
     useState<LittleMomentId>(DEFAULT_LITTLE_MOMENT_ID);
+
+  // Independent pack-size & pack-quantity selections per product world (6 variants total)
+  const [selectedPackByFlavour, setSelectedPackByFlavour] = useState<
+    Record<FlavourId, PackSize>
+  >(() => {
+    const initial: Record<FlavourId, PackSize> = {
+      bergamot: DEFAULT_PACK_SIZE,
+      fig: DEFAULT_PACK_SIZE,
+    };
+    if (typeof window !== 'undefined') {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const slugFlavour = getFlavourIdFromProductSlug(params.get('product'));
+        const urlPack = parsePackSizeParam(params.get('pack'));
+        if (slugFlavour && urlPack) {
+          initial[slugFlavour] = urlPack;
+        }
+      } catch {
+        // Ignore URL parsing errors
+      }
+    }
+    return initial;
+  });
+
+  const [selectedQtyByFlavour, setSelectedQtyByFlavour] = useState<
+    Record<FlavourId, number>
+  >({
+    bergamot: 1,
+    fig: 1,
+  });
 
   const [webglAvailable, setWebglAvailable] = useState(true);
   const [modelsReady, setModelsReady] = useState(false);
@@ -220,12 +257,34 @@ export default function App() {
     setBagToast(null);
   }, []);
 
+  const handleSelectPackSize = useCallback(
+    (id: FlavourId, packSize: PackSize) => {
+      setSelectedPackByFlavour((prev) =>
+        prev[id] === packSize ? prev : { ...prev, [id]: packSize },
+      );
+    },
+    [],
+  );
+
+  const handleChangePackQuantity = useCallback(
+    (id: FlavourId, quantity: number) => {
+      const safeQty = Math.max(1, Math.min(12, Math.floor(quantity)));
+      setSelectedQtyByFlavour((prev) =>
+        prev[id] === safeQty ? prev : { ...prev, [id]: safeQty },
+      );
+    },
+    [],
+  );
+
   const handleAddToCart = useCallback(
-    (id: FlavourId, qty = 1) => {
-      setCartItems((prev) => addToCart(prev, id, qty));
+    (id: FlavourId, qty = 1, packSize: PackSize = DEFAULT_PACK_SIZE) => {
+      const variant = getVariantForFlavourAndPack(id, packSize);
+      if (!variant.purchaseEligible) return;
+      setCartItems((prev) => addToCart(prev, id, qty, packSize));
       showBagToast({
         kind: 'single',
         flavourId: id,
+        packSize,
         quantityAdded: qty,
       });
     },
@@ -233,7 +292,7 @@ export default function App() {
   );
 
   const handleAddFromCartDrawer = useCallback((id: FlavourId, qty = 1) => {
-    setCartItems((prev) => addToCart(prev, id, qty));
+    setCartItems((prev) => addToCart(prev, id, qty, DEFAULT_PACK_SIZE));
   }, []);
 
   const handleAddDuo = useCallback(
@@ -252,10 +311,11 @@ export default function App() {
   );
 
   const handleBuyNowSingle = useCallback(
-    (flavourId: FlavourId, qty = 1) => {
+    (flavourId: FlavourId, qty = 1, packSize: PackSize = DEFAULT_PACK_SIZE) => {
       const result = prepareBuyNowCart(cartItems, {
         kind: 'single',
         flavourId,
+        packSize,
         quantity: qty,
       });
       if (!result.valid) return;
@@ -297,12 +357,15 @@ export default function App() {
     setCartOpen(true);
   }, []);
 
-  const handleUpdateQty = useCallback((id: FlavourId, qty: number) => {
-    setCartItems((prev) => updateCartQuantity(prev, id, qty));
-  }, []);
+  const handleUpdateQty = useCallback(
+    (key: FlavourId | ProductVariantId, qty: number) => {
+      setCartItems((prev) => updateCartQuantity(prev, key, qty));
+    },
+    [],
+  );
 
-  const handleRemoveItem = useCallback((id: FlavourId) => {
-    setCartItems((prev) => removeFromCart(prev, id));
+  const handleRemoveItem = useCallback((key: FlavourId | ProductVariantId) => {
+    setCartItems((prev) => removeFromCart(prev, key));
   }, []);
 
   const handleSnapshotsReady = useCallback((rendered: Record<FlavourId, string>) => {
@@ -348,7 +411,16 @@ export default function App() {
   }, []);
 
   const handleOpenProductDetails = useCallback(
-    (id: FlavourId, section: ProductDetailSectionId | null = null) => {
+    (
+      id: FlavourId,
+      section: ProductDetailSectionId | null = null,
+      packSize?: PackSize,
+    ) => {
+      if (packSize) {
+        setSelectedPackByFlavour((prev) =>
+          prev[id] === packSize ? prev : { ...prev, [id]: packSize },
+        );
+      }
       setDetailProductId((current) => {
         if (current === null) {
           savedScrollYRef.current = window.scrollY;
@@ -366,6 +438,9 @@ export default function App() {
       try {
         const url = new URL(window.location.href);
         url.searchParams.set('product', PRODUCT_SLUG_BY_FLAVOUR[id]);
+        if (packSize) {
+          url.searchParams.set('pack', String(packSize));
+        }
         window.history.pushState({ happimeProduct: id }, '', url.toString());
       } catch {
         // Ignore history API restrictions in sandboxed iframes
@@ -486,6 +561,8 @@ export default function App() {
         viewportWidth: viewportMetrics.width,
         activeScene,
         activeFlavour,
+        selectedPackByFlavour,
+        selectedQtyByFlavour,
         detailProductId,
         detailQuantity,
         pairingInView,
@@ -501,6 +578,8 @@ export default function App() {
       viewportMetrics.width,
       activeScene,
       activeFlavour,
+      selectedPackByFlavour,
+      selectedQtyByFlavour,
       detailProductId,
       detailQuantity,
       pairingInView,
@@ -516,10 +595,7 @@ export default function App() {
   );
 
   const handleShellAddToBag = useCallback(() => {
-    if (
-      mobileShellState.purchaseMode === 'little-moments' &&
-      mobileShellState.actionDisabled
-    ) {
+    if (mobileShellState.actionDisabled) {
       return;
     }
     if (mobileShellState.purchaseMode === 'bundle-builder') {
@@ -529,21 +605,15 @@ export default function App() {
       );
       return;
     }
-    if (mobileShellState.purchaseMode === 'pdp-product') {
-      handleAddToCart(
-        mobileShellState.targetFlavourId,
-        mobileShellState.targetQuantity,
-      );
-      return;
-    }
-    handleAddToCart(mobileShellState.targetFlavourId, 1);
+    handleAddToCart(
+      mobileShellState.targetFlavourId,
+      mobileShellState.targetQuantity,
+      mobileShellState.targetPackSize,
+    );
   }, [handleAddDuo, handleAddToCart, mobileShellState]);
 
   const handleShellBuyNow = useCallback(() => {
-    if (
-      mobileShellState.purchaseMode === 'little-moments' &&
-      mobileShellState.actionDisabled
-    ) {
+    if (mobileShellState.actionDisabled) {
       return;
     }
     if (mobileShellState.purchaseMode === 'bundle-builder') {
@@ -553,14 +623,11 @@ export default function App() {
       );
       return;
     }
-    if (mobileShellState.purchaseMode === 'pdp-product') {
-      handleBuyNowSingle(
-        mobileShellState.targetFlavourId,
-        mobileShellState.targetQuantity,
-      );
-      return;
-    }
-    handleBuyNowSingle(mobileShellState.targetFlavourId, 1);
+    handleBuyNowSingle(
+      mobileShellState.targetFlavourId,
+      mobileShellState.targetQuantity,
+      mobileShellState.targetPackSize,
+    );
   }, [handleBuyNowBundle, handleBuyNowSingle, mobileShellState]);
 
   const liftToastForShell =
@@ -652,13 +719,20 @@ export default function App() {
 
           <ProductCollection
             activeFlavour={activeFlavour}
+            selectedPackByFlavour={selectedPackByFlavour}
+            selectedQtyByFlavour={selectedQtyByFlavour}
             collectionHandoffAlpha={collectionHandoffAlpha}
             reducedMotion={reducedMotion}
             snapshots={snapshots}
             onSelectFlavour={handleSelectFlavour}
+            onSelectPackSize={handleSelectPackSize}
+            onChangePackQuantity={handleChangePackQuantity}
             onAddToCart={handleAddToCart}
+            onBuyNow={handleBuyNowSingle}
             onAddDuo={handleAddDuo}
-            onOpenProductDetails={handleOpenProductDetails}
+            onOpenProductDetails={(id, packSize) =>
+              handleOpenProductDetails(id, null, packSize)
+            }
             onPairingSelectionChange={setPairingSelection}
             onLittleMomentChange={setSelectedLittleMomentId}
             onPairingInViewChange={setPairingInView}
@@ -677,6 +751,9 @@ export default function App() {
             reducedMotion={reducedMotion}
             onSelectFlavour={handleSelectFlavour}
             onDiscoverBites={scrollToCollection}
+            onOpenProductInfo={() =>
+              handleOpenProductDetails(activeFlavour, 'pack-storage')
+            }
           />
         </main>
 
@@ -693,6 +770,11 @@ export default function App() {
         {/* Full-Screen Accessible Product Details Experience (Calm Bites & Period Bites) */}
         <ProductDetailsExperience
           productId={detailProductId}
+          selectedPackSize={
+            detailProductId
+              ? selectedPackByFlavour[detailProductId]
+              : DEFAULT_PACK_SIZE
+          }
           initialSection={detailInitialSection}
           cartCount={cartCount}
           cartOpen={cartOpen}
@@ -700,6 +782,7 @@ export default function App() {
           snapshots={snapshots}
           onClose={handleCloseProductDetails}
           onSwitchProduct={handleSwitchDetailProduct}
+          onSelectPackSize={handleSelectPackSize}
           onAddToCart={handleAddToCart}
           onOpenCart={openCartDrawer}
           onQuantityChange={setDetailQuantity}

@@ -2,14 +2,15 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import type { FlavourId } from '../data/products';
 import { detectSoftwareWebGL, isWebGLAvailable } from '../three/bottleFactory';
-import { preloadHappimeAssets } from '../three/happimeAssetLoader';
 import {
-  addNeutralStudioLights,
-  captureJarSnapshotsFromStage,
-  loadHappimeJarRig,
-  loadNeutralStudioEnvironment,
-  type ProductRig,
-} from '../three/happimeModelLoader';
+  loadOfficialPhotoBottleRig,
+  type PhotoBottleRig,
+} from '../three/happimePhotoBottleRig';
+import {
+  computePhotoBottleEuler,
+  OFFICIAL_BOTTLE_DISPLAY_URLS,
+  preloadOfficialBottleImages,
+} from '../utils/officialBottleAssets';
 import { TARGET_JAR_WORLD_HEIGHT } from '../utils/jarNormalization';
 import {
   computeStageState,
@@ -213,14 +214,14 @@ export function ProductStage({
     camera.position.set(0, 0.1, 8.6);
     camera.lookAt(0, 0, 0);
 
-    // Calibrated pure neutral studio lights (no warm or brand-coloured tinting)
-    addNeutralStudioLights(scene);
-
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
-    const rigs: Partial<Record<FlavourId, ProductRig>> = {};
-    let envTarget: THREE.WebGLRenderTarget | null = null;
+    const rigs: Partial<Record<FlavourId, PhotoBottleRig>> = {};
     let familyFocusedFormat: PackagingFormatId | null =
       getLatestFamilyJarPoise().focusedFormat;
+    let pointerTargetX = 0;
+    let pointerTargetY = 0;
+    let pointerCurX = 0;
+    let pointerCurY = 0;
 
     // Default normalized jar dimensions until GLBs resolve, then replaced by exact Box3 sizes
     const defaultJarWidth = TARGET_JAR_WORLD_HEIGHT * (0.0894 / 0.123);
@@ -527,12 +528,26 @@ export function ProductStage({
     let lastReportedBurst = -1;
     let lastReportedHandoff = -1;
 
-    const applyRigTransform = (rig: ProductRig | undefined, tf: BottleTransform) => {
+    const applyRigTransform = (
+      rig: PhotoBottleRig | undefined,
+      tf: BottleTransform,
+      isPrimary: boolean,
+    ) => {
       if (!rig) return;
       const { wx, wy } = ndcToWorld(tf.x, tf.y, tf.z);
+      const euler = computePhotoBottleEuler({
+        rotX: tf.rotX,
+        rotY: tf.rotY,
+        rotZ: tf.rotZ,
+        pointerX: pointerCurX,
+        pointerY: pointerCurY,
+        isPrimary,
+        reducedMotion: stateRef.current.reducedMotion || isSoft,
+      });
       rig.group.position.set(wx, wy, tf.z);
-      rig.group.rotation.set(tf.rotX, tf.rotY, tf.rotZ);
+      rig.group.rotation.set(euler.rotX, euler.rotY, euler.rotZ);
       rig.group.scale.setScalar(tf.scale);
+      rig.setDepthRole(isPrimary ? 'front' : 'back');
       rig.setOpacity(tf.opacity);
     };
 
@@ -620,6 +635,28 @@ export function ProductStage({
         let stillMoving = false;
         const lambda = 9.5;
 
+        // Smoothly damp subtle hero pointer parallax (0 when outside hero or reduced motion)
+        const allowPointerParallax =
+          !instant &&
+          targetStage.activeScene === 'hero' &&
+          !evalResult.isMobile &&
+          window.scrollY <= window.innerHeight * 0.35;
+        const pGoalX = allowPointerParallax ? pointerTargetX : 0;
+        const pGoalY = allowPointerParallax ? pointerTargetY : 0;
+        if (instant) {
+          pointerCurX = 0;
+          pointerCurY = 0;
+        } else {
+          pointerCurX = lerpDamp(pointerCurX, pGoalX, 6.5, dt);
+          pointerCurY = lerpDamp(pointerCurY, pGoalY, 6.5, dt);
+          if (
+            Math.abs(pointerCurX - pGoalX) > 0.0025 ||
+            Math.abs(pointerCurY - pGoalY) > 0.0025
+          ) {
+            stillMoving = true;
+          }
+        }
+
         for (const id of ['bergamot', 'fig'] as FlavourId[]) {
           const cur = currentByFlavour[id];
           const tgt = targetsByFlavour[id];
@@ -647,7 +684,7 @@ export function ProductStage({
               stillMoving = true;
             }
           }
-          applyRigTransform(rigs[id], currentByFlavour[id]);
+          applyRigTransform(rigs[id], currentByFlavour[id], id === activeId);
         }
 
         // Subtle GPU-only weightless hover in Section 04 floating stage (deterministic & zero-cost on software WebGL / reduced-motion)
@@ -661,7 +698,7 @@ export function ProductStage({
           const tSec = now * 0.001;
           rig.group.position.y += Math.sin(tSec * 1.15) * 0.042;
           rig.group.rotation.z += Math.cos(tSec * 0.92) * 0.012;
-          rig.group.rotation.y += Math.sin(tSec * 0.72) * 0.018;
+          rig.group.rotation.y += Math.sin(tSec * 0.72) * 0.012;
           stillMoving = true;
         }
 
@@ -890,7 +927,29 @@ export function ProductStage({
 
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      if (!isHeroInteractiveNow() || isInteractiveUiTarget(e.target)) {
+      if (!isHeroInteractiveNow()) {
+        setHeroCursor(false);
+        if (pointerTargetX !== 0 || pointerTargetY !== 0) {
+          pointerTargetX = 0;
+          pointerTargetY = 0;
+          requestRender();
+        }
+        return;
+      }
+
+      if (!isSoft && !stateRef.current.reducedMotion && window.innerWidth >= 1024) {
+        const ndc = clientToCanvasNdc(e.clientX, e.clientY, getCanvasRect());
+        if (
+          Math.abs(ndc.x - pointerTargetX) > 0.018 ||
+          Math.abs(ndc.y - pointerTargetY) > 0.018
+        ) {
+          pointerTargetX = ndc.x;
+          pointerTargetY = ndc.y;
+          requestRender();
+        }
+      }
+
+      if (isInteractiveUiTarget(e.target)) {
         setHeroCursor(false);
         return;
       }
@@ -983,8 +1042,16 @@ export function ProductStage({
             ? latestStage.activeBottle
             : latestStage.secondaryBottle,
         );
-        applyRigTransform(rigs.bergamot, currentByFlavour.bergamot);
-        applyRigTransform(rigs.fig, currentByFlavour.fig);
+        applyRigTransform(
+          rigs.bergamot,
+          currentByFlavour.bergamot,
+          activeNow === 'bergamot',
+        );
+        applyRigTransform(
+          rigs.fig,
+          currentByFlavour.fig,
+          activeNow === 'fig',
+        );
       }
       if (resizeRafId) {
         window.cancelAnimationFrame(resizeRafId);
@@ -1067,26 +1134,21 @@ export function ProductStage({
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     document.addEventListener('visibilitychange', handleVisibility);
 
-    // Decode & verify lossless PNG binary containers, then mount HDR + realistic V2 jars
+    // Preload & decode the two official transparent bottle display assets once,
+    // then mount the high-fidelity hybrid Three.js photographic rigs
     void (async () => {
       try {
-        await preloadHappimeAssets();
-        const [envLoaded, calmRig, periodRig] = await Promise.all([
-          loadNeutralStudioEnvironment(renderer),
-          loadHappimeJarRig('bergamot', maxAniso),
-          loadHappimeJarRig('fig', maxAniso),
+        await preloadOfficialBottleImages();
+        const [calmRig, periodRig] = await Promise.all([
+          loadOfficialPhotoBottleRig('bergamot', maxAniso),
+          loadOfficialPhotoBottleRig('fig', maxAniso),
         ]);
 
         if (disposed) {
           calmRig.dispose();
           periodRig.dispose();
-          envLoaded.envTarget.dispose();
           return;
         }
-
-        envTarget = envLoaded.envTarget;
-        scene.environment = envTarget.texture;
-        scene.environmentIntensity = 0.82;
 
         rigs.bergamot = calmRig;
         rigs.fig = periodRig;
@@ -1101,13 +1163,12 @@ export function ProductStage({
           renderer.compile(scene, camera);
         }
 
-        // Capture matching transparent PNG snapshots once directly from the loaded stage (zero second WebGL context)
-        const stageSnapshots = captureJarSnapshotsFromStage(renderer, scene, {
-          bergamot: calmRig,
-          fig: periodRig,
-        });
-        if (stageSnapshots && !disposed) {
-          stateRef.current.onSnapshotsReady?.(stageSnapshots);
+        // Share the exact same cached official high-resolution transparent WebP assets
+        // across Collection, Finale, PDP, Cart, Checkout, and Footer (zero duplicate fetches)
+        if (!disposed) {
+          stateRef.current.onSnapshotsReady?.({
+            ...OFFICIAL_BOTTLE_DISPLAY_URLS,
+          });
         }
 
         const latestEval = evaluateTargets();
@@ -1123,8 +1184,16 @@ export function ProductStage({
             ? latestStage.activeBottle
             : latestStage.secondaryBottle,
         );
-        applyRigTransform(rigs.bergamot, currentByFlavour.bergamot);
-        applyRigTransform(rigs.fig, currentByFlavour.fig);
+        applyRigTransform(
+          rigs.bergamot,
+          currentByFlavour.bergamot,
+          activeNow === 'bergamot',
+        );
+        applyRigTransform(
+          rigs.fig,
+          currentByFlavour.fig,
+          activeNow === 'fig',
+        );
         applyCollectionHandoffCss(latestStage.collectionHandoffAlpha);
         if (latestStage.activeScene !== lastReportedScene) {
           lastReportedScene = latestStage.activeScene;
@@ -1143,12 +1212,12 @@ export function ProductStage({
         }
 
         container.setAttribute('data-models-loaded', 'true');
-        container.setAttribute('data-env-source', envLoaded.source);
+        container.setAttribute('data-env-source', 'official-photo-hybrid');
         stateRef.current.onModelsReady?.(true);
         layoutDirty = true;
         requestRender();
       } catch (err) {
-        console.error('[HappiMe] Failed to load V2 3D assets:', err);
+        console.error('[HappiMe] Failed to load official bottle assets:', err);
         if (!disposed) {
           container.setAttribute('data-models-loaded', 'error');
           stateRef.current.onModelsReady?.(false);
@@ -1180,7 +1249,6 @@ export function ProductStage({
 
       rigs.bergamot?.dispose();
       rigs.fig?.dispose();
-      envTarget?.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

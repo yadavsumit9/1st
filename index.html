@@ -30,8 +30,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/product-family/calm-bottle-official.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/product-family/period-bottle-official.webp"
     />
     <script type="application/ld+json">
       {
@@ -53,7 +66,19 @@
                 "name": "HappiMe Happy Calm Bites",
                 "category": "Dark Chocolate Bites",
                 "description": "When life gets loud, take a little pause. Rich dark chocolate with blended magnesium, calcium, sodium and potassium for the little moments you choose to keep for yourself.",
-                "brand": { "@type": "Brand", "name": "HappiMe" }
+                "brand": { "@type": "Brand", "name": "HappiMe" },
+                "offers": {
+                  "@type": "AggregateOffer",
+                  "priceCurrency": "INR",
+                  "lowPrice": "450",
+                  "highPrice": "1199",
+                  "offerCount": 3,
+                  "offers": [
+                    { "@type": "Offer", "name": "10 Bites — Trial Pack", "priceCurrency": "INR", "price": "450" },
+                    { "@type": "Offer", "name": "15 Bites — Little Ritual Pack", "priceCurrency": "INR", "price": "649" },
+                    { "@type": "Offer", "name": "28 Bites — Everyday Pack", "priceCurrency": "INR", "price": "1199" }
+                  ]
+                }
               },
               {
                 "@type": "Product",
@@ -61,7 +86,19 @@
                 "name": "HappiMe Happy Period Bites",
                 "category": "Dark Chocolate Bites",
                 "description": "Some days ask for a little more kindness. Thoughtfully created dark chocolate with blended magnesium, sodium, potassium and iron for your period-day rituals and personal moments.",
-                "brand": { "@type": "Brand", "name": "HappiMe" }
+                "brand": { "@type": "Brand", "name": "HappiMe" },
+                "offers": {
+                  "@type": "AggregateOffer",
+                  "priceCurrency": "INR",
+                  "lowPrice": "499",
+                  "highPrice": "1499",
+                  "offerCount": 3,
+                  "offers": [
+                    { "@type": "Offer", "name": "10 Bites — Trial Pack", "priceCurrency": "INR", "price": "499" },
+                    { "@type": "Offer", "name": "15 Bites — Little Ritual Pack", "priceCurrency": "INR", "price": "749" },
+                    { "@type": "Offer", "name": "28 Bites — Everyday Pack", "priceCurrency": "INR", "price": "1499" }
+                  ]
+                }
               }
             ]
           }

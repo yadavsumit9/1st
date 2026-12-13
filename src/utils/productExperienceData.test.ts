@@ -83,8 +83,8 @@ test('simplified internal navigation has 3 items in EN & HI and maps deep links 
 });
 
 test('configured INR product pricing calculates quantity totals accurately for both products', () => {
-  assert.equal(formatUnitPrice('bergamot'), '₹499');
-  assert.equal(formatUnitPrice('fig'), '₹549');
-  assert.equal(calculateLineTotalPaise('bergamot', 2), 99800);
-  assert.equal(calculateLineTotalPaise('fig', 3), 164700);
+  assert.equal(formatUnitPrice('bergamot'), '₹1,199');
+  assert.equal(formatUnitPrice('fig'), '₹1,499');
+  assert.equal(calculateLineTotalPaise('bergamot', 2), 239800);
+  assert.equal(calculateLineTotalPaise('fig', 2), 299800);
 });

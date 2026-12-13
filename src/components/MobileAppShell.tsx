@@ -108,18 +108,25 @@ export function MobileAppShell({
         : language === 'hi'
           ? 'बंडल के लिए पैक चुनें'
           : 'Select packs for your bundle'
-      : shellState.purchaseMode === 'pdp-product' && shellState.targetQuantity > 1
-        ? `${targetProductCopy.name} · Qty ${shellState.targetQuantity}`
-        : targetProductCopy.name;
+      : shellState.targetQuantity > 1
+        ? `${targetProductCopy.name} · ${shellState.targetPackSize} Bites × ${shellState.targetQuantity}`
+        : `${targetProductCopy.name} · ${shellState.targetPackSize} Bites`;
+
+  const isPendingVariant =
+    !isBundleMode && shellState.actionDisabled && shellState.totalPaise === null;
 
   const addLabel = addedFeedback
     ? language === 'hi'
       ? 'जोड़ा गया'
       : 'Added'
-    : isLittleMomentsMode
+    : isLittleMomentsMode || isPendingVariant
       ? shellState.actionDisabled
-        ? 'Coming Soon'
-        : 'Add to Bag'
+        ? language === 'hi'
+          ? 'जल्द उपलब्ध'
+          : 'Coming Soon'
+        : language === 'hi'
+          ? 'बैग में जोड़ें'
+          : 'Add to Bag'
       : shellState.purchaseMode === 'bundle-builder'
         ? language === 'hi'
           ? 'चयन जोड़ें'
@@ -128,9 +135,11 @@ export function MobileAppShell({
           ? 'बैग में जोड़ें'
           : 'Add to Bag';
 
-  const buyLabel = isLittleMomentsMode
+  const buyLabel = isLittleMomentsMode || isPendingVariant
     ? shellState.actionDisabled
-      ? 'Price Pending'
+      ? language === 'hi'
+        ? 'कीमत जल्द'
+        : 'Price Pending'
       : `Buy Now — ${shellState.totalDisplay}`
     : shellState.purchaseMode === 'bundle-builder'
       ? language === 'hi'
@@ -245,9 +254,7 @@ export function MobileAppShell({
               data-testid="mobile-shell-add-to-bag"
               disabled={shellState.actionDisabled}
               onClick={handleAddClick}
-              className={`min-h-[46px] px-2.5 inline-flex items-center justify-center gap-1.5 text-[11px] min-[375px]:text-[11.5px] font-extrabold tracking-[0.06em] uppercase whitespace-nowrap border transition-colors duration-150 active:scale-[0.985] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
-                isLittleMomentsMode ? 'rounded-full' : ''
-              }`}
+              className="min-h-[46px] px-2.5 rounded-full inline-flex items-center justify-center gap-1.5 text-[11px] min-[375px]:text-[11.5px] font-extrabold tracking-[0.06em] uppercase whitespace-nowrap border transition-colors duration-150 active:scale-[0.985] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
               style={{
                 backgroundColor: addedFeedback ? '#E5F3F5' : '#FFFFFF',
                 borderColor: addedFeedback ? brandAccent : '#CBD5E1',
@@ -267,9 +274,7 @@ export function MobileAppShell({
               data-testid="mobile-shell-buy-now"
               disabled={shellState.actionDisabled}
               onClick={onPrimaryBuyNow}
-              className={`min-h-[46px] px-2.5 inline-flex items-center justify-center gap-1.5 text-[11px] min-[375px]:text-[11.5px] font-extrabold tracking-[0.06em] uppercase text-[#FFFFFF] whitespace-nowrap tabular-nums transition-opacity duration-150 hover:opacity-95 active:scale-[0.985] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
-                isLittleMomentsMode ? 'rounded-full' : ''
-              }`}
+              className="min-h-[46px] px-2.5 rounded-full inline-flex items-center justify-center gap-1.5 text-[11px] min-[375px]:text-[11.5px] font-extrabold tracking-[0.06em] uppercase text-[#FFFFFF] whitespace-nowrap tabular-nums transition-opacity duration-150 hover:opacity-95 active:scale-[0.985] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
               style={{ backgroundColor: buyButtonBg }}
             >
               <Zap className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

@@ -3,12 +3,15 @@ import {
   computeLittleMomentOrderSummary,
   type LittleMomentId,
 } from './littleMoments';
+import { calculateBundleTotalPaise, formatPricePaise } from './pricing';
 import {
-  calculateBundleTotalPaise,
-  calculateLineTotalPaise,
-  formatPricePaise,
-  formatUnitPrice,
-} from './pricing';
+  calculateVariantLineTotalPaise,
+  DEFAULT_PACK_SIZE,
+  getVariantForFlavourAndPack,
+  type PackSize,
+  type PackTierName,
+  type ProductVariantId,
+} from './productVariants';
 import type { StageSceneId } from './stageChoreography';
 
 export type MobileNavTab = 'home' | 'shop' | 'combos' | 'bag';
@@ -24,6 +27,10 @@ export interface MobileAppShellInputs {
   viewportWidth: number;
   activeScene: StageSceneId;
   activeFlavour: FlavourId;
+  /** Independently selected pack size per product world (defaults to 28 when omitted). */
+  selectedPackByFlavour?: Partial<Record<FlavourId, PackSize>>;
+  /** Selected pack quantity per product world in the boutique (defaults to 1). */
+  selectedQtyByFlavour?: Partial<Record<FlavourId, number>>;
   detailProductId: FlavourId | null;
   detailQuantity: number;
   pairingInView: boolean;
@@ -43,6 +50,9 @@ export interface MobileAppShellState {
   activeTab: MobileNavTab;
   purchaseMode: MobilePurchaseBarMode;
   targetFlavourId: FlavourId;
+  targetVariantId: ProductVariantId;
+  targetPackSize: PackSize;
+  targetPackName: PackTierName;
   targetQuantity: number;
   bundleCalmQty: number;
   bundlePeriodQty: number;
@@ -101,14 +111,7 @@ export function resolveActiveMobileTab(params: {
 /**
  * Pure state machine governing the unified mobile-only (< 1024px) native
  * application shell: permanent 4-tab bottom navigation + context-aware
- * instant shopping bar.
- *
- * Guarantees:
- * - Strictly disabled on desktop (>= 1024px).
- * - Single authoritative bottom shell across Home, Shop, Combos, and PDP
- *   (no duplicate or competing sticky purchase bars).
- * - Automatically suspends during Checkout preview, Cart drawer, Navigation
- *   drawer, or active virtual keyboard.
+ * instant shopping bar synchronized with the focused product's exact pack variant.
  */
 export function resolveMobileAppShellState(
   inputs: MobileAppShellInputs,
@@ -122,8 +125,18 @@ export function resolveMobileAppShellState(
   });
 
   const safeFlavour = inputs.detailProductId ?? inputs.activeFlavour;
-  const fallbackUnitDisplay = formatUnitPrice(safeFlavour);
-  const fallbackUnitPaise = calculateLineTotalPaise(safeFlavour, 1);
+  const targetPackSize: PackSize =
+    inputs.selectedPackByFlavour?.[safeFlavour] ?? DEFAULT_PACK_SIZE;
+  const targetVariant = getVariantForFlavourAndPack(safeFlavour, targetPackSize);
+
+  const fallbackUnitPaise = calculateVariantLineTotalPaise(
+    targetVariant.variantId,
+    1,
+  );
+  const fallbackUnitDisplay =
+    fallbackUnitPaise !== null
+      ? formatPricePaise(fallbackUnitPaise)
+      : 'Price Pending';
 
   // Strict desktop protection: never render mobile bottom shell at >= 1024px
   if (inputs.viewportWidth >= 1024) {
@@ -134,13 +147,16 @@ export function resolveMobileAppShellState(
       activeTab,
       purchaseMode: 'hidden',
       targetFlavourId: safeFlavour,
+      targetVariantId: targetVariant.variantId,
+      targetPackSize: targetVariant.packSize,
+      targetPackName: targetVariant.packName,
       targetQuantity: 1,
       bundleCalmQty: inputs.pairingCalmQty,
       bundlePeriodQty: inputs.pairingPeriodQty,
       totalPacks: 1,
       totalPaise: fallbackUnitPaise,
       totalDisplay: fallbackUnitDisplay,
-      actionDisabled: false,
+      actionDisabled: !targetVariant.purchaseEligible,
     };
   }
 
@@ -158,20 +174,26 @@ export function resolveMobileAppShellState(
       activeTab,
       purchaseMode: 'hidden',
       targetFlavourId: safeFlavour,
+      targetVariantId: targetVariant.variantId,
+      targetPackSize: targetVariant.packSize,
+      targetPackName: targetVariant.packName,
       targetQuantity: 1,
       bundleCalmQty: inputs.pairingCalmQty,
       bundlePeriodQty: inputs.pairingPeriodQty,
       totalPacks: 1,
       totalPaise: fallbackUnitPaise,
       totalDisplay: fallbackUnitDisplay,
-      actionDisabled: false,
+      actionDisabled: !targetVariant.purchaseEligible,
     };
   }
 
-  // Context 1: Product Details Experience — locked to viewed product & live qty
+  // Context 1: Product Details Experience — locked to viewed product, selected pack & live qty
   if (inputs.detailProductId !== null) {
     const qty = Math.max(1, Math.min(24, Math.floor(inputs.detailQuantity || 1)));
-    const totalPaise = calculateLineTotalPaise(inputs.detailProductId, qty);
+    const totalPaise = calculateVariantLineTotalPaise(
+      targetVariant.variantId,
+      qty,
+    );
     return {
       isMobileShellActive: true,
       showBottomNav: true,
@@ -179,13 +201,17 @@ export function resolveMobileAppShellState(
       activeTab,
       purchaseMode: 'pdp-product',
       targetFlavourId: inputs.detailProductId,
+      targetVariantId: targetVariant.variantId,
+      targetPackSize: targetVariant.packSize,
+      targetPackName: targetVariant.packName,
       targetQuantity: qty,
       bundleCalmQty: inputs.pairingCalmQty,
       bundlePeriodQty: inputs.pairingPeriodQty,
       totalPacks: qty,
       totalPaise,
-      totalDisplay: totalPaise !== null ? formatPricePaise(totalPaise) : '—',
-      actionDisabled: totalPaise === null,
+      totalDisplay:
+        totalPaise !== null ? formatPricePaise(totalPaise) : 'Price Pending',
+      actionDisabled: !targetVariant.purchaseEligible || totalPaise === null,
     };
   }
 
@@ -202,6 +228,9 @@ export function resolveMobileAppShellState(
       activeTab,
       purchaseMode: 'little-moments',
       targetFlavourId: inputs.activeFlavour,
+      targetVariantId: targetVariant.variantId,
+      targetPackSize: targetVariant.packSize,
+      targetPackName: targetVariant.packName,
       targetQuantity: summary.units,
       bundleCalmQty: summary.totalCalmBites,
       bundlePeriodQty: summary.totalPeriodBites,
@@ -228,6 +257,9 @@ export function resolveMobileAppShellState(
       activeTab,
       purchaseMode: 'bundle-builder',
       targetFlavourId: inputs.activeFlavour,
+      targetVariantId: targetVariant.variantId,
+      targetPackSize: targetVariant.packSize,
+      targetPackName: targetVariant.packName,
       targetQuantity: totalPacks,
       bundleCalmQty: calmQty,
       bundlePeriodQty: periodQty,
@@ -239,8 +271,21 @@ export function resolveMobileAppShellState(
     };
   }
 
-  // Context 3: Homepage & Storefront Storytelling — active HappiMe product
-  const unitPaise = calculateLineTotalPaise(inputs.activeFlavour, 1);
+  // Context 3: Homepage & Product Boutique — focused product + exact selected pack & qty
+  const boutiqueQty =
+    inputs.activeScene === 'collection'
+      ? Math.max(
+          1,
+          Math.min(
+            12,
+            Math.floor(inputs.selectedQtyByFlavour?.[inputs.activeFlavour] ?? 1),
+          ),
+        )
+      : 1;
+  const totalPaise = calculateVariantLineTotalPaise(
+    targetVariant.variantId,
+    boutiqueQty,
+  );
   return {
     isMobileShellActive: true,
     showBottomNav: true,
@@ -248,12 +293,16 @@ export function resolveMobileAppShellState(
     activeTab,
     purchaseMode: 'homepage-product',
     targetFlavourId: inputs.activeFlavour,
-    targetQuantity: 1,
+    targetVariantId: targetVariant.variantId,
+    targetPackSize: targetVariant.packSize,
+    targetPackName: targetVariant.packName,
+    targetQuantity: boutiqueQty,
     bundleCalmQty: inputs.pairingCalmQty,
     bundlePeriodQty: inputs.pairingPeriodQty,
-    totalPacks: 1,
-    totalPaise: unitPaise,
-    totalDisplay: unitPaise !== null ? formatPricePaise(unitPaise) : '—',
-    actionDisabled: unitPaise === null,
+    totalPacks: boutiqueQty,
+    totalPaise,
+    totalDisplay:
+      totalPaise !== null ? formatPricePaise(totalPaise) : 'Price Pending',
+    actionDisabled: !targetVariant.purchaseEligible || totalPaise === null,
   };
 }

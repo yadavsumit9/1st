@@ -519,14 +519,14 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       previewNotice:
         'Preview prices are displayed in Indian Rupees (INR) to demonstrate bag calculations. Final retail pricing is pending approval, and live checkout is disabled.',
       approvedNotice:
-        'Local bag saved in your browser. Final Indian payment gateway and shipping checkout are not yet connected in this preview.',
+        'Confirmed INR pack prices shown. Bag saved locally; live payment gateway and shipping checkout are not yet connected.',
       checkoutDisabledPreview: 'Checkout Disabled — Preview Pricing Only',
       checkoutDisabledNoGateway: 'Checkout Unavailable (No Payment Gateway Connected)',
     },
     footer: {
       motionReduced: 'Motion: Reduced',
       motionFull: 'Motion: Full',
-      storefrontNote: 'Dark Chocolate Bites · Preview Storefront · INR (₹)',
+      storefrontNote: 'Dark Chocolate Bites · India · INR (₹)',
     },
     mobileSticky: {
       categoryLabel: 'Dark Chocolate',
@@ -881,14 +881,14 @@ export const HAPPIME_CONTENT: Record<LanguageCode, HappiMeLocaleBundle> = {
       previewNotice:
         'बैग की गणना दिखाने के लिए प्रीव्यू कीमत रुपये (INR) में दी गई है। अंतिम कीमत अनुमोदन के अधीन है और लाइव चेकआउट अभी बंद है।',
       approvedNotice:
-        'आपका बैग ब्राउज़र में सहेजा गया है। इस प्रीव्यू में पेमेंट गेटवे और शिपिंग चेकआउट अभी जुड़ा नहीं है।',
+        'पुष्ट INR पैक कीमतें दिखाई गई हैं। आपका बैग ब्राउज़र में सहेजा गया है; लाइव पेमेंट गेटवे और शिपिंग चेकआउट अभी जुड़ा नहीं है।',
       checkoutDisabledPreview: 'चेकआउट बंद है — केवल प्रीव्यू कीमत',
       checkoutDisabledNoGateway: 'चेकआउट उपलब्ध नहीं है',
     },
     footer: {
       motionReduced: 'एनीमेशन: कम',
       motionFull: 'एनीमेशन: पूरा',
-      storefrontNote: 'डार्क चॉकलेट बाइट्स · प्रीव्यू स्टोरफ्रंट · INR (₹)',
+      storefrontNote: 'डार्क चॉकलेट बाइट्स · भारत · INR (₹)',
     },
     mobileSticky: {
       categoryLabel: 'डार्क चॉकलेट',

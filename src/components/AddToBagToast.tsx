@@ -3,10 +3,17 @@ import { FLAVOURS, type FlavourId } from '../data/products';
 import { useHappiMeLocale } from '../data/languageContext';
 import { BottleFallbackSvg } from './BottleFallbackSvg';
 
+import {
+  getVariantForFlavourAndPack,
+  getVariantThumbnailSrc,
+  type PackSize,
+} from '../utils/productVariants';
+
 export interface BagToastPayload {
   seq: number;
   kind: 'single' | 'duo';
   flavourId?: FlavourId;
+  packSize?: PackSize;
   quantityAdded: number;
   bergamotAdded?: number;
   figAdded?: number;
@@ -36,9 +43,15 @@ export function AddToBagToast({
   const isSingle = payload.kind === 'single' && payload.flavourId;
   const singleProduct = isSingle ? FLAVOURS[payload.flavourId!] : null;
   const singleCopy = isSingle ? locale.products[payload.flavourId!] : null;
+  const singleThumbSrc = isSingle
+    ? getVariantThumbnailSrc(
+        getVariantForFlavourAndPack(payload.flavourId!, payload.packSize),
+        snapshots,
+      )
+    : null;
 
   const titleText = isSingle
-    ? `${singleCopy?.name ?? singleProduct?.name}`
+    ? `${singleCopy?.name ?? singleProduct?.name}${payload.packSize ? ` · ${payload.packSize} ${language === 'hi' ? 'बाइट्स' : 'Bites'}` : ''}`
     : language === 'hi'
       ? 'HappiMe कॉम्बो जोड़ा गया'
       : 'HappiMe Selection Added';
@@ -82,9 +95,9 @@ export function AddToBagToast({
           style={{ backgroundColor: thumbBg }}
         >
           {isSingle ? (
-            snapshots?.[payload.flavourId!] ? (
+            singleThumbSrc ? (
               <img
-                src={snapshots[payload.flavourId!]}
+                src={singleThumbSrc}
                 alt=""
                 aria-hidden="true"
                 className="w-full h-full object-contain"

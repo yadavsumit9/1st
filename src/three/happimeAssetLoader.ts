@@ -44,8 +44,8 @@ export const HAPPIME_ASSETS_MANIFEST: Record<HappimeAssetKey, HappimeAssetSpec> 
 };
 
 export const HAPPIME_FALLBACK_RENDERS = {
-  bergamot: '/assets/aistudio/calm-realistic-render_1f0daa00.png',
-  fig: '/assets/aistudio/period-realistic-render_0824724e.png',
+  bergamot: '/assets/product-family/calm-bottle-official.webp',
+  fig: '/assets/product-family/period-bottle-official.webp',
 } as const;
 
 const cache = new Map<string, Promise<string>>();

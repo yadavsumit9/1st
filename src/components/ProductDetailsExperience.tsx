@@ -28,10 +28,19 @@ import { useHappiMeLocale } from '../data/languageContext';
 import { BRAND_NAME } from '../utils/brandName';
 import { BrandText } from './BrandText';
 import {
-  formatLineTotal,
   formatUnitPrice,
   HAPPIME_PRICING_CONFIG,
 } from '../utils/pricing';
+import {
+  calculateVariantLineTotalPaise,
+  calculateVariantTotalBites,
+  DEFAULT_PACK_SIZE,
+  formatVariantLineTotal,
+  formatVariantUnitPrice,
+  getVariantForFlavourAndPack,
+  getVariantsForFlavour,
+  type PackSize,
+} from '../utils/productVariants';
 import {
   getProductDetailNavItems,
   getProductDetailsUiCopy,
@@ -59,6 +68,7 @@ const ACCORDION_ORDER: readonly {
 
 interface ProductDetailsExperienceProps {
   productId: FlavourId | null;
+  selectedPackSize?: PackSize;
   initialSection?: ProductDetailSectionId | null;
   cartCount: number;
   cartOpen: boolean;
@@ -66,7 +76,8 @@ interface ProductDetailsExperienceProps {
   snapshots: Record<FlavourId, string> | null;
   onClose: () => void;
   onSwitchProduct: (id: FlavourId) => void;
-  onAddToCart: (id: FlavourId, quantity: number) => void;
+  onSelectPackSize?: (id: FlavourId, packSize: PackSize) => void;
+  onAddToCart: (id: FlavourId, quantity: number, packSize?: PackSize) => void;
   onOpenCart: () => void;
   onQuantityChange?: (qty: number) => void;
   onLightboxChange?: (open: boolean) => void;
@@ -74,6 +85,7 @@ interface ProductDetailsExperienceProps {
 
 export function ProductDetailsExperience({
   productId,
+  selectedPackSize = DEFAULT_PACK_SIZE,
   initialSection = null,
   cartCount,
   cartOpen,
@@ -81,6 +93,7 @@ export function ProductDetailsExperience({
   snapshots,
   onClose,
   onSwitchProduct,
+  onSelectPackSize,
   onAddToCart,
   onOpenCart,
   onQuantityChange,
@@ -352,7 +365,9 @@ export function ProductDetailsExperience({
 
   const handleAddToBagClick = useCallback(() => {
     if (!productId) return;
-    onAddToCart(productId, quantity);
+    const activeVar = getVariantForFlavourAndPack(productId, selectedPackSize);
+    if (!activeVar.purchaseEligible) return;
+    onAddToCart(productId, quantity, selectedPackSize);
     setAddedFeedback(true);
     if (addedTimerRef.current !== null) {
       window.clearTimeout(addedTimerRef.current);
@@ -360,7 +375,7 @@ export function ProductDetailsExperience({
     addedTimerRef.current = window.setTimeout(() => {
       setAddedFeedback(false);
     }, 1800);
-  }, [productId, quantity, onAddToCart]);
+  }, [productId, quantity, selectedPackSize, onAddToCart]);
 
   const handleTouchStart = (e: TouchEvent) => {
     touchStartXRef.current = e.touches[0]?.clientX ?? null;
@@ -402,8 +417,31 @@ export function ProductDetailsExperience({
   const otherJarSrc =
     snapshots?.[otherId] ?? otherExperience.gallery[0].imageSrc;
 
-  const unitPriceDisplay = formatUnitPrice(productId);
-  const totalDisplay = formatLineTotal(productId, quantity);
+  const activeVariant = getVariantForFlavourAndPack(productId, selectedPackSize);
+  const activePackHeroSrc =
+    activeVariant.packagingFormat === 'jar'
+      ? jarImageSrc
+      : activeVariant.assets.primaryAsset;
+  const flavourVariants = getVariantsForFlavour(productId);
+  const variantTotalPaise = calculateVariantLineTotalPaise(
+    activeVariant.variantId,
+    quantity,
+  );
+  const variantCanPurchase =
+    activeVariant.purchaseEligible && variantTotalPaise !== null;
+  const variantTotalBites = calculateVariantTotalBites(
+    activeVariant.variantId,
+    quantity,
+  );
+  const unitPriceDisplay = formatVariantUnitPrice(
+    activeVariant.variantId,
+    language,
+  );
+  const totalDisplay = formatVariantLineTotal(
+    activeVariant.variantId,
+    quantity,
+    language,
+  );
   const otherUnitDisplay = formatUnitPrice(otherId);
 
   const accentColor = isCalm ? '#0B6477' : '#632E36';
@@ -726,10 +764,10 @@ export function ProductDetailsExperience({
                             : `opacity 520ms ${EASE_OUT_EXPO} 80ms, transform 620ms ${EASE_OUT_EXPO} 80ms`,
                         }}
                       >
-                        {jarImageSrc ? (
+                        {activePackHeroSrc ? (
                           <img
-                            src={jarImageSrc}
-                            alt={activeFrame.alt}
+                            src={activePackHeroSrc}
+                            alt={`${productCopy.name} — ${activeVariant.packSize} Bites ${activeVariant.packName}`}
                             className="h-full w-auto max-w-full object-contain drop-shadow-[0_24px_34px_rgba(5,45,54,0.34)]"
                           />
                         ) : (
@@ -875,7 +913,7 @@ export function ProductDetailsExperience({
                         <img
                           src={
                             frame.kind === 'hero-duo'
-                              ? jarImageSrc
+                              ? activePackHeroSrc
                               : frame.imageSrc
                           }
                           alt={frame.label}
@@ -947,7 +985,7 @@ export function ProductDetailsExperience({
                 </p>
               </div>
 
-              {/* Price & Live Quantity Calculation */}
+              {/* Pack Size, Price & Live Quantity Calculation */}
               <div
                 className="pt-5 border-t space-y-5"
                 style={{
@@ -961,16 +999,94 @@ export function ProductDetailsExperience({
                     : `opacity 500ms ${EASE_OUT_EXPO} 220ms, transform 560ms ${EASE_OUT_EXPO} 220ms`,
                 }}
               >
+                {/* Synchronized 3-Option Pack Size Selector */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-extrabold tracking-[0.14em] uppercase">
+                      {language === 'hi' ? 'पैक चुनें' : 'Choose Your Pack'}
+                    </span>
+                    <span className="text-[11px] font-bold opacity-85">
+                      {language === 'hi'
+                        ? activeVariant.packNameHi
+                        : activeVariant.packName}{' '}
+                      · {variantTotalBites}{' '}
+                      {language === 'hi' ? 'बाइट्स' : 'bites'}
+                    </span>
+                  </div>
+                  <div
+                    role="radiogroup"
+                    aria-label={language === 'hi' ? 'पैक चुनें' : 'Choose Your Pack'}
+                    className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl"
+                    style={{
+                      backgroundColor: heroControlBg,
+                      border: `1px solid ${heroBorderColor}`,
+                    }}
+                  >
+                    {flavourVariants.map((variant) => {
+                      const isSel = variant.packSize === selectedPackSize;
+                      const variantPrice = formatVariantUnitPrice(
+                        variant.variantId,
+                        language,
+                      );
+                      return (
+                        <button
+                          key={variant.variantId}
+                          type="button"
+                          role="radio"
+                          aria-checked={isSel}
+                          data-testid={`pd-pack-${variant.packSize}`}
+                          onClick={() =>
+                            onSelectPackSize?.(productId, variant.packSize)
+                          }
+                          className="min-h-[68px] px-1.5 py-1.5 rounded-xl flex flex-col items-center justify-center text-center transition-colors duration-150 cursor-pointer"
+                          style={
+                            isSel
+                              ? {
+                                  backgroundColor: isCalm ? '#FFFFFF' : '#482128',
+                                  color: isCalm ? '#073D49' : '#FFFFFF',
+                                }
+                              : {
+                                  backgroundColor: 'transparent',
+                                  color: theme.heroInk,
+                                }
+                          }
+                        >
+                          <span className="font-display font-extrabold text-[16px] leading-none tabular-nums">
+                            {variant.packSize}{' '}
+                            <span className="text-[9px] font-extrabold uppercase tracking-[0.08em]">
+                              {language === 'hi' ? 'बाइट्स' : 'BITES'}
+                            </span>
+                          </span>
+                          <span className="text-[9.5px] font-bold opacity-85 mt-1 leading-tight">
+                            {language === 'hi' ? variant.packNameHi : variant.packName}
+                          </span>
+                          <span className="font-display font-extrabold text-[11.5px] leading-none mt-1 tabular-nums">
+                            {variantPrice}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p
+                    className="text-[12.5px] font-semibold leading-snug"
+                    style={{ color: heroMutedInk }}
+                  >
+                    {language === 'hi'
+                      ? activeVariant.emotionalTaglineHi
+                      : activeVariant.emotionalTagline}
+                  </p>
+                </div>
+
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <div className="space-y-1">
-                    <div className="flex items-baseline gap-3">
+                    <div className="flex flex-wrap items-baseline gap-3">
                       <span
                         data-testid="pd-unit-price"
-                        className="font-display font-extrabold text-[clamp(2rem,7vw,2.65rem)] leading-none tabular-nums"
+                        className="font-display font-extrabold text-[clamp(1.85rem,6.5vw,2.5rem)] leading-none tabular-nums"
                       >
                         {unitPriceDisplay}
                       </span>
-                      {quantity > 1 && (
+                      {variantCanPurchase && quantity > 1 && (
                         <span
                           data-testid="pd-line-total"
                           className="font-display font-extrabold text-lg tabular-nums opacity-90"
@@ -979,14 +1095,23 @@ export function ProductDetailsExperience({
                         </span>
                       )}
                     </div>
-                    {!HAPPIME_PRICING_CONFIG.pricingApproved && (
+                    {!variantCanPurchase ? (
+                      <p
+                        className="text-[11px] font-bold tracking-[0.04em] opacity-85"
+                        style={{ color: heroMutedInk }}
+                      >
+                        {language === 'hi'
+                          ? 'विज़ुअल प्रीव्यू · इस पैक की कीमत अभी लंबित है'
+                          : 'Selectable for visual preview · Verified price pending before checkout'}
+                      </p>
+                    ) : !HAPPIME_PRICING_CONFIG.pricingApproved ? (
                       <p
                         className="text-[11px] font-bold tracking-[0.08em] uppercase opacity-80"
                         style={{ color: heroMutedInk }}
                       >
                         {ui.previewPriceNote}
                       </p>
-                    )}
+                    ) : null}
                   </div>
                 </div>
 
@@ -998,19 +1123,20 @@ export function ProductDetailsExperience({
                     </span>
 
                     <div
-                      className="inline-flex items-center"
+                      className="inline-flex items-center rounded-full p-0.5"
                       style={{
                         backgroundColor: heroControlBg,
                         border: `1px solid ${heroBorderColor}`,
+                        opacity: variantCanPurchase ? 1 : 0.5,
                       }}
                     >
                       <button
                         type="button"
                         data-testid="pd-qty-minus"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                        disabled={quantity <= 1}
+                        disabled={!variantCanPurchase || quantity <= 1}
                         aria-label={`Decrease ${productCopy.name} quantity`}
-                        className="w-11 h-11 inline-flex items-center justify-center cursor-pointer disabled:opacity-35 transition-opacity"
+                        className="w-11 h-11 rounded-full inline-flex items-center justify-center cursor-pointer disabled:opacity-35 transition-opacity"
                       >
                         <Minus className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -1025,9 +1151,9 @@ export function ProductDetailsExperience({
                         type="button"
                         data-testid="pd-qty-plus"
                         onClick={() => setQuantity((q) => Math.min(12, q + 1))}
-                        disabled={quantity >= 12}
+                        disabled={!variantCanPurchase || quantity >= 12}
                         aria-label={`Increase ${productCopy.name} quantity`}
-                        className="w-11 h-11 inline-flex items-center justify-center cursor-pointer disabled:opacity-35 transition-opacity"
+                        className="w-11 h-11 rounded-full inline-flex items-center justify-center cursor-pointer disabled:opacity-35 transition-opacity"
                       >
                         <Plus className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -1038,10 +1164,17 @@ export function ProductDetailsExperience({
                     ref={heroCtaRef}
                     type="button"
                     data-testid="pd-add-to-bag"
+                    disabled={!variantCanPurchase}
                     onClick={handleAddToBagClick}
-                    className={`w-full min-h-[56px] px-6 py-4 inline-flex items-center justify-center gap-2.5 text-[13px] font-extrabold tracking-[0.1em] uppercase transition-[background-color,transform] duration-150 active:scale-[0.985] cursor-pointer tabular-nums ${heroPrimaryBtnClass}`}
+                    className={`w-full min-h-[56px] px-6 py-4 rounded-full inline-flex items-center justify-center gap-2.5 text-[13px] font-extrabold tracking-[0.1em] uppercase transition-[background-color,transform] duration-150 active:scale-[0.985] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed tabular-nums ${heroPrimaryBtnClass}`}
                   >
-                    {addedFeedback ? (
+                    {!variantCanPurchase ? (
+                      <span>
+                        {language === 'hi'
+                          ? 'कीमत जल्द आ रही है · जल्द उपलब्ध'
+                          : 'Price Pending · Coming Soon'}
+                      </span>
+                    ) : addedFeedback ? (
                       <>
                         <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>{ui.addedToBagLabel}</span>
@@ -1651,7 +1784,7 @@ export function ProductDetailsExperience({
                 <img
                   src={
                     activeFrame.kind === 'hero-duo'
-                      ? jarImageSrc
+                      ? activePackHeroSrc
                       : activeFrame.imageSrc
                   }
                   alt={activeFrame.alt}

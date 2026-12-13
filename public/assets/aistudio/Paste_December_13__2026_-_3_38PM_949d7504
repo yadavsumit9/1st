@@ -1,0 +1,1209 @@
+# HappiMe — ULTRA MASTER PROMPT
+## THE THOUGHT BEHIND EVERY BITE
+### Approved Reference Design 01 | Premium Editorial UI/UX | Cinematic Chocolate Experience
+
+---
+
+## 01. CREATIVE RESPONSIBILITY
+
+Act as an award-winning international creative director, senior graphic designer, professional editorial designer, advanced UI/UX architect, Three.js engineer, cinematic motion designer and senior frontend developer.
+
+Completely redesign the existing Chocolate Discovery section of the HappiMe website according to the newly attached, owner-approved Design Variation 01.
+
+The owner has reviewed multiple design variations and specifically selected the FIRST reference design.
+
+This reference is now the authoritative visual direction for this section.
+
+Do not independently create another design concept.
+
+Do not combine elements from the other rejected variations.
+
+Implement the selected reference design as faithfully as possible while adapting it professionally to the existing responsive website architecture.
+
+The creative and technical quality target is 10/10.
+
+---
+
+## 02. IDENTIFY THE EXACT SECTION
+
+Locate the existing homepage section containing:
+
+- THE THOUGHT BEHIND EVERY BITE.
+- Good things begin with thoughtful choices.
+- Four ingredient information points.
+- Central animated product bottle.
+- Realistic dark chocolate splash.
+- Floating chocolate pieces.
+- Product-specific description.
+- Calm Bites and Period Bites switching buttons.
+
+The existing surrounding text layout, typography, alignment and bottom buttons have been rejected by the owner.
+
+Completely redesign these visual components according to the approved reference.
+
+Preserve the existing central product animation and chocolate splash architecture.
+
+Do not confuse this section with the primary product collection, combination collection or floating product-family showcase.
+
+---
+
+## 03. APPROVED VISUAL DIRECTION
+
+Follow the first approved reference image.
+
+The new design must contain:
+
+- Premium warm ivory background.
+- Elegant editorial headline typography.
+- Sophisticated italic typography emphasis.
+- Deep Teal and Peach Pink decorative corner accents.
+- Four beautifully aligned ingredient information blocks.
+- Small rounded ingredient-number indicators.
+- Refined custom ingredient icons.
+- Thin editorial divider lines.
+- Large central product composition.
+- Realistic animated chocolate splash.
+- Professionally positioned product description.
+- Premium rounded product-switching controls.
+- Elegant Add to Bag and Buy Now buttons.
+
+The overall appearance must feel like a professionally designed international premium chocolate campaign.
+
+Avoid making it look like a generic AI-generated wellness website.
+
+The selected reference is the visual target, not a suggestion to create another alternative design.
+
+---
+
+## 04. COMPLETE DESKTOP COMPOSITION
+
+Create a perfectly balanced three-column editorial layout.
+
+LEFT COLUMN:
+
+Ingredient 01.
+
+Ingredient 02.
+
+CENTRE COLUMN:
+
+Animated product bottle.
+
+Chocolate splash.
+
+Floating chocolate pieces.
+
+Product name.
+
+Product description.
+
+RIGHT COLUMN:
+
+Ingredient 03.
+
+Ingredient 04.
+
+Above the three-column composition:
+
+Editorial eyebrow.
+
+Main headline.
+
+Supporting description.
+
+Below the central product composition:
+
+Calm Bites and Period Bites switching controls.
+
+Add to Bag and Buy Now buttons.
+
+Recommended desktop proportions:
+
+- Left ingredient column: approximately 26%.
+- Central product stage: approximately 48%.
+- Right ingredient column: approximately 26%.
+
+Adjust these proportions according to actual available container width.
+
+Maintain beautiful horizontal alignment and visual balance.
+
+Do not use arbitrary fixed positions for essential text.
+
+---
+
+## 05. PREMIUM BACKGROUND DESIGN
+
+Replace the existing flat, full-section colour treatment with the warm ivory editorial background shown in the selected reference.
+
+Suggested supporting background:
+
+#FFF7EF
+
+Use this as a starting point and visually match the approved reference.
+
+Introduce two beautifully controlled organic corner accents:
+
+TOP RIGHT:
+
+A refined Peach Pink curved graphic.
+
+BOTTOM LEFT:
+
+A sophisticated Deep Teal curved graphic.
+
+Include thin decorative curved lines where shown in the reference.
+
+These background shapes must remain subtle, elegant and professionally composed.
+
+They must never cover ingredient information, product visuals or buttons.
+
+Keep the main central reading area clean.
+
+Do not introduce:
+
+- Heavy gradients.
+- Neon lighting.
+- Excessive glassmorphism.
+- Artificial glow.
+- Random decorative particles.
+- Plants.
+- Leaves.
+- Unnecessary decorative objects.
+
+The premium appearance must come from typography, composition, colour balance and authentic products.
+
+---
+
+## 06. EXACT HEADLINE DESIGN
+
+Use the following existing approved section content.
+
+EDITORIAL EYEBROW:
+
+THE THOUGHT BEHIND EVERY BITE — PRODUCT 02
+
+For Calm Bites, dynamically display PRODUCT 01.
+
+For Period Bites, dynamically display PRODUCT 02.
+
+Add thin decorative horizontal lines on either side of the eyebrow, matching the selected reference.
+
+MAIN HEADLINE:
+
+Good things begin
+with thoughtful choices.
+
+Apply a sophisticated editorial serif typography treatment.
+
+First line:
+
+Good things begin
+
+Use a confident, elegant serif typeface.
+
+Second line:
+
+with thoughtful choices.
+
+Use a refined italic serif treatment.
+
+Use the same approved Deep Teal headline colour shown in the reference.
+
+Introduce a subtle Peach Pink hand-drawn-style underline beneath the meaningful phrase.
+
+SUPPORTING DESCRIPTION:
+
+Every little bite has a story. Discover the ingredients behind yours.
+
+Keep this description beautifully centred.
+
+Maintain generous but controlled spacing between the eyebrow, headline and supporting description.
+
+Do not introduce excessive empty space above the product composition.
+
+---
+
+## 07. SECTION-SPECIFIC TYPOGRAPHY SYSTEM
+
+The selected reference uses a combination of sophisticated editorial serif typography and modern sans-serif typography.
+
+Implement this typography combination ONLY within the Chocolate Discovery section.
+
+Use premium editorial serif typography for:
+
+- Main section headline.
+- Italic headline emphasis.
+- Ingredient titles.
+- Central product name.
+
+Use the existing approved HappiMe sans-serif typography for:
+
+- Ingredient descriptions.
+- Section eyebrow.
+- Ingredient numbers.
+- Supporting descriptions.
+- Product selectors.
+- Purchasing buttons.
+
+Prefer existing locally available font assets.
+
+If an additional serif typeface is required, select one that closely matches the approved reference and load it efficiently.
+
+Do not introduce multiple unnecessary font families.
+
+Do not change the global website typography system.
+
+Ensure professional kerning, line height, letter spacing and responsive text sizing.
+
+---
+
+## 08. COMPLETE INGREDIENT INFORMATION REDESIGN
+
+Remove the existing plain ingredient-text blocks with their disconnected horizontal lines.
+
+Replace them with the elegant editorial information structure shown in the approved reference.
+
+Each ingredient block must contain:
+
+1. A small rounded Deep Teal identifier capsule.
+2. Ingredient number.
+3. Minimal custom line icon.
+4. Large editorial serif ingredient title.
+5. Complete ingredient description.
+
+Example structure:
+
+[01 · Ingredient Icon]
+
+Dark Chocolate
+
+Client-supplied ingredient description.
+
+The number and icon capsule should have:
+
+- Premium rounded geometry.
+- Deep Teal background.
+- White number.
+- White line icon.
+- Balanced internal spacing.
+- Consistent visual dimensions.
+
+Use the sophisticated dark chocolate-brown or dark rose title treatment shown in the approved reference.
+
+Body descriptions must remain clean, readable and naturally aligned.
+
+Do not use generic emojis.
+
+Do not create large filled cards around every ingredient.
+
+Maintain the open editorial appearance of Design Variation 01.
+
+---
+
+## 09. EDITORIAL DIVIDER SYSTEM
+
+Create the refined divider architecture shown in the selected reference.
+
+Include:
+
+- One thin vertical divider separating the left ingredient column from the central product stage.
+- One thin vertical divider separating the right ingredient column from the central product stage.
+- One delicate horizontal divider between the two left ingredient blocks.
+- One delicate horizontal divider between the two right ingredient blocks.
+- Small Peach Pink circular accents at the appropriate divider intersections.
+
+Use lightweight SVG or CSS elements.
+
+The dividers must feel decorative and architectural rather than like a table or dashboard.
+
+Maintain consistent line thickness and controlled opacity.
+
+Do not create harsh or overly prominent borders.
+
+Ensure the dividers remain outside the actual animated product safe zone.
+
+On narrow screens, simplify or remove vertical dividers when the layout becomes stacked.
+
+---
+
+## 10. EXACT CLIENT INGREDIENT CONTENT — CRITICAL
+
+The client previously supplied handwritten ingredient descriptions and explicitly requested that the original content be preserved word for word.
+
+Do not copy altered ingredient descriptions from the generated design preview.
+
+The approved image is a visual design reference ONLY.
+
+Its typography, layout, colours, dividers and button design are authoritative for the visual implementation.
+
+Its generated ingredient wording is NOT an authoritative content source.
+
+Reuse the existing authoritative client-supplied ingredient content records.
+
+Preserve:
+
+- Exact ingredient names.
+- Original ingredient order.
+- Original descriptions.
+- Original wording.
+- Existing client-review and publication-approval status.
+
+Do not shorten, paraphrase, rewrite or add new product benefits.
+
+Do not introduce claims appearing accidentally in the generated preview, including new claims about bloating or water retention.
+
+Preserve the exact handwritten source in the authorised client-review context.
+
+Retain the currently cleared public-facing content until any unverified health-related claims receive appropriate publication approval.
+
+Do not silently modify the client's original text.
+
+---
+
+## 11. CALM BITES INGREDIENT CONFIGURATION
+
+When Calm Bites is selected, display its existing authoritative four ingredient records in this order:
+
+TOP LEFT:
+
+01 — Dark Chocolate / Cocoa.
+
+BOTTOM LEFT:
+
+02 — Blended Magnesium.
+
+TOP RIGHT:
+
+03 — Blended Calcium.
+
+BOTTOM RIGHT:
+
+04 — Blended Sodium & Potassium.
+
+Use the exact existing client-supplied titles and corresponding descriptions.
+
+Do not replace them with newly generated copy.
+
+Preserve the existing transcription-review requirement for any unclear handwritten wording.
+
+Use appropriate minimal ingredient icons.
+
+Do not show Period Bites-specific ingredient information while Calm Bites is active.
+
+---
+
+## 12. PERIOD BITES INGREDIENT CONFIGURATION
+
+When Period Bites is selected, display its existing authoritative four ingredient records in this order:
+
+TOP LEFT:
+
+01 — Dark Chocolate.
+
+BOTTOM LEFT:
+
+02 — Blended Magnesium.
+
+TOP RIGHT:
+
+03 — Blended Sodium & Potassium.
+
+BOTTOM RIGHT:
+
+04 — Blended Iron.
+
+Use the exact existing client-supplied descriptions and preserve their authorised publication status.
+
+Do not accidentally include calcium in the Period Bites ingredient list.
+
+Do not accidentally introduce iron into the Calm Bites ingredient list.
+
+The four ingredient points must update together with the selected product.
+
+---
+
+## 13. CENTRAL PRODUCT STAGE — STRICT PRESERVATION
+
+Preserve the existing central product bottle and realistic chocolate splash animation.
+
+The central composition must remain the primary visual attraction.
+
+Use:
+
+- The latest authentic HappiMe product bottle.
+- Realistic dark chocolate splash.
+- Existing floating chocolate pieces.
+- Existing cinematic product movement.
+- Beautifully controlled shadows.
+- Accurate product proportions.
+- Authentic packaging artwork.
+
+For Calm Bites:
+
+Use the latest client-approved Deep Teal bottle packaging.
+
+Never restore the previous royal-blue bottle appearance.
+
+For Period Bites:
+
+Use the latest authentic pink bottle packaging.
+
+Do not recreate, recolour or regenerate the physical product labels from the AI-generated design preview.
+
+Use the actual approved project assets.
+
+Preserve the central product's relationship with the chocolate splash.
+
+The chocolate must appear naturally integrated around the bottle, not as disconnected floating images.
+
+---
+
+## 14. PERFECT PRODUCT AND CHOCOLATE ALIGNMENT
+
+Correct all existing alignment issues within the central visual stage.
+
+The main bottle must be positioned precisely at the visual centre of the composition.
+
+Align:
+
+- Bottle.
+- Chocolate splash.
+- Floating chocolate pieces.
+- Product shadow.
+- Product name.
+- Supporting description.
+- Product-switching controls.
+- Purchasing controls.
+
+Use actual visible asset boundaries rather than raw transparent image canvas dimensions.
+
+Preserve correct bottle proportions.
+
+Ensure the splash wraps naturally around the bottle.
+
+The bottle should remain clearly visible and the main label must remain readable.
+
+Do not allow chocolate pieces to obscure important packaging text.
+
+Maintain intentional foreground and background depth.
+
+Do not allow decorative text or divider lines to appear incorrectly in front of the product.
+
+The product stage must look centred and professionally art-directed in both product modes.
+
+---
+
+## 15. CENTRAL PRODUCT DESCRIPTION
+
+Below the animated product composition, display the active product name.
+
+For Calm Bites:
+
+Happy Calm Bites
+
+For Period Bites:
+
+Happy Period Bites
+
+Use an elegant editorial serif typeface matching the approved reference.
+
+Below the product name, display the existing verified product summary.
+
+Keep the description short, centred and readable.
+
+Do not invent additional formulation details.
+
+Do not unnecessarily repeat the four surrounding ingredient descriptions.
+
+Maintain consistent spacing between the product visual, title, description and controls.
+
+---
+
+## 16. REDESIGN THE PRODUCT-SWITCHING BUTTONS
+
+Completely remove the old sharp rectangular product-selection buttons.
+
+Replace them with the premium rounded pill-shaped segmented selector shown in the first approved reference.
+
+Use:
+
+01 — CALM BITES
+
+02 — PERIOD BITES
+
+Create one visually unified selector.
+
+Use a smoothly animated active background.
+
+ACTIVE STATE:
+
+- Deep Teal filled surface.
+- White readable text.
+- Elegant rounded geometry.
+- Clear visual selection.
+
+INACTIVE STATE:
+
+- Warm ivory background.
+- Refined Deep Teal outline.
+- Deep Teal text.
+- Subtle hover treatment.
+
+The active selector should slide smoothly between the two options.
+
+Recommended animation duration:
+
+250–350ms.
+
+Preserve the existing product-switching functionality.
+
+Do not create a second independent selected-product state.
+
+When switching products, synchronise:
+
+- Main bottle.
+- Chocolate splash composition.
+- Product number.
+- All four ingredient titles.
+- All four ingredient descriptions.
+- Product summary.
+- Active product selector.
+- Actual purchasing context.
+
+Both buttons must remain fully functional.
+
+---
+
+## 17. PREMIUM ADD TO BAG AND BUY NOW CONTROLS
+
+Implement the two beautifully rounded purchasing buttons shown at the bottom of the selected reference.
+
+LEFT BUTTON:
+
+Add to Bag
+
+Use a refined outline capsule with a minimal shopping-bag icon.
+
+RIGHT BUTTON:
+
+Buy Now →
+
+Use a solid Deep Teal capsule with white typography and a refined directional arrow.
+
+Both buttons must have:
+
+- Matching heights.
+- Beautiful internal alignment.
+- Comfortable horizontal padding.
+- Premium rounded geometry.
+- Accessible focus states.
+- Smooth hover transitions.
+- Tactile press feedback.
+- Comfortable touch targets.
+
+Do not create decorative purchasing buttons without actual functionality.
+
+Connect these actions to the existing authoritative shopping architecture.
+
+If no pack variant has been explicitly selected in this section, open the existing pack-selection experience before purchasing.
+
+Do not silently purchase an arbitrary pack size.
+
+Preserve the customer's currently selected variant where valid.
+
+Do not create a new checkout system.
+
+---
+
+## 18. PRESERVE OFFICIAL PRODUCT VARIANTS AND PRICING
+
+Maintain the latest confirmed individual product catalogue.
+
+HAPPY CALM BITES:
+
+10 Bites — Trial Pack — Pouch — ₹450.
+
+15 Bites — Little Ritual Pack — Plastic Jar — ₹649.
+
+28 Bites — Everyday Pack — Plastic Jar — ₹1,199.
+
+HAPPY PERIOD BITES:
+
+10 Bites — Trial Pack — Pouch — ₹499.
+
+15 Bites — Little Ritual Pack — Plastic Jar — ₹749.
+
+28 Bites — Everyday Pack — Plastic Jar — ₹1,499.
+
+Do not modify any of these configurations.
+
+Both the 15-bite and 28-bite variants use the approved plastic jar packaging.
+
+The 10-bite variant uses pouch packaging.
+
+When a purchase action is triggered, use the actual selected variant and corresponding verified price.
+
+Do not hardcode purchasing prices inside this section.
+
+Do not modify combination prices or quantities.
+
+---
+
+## 19. SIGNATURE SECTION ARRIVAL ANIMATION
+
+Create a beautifully coordinated entrance animation for the redesigned section.
+
+As the visitor approaches the section:
+
+PHASE 01:
+
+Reveal the editorial eyebrow and thin decorative lines.
+
+PHASE 02:
+
+Reveal the main serif headline through a refined vertical text mask.
+
+PHASE 03:
+
+Reveal the italic headline line.
+
+Animate the Peach Pink underline naturally.
+
+PHASE 04:
+
+Introduce the central product bottle through the existing travelling-product animation.
+
+PHASE 05:
+
+Allow the existing chocolate splash and chocolate pieces to establish their positions.
+
+PHASE 06:
+
+Reveal the left and right ingredient information blocks through subtle coordinated movement.
+
+PHASE 07:
+
+Draw the thin editorial divider lines.
+
+Reveal their small circular intersection accents.
+
+PHASE 08:
+
+Introduce the product name, description, product selector and purchasing buttons.
+
+The entire composition must feel like one coordinated premium commercial sequence.
+
+Do not make the elements appear as unrelated generic fade-in cards.
+
+Do not delay access to functional content.
+
+---
+
+## 20. BEAUTIFUL PRODUCT-SWITCHING ANIMATION
+
+When changing from Calm Bites to Period Bites, or vice versa:
+
+- Immediately acknowledge the new selection.
+- Animate the selector background smoothly.
+- Transition the existing central product bottle.
+- Preserve the chocolate splash choreography.
+- Update all four ingredient blocks.
+- Update ingredient icons where required.
+- Update the product number.
+- Update the product title.
+- Update the product description.
+- Synchronise purchasing actions.
+
+Use restrained directional text movement and opacity transitions.
+
+The surrounding editorial layout must remain stable.
+
+Do not completely rebuild the section during product switching.
+
+Do not introduce blank frames, flashing content or visible layout jumps.
+
+Rapid repeated switching must cancel or retarget unfinished transitions.
+
+The visual transition must feel cinematic without making the interface slow.
+
+---
+
+## 21. INGREDIENT MICRO-INTERACTIONS
+
+Introduce subtle, professionally designed ingredient micro-interactions.
+
+On suitable desktop devices, hovering over an ingredient block may:
+
+- Slightly emphasise its number capsule.
+- Extend a delicate decorative line.
+- Animate the ingredient icon gently.
+- Introduce a subtle text-colour transition.
+
+Keep the motion restrained and meaningful.
+
+Do not move the entire ingredient block significantly.
+
+Do not introduce large expanding cards, exaggerated scaling or bouncing icons.
+
+On mobile, preserve a clean and readable static composition with lightweight entrance animations.
+
+Do not make essential ingredient information dependent on hover.
+
+---
+
+## 22. REFINED ANIMATION TIMING
+
+Use the following starting motion ranges:
+
+- Eyebrow reveal: 200–350ms.
+- Editorial headline reveal: 450–650ms.
+- Italic headline reveal: 350–550ms.
+- Underline drawing: 400–650ms.
+- Product transition: 500–800ms.
+- Ingredient text transition: 200–350ms.
+- Ingredient stagger: 60–100ms.
+- Divider reveal: 350–500ms.
+- Product selector movement: 250–350ms.
+- Button micro-interaction: 150–250ms.
+
+Use elegant ease-out and ease-in-out curves.
+
+Preserve existing product animation timings where required for correct scroll choreography.
+
+Avoid exaggerated springs, uncontrolled bouncing and continuous decorative motion.
+
+Visitors must remain able to scroll and interact immediately.
+
+---
+
+## 23. BRAND COLOUR SYSTEM
+
+Preserve the official HappiMe brand colours.
+
+Deep Teal:
+
+#0B6477
+
+Dark Teal:
+
+#073D49
+
+Peach Pink:
+
+#F7B5AD
+
+Dark Rose:
+
+#632E36
+
+Use the warm ivory background as a local supporting colour for this section.
+
+Use the selected reference's sophisticated balance of teal, peach, warm ivory and chocolate-brown typography.
+
+Unlike the previous design, the entire section should not abruptly become a flat solid teal or pink background when the product changes.
+
+Maintain the approved warm ivory editorial environment in both product modes.
+
+Use restrained product-specific accent transitions where appropriate.
+
+Preserve the exact authentic physical packaging colours.
+
+Do not globally change the website theme.
+
+---
+
+## 24. DESKTOP AND ULTRAWIDE RESPONSIVENESS
+
+On desktop, maintain the selected reference's symmetrical editorial composition.
+
+Ensure:
+
+- Two ingredient points on the left.
+- Large central animated bottle.
+- Two ingredient points on the right.
+- Equal visual alignment.
+- Clean vertical dividers.
+- Beautiful headline positioning.
+- Centred product-switching controls.
+- Aligned purchase buttons.
+
+Use a responsive maximum content width.
+
+Do not stretch the section excessively across ultrawide displays.
+
+Keep ingredient descriptions comfortably readable.
+
+Allow text to wrap naturally.
+
+Do not use fixed ingredient-block heights that clip longer client-supplied descriptions.
+
+Maintain the approved visual proportions at Full HD, 2K and 4K resolutions.
+
+---
+
+## 25. DEDICATED MOBILE DESIGN
+
+Create a professionally adapted mobile composition inspired by the same selected reference.
+
+Do not simply shrink the three-column desktop layout.
+
+Recommended mobile reading order:
+
+1. Editorial eyebrow.
+2. Emotional headline.
+3. Supporting description.
+4. Large central animated bottle and chocolate splash.
+5. Active product name.
+6. Product description.
+7. Calm Bites and Period Bites selector.
+8. Four ingredient information blocks.
+9. Purchasing controls.
+
+Use a two-column ingredient layout only when sufficient space exists.
+
+On narrow smartphones, use a beautiful single-column ingredient arrangement.
+
+Maintain the small rounded ingredient number capsules.
+
+Preserve the editorial serif typography.
+
+Retain subtle Peach Pink and Deep Teal decorative corner accents.
+
+Remove or simplify vertical dividers where necessary.
+
+Maintain approximately 16–24px horizontal content padding.
+
+Keep descriptions readable without requiring pinch zoom.
+
+Ensure both product-switching options remain easily accessible.
+
+Do not introduce another sticky purchase bar.
+
+Integrate with the existing native-style mobile shopping experience.
+
+---
+
+## 26. ZERO UNINTENDED OVERLAP
+
+This requirement is mandatory.
+
+Create independent visual safe zones for:
+
+- Main headline.
+- Italic headline emphasis.
+- Ingredient number capsules.
+- Ingredient titles.
+- Ingredient descriptions.
+- Vertical dividers.
+- Horizontal dividers.
+- Product bottle.
+- Chocolate splash.
+- Floating chocolate pieces.
+- Product name.
+- Product description.
+- Product-switching buttons.
+- Purchasing buttons.
+- Decorative corner shapes.
+
+Prevent:
+
+- Ingredient text overlapping the chocolate splash.
+- Bottle clipping.
+- Dividers passing through the bottle.
+- Chocolate pieces covering essential text.
+- Product name colliding with the product image.
+- Buttons overlapping neighbouring controls.
+- Horizontal overflow.
+- Text truncation.
+- Layout shifts during switching.
+- Fixed mobile navigation covering content.
+
+Check intermediate animation positions as well as final resting positions.
+
+Use proper responsive layout engineering instead of arbitrary offsets or extreme z-index values.
+
+Do not use browser zoom, global transform scaling or excessive clipping to conceal layout issues.
+
+---
+
+## 27. SUPER SMOOTH PERFORMANCE ENGINEERING
+
+Preserve the existing shared 3D rendering and travelling-product infrastructure.
+
+Do not introduce another WebGL renderer for this section.
+
+Reuse:
+
+- Existing product models or approved photographic layers.
+- Existing chocolate splash assets.
+- Existing animation controller.
+- Existing asset cache.
+- Existing responsive positioning architecture.
+
+Use lightweight CSS and existing motion-library animations for the typography, dividers, buttons and ingredient information.
+
+Prefer GPU-friendly transform and opacity transitions.
+
+Avoid:
+
+- Per-frame React state updates.
+- Continuous layout measurements.
+- Expensive blur filters.
+- Heavy particle systems.
+- Multiple competing animation loops.
+- Unnecessary external animation libraries.
+- Repeated asset decoding.
+- Excessive animated shadows.
+
+Pause nonessential animations outside the viewport.
+
+Respect prefers-reduced-motion.
+
+Provide a complete, beautiful static layout when advanced motion is unavailable.
+
+Target smooth animation approaching 60 FPS on capable devices.
+
+Do not claim guaranteed performance without actual measurements.
+
+---
+
+## 28. MOBILE APP + WEBSITE PRESERVATION
+
+Maintain the existing premium HappiMe mobile architecture.
+
+Preserve permanent navigation:
+
+Home.
+
+Shop.
+
+Combos.
+
+Bag.
+
+Preserve existing contextual purchase controls:
+
+Add to Bag.
+
+Buy Now.
+
+Ensure the redesigned section integrates correctly with these controls.
+
+Respect device notches, mobile safe areas and dynamic browser toolbars.
+
+Do not introduce duplicate sticky purchasing interfaces.
+
+---
+
+## 29. ACCESSIBILITY
+
+Maintain professional accessibility standards.
+
+Use:
+
+- Semantic headings.
+- Accessible ingredient information.
+- Meaningful product-image alternative text.
+- Proper product-selection controls.
+- Accessible shopping buttons.
+- Visible keyboard focus.
+- Clear selected states.
+- Comfortable touch targets of at least approximately 44px.
+- Sufficient text contrast.
+- Reduced-motion support.
+
+Do not rely on colour alone to identify the selected product.
+
+Ensure decorative dividers and graphics do not intercept pointer interactions.
+
+The complete section must remain readable and functional without animations.
+
+---
+
+## 30. STRICT PROJECT PRESERVATION
+
+Modify ONLY the existing Chocolate Discovery section and its directly dependent styling and animation integration.
+
+Do not redesign:
+
+- Website header.
+- Main hero.
+- Hero product-switching arrows.
+- Animated marquee.
+- Product Story.
+- Floating product-family showcase.
+- Primary product boutique.
+- Four-combination collection.
+- Cinematic finale.
+- About HappiMe.
+- Footer.
+- Product Details pages.
+
+Preserve:
+
+- All six individual product variants.
+- All six confirmed individual product prices.
+- Latest authentic jar and pouch packaging.
+- Existing cart and checkout functionality.
+- Existing rounded-button design system.
+- Existing travelling-product architecture.
+- Foreground product layering.
+- Emotional brand storytelling.
+- Client-supplied ingredient content.
+
+Preserve the corrected All of Me. combination:
+
+One 28-bite Calm jar.
+
+Two 10-bite Period pouches.
+
+48 individual bites in total.
+
+Do not restore outdated configurations.
+
+---
+
+## 31. OFFICIAL BRAND SPELLING
+
+Every customer-facing brand reference must appear exactly as:
+
+HappiMe
+
+Only H and M are uppercase.
+
+All remaining letters are lowercase.
+
+No spaces.
+
+Prevent CSS text-transform rules from changing the official brand spelling.
+
+Preserve the official brand signature:
+
+Small Bites. Lasting Happiness.
+
+---
+
+## 32. MANDATORY ALL-DEVICE TESTING
+
+Test the complete redesigned section at viewport widths including:
+
+320px, 360px, 375px, 390px, 412px, 430px, 480px, 600px, 768px, 820px, 1024px, 1280px, 1366px, 1440px, 1536px, 1920px, 2560px, 3440px and 3840px.
+
+Also test:
+
+- Portrait orientation.
+- Landscape orientation.
+- Short viewport heights.
+- Increased accessibility text sizing.
+- Rapid product switching.
+- Forward scrolling.
+- Reverse scrolling.
+- Resizing during animation.
+- Slow asset loading.
+- Reduced-motion mode.
+- Keyboard interaction.
+- Mobile touch interaction.
+- Add to Bag.
+- Buy Now.
+
+Verify both Calm Bites and Period Bites independently.
+
+Ensure:
+
+- Correct ingredient information.
+- Accurate product packaging.
+- Perfect visual alignment.
+- Smooth product transitions.
+- Readable typography.
+- Functional product selectors.
+- Correct purchasing context.
+- No unintended overlaps.
+- No clipped text.
+- No horizontal overflow.
+- No duplicate products.
+- No avoidable animation lag.
+- No regression in surrounding sections.
+
+Report actual tests performed and distinguish untested environments.
+
+---
+
+## 33. FINAL REFERENCE COMPARISON
+
+Before declaring the implementation complete, compare the rendered section directly against the first owner-approved design reference.
+
+Check:
+
+- Warm ivory background.
+- Organic corner accents.
+- Editorial serif headline.
+- Italic headline treatment.
+- Peach Pink underline.
+- Four ingredient number capsules.
+- Ingredient typography.
+- Open editorial information layout.
+- Thin vertical and horizontal dividers.
+- Small circular divider accents.
+- Central bottle alignment.
+- Chocolate splash composition.
+- Product name placement.
+- Rounded product selectors.
+- Add to Bag button.
+- Buy Now button.
+- Overall spacing and visual balance.
+
+Refine every unnecessary visual discrepancy.
+
+Do not replace the approved reference with a generic alternative.
+
+Use authentic packaging and protected client content instead of copying inaccurate details from the generated preview.
+
+---
+
+## 34. FINAL IMPLEMENTATION DIRECTIVE
+
+Implement the first approved design variation as the new Chocolate Discovery experience within the existing HappiMe website.
+
+Make the result look exceptionally modern, aesthetic, elegant, attractive and professionally human-designed.
+
+The typography must be beautiful.
+
+The ingredient information must be perfectly aligned.
+
+The bottle and chocolate splash must remain cinematic.
+
+The buttons must feel premium and interactive.
+
+The animations must remain exceptionally smooth.
+
+The mobile version must feel independently designed.
+
+Every other approved section and shopping feature must remain intact.
+
+FINAL QUALITY PRIORITY:
+
+FAITHFUL IMPLEMENTATION OF APPROVED DESIGN 01
+
++ PREMIUM EDITORIAL TYPOGRAPHY
+
++ BEAUTIFUL INGREDIENT PRESENTATION
+
++ PERFECT PRODUCT ALIGNMENT
+
++ AUTHENTIC PACKAGING
+
++ CINEMATIC CHOCOLATE ANIMATIONS
+
++ PREMIUM ROUNDED BUTTONS
+
++ ALL-DEVICE RESPONSIVENESS
+
++ ZERO UNINTENDED OVERLAP
+
++ ACCURATE SHOPPING FUNCTIONALITY
+
+Implement the actual changes now.
+
+Do not return only a design proposal.
+
+Report the components modified, assets reused, animation integration, responsive adaptations, actual tests performed and any remaining technical limitations.

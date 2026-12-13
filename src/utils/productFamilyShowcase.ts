@@ -42,7 +42,7 @@ export const PRODUCT_FAMILY_ASSETS: Record<FlavourId, ProductFamilyAssetSet> = {
     pouch: '/assets/product-family/calm-pouch.webp',
     biteFront: '/assets/product-family/calm-bite-front.webp',
     biteAlt: '/assets/product-family/calm-bite-alt.webp',
-    jarFallback: '/assets/product-family/calm-jar-fallback.webp',
+    jarFallback: '/assets/product-family/calm-bottle-official.webp',
     chocolateHeroLeft: '/assets/chocolate/piece-hero-left.webp',
     chocolateRearUpper: '/assets/chocolate/piece-right.webp',
     chocolateFrontRight: '/assets/chocolate/piece-foreground.webp',
@@ -53,7 +53,7 @@ export const PRODUCT_FAMILY_ASSETS: Record<FlavourId, ProductFamilyAssetSet> = {
     pouch: '/assets/product-family/period-pouch.webp',
     biteFront: '/assets/product-family/period-bite-front.webp',
     biteAlt: '/assets/product-family/period-bite-alt.webp',
-    jarFallback: '/assets/product-family/period-jar-fallback.webp',
+    jarFallback: '/assets/product-family/period-bottle-official.webp',
     chocolateHeroLeft: '/assets/chocolate/piece-hero-left.webp',
     chocolateRearUpper: '/assets/chocolate/piece-right.webp',
     chocolateFrontRight: '/assets/chocolate/piece-foreground.webp',
@@ -383,7 +383,7 @@ export function getProductFamilyCopy(
         ? 'Happy Calm Bites transparent jar floating at a refined tilt'
         : 'Happy Period Bites transparent jar floating at a refined tilt',
       pouch: isCalm
-        ? 'Happy Calm Bites resealable pouch with circular blue HappiMe label'
+        ? 'Happy Calm Bites resealable pouch with circular Deep Teal HappiMe label'
         : 'Happy Period Bites resealable pouch with circular pink HappiMe label',
       biteFront: isCalm
         ? 'Happy Calm Bites silver foil pack showing the front HappiMe logo seal'

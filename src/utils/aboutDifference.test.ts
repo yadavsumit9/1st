@@ -70,8 +70,8 @@ describe('aboutDifference — The HappiMe Difference motion, assets & compliance
 
     assert.equal(BRAND_ASSETS.atelierImage, ABOUT_DIFFERENCE_ASSETS.chocolateMacro);
     assert.equal(BRAND_ASSETS.everydayImage, ABOUT_DIFFERENCE_ASSETS.everydayMoment);
-    assert.ok(FLAVOURS.bergamot.stillLifeImage.includes('calm-realistic-render'));
-    assert.ok(FLAVOURS.fig.stillLifeImage.includes('period-realistic-render'));
+    assert.ok(FLAVOURS.bergamot.stillLifeImage.includes('calm-bottle-official'));
+    assert.ok(FLAVOURS.fig.stillLifeImage.includes('period-bottle-official'));
   });
 
   it('delivers approved English & Hindi 4-point manifesto copy with zero dev-preview wording or unverified claims', () => {

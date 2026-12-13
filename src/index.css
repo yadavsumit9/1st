@@ -1244,6 +1244,404 @@ body {
   transform: scaleX(1) !important;
 }
 
+/* ============================================================================
+   THE HappiMe PRODUCT BOUTIQUE — Container-Query Architecture & GPU Motion
+   ============================================================================ */
+.boutique-shell {
+  container-type: inline-size;
+  container-name: boutique;
+}
+
+.boutique-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@container boutique (min-width: 600px) {
+  .boutique-grid {
+    gap: 28px;
+  }
+}
+
+@container boutique (min-width: 920px) {
+  .boutique-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+}
+
+@container boutique (min-width: 1240px) {
+  .boutique-grid {
+    gap: 32px;
+  }
+}
+
+.boutique-panel {
+  container-type: inline-size;
+  container-name: boutique-panel;
+}
+
+.boutique-panel-pad {
+  padding: 22px 18px 22px;
+}
+
+@container boutique-panel (min-width: 400px) {
+  .boutique-panel-pad {
+    padding: 26px 24px 26px;
+  }
+}
+
+@container boutique-panel (min-width: 520px) {
+  .boutique-panel-pad {
+    padding: 34px 32px 32px;
+  }
+}
+
+/* Phase 01 — Directional Masked Section Arrival */
+.boutique-waiting .boutique-reveal-eyebrow,
+.boutique-waiting .boutique-reveal-desc {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.boutique-waiting .boutique-mask-line-1,
+.boutique-waiting .boutique-mask-line-2 {
+  opacity: 0;
+  transform: translate3d(0, 102%, 0);
+}
+
+.boutique-waiting .boutique-world-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.boutique-revealed .boutique-reveal-eyebrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.boutique-revealed .boutique-mask-line-1 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
+}
+
+.boutique-revealed .boutique-mask-line-2 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 150ms,
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+}
+
+.boutique-revealed .boutique-reveal-desc {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 220ms,
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+}
+
+.boutique-revealed .boutique-world-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--boutique-world-delay, 0ms),
+    transform 740ms cubic-bezier(0.22, 1, 0.36, 1) var(--boutique-world-delay, 0ms);
+}
+
+/* Phase 02 — The Little Bite Transformation (GPU-composited retargetable pack transition) */
+.boutique-pack-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.boutique-pack-layer[data-active="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.boutique-pack-layer[data-active="false"] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.93) rotate(-2.5deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Dynamic Emotional Pack Tagline & Price Micro-Transition */
+@keyframes boutiqueCopySwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.boutique-copy-swap {
+  animation: boutiqueCopySwap 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes boutiquePriceSwap {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.boutique-price-swap {
+  animation: boutiquePriceSwap 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Restrained Luxury Floating Drift (paused automatically off-screen or in reduced motion) */
+@keyframes boutiqueFloatHero {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes boutiqueFloatAccentA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2px, -8px, 0) rotate(1.6deg);
+  }
+}
+
+@keyframes boutiqueFloatAccentB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-2px, -6px, 0) rotate(-1.8deg);
+  }
+}
+
+.boutique-float-hero {
+  animation: boutiqueFloatHero 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.boutique-float-accent-a {
+  animation: boutiqueFloatAccentA 6.2s ease-in-out -1.2s infinite;
+  will-change: transform;
+}
+
+.boutique-float-accent-b {
+  animation: boutiqueFloatAccentB 7.2s ease-in-out -2.8s infinite;
+  will-change: transform;
+}
+
+.boutique-motion-paused,
+.boutique-motion-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Desktop Fine-Pointer Restrained Depth Tilt */
+.boutique-stage-tilt {
+  transform: perspective(1000px)
+    rotateX(var(--boutique-tilt-y, 0deg))
+    rotateY(var(--boutique-tilt-x, 0deg));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Capsule Purchase CTA Trailing Arrow Motion */
+.boutique-cta-arrow {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boutique-cta-btn:not(:disabled):hover .boutique-cta-arrow {
+    transform: translate3d(3px, 0, 0);
+  }
+  .boutique-stage-trigger:hover .boutique-stage-cue {
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+.boutique-reduced-motion .boutique-reveal-eyebrow,
+.boutique-reduced-motion .boutique-reveal-desc,
+.boutique-reduced-motion .boutique-mask-line-1,
+.boutique-reduced-motion .boutique-mask-line-2,
+.boutique-reduced-motion .boutique-world-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ============================================================================
+   ABOUT HappiMe — A LITTLE LETTER TO YOU (Tactile Stationery & SVG Ink Marks)
+   ============================================================================ */
+.about-paper-grain {
+  background-image:
+    radial-gradient(rgba(7, 61, 73, 0.028) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(247, 181, 173, 0.05) 0.75px, transparent 0.75px);
+  background-size: 22px 22px, 31px 31px;
+  background-position: 0 0, 11px 14px;
+}
+
+.about-signature-stroke {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  transition: stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+.about-signature-stroke.about-signature-drawn {
+  stroke-dashoffset: 0;
+}
+
+.about-reminder-underline {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  transition: stroke-dashoffset 620ms cubic-bezier(0.22, 1, 0.36, 1) 260ms;
+}
+
+.about-reminder-underline.about-reminder-underline-drawn {
+  stroke-dashoffset: 0;
+}
+
+.about-cta-arrow {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-cta-btn:hover .about-cta-arrow {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+/* ============================================================================
+   ABOUT HappiMe — FOUR THOUGHTFUL DETAILS (Editorial Bento Craft & Motion)
+   ============================================================================ */
+.about-detail-surface-soft-teal {
+  background-color: #e5f3f5;
+  border-color: rgba(11, 100, 119, 0.16);
+}
+
+.about-detail-surface-soft-peach {
+  background-color: #fbe5de;
+  border-color: rgba(99, 46, 54, 0.15);
+}
+
+.about-detail-surface-dual-ivory {
+  background-color: #fffefa;
+  border-color: rgba(7, 61, 73, 0.14);
+}
+
+.about-detail-surface-mist-teal {
+  background-color: #eef6f7;
+  border-color: rgba(11, 100, 119, 0.18);
+}
+
+.about-detail-rule-bar {
+  transform: scaleX(0.24);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-detail-stroke {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+}
+
+.about-detail-stroke-a {
+  transition: stroke-dashoffset 540ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.about-detail-stroke-b {
+  transition: stroke-dashoffset 580ms cubic-bezier(0.22, 1, 0.36, 1) 210ms;
+}
+
+.about-detail-stroke-c {
+  transition: stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1) 300ms;
+}
+
+.about-detail-stroke.about-detail-stroke-drawn {
+  stroke-dashoffset: 0;
+}
+
+.about-detail-dot {
+  opacity: 0;
+  transition: opacity 280ms ease 400ms;
+}
+
+.about-detail-dot.about-detail-dot-visible {
+  opacity: 1;
+}
+
+.about-detail-chocolate-piece {
+  transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.about-detail-info-arrow {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-detail-info-underline {
+  transform: scaleX(0.32);
+  opacity: 0.55;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-detail-surface-soft-teal:hover {
+    background-color: #dceef1;
+    border-color: rgba(11, 100, 119, 0.3);
+  }
+  .about-detail-surface-soft-peach:hover {
+    background-color: #f7dbd2;
+    border-color: rgba(99, 46, 54, 0.28);
+  }
+  .about-detail-surface-dual-ivory:hover {
+    background-color: #faf7ef;
+    border-color: rgba(11, 100, 119, 0.28);
+  }
+  .about-detail-surface-mist-teal:hover {
+    background-color: #e5f1f3;
+    border-color: rgba(11, 100, 119, 0.34);
+  }
+  .about-detail-card:hover .about-detail-rule-bar {
+    transform: scaleX(0.76);
+  }
+  .about-detail-card:hover .about-detail-chocolate-piece {
+    transform: translate3d(0, -3px, 0) rotate(-1.5deg);
+  }
+  .about-detail-info-link:hover {
+    color: #052d36 !important;
+  }
+  .about-detail-info-link:hover .about-detail-info-arrow {
+    transform: translate3d(4px, 0, 0);
+  }
+  .about-detail-info-link:hover .about-detail-info-underline {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
@@ -1252,6 +1650,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .about-signature-stroke,
+  .about-reminder-underline,
+  .about-detail-stroke {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .about-detail-dot {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .about-detail-chocolate-piece,
+  .about-detail-rule-bar,
+  .about-detail-info-arrow,
+  .about-detail-info-underline {
+    transition: none !important;
   }
   .flagship-ribbon-track,
   .chromatic-radial-reveal,
@@ -1276,7 +1690,12 @@ body {
   .family-float-choco-slow,
   .family-float-choco-counter,
   .family-ribbon-breath,
-  .discovery-highlight-enter {
+  .discovery-highlight-enter,
+  .boutique-copy-swap,
+  .boutique-price-swap,
+  .boutique-float-hero,
+  .boutique-float-accent-a,
+  .boutique-float-accent-b {
     animation: none !important;
   }
   *,
@@ -1284,6 +1703,18 @@ body {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+.reduced-motion .about-signature-stroke,
+.reduced-motion .about-reminder-underline,
+.reduced-motion .about-detail-stroke {
+  stroke-dashoffset: 0 !important;
+  transition: none !important;
+}
+
+.reduced-motion .about-detail-dot {
+  opacity: 1 !important;
+  transition: none !important;
 }
 
 .reduced-motion .flagship-ribbon-track,
@@ -1309,6 +1740,11 @@ body {
 .reduced-motion .family-float-choco-slow,
 .reduced-motion .family-float-choco-counter,
 .reduced-motion .family-ribbon-breath,
-.reduced-motion .discovery-highlight-enter {
+.reduced-motion .discovery-highlight-enter,
+.reduced-motion .boutique-copy-swap,
+.reduced-motion .boutique-price-swap,
+.reduced-motion .boutique-float-hero,
+.reduced-motion .boutique-float-accent-a,
+.reduced-motion .boutique-float-accent-b {
   animation: none !important;
 }

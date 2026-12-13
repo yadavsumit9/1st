@@ -149,8 +149,8 @@ export const FLAVOURS: Record<FlavourId, FlavourProduct> = {
     abv: 'India',
     price: (getUnitPricePaise('bergamot') ?? 0) / 100,
     inStock: true,
-    stillLifeImage: '/assets/aistudio/calm-realistic-render_1f0daa00.png',
-    stillLifeAlt: 'HappiMe Happy Calm Bites authentic dark chocolate jar',
+    stillLifeImage: '/assets/product-family/calm-bottle-official.webp',
+    stillLifeAlt: 'HappiMe Happy Calm Bites authentic Deep Teal dark chocolate bottle',
     theme: HAPPIME_THEMES.calm,
     bottle3D: {
       glassColor: '#E4D8B4',
@@ -224,8 +224,8 @@ export const FLAVOURS: Record<FlavourId, FlavourProduct> = {
     abv: 'India',
     price: (getUnitPricePaise('fig') ?? 0) / 100,
     inStock: true,
-    stillLifeImage: '/assets/aistudio/period-realistic-render_0824724e.png',
-    stillLifeAlt: 'HappiMe Happy Period Bites authentic dark chocolate jar',
+    stillLifeImage: '/assets/product-family/period-bottle-official.webp',
+    stillLifeAlt: 'HappiMe Happy Period Bites authentic pink dark chocolate bottle',
     theme: HAPPIME_THEMES.period,
     bottle3D: {
       glassColor: '#6E2B35',

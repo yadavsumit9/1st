@@ -106,7 +106,7 @@ export function renderPaperLabelCanvas(
     '"Plus Jakarta Sans", "Montserrat", "Inter", "Helvetica Neue", Arial, sans-serif';
 
   if (isCalm) {
-    // Left portion: "Calm" — relatively thin, dark blue-green lettering
+    // Left portion: "Calm" — relatively thin, dark Deep Teal lettering
     ctx.save();
     ctx.fillStyle = '#0E4E5C';
     ctx.font = `300 ${Math.round(height * 0.34)}px ${fontFamily}`;
@@ -114,9 +114,9 @@ export function renderPaperLabelCanvas(
     ctx.fillText('Calm', width * 0.458, height * 0.515);
     ctx.restore();
 
-    // Right portion: "Bite" — large, heavy teal / cyan-blue lettering
+    // Right portion: "Bite" — large, heavy muted Deep Teal lettering
     ctx.save();
-    ctx.fillStyle = '#0896B8';
+    ctx.fillStyle = '#16899B';
     ctx.font = `800 ${Math.round(height * 0.44)}px ${fontFamily}`;
     ctx.textAlign = 'left';
     ctx.fillText('Bite', width * 0.516, height * 0.505);

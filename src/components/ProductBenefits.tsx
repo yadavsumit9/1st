@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { BRAND_ASSETS, type FlavourId } from '../data/products';
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import type { FlavourId } from '../data/products';
 import { useHappiMeLocale } from '../data/languageContext';
 import {
-  ABOUT_DIFFERENCE_ASSETS,
-  computeMacroParallaxTransform,
-  computeViewportProgress,
-} from '../utils/aboutDifference';
+  ABOUT_LETTER_PALETTE,
+  getAboutLetterContent,
+} from '../utils/aboutLetter';
+import { AboutLetterStationery } from './AboutLetterStationery';
+import { AboutThoughtfulDetails } from './AboutThoughtfulDetails';
 import { BrandText } from './BrandText';
 
 interface ProductBenefitsProps {
@@ -15,6 +16,7 @@ interface ProductBenefitsProps {
   reducedMotion?: boolean;
   onSelectFlavour?: (id: FlavourId) => void;
   onDiscoverBites?: () => void;
+  onOpenProductInfo?: () => void;
 }
 
 const EASE_OUT_EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
@@ -22,7 +24,7 @@ const EASE_OUT_EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
 function useOneShotReveal(
   ref: React.RefObject<HTMLElement | null>,
   reducedMotion: boolean,
-  threshold = 0.12,
+  threshold = 0.01,
 ): boolean {
   const [revealed, setRevealed] = useState(reducedMotion);
 
@@ -37,88 +39,72 @@ function useOneShotReveal(
       return;
     }
 
+    let done = false;
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      setRevealed(true);
+    };
+
+    const checkRect = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      if (rect.top < vh * 1.05 && rect.bottom > -40) {
+        reveal();
+      }
+    };
+
+    checkRect();
+    if (done) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setRevealed(true);
+          reveal();
           observer.disconnect();
         }
       },
-      { threshold, rootMargin: '0px 0px -6% 0px' },
+      { threshold, rootMargin: '80px 0px 80px 0px' },
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener('scroll', checkRect, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', checkRect);
+    };
   }, [ref, reducedMotion, threshold]);
 
   return revealed;
 }
 
+/**
+ * ABOUT HappiMe — A LITTLE LETTER TO YOU
+ *
+ * Original three-chapter editorial storytelling experience:
+ *   01 — A Letter to You (Editorial Cover + Interactive Warm Ivory Stationery)
+ *   02 — The Moments We Make Room For (Three Interactive Editorial Strips)
+ *   03 — A Little Reminder (Deep Teal Typographic Signature + Hand-Drawn SVG Underline + CTA)
+ *
+ * Preserves `#craftsmanship` & `data-stage-scene="craft"` so existing global
+ * navigation links, scroll choreography, and surrounding sections stay intact.
+ */
 export function ProductBenefits({
   reducedMotion = false,
   onDiscoverBites,
+  onOpenProductInfo,
 }: ProductBenefitsProps) {
-  const { language, locale } = useHappiMeLocale();
-  const copy = locale.brandStory;
+  const { language } = useHappiMeLocale();
+  const isHindi = language === 'hi';
+  const content = getAboutLetterContent(language);
 
-  const mastheadRef = useRef<HTMLDivElement>(null);
-  const everydayRef = useRef<HTMLDivElement>(null);
-  const everydayFrameRef = useRef<HTMLDivElement>(null);
-  const everydayParallaxRef = useRef<HTMLDivElement>(null);
-  const pillarsRef = useRef<HTMLDivElement>(null);
-  const closingRef = useRef<HTMLDivElement>(null);
+  const coverRef = useRef<HTMLDivElement>(null);
+  const momentsRef = useRef<HTMLDivElement>(null);
+  const reminderRef = useRef<HTMLDivElement>(null);
 
-  const [everydayFailed, setEverydayFailed] = useState(false);
-
-  const mastheadVisible = useOneShotReveal(mastheadRef, reducedMotion, 0.12);
-  const everydayVisible = useOneShotReveal(everydayRef, reducedMotion, 0.12);
-  const pillarsVisible = useOneShotReveal(pillarsRef, reducedMotion, 0.12);
-  const closingVisible = useOneShotReveal(closingRef, reducedMotion, 0.15);
-
-  // Subtle GPU-compositor-only scroll-linked parallax for the 03 / Little Everyday Moments frame
-  useEffect(() => {
-    const frameEl = everydayFrameRef.current;
-    const parallaxEl = everydayParallaxRef.current;
-    if (!frameEl || !parallaxEl) return;
-
-    if (reducedMotion) {
-      parallaxEl.style.transform = 'translate3d(0, 0px, 0) scale(1)';
-      return;
-    }
-
-    let rafId: number | null = null;
-
-    const updateParallax = () => {
-      rafId = null;
-      const rect = frameEl.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-      const isMobile = window.innerWidth < 768;
-      const progress = computeViewportProgress(rect.top, rect.height, vh);
-      const { cssTransform } = computeMacroParallaxTransform({
-        viewportProgress: progress,
-        isMobile,
-        reducedMotion: false,
-      });
-      parallaxEl.style.transform = cssTransform;
-    };
-
-    const scheduleUpdate = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateParallax);
-    };
-
-    updateParallax();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate, { passive: true });
-
-    return () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-    };
-  }, [reducedMotion]);
+  const coverVisible = useOneShotReveal(coverRef, reducedMotion, 0.08);
+  const momentsVisible = useOneShotReveal(momentsRef, reducedMotion, 0.08);
+  const reminderVisible = useOneShotReveal(reminderRef, reducedMotion, 0.12);
 
   const handleGoToCollection = () => {
     if (onDiscoverBites) {
@@ -130,368 +116,373 @@ export function ProductBenefits({
     });
   };
 
+  const handleScrollToLetter = () => {
+    document.getElementById('about-personal-letter')?.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'center',
+    });
+  };
+
   return (
     <section
       id="craftsmanship"
       data-stage-scene="craft"
-      data-testid="happime-difference-section"
-      aria-labelledby="happime-difference-heading"
-      className="relative z-10 scroll-mt-[56px] sm:scroll-mt-[62px] bg-[#FCFBF9] text-[#073D49] py-16 sm:py-22 lg:py-24 xl:py-28 overflow-x-clip"
+      data-testid="about-happime-letter-section"
+      aria-labelledby="about-letter-cover-heading"
+      className="relative z-10 scroll-mt-[56px] sm:scroll-mt-[62px] overflow-x-clip"
+      style={{
+        backgroundColor: ABOUT_LETTER_PALETTE.paperCanvas,
+        color: ABOUT_LETTER_PALETTE.darkTeal,
+      }}
     >
-      <div className="happime-container px-4 min-[375px]:px-5 sm:px-8 lg:px-10 space-y-12 sm:space-y-16 lg:space-y-20">
-        {/* ================================================================
-            ZONE A — BRAND MANIFESTO (Signature Animation 01)
-           ================================================================ */}
-        <header
-          ref={mastheadRef}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-end pb-9 sm:pb-11 lg:pb-12 border-b border-[#E2E8F0]"
+      {/* ====================================================================
+          EXPERIENCE 01 — A LETTER TO YOU (Warm Ivory Editorial Cover + Letter)
+         ==================================================================== */}
+      <div className="happime-container px-4 min-[375px]:px-5 sm:px-8 lg:px-10 pt-16 sm:pt-22 lg:pt-28 pb-16 sm:pb-24 lg:pb-28">
+        <div
+          ref={coverRef}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 xl:gap-16 items-start"
         >
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-            {/* Clean Unboxed Eyebrow with Restrained Dual-Brand Hairline Accent */}
+          {/* Left Editorial Cover Composition */}
+          <div className="lg:col-span-6 lg:sticky lg:top-24 space-y-6 sm:space-y-8">
+            {/* Editorial Metadata Line (Clean Unboxed Typography — Zero Pills) */}
             <div
-              className="flex items-center gap-3"
+              className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pb-4 border-b"
               style={{
-                opacity: mastheadVisible ? 1 : 0,
-                transform: mastheadVisible ? 'translate3d(0,0,0)' : 'translate3d(0,10px,0)',
+                borderColor: ABOUT_LETTER_PALETTE.hairline,
+                opacity: coverVisible || reducedMotion ? 1 : 0,
+                transform:
+                  coverVisible || reducedMotion
+                    ? 'translate3d(0, 0, 0)'
+                    : 'translate3d(0, 10px, 0)',
                 transition: reducedMotion
                   ? 'none'
-                  : `opacity 560ms ${EASE_OUT_EXPO}, transform 560ms ${EASE_OUT_EXPO}`,
+                  : `opacity 460ms ${EASE_OUT_EXPO}, transform 480ms ${EASE_OUT_EXPO}`,
               }}
             >
-              <span className="inline-flex items-center shrink-0" aria-hidden="true">
-                <span className="block w-4 h-[2px] bg-[#0B6477]" />
-                <span className="block w-4 h-[2px] bg-[#F7B5AD]" />
-              </span>
-              <p className="text-[11px] sm:text-[12px] font-bold tracking-[0.14em] uppercase text-[#0B6477]">
-                <BrandText text={`${copy.eyebrowPrefix} · ${copy.sectionName}`} />
+              <p
+                data-testid="about-eyebrow"
+                className="text-[11px] sm:text-[12px] font-extrabold tracking-[0.18em] uppercase"
+                style={{ color: ABOUT_LETTER_PALETTE.deepTeal }}
+              >
+                <BrandText text={content.experience01.eyebrow} />
               </p>
+              <span
+                className="text-[10.5px] sm:text-[11px] font-bold tracking-[0.18em] uppercase tabular-nums"
+                style={{ color: ABOUT_LETTER_PALETTE.inkMuted }}
+              >
+                {content.experience01.noteTag}
+              </span>
             </div>
 
-            {/* Oversized Editorial Headline (64–92px Desktop / 36–48px Mobile; tuned for 2-line EN & HI silhouette) */}
+            {/* Oversized Editorial Cover Headline (36–52px Mobile / 64–98px Desktop) */}
             <h2
-              id="happime-difference-heading"
-              className={`font-display font-extrabold tracking-[-0.04em] text-[#073D49] [text-wrap:balance] ${
-                language === 'hi'
-                  ? 'text-[clamp(2.1rem,8.4vw,2.85rem)] sm:text-[clamp(2.7rem,5.8vw,3.65rem)] lg:text-[clamp(3.1rem,4.05vw,4.45rem)] leading-[1.08]'
-                  : 'text-[clamp(2.3rem,9.6vw,3.15rem)] sm:text-[clamp(3rem,6.5vw,4.1rem)] lg:text-[clamp(4rem,5.2vw,5.65rem)] leading-[0.95]'
+              id="about-letter-cover-heading"
+              className={`font-display font-extrabold tracking-[-0.04em] ${
+                isHindi
+                  ? 'text-[clamp(2.25rem,9vw,3.15rem)] sm:text-[clamp(3rem,6vw,4.2rem)] lg:text-[clamp(3.6rem,4.4vw,4.9rem)] leading-[1.08]'
+                  : 'text-[clamp(2.45rem,10.2vw,3.25rem)] sm:text-[clamp(3.4rem,7vw,4.6rem)] lg:text-[clamp(4rem,5.2vw,6.15rem)] leading-[0.94]'
               }`}
             >
-              <span className="block overflow-hidden pb-[0.06em]">
-                <span
-                  className="block"
-                  style={{
-                    opacity: mastheadVisible ? 1 : 0,
-                    transform: mastheadVisible ? 'translate3d(0,0,0)' : 'translate3d(0,28%,0)',
-                    transition: reducedMotion
-                      ? 'none'
-                      : `opacity 680ms ${EASE_OUT_EXPO} 70ms, transform 680ms ${EASE_OUT_EXPO} 70ms`,
-                  }}
-                >
-                  {copy.headlineLines[0]}
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-[0.08em]">
-                <span
-                  className="block text-[#0B6477]"
-                  style={{
-                    opacity: mastheadVisible ? 1 : 0,
-                    transform: mastheadVisible ? 'translate3d(0,0,0)' : 'translate3d(0,28%,0)',
-                    transition: reducedMotion
-                      ? 'none'
-                      : `opacity 720ms ${EASE_OUT_EXPO} 160ms, transform 720ms ${EASE_OUT_EXPO} 160ms`,
-                  }}
-                >
-                  {copy.headlineLines[1]}
-                </span>
-              </span>
+              {content.experience01.headlineLines.map((line, index) => {
+                const isTealLine = index >= 2;
+                const isFinalLine = index === 3;
+                const delayMs = reducedMotion ? 0 : 75 + index * 85;
+
+                return (
+                  <span
+                    key={index}
+                    className="block overflow-hidden pb-[0.07em]"
+                  >
+                    <span
+                      className="inline-block relative"
+                      style={{
+                        color: isTealLine
+                          ? ABOUT_LETTER_PALETTE.deepTeal
+                          : ABOUT_LETTER_PALETTE.deepestTeal,
+                        opacity: coverVisible || reducedMotion ? 1 : 0,
+                        transform:
+                          coverVisible || reducedMotion
+                            ? 'translate3d(0, 0, 0)'
+                            : 'translate3d(0, 102%, 0)',
+                        transition: reducedMotion
+                          ? 'none'
+                          : `opacity 540ms ${EASE_OUT_EXPO} ${delayMs}ms, transform 620ms ${EASE_OUT_EXPO} ${delayMs}ms`,
+                      }}
+                    >
+                      {line}
+
+                      {/* Restrained Animated Peach Pink Underline Beneath Final Phrase */}
+                      {isFinalLine && (
+                        <span
+                          aria-hidden="true"
+                          data-testid="about-headline-underline"
+                          className="block h-[4px] sm:h-[5px] w-full mt-1.5 sm:mt-2 rounded-full origin-left"
+                          style={{
+                            backgroundColor: ABOUT_LETTER_PALETTE.peachPink,
+                            transform:
+                              coverVisible || reducedMotion
+                                ? 'scaleX(1)'
+                                : 'scaleX(0)',
+                            transition: reducedMotion
+                              ? 'none'
+                              : `transform 580ms ${EASE_OUT_EXPO} 440ms`,
+                          }}
+                        />
+                      )}
+                    </span>
+                  </span>
+                );
+              })}
             </h2>
-          </div>
 
-          <div
-            className="lg:col-span-5 space-y-3 sm:space-y-3.5 lg:pb-2"
-            style={{
-              opacity: mastheadVisible ? 1 : 0,
-              transform: mastheadVisible ? 'translate3d(0,0,0)' : 'translate3d(0,14px,0)',
-              transition: reducedMotion
-                ? 'none'
-                : `opacity 700ms ${EASE_OUT_EXPO} 230ms, transform 700ms ${EASE_OUT_EXPO} 230ms`,
-            }}
-          >
-            <p className="font-display font-bold text-[17px] sm:text-[19px] lg:text-[20px] leading-[1.3] tracking-[-0.015em] text-[#073D49]">
-              {copy.supportingHeadline}
-            </p>
-            <div className="space-y-2.5 max-w-[46ch]">
-              {copy.storyParagraphs.slice(0, 2).map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className="text-[15px] sm:text-[16px] lg:text-[16px] leading-[1.64] text-[#475569]"
-                >
-                  <BrandText text={paragraph} />
-                </p>
-              ))}
-            </div>
-          </div>
-        </header>
-
-        {/* ================================================================
-            ZONE B — LITTLE EVERYDAY MOMENTS + CONFIRMED FORMULATION SUMMARY
-           ================================================================ */}
-        <div className="space-y-8 sm:space-y-10 lg:space-y-12">
-          <div
-            ref={everydayRef}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center"
-          >
-            <figure
-              data-testid="difference-everyday-moment"
-              className="lg:col-span-7 flex flex-col gap-3 group"
+            {/* Concise Supporting Editorial Line + Functional Jump to Letter */}
+            <div
+              className="space-y-5 pt-1 max-w-[44ch]"
               style={{
-                opacity: everydayVisible ? 1 : 0,
-                transform: everydayVisible ? 'translate3d(0,0,0)' : 'translate3d(0,16px,0)',
+                opacity: coverVisible || reducedMotion ? 1 : 0,
+                transform:
+                  coverVisible || reducedMotion
+                    ? 'translate3d(0, 0, 0)'
+                    : 'translate3d(0, 14px, 0)',
                 transition: reducedMotion
                   ? 'none'
-                  : `opacity 740ms ${EASE_OUT_EXPO}, transform 760ms ${EASE_OUT_EXPO}`,
+                  : `opacity 560ms ${EASE_OUT_EXPO} 380ms, transform 580ms ${EASE_OUT_EXPO} 380ms`,
               }}
             >
-              <div
-                ref={everydayFrameRef}
-                data-testid="everyday-moment-frame"
-                className="relative overflow-hidden bg-[#ECE6DE] aspect-[3/2]"
+              <p
+                data-testid="about-supporting-line"
+                className="text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.58] font-medium"
+                style={{ color: ABOUT_LETTER_PALETTE.inkMuted }}
+              >
+                {content.experience01.supportingLine}
+              </p>
+
+              <button
+                type="button"
+                onClick={handleScrollToLetter}
+                data-testid="about-read-letter-btn"
+                className="lg:hidden group inline-flex items-center gap-2 min-h-[44px] text-[12px] font-extrabold tracking-[0.14em] uppercase border-b pb-1 transition-colors duration-200 cursor-pointer"
                 style={{
-                  clipPath:
-                    reducedMotion || everydayVisible
-                      ? 'inset(0% 0% 0% 0%)'
-                      : 'inset(7% 0% 0% 0%)',
-                  transition: reducedMotion
-                    ? 'none'
-                    : `clip-path 920ms ${EASE_OUT_EXPO}`,
+                  color: ABOUT_LETTER_PALETTE.deepTeal,
+                  borderColor: 'rgba(11, 100, 119, 0.38)',
                 }}
               >
-                {!everydayFailed ? (
-                  <div
-                    ref={everydayParallaxRef}
-                    data-testid="everyday-moment-parallax"
-                    className="w-full h-full will-change-transform"
-                  >
-                    <img
-                      src={ABOUT_DIFFERENCE_ASSETS.everydayMoment}
-                      alt={BRAND_ASSETS.everydayAlt}
-                      loading="lazy"
-                      decoding="async"
-                      width={1200}
-                      height={800}
-                      referrerPolicy="no-referrer"
-                      onError={() => setEverydayFailed(true)}
-                      className="w-full h-full object-cover object-center [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-700 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.025]"
-                      style={{
-                        transform:
-                          reducedMotion || everydayVisible
-                            ? undefined
-                            : 'scale(1.06)',
-                        transition: reducedMotion
-                          ? 'none'
-                          : `transform 1050ms ${EASE_OUT_EXPO}`,
-                      }}
-                    />
-                  </div>
-                ) : (
-                  <div className="w-full h-full flex items-end p-6 bg-gradient-to-br from-[#EAE3D9] to-[#D6CBBF] text-[#073D49]">
-                    <p className="font-display font-bold text-lg">{copy.captionThree}</p>
-                  </div>
-                )}
-              </div>
-
-              <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-0.5 text-[12px] text-[#475569]">
-                <span className="font-bold tracking-[0.11em] uppercase text-[#073D49]">
-                  {copy.captionThree}
-                </span>
-                <span className="text-[11.5px] text-[#64748B]">{copy.captionThreeSub}</span>
-              </figcaption>
-            </figure>
-
-            {/* Restrained High-Whitespace Editorial Composition Breakdown (No Boxes, No Pills) */}
-            <div
-              className="lg:col-span-5 space-y-6 lg:pl-2"
-              style={{
-                opacity: everydayVisible ? 1 : 0,
-                transform: everydayVisible ? 'translate3d(0,0,0)' : 'translate3d(0,16px,0)',
-                transition: reducedMotion
-                  ? 'none'
-                  : `opacity 740ms ${EASE_OUT_EXPO} 120ms, transform 760ms ${EASE_OUT_EXPO} 120ms`,
-              }}
-            >
-              <div className="space-y-2.5">
-                <h3 className="font-display font-extrabold text-[22px] sm:text-[26px] lg:text-[28px] leading-[1.12] tracking-[-0.025em] text-[#073D49] [text-wrap:balance]">
-                  {copy.everydayHeading}
-                </h3>
-                <div className="space-y-2 max-w-[44ch]">
-                  {copy.storyParagraphs.slice(2).map((paragraph, idx) => (
-                    <p
-                      key={idx}
-                      className="text-[15px] sm:text-[15.5px] leading-[1.64] text-[#475569]"
-                    >
-                      <BrandText text={paragraph} />
-                    </p>
-                  ))}
-                </div>
-              </div>
-
-              <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
-                <div className="py-4 space-y-1">
-                  <p className="text-[11.5px] font-bold tracking-[0.12em] uppercase text-[#0B6477]">
-                    {copy.calmCompositionLabel}
-                  </p>
-                  <p className="text-[14px] sm:text-[14.5px] leading-[1.55] font-medium text-[#073D49]">
-                    {copy.calmCompositionList}
-                  </p>
-                </div>
-                <div className="py-4 space-y-1">
-                  <p className="text-[11.5px] font-bold tracking-[0.12em] uppercase text-[#632E36]">
-                    {copy.periodCompositionLabel}
-                  </p>
-                  <p className="text-[14px] sm:text-[14.5px] leading-[1.55] font-medium text-[#073D49]">
-                    {copy.periodCompositionList}
-                  </p>
-                </div>
-              </div>
+                <span>{content.experience01.readLetterCue}</span>
+                <ArrowDown
+                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </button>
             </div>
           </div>
-        </div>
 
-        {/* ================================================================
-            ZONE C — THE FOUR HAPPIME DIFFERENCES (Signature Animation 05)
-           ================================================================ */}
-        <div
-          ref={pillarsRef}
-          data-testid="difference-four-points"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-8 sm:gap-y-10 pt-4 sm:pt-6"
-        >
-          {copy.pillars.map((pillar, index) => {
-            const isTransparencyPoint = pillar.number === '04';
-            const accentColor = index % 2 === 0 ? '#0B6477' : '#632E36';
-            const delayMs = reducedMotion ? 0 : index * 85;
-
-            return (
-              <article
-                key={pillar.number}
-                data-testid={`difference-point-${pillar.number}`}
-                className="flex flex-col justify-between space-y-3"
-              >
-                <div className="space-y-3.5">
-                  {/* Thin Editorial Rule Reveal (compositor-only scaleX) */}
-                  <div className="relative h-[1px] w-full bg-[#E2E8F0] overflow-hidden">
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 origin-left"
-                      style={{
-                        backgroundColor: accentColor,
-                        transform: pillarsVisible ? 'scaleX(1)' : 'scaleX(0)',
-                        transition: reducedMotion
-                          ? 'none'
-                          : `transform 640ms ${EASE_OUT_EXPO} ${delayMs}ms`,
-                      }}
-                    />
-                  </div>
-
-                  <div
-                    className="space-y-2.5 pt-1"
-                    style={{
-                      opacity: pillarsVisible ? 1 : 0,
-                      transform: pillarsVisible ? 'translate3d(0,0,0)' : 'translate3d(0,12px,0)',
-                      transition: reducedMotion
-                        ? 'none'
-                        : `opacity 600ms ${EASE_OUT_EXPO} ${delayMs + 60}ms, transform 620ms ${EASE_OUT_EXPO} ${delayMs + 60}ms`,
-                    }}
-                  >
-                    <p
-                      className="text-[12px] font-extrabold tracking-[0.14em] uppercase tabular-nums"
-                      style={{ color: accentColor }}
-                    >
-                      {pillar.number}
-                    </p>
-                    <h3 className="font-display font-extrabold text-[20px] sm:text-[21px] lg:text-[22px] leading-[1.16] tracking-[-0.02em] text-[#073D49] [text-wrap:balance]">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-[14.5px] sm:text-[15px] leading-[1.62] text-[#475569]">
-                      <BrandText text={pillar.detail} />
-                    </p>
-                  </div>
-                </div>
-
-                {isTransparencyPoint && (
-                  <div
-                    className="pt-1"
-                    style={{
-                      opacity: pillarsVisible ? 1 : 0,
-                      transition: reducedMotion
-                        ? 'none'
-                        : `opacity 600ms ${EASE_OUT_EXPO} ${delayMs + 140}ms`,
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={handleGoToCollection}
-                      data-testid="difference-view-product-info"
-                      className="group/link inline-flex items-center gap-1.5 min-h-[40px] text-[12.5px] font-bold tracking-[0.06em] uppercase text-[#073D49] border-b border-[#073D49]/35 pb-0.5 hover:border-[#0B6477] hover:text-[#0B6477] transition-colors cursor-pointer"
-                    >
-                      <span>{copy.viewProductInfoCta}</span>
-                      <ArrowUpRight
-                        className="w-3.5 h-3.5 [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:group-hover/link:translate-x-0.5 [@media(hover:hover)]:group-hover/link:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
-
-        {/* ================================================================
-            ZONE D — BRAND CLOSING MOMENT (Signature Animation 06)
-           ================================================================ */}
-        <div
-          ref={closingRef}
-          data-testid="difference-closing-moment"
-          className="pt-10 sm:pt-12 lg:pt-14 border-t border-[#E2E8F0] flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8"
-          style={{
-            opacity: closingVisible ? 1 : 0,
-            transform: closingVisible ? 'translate3d(0,0,0)' : 'translate3d(0,14px,0)',
-            transition: reducedMotion
-              ? 'none'
-              : `opacity 700ms ${EASE_OUT_EXPO}, transform 720ms ${EASE_OUT_EXPO}`,
-          }}
-        >
-          <div className="space-y-3">
-            <span className="inline-flex items-center" aria-hidden="true">
-              <span className="block w-8 h-[3px] bg-[#0B6477]" />
-              <span className="block w-8 h-[3px] bg-[#F7B5AD]" />
-            </span>
-            <p
-              data-testid="difference-closing-statement"
-              className="text-[15px] sm:text-[16.5px] font-semibold leading-[1.5] text-[#475569] max-w-[44ch]"
-            >
-              {copy.closingStatement}
-            </p>
-            <p className="font-display font-extrabold text-[clamp(1.9rem,7.2vw,2.65rem)] sm:text-[clamp(2.3rem,4.2vw,3.35rem)] leading-[0.98] tracking-[-0.035em] text-[#073D49]">
-              <span className="block sm:inline">{copy.closingLineOne} </span>
-              <span className="block sm:inline text-[#0B6477]">{copy.closingLineTwo}</span>
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleGoToCollection}
-            data-testid="difference-discover-cta"
-            className="group/cta inline-flex items-center justify-center gap-2.5 self-start md:self-auto min-h-[48px] px-7 py-3 bg-[#073D49] text-[#FFFFFF] text-[12.5px] font-bold tracking-[0.11em] uppercase whitespace-nowrap shrink-0 hover:bg-[#0B6477] transition-colors duration-200 cursor-pointer"
-          >
-            <span>
-              <BrandText text={copy.closingCta} />
-            </span>
-            <ArrowUpRight
-              className="w-4 h-4 [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:group-hover/cta:translate-x-0.5 [@media(hover:hover)]:group-hover/cta:-translate-y-0.5"
-              aria-hidden="true"
+          {/* Right Interactive Stationery Letter */}
+          <div className="lg:col-span-6 lg:pt-3">
+            <AboutLetterStationery
+              content={content.experience01}
+              isHindi={isHindi}
+              reducedMotion={reducedMotion}
             />
-          </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ====================================================================
+          EXPERIENCE 02 — FOUR THOUGHTFUL DETAILS (Editorial Bento Composition)
+         ==================================================================== */}
+      <div
+        ref={momentsRef}
+        className="border-t"
+        style={{ borderColor: ABOUT_LETTER_PALETTE.hairline }}
+      >
+        <div className="happime-container px-4 min-[375px]:px-5 sm:px-8 lg:px-10 py-16 sm:py-22 lg:py-26">
+          <AboutThoughtfulDetails
+            content={content.experience02}
+            visible={momentsVisible}
+            isHindi={isHindi}
+            reducedMotion={reducedMotion}
+            onOpenProductInfo={onOpenProductInfo}
+          />
+        </div>
+      </div>
+
+      {/* ====================================================================
+          EXPERIENCE 03 — A LITTLE REMINDER (Deep Teal Typographic Signature)
+         ==================================================================== */}
+      <div
+        ref={reminderRef}
+        data-testid="about-reminder-experience"
+        className="relative overflow-hidden"
+        style={{
+          backgroundColor: ABOUT_LETTER_PALETTE.deepTeal,
+          color: '#FFFFFF',
+        }}
+      >
+        <div className="happime-container px-4 min-[375px]:px-5 sm:px-8 lg:px-10 py-20 sm:py-26 lg:py-32">
+          <div className="space-y-8 sm:space-y-10 lg:space-y-11">
+            {/* Editorial Label + Oversized Statement Constrained to Optimal Editorial Measure */}
+            <div className="max-w-[980px] space-y-6 sm:space-y-8">
+              <div
+                className="flex flex-wrap items-center gap-x-4 gap-y-1"
+                style={{
+                  opacity: reminderVisible || reducedMotion ? 1 : 0,
+                  transform:
+                    reminderVisible || reducedMotion
+                      ? 'translate3d(0, 0, 0)'
+                      : 'translate3d(0, 10px, 0)',
+                  transition: reducedMotion
+                    ? 'none'
+                    : `opacity 480ms ${EASE_OUT_EXPO}, transform 500ms ${EASE_OUT_EXPO}`,
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="block w-8 h-[2px]"
+                  style={{ backgroundColor: ABOUT_LETTER_PALETTE.peachPink }}
+                />
+                <p
+                  data-testid="about-reminder-eyebrow"
+                  className="text-[11px] sm:text-[12px] font-extrabold tracking-[0.18em] uppercase text-[#F7F5EF]/90"
+                >
+                  <BrandText text={content.experience03.eyebrow} />
+                </p>
+              </div>
+
+              {/* Oversized Directional-Masked Main Statement */}
+              <div className="space-y-4 sm:space-y-5">
+                <h3
+                  data-testid="about-reminder-heading"
+                  className={`font-display font-extrabold tracking-[-0.038em] text-[#FFFFFF] ${
+                    isHindi
+                      ? 'text-[clamp(2.15rem,8.4vw,3.1rem)] sm:text-[clamp(2.85rem,5.5vw,4.1rem)] lg:text-[clamp(3.4rem,4.5vw,4.9rem)] leading-[1.1]'
+                      : 'text-[clamp(2.3rem,9.2vw,3.2rem)] sm:text-[clamp(3.2rem,6.4vw,4.6rem)] lg:text-[clamp(3.85rem,5.2vw,5.75rem)] leading-[0.98]'
+                  }`}
+                >
+                  {content.experience03.mainStatementLines.map((line, index) => {
+                    const delayMs = reducedMotion ? 0 : 70 + index * 100;
+                    return (
+                      <span
+                        key={index}
+                        className="block overflow-hidden pb-[0.07em]"
+                      >
+                        <span
+                          className="block"
+                          style={{
+                            opacity: reminderVisible || reducedMotion ? 1 : 0,
+                            transform:
+                              reminderVisible || reducedMotion
+                                ? 'translate3d(0, 0, 0)'
+                                : 'translate3d(0, 102%, 0)',
+                            transition: reducedMotion
+                              ? 'none'
+                              : `opacity 560ms ${EASE_OUT_EXPO} ${delayMs}ms, transform 640ms ${EASE_OUT_EXPO} ${delayMs}ms`,
+                          }}
+                        >
+                          {line}
+                        </span>
+                      </span>
+                    );
+                  })}
+                </h3>
+
+                {/* Secondary Peach Pink Statement + Hand-Drawn SVG Underline Beneath "room for you" */}
+                <p
+                  data-testid="about-reminder-secondary"
+                  className="font-display font-bold text-[clamp(1.5rem,6vw,2.1rem)] sm:text-[clamp(1.9rem,3.6vw,2.65rem)] leading-[1.2] tracking-[-0.02em]"
+                  style={{
+                    color: ABOUT_LETTER_PALETTE.peachPink,
+                    opacity: reminderVisible || reducedMotion ? 1 : 0,
+                    transform:
+                      reminderVisible || reducedMotion
+                        ? 'translate3d(0, 0, 0)'
+                        : 'translate3d(0, 12px, 0)',
+                    transition: reducedMotion
+                      ? 'none'
+                      : `opacity 540ms ${EASE_OUT_EXPO} 200ms, transform 560ms ${EASE_OUT_EXPO} 200ms`,
+                  }}
+                >
+                  <span>{content.experience03.secondaryPrefix}</span>
+                  <span className="relative inline-block pb-1.5">
+                    <span>{content.experience03.secondaryUnderlined}</span>
+                    {/* Hand-Drawn Style SVG Underline Animating Left-to-Right */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 280 18"
+                      fill="none"
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute left-0 right-0 -bottom-0.5 w-full h-[11px] sm:h-[14px] overflow-visible"
+                    >
+                      <path
+                        d="M3 12.5C62 5.2 184 3.4 277 9.8"
+                        stroke={ABOUT_LETTER_PALETTE.peachPink}
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                        className={`about-reminder-underline ${
+                          reminderVisible || reducedMotion
+                            ? 'about-reminder-underline-drawn'
+                            : ''
+                        }`}
+                      />
+                    </svg>
+                  </span>
+                  <span>{content.experience03.secondaryPunctuation}</span>
+                </p>
+              </div>
+            </div>
+
+            {/* Supporting Copy + Brand Signature + Single Prominent Capsule CTA (Full Container Grid Alignment) */}
+            <div
+              className="pt-6 sm:pt-7 border-t border-white/18 flex flex-col md:flex-row md:items-end justify-between gap-7 sm:gap-8"
+              style={{
+                opacity: reminderVisible || reducedMotion ? 1 : 0,
+                transform:
+                  reminderVisible || reducedMotion
+                    ? 'translate3d(0, 0, 0)'
+                    : 'translate3d(0, 14px, 0)',
+                transition: reducedMotion
+                  ? 'none'
+                  : `opacity 560ms ${EASE_OUT_EXPO} 300ms, transform 580ms ${EASE_OUT_EXPO} 300ms`,
+              }}
+            >
+              <div className="space-y-3 max-w-[48ch]">
+                <p className="text-[16px] sm:text-[17.5px] leading-[1.64] text-[#F7F5EF]/92">
+                  {content.experience03.supportingCopy}
+                </p>
+                <p
+                  data-testid="about-brand-signature"
+                  className="text-[12px] sm:text-[12.5px] font-extrabold tracking-[0.16em] uppercase"
+                  style={{ color: ABOUT_LETTER_PALETTE.peachPink }}
+                >
+                  {content.experience03.brandSignature}
+                </p>
+              </div>
+
+              {/* Prominent Capsule CTA (HappiMe Rounded Button System -> Primary Product Boutique) */}
+              <button
+                type="button"
+                onClick={handleGoToCollection}
+                data-testid="about-find-moment-cta"
+                className="about-cta-btn self-start md:self-auto inline-flex items-center justify-between gap-4 min-h-[54px] pl-6 pr-2.5 py-2 rounded-full text-[12.5px] sm:text-[13px] font-extrabold tracking-[0.09em] uppercase whitespace-nowrap shrink-0 transition-[transform,background-color] duration-200 active:scale-[0.98] cursor-pointer shadow-[0_18px_36px_-16px_rgba(5,45,54,0.48)]"
+                style={{
+                  backgroundColor: ABOUT_LETTER_PALETTE.letterSurface,
+                  color: ABOUT_LETTER_PALETTE.deepestTeal,
+                }}
+              >
+                <span>{content.experience03.ctaLabel}</span>
+                <span
+                  aria-hidden="true"
+                  className="w-10 h-10 rounded-full inline-flex items-center justify-center shrink-0"
+                  style={{
+                    backgroundColor: ABOUT_LETTER_PALETTE.peachPink,
+                    color: ABOUT_LETTER_PALETTE.deepestTeal,
+                  }}
+                >
+                  <ArrowRight className="about-cta-arrow w-4 h-4" />
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

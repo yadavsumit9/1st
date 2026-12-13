@@ -38,8 +38,8 @@ test('HAPPIME_ASSETS_MANIFEST preserves exact binary lengths, dimensions, and SH
     '508449ec79b5c47f6703cd6d86f95e384ff11a3d7aecd4d3b46f4ad484489aca',
   );
 
-  assert.ok(HAPPIME_FALLBACK_RENDERS.bergamot.includes('calm-realistic-render'));
-  assert.ok(HAPPIME_FALLBACK_RENDERS.fig.includes('period-realistic-render'));
+  assert.ok(HAPPIME_FALLBACK_RENDERS.bergamot.includes('calm-bottle-official'));
+  assert.ok(HAPPIME_FALLBACK_RENDERS.fig.includes('period-bottle-official'));
 });
 
 test('computeJarNormalization maintains exact aspect ratio and centers jar at world origin', () => {

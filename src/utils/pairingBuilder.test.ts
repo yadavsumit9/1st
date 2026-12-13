@@ -17,9 +17,9 @@ test('presets compute exact INR totals matching central pricing config', () => {
   const trio = presets.find((p) => p.id === 'calm-focus');
   const fourPack = presets.find((p) => p.id === 'share');
 
-  assert.equal(duo?.totalDisplay, '₹1,048');
-  assert.equal(trio?.totalDisplay, '₹1,547');
-  assert.equal(fourPack?.totalDisplay, '₹2,096');
+  assert.equal(duo?.totalDisplay, '₹2,698');
+  assert.equal(trio?.totalDisplay, '₹3,897');
+  assert.equal(fourPack?.totalDisplay, '₹5,396');
 });
 
 test('selection state detects preset matches, custom combinations, and empty state accurately', () => {
@@ -28,17 +28,17 @@ test('selection state detects preset matches, custom combinations, and empty sta
   assert.equal(duo.isCustomCombination, false);
   assert.equal(duo.isEmpty, false);
   assert.equal(duo.totalPacks, 2);
-  assert.equal(duo.calmSubtotalDisplay, '₹499');
-  assert.equal(duo.periodSubtotalDisplay, '₹549');
-  assert.equal(duo.combinedTotalDisplay, '₹1,048');
+  assert.equal(duo.calmSubtotalDisplay, '₹1,199');
+  assert.equal(duo.periodSubtotalDisplay, '₹1,499');
+  assert.equal(duo.combinedTotalDisplay, '₹2,698');
 
   const custom = computePairingSelectionState(3, 1);
   assert.equal(custom.activePresetId, null);
   assert.equal(custom.isCustomCombination, true);
   assert.equal(custom.totalPacks, 4);
-  assert.equal(custom.calmSubtotalDisplay, '₹1,497');
-  assert.equal(custom.periodSubtotalDisplay, '₹549');
-  assert.equal(custom.combinedTotalDisplay, '₹2,046');
+  assert.equal(custom.calmSubtotalDisplay, '₹3,597');
+  assert.equal(custom.periodSubtotalDisplay, '₹1,499');
+  assert.equal(custom.combinedTotalDisplay, '₹5,096');
 
   const empty = computePairingSelectionState(0, 0);
   assert.equal(empty.isEmpty, true);

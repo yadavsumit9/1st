@@ -85,7 +85,9 @@ test('serializes with INR metadata and safely migrates legacy persisted selectio
     { flavourId: 'fig', quantity: -4 },
   ]);
   const migrated = deserializeCart(legacyPayload);
-  assert.deepEqual(migrated, [{ flavourId: 'bergamot', quantity: 3 }]);
+  assert.deepEqual(migrated, [
+    { flavourId: 'bergamot', variantId: 'calm-28', packSize: 28, quantity: 3 },
+  ]);
   assert.equal(getCartSubtotalPaise(migrated), CALM_PAISE * 3);
 
   assert.deepEqual(deserializeCart('not-json'), []);
@@ -105,7 +107,9 @@ test('serializes with INR metadata and safely migrates legacy persisted selectio
     },
   };
   const loaded = loadPersistedCart(mockStorage);
-  assert.deepEqual(loaded, [{ flavourId: 'fig', quantity: 2 }]);
+  assert.deepEqual(loaded, [
+    { flavourId: 'fig', variantId: 'period-28', packSize: 28, quantity: 2 },
+  ]);
   assert.equal(store.has(LEGACY_CART_STORAGE_KEY), false);
   assert.equal(store.has(CART_STORAGE_KEY), true);
 });
@@ -127,14 +131,53 @@ test('prepareBuyNowCart validates quantities, preserves unrelated items, and avo
   });
   assert.equal(invalidBundle.valid, false);
 
-  // Journey 1: Empty cart -> Buy Now Calm Bites (1) -> ₹499
+  // Confirmed 10-bite Trial Packs & 15-bite Little Ritual Packs are purchasable with exact INR totals
+  const buyCalm10 = prepareBuyNowCart([], {
+    kind: 'single',
+    flavourId: 'bergamot',
+    packSize: 10,
+    quantity: 2,
+  });
+  assert.equal(buyCalm10.valid, true);
+  assert.equal(buyCalm10.totalPaise, 90000);
+
+  const buyCalm15 = prepareBuyNowCart([], {
+    kind: 'single',
+    flavourId: 'bergamot',
+    packSize: 15,
+    quantity: 2,
+  });
+  assert.equal(buyCalm15.valid, true);
+  assert.equal(buyCalm15.totalPaise, 129800);
+
+  const buyPeriod10 = prepareBuyNowCart([], {
+    kind: 'single',
+    flavourId: 'fig',
+    packSize: 10,
+    quantity: 2,
+  });
+  assert.equal(buyPeriod10.valid, true);
+  assert.equal(buyPeriod10.totalPaise, 99800);
+
+  const buyPeriod15 = prepareBuyNowCart([], {
+    kind: 'single',
+    flavourId: 'fig',
+    packSize: 15,
+    quantity: 2,
+  });
+  assert.equal(buyPeriod15.valid, true);
+  assert.equal(buyPeriod15.totalPaise, 149800);
+
+  // Journey 1: Empty cart -> Buy Now Calm Bites (28-bite Everyday Pack, qty 1) -> ₹1,199
   const j1 = prepareBuyNowCart([], {
     kind: 'single',
     flavourId: 'bergamot',
     quantity: 1,
   });
   assert.equal(j1.valid, true);
-  assert.deepEqual(j1.items, [{ flavourId: 'bergamot', quantity: 1 }]);
+  assert.deepEqual(j1.items, [
+    { flavourId: 'bergamot', variantId: 'calm-28', packSize: 28, quantity: 1 },
+  ]);
   assert.equal(j1.totalPaise, CALM_PAISE);
 
   // Repeating Buy Now on same product (qty 1) does not unintentionally duplicate
@@ -143,9 +186,11 @@ test('prepareBuyNowCart validates quantities, preserves unrelated items, and avo
     flavourId: 'bergamot',
     quantity: 1,
   });
-  assert.deepEqual(repeat.items, [{ flavourId: 'bergamot', quantity: 1 }]);
+  assert.deepEqual(repeat.items, [
+    { flavourId: 'bergamot', variantId: 'calm-28', packSize: 28, quantity: 1 },
+  ]);
 
-  // Journey 2: Buy Now Period Bites (1) preserves Calm Bites (1) -> ₹1,048
+  // Journey 2: Buy Now Period Bites (1) preserves Calm Bites (1) -> ₹2,698
   const j2 = prepareBuyNowCart(j1.items, {
     kind: 'single',
     flavourId: 'fig',
@@ -153,8 +198,8 @@ test('prepareBuyNowCart validates quantities, preserves unrelated items, and avo
   });
   assert.equal(j2.valid, true);
   assert.deepEqual(j2.items, [
-    { flavourId: 'bergamot', quantity: 1 },
-    { flavourId: 'fig', quantity: 1 },
+    { flavourId: 'bergamot', variantId: 'calm-28', packSize: 28, quantity: 1 },
+    { flavourId: 'fig', variantId: 'period-28', packSize: 28, quantity: 1 },
   ]);
   assert.equal(j2.totalPaise, CALM_PAISE + PERIOD_PAISE);
 
@@ -165,22 +210,26 @@ test('prepareBuyNowCart validates quantities, preserves unrelated items, and avo
     quantity: 2,
   });
   assert.deepEqual(pdpUpgrade.items, [
-    { flavourId: 'bergamot', quantity: 2 },
-    { flavourId: 'fig', quantity: 1 },
+    { flavourId: 'bergamot', variantId: 'calm-28', packSize: 28, quantity: 2 },
+    { flavourId: 'fig', variantId: 'period-28', packSize: 28, quantity: 1 },
   ]);
   assert.equal(pdpUpgrade.totalPaise, CALM_PAISE * 2 + PERIOD_PAISE);
 
   // Bundle Buy Now preserves existing items & ensures bundle quantities
-  const bundleBuy = prepareBuyNowCart([{ flavourId: 'fig', quantity: 1 }], {
-    kind: 'bundle',
-    calmQty: 3,
-    periodQty: 0,
-  });
+  const bundleBuy = prepareBuyNowCart(
+    [{ flavourId: 'fig', variantId: 'period-28', packSize: 28, quantity: 1 }],
+    {
+      kind: 'bundle',
+      calmQty: 3,
+      periodQty: 0,
+    },
+  );
   assert.equal(bundleBuy.valid, true);
   assert.deepEqual(bundleBuy.items, [
-    { flavourId: 'fig', quantity: 1 },
-    { flavourId: 'bergamot', quantity: 3 },
+    { flavourId: 'fig', variantId: 'period-28', packSize: 28, quantity: 1 },
+    { flavourId: 'bergamot', variantId: 'calm-28', packSize: 28, quantity: 3 },
   ]);
   assert.equal(bundleBuy.totalPaise, PERIOD_PAISE + CALM_PAISE * 3);
 });
+
 

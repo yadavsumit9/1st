@@ -1,0 +1,788 @@
+# HappiMe — ULTRA MASTER PROMPT
+## Official Product Bottle Replacement | Existing 3D Animation Preservation | Global Asset Synchronisation
+
+---
+
+## 01. ROLE AND PRIMARY OBJECTIVE
+
+Act as a senior Three.js engineer, advanced WebGL developer, professional product visualisation artist, cinematic motion designer, senior frontend architect and premium e-commerce UI/UX specialist.
+
+Update the existing HappiMe website with the two newly supplied product bottle images.
+
+The owner has supplied updated, high-resolution transparent product images for Happy Calm Bites and Happy Period Bites.
+
+These images represent the latest physical packaging appearance and supersede the older bottle visuals currently displayed throughout the website.
+
+This is a product asset replacement and visual fidelity enhancement task.
+
+It is NOT a website redesign.
+
+Preserve the existing premium website experience, layouts, animations, interactions and shopping functionality.
+
+---
+
+## 02. NEW OFFICIAL PRODUCT ASSETS
+
+Use the following uploaded images as the authoritative visual references for the updated bottles.
+
+### PRODUCT 01 — HAPPY CALM BITES
+
+Uploaded filename:
+
+Generated Image December 13, 2026 - 1_02PM.png
+
+Image dimensions:
+
+1536 × 2048 pixels.
+
+Format:
+
+Transparent PNG.
+
+Preserve the following updated packaging characteristics:
+
+- Authentic Deep Teal product label.
+- Original HappiMe circular logo.
+- White Calm typography.
+- Turquoise Bites typography.
+- Dark Chocolate wording.
+- Original illustrated packaging details.
+- Realistic transparent plastic bottle.
+- Transparent threaded bottle lid.
+- Dark Teal sealing strip.
+- Visible individually wrapped silver foil chocolates.
+- Original product proportions.
+- Authentic label placement.
+
+The old blue Calm Bites bottle appearance must be replaced with this updated Deep Teal packaging appearance.
+
+Do not revert to the previous blue packaging.
+
+### PRODUCT 02 — HAPPY PERIOD BITES
+
+Uploaded filename:
+
+Create_transparent_background_image_497a145b.png
+
+Image dimensions:
+
+1637 × 2048 pixels.
+
+Format:
+
+Transparent PNG.
+
+Preserve the following updated packaging characteristics:
+
+- Authentic pink product label.
+- Original HappiMe circular logo.
+- Original Happy Period Bites typography.
+- Dark Chocolate wording.
+- Original illustrated female figure and chocolate detail.
+- Original decorative heart illustrations.
+- Realistic transparent plastic bottle.
+- Transparent threaded bottle lid.
+- Pink sealing strip.
+- Visible individually wrapped silver foil chocolates.
+- Original product proportions.
+- Authentic label placement.
+
+Preserve the exact appearance of the supplied updated packaging.
+
+Do not redesign the labels, regenerate the logos or creatively modify the physical packaging.
+
+---
+
+## 03. STRICT PROJECT SCOPE
+
+Update the bottle visuals wherever the corresponding existing product bottle appears throughout the website.
+
+Do not redesign any approved website section.
+
+Do not change:
+
+- Homepage layout.
+- Header.
+- Navigation.
+- Emotional headlines.
+- Product-specific taglines.
+- Product descriptions.
+- Existing client-provided ingredient content.
+- Approved button system.
+- Product-selection controls.
+- Product quantities.
+- Prices.
+- Combination names.
+- Shopping functionality.
+- Checkout architecture.
+
+The purpose is to replace outdated bottle appearances with the latest supplied product appearance while retaining the established website experience.
+
+---
+
+## 04. INSPECT THE EXISTING 3D ARCHITECTURE FIRST
+
+Before implementing any changes, inspect the existing project source and identify how the current animated bottles are rendered.
+
+Determine whether the current implementation uses:
+
+- Three.js.
+- React Three Fiber.
+- GLB or GLTF product models.
+- Existing UV texture maps.
+- Product label textures.
+- Transparent photographic image layers.
+- CSS-based 3D transformations.
+- Hybrid WebGL and DOM animation architecture.
+
+Identify:
+
+- The authoritative product asset configuration.
+- Existing model-loading components.
+- Product material definitions.
+- Texture mappings.
+- Animation controllers.
+- Shared product state.
+- Travelling product anchors.
+- Product-switching functions.
+- Existing responsive positioning architecture.
+
+Do not blindly replace model URLs with PNG image URLs.
+
+A transparent PNG is not a complete 3D model.
+
+Choose the correct implementation strategy based on the actual existing architecture and available assets.
+
+---
+
+## 05. PREFERRED IMPLEMENTATION — PRESERVE TRUE 3D
+
+Where the existing GLB models have appropriate geometry, retain their existing three-dimensional structure.
+
+Update the visual materials and label textures to match the newly supplied bottle references as accurately as possible.
+
+Preserve:
+
+- Existing model geometry where suitable.
+- Existing camera configuration.
+- Existing rotation system.
+- Existing lighting environment.
+- Existing product scale relationships.
+- Existing animation timeline.
+- Existing model pivot.
+- Existing travelling animation architecture.
+
+Update the Calm Bites material system to match the new Deep Teal packaging.
+
+Update the Period Bites material system to match the new pink packaging.
+
+Correct the bottle lid, sealing strips, label graphics, transparent plastic materials and internal silver foil appearance wherever supported by the available assets.
+
+Do not simply apply a teal colour filter over the old blue Calm Bites label.
+
+The updated artwork, text positioning and packaging details must match the supplied reference.
+
+Do not wrap the entire perspective-rendered PNG around the cylindrical model as a label texture.
+
+The supplied images contain perspective, lighting, bottle surfaces and packaging details. They are not flat cylindrical UV textures.
+
+Use original flat label artwork or properly prepared texture maps when available.
+
+If complete updated label artwork is unavailable, do not invent the unseen back or side of the packaging.
+
+---
+
+## 06. HIGH-FIDELITY HYBRID IMPLEMENTATION
+
+If the existing 3D model cannot accurately reproduce the updated product appearance using the available assets, implement a carefully engineered hybrid solution.
+
+Use the supplied transparent PNG images as high-fidelity product visual layers while preserving the existing animation controller.
+
+The photographic product layers must support:
+
+- Smooth translation.
+- Responsive scaling.
+- Controlled rotation.
+- Slight cinematic tilt.
+- Depth-based movement.
+- Product-switching transitions.
+- Scroll-driven travelling animation.
+- Subtle pointer-responsive movement.
+
+Use the existing 3D model for genuinely three-dimensional movements where appropriate, provided the model does not expose visibly outdated packaging.
+
+Create seamless handoffs between photographic and 3D representations only when their visual appearance, orientation, projected size and position match closely.
+
+Never display two overlapping representations of the same bottle.
+
+Do not simulate a complete 360-degree rotation using a single flat front-facing image.
+
+Avoid extreme perspective rotations that expose the flat nature of the image.
+
+Prioritise authentic product appearance and smooth cinematic motion over technically unnecessary 3D complexity.
+
+Do not claim that a photographic layer is a newly reconstructed true 3D model.
+
+---
+
+## 07. PRIMARY HERO SECTION — EXACT VISUAL REPLACEMENT
+
+Update the two bottles in the existing homepage hero.
+
+Preserve the current hero composition containing:
+
+- Large primary product bottle.
+- Smaller secondary product bottle.
+- Oversized background product name.
+- Deep Teal and Peach Pink environments.
+- Existing product descriptions.
+- Existing purchase buttons.
+- Product-switching navigation.
+
+When Calm Bites is selected:
+
+- Display the updated Deep Teal Calm Bites bottle as the main hero product.
+- Display the updated pink Period Bites bottle as the secondary product.
+
+When Period Bites is selected:
+
+- Display the updated Period Bites bottle as the main hero product.
+- Display the updated Calm Bites bottle as the secondary product.
+
+Maintain the existing relative product sizes, depth hierarchy and approved composition.
+
+Use the actual visible bottle boundaries when calculating product placement.
+
+Do not allow large transparent margins inside the PNG images to make the bottles appear incorrectly sized, misaligned or excessively small.
+
+The bottles must remain visually prominent, accurately proportioned and beautifully positioned.
+
+---
+
+## 08. PRESERVE ALL EXISTING PRODUCT-SWITCHING ANIMATIONS
+
+The updated bottle images must work perfectly with the existing product-switching experience.
+
+Preserve:
+
+- Previous and next arrows beside the oversized product name.
+- Clicking the secondary bottle.
+- Calm Bites and Period Bites selection controls.
+- Desktop horizontal dragging.
+- Mobile horizontal swiping.
+- Existing cinematic product transformations.
+
+When switching products:
+
+- The selected bottle moves into the primary hero position.
+- The previous bottle moves into the secondary position.
+- Both bottles resize smoothly.
+- Product depth changes naturally.
+- Background colour transitions correctly.
+- Decorative product typography updates.
+- Emotional product copy updates.
+- Purchasing context updates.
+
+Use one authoritative selected-product state.
+
+Do not create another independent carousel or separate competing animation system.
+
+Preserve the existing smooth easing and cinematic choreography.
+
+Rapid product switching must cancel or retarget incomplete transitions correctly.
+
+Prevent:
+
+- Duplicate bottles.
+- Disappearing bottles.
+- Incorrect product imagery.
+- White flashes.
+- Blank animation frames.
+- Sudden size changes.
+- Flickering textures.
+- Delayed catch-up animations.
+
+---
+
+## 09. GLOBAL TRAVELLING PRODUCT ANIMATION
+
+The updated bottles must continue travelling throughout the existing homepage animation sequence.
+
+Preserve all existing product arrival, movement, transition and departure animations across:
+
+- Homepage hero.
+- Product Story.
+- Chocolate Discovery.
+- Floating product-family showcase.
+- Primary product collection.
+- Cinematic dual-product finale.
+
+Inspect the existing shared product anchors and renderer ownership.
+
+Do not replace the travelling animation with unrelated static bottle images inside individual sections.
+
+Maintain continuous product movement between sections.
+
+The updated bottle must travel naturally through the existing animation path.
+
+Forward scrolling, fast scrolling and reverse scrolling must remain stable.
+
+Where the existing travelling product changes scale or orientation, adapt the new asset using its actual visible boundaries and proportions.
+
+Do not introduce sudden jumps between sections.
+
+---
+
+## 10. CRITICAL FOREGROUND LAYERING
+
+The primary product must always remain visually in front of the oversized decorative background typography.
+
+Preserve the previously approved product-layering architecture.
+
+Prevent decorative text from appearing incorrectly across:
+
+- Bottle labels.
+- Bottle bodies.
+- Transparent lids.
+- Product logos.
+- Sealing strips.
+
+The supplied bottle images contain transparent and partially transparent pixels.
+
+Handle their alpha channels correctly.
+
+If background lettering becomes distracting through the transparent bottle lid, use a carefully controlled decorative-text exclusion mask where appropriate.
+
+Do not destroy the realistic transparent plastic appearance.
+
+Keep functional text, navigation and purchasing controls in their own safe layout zones.
+
+Do not solve layering problems using arbitrary extreme z-index values or globally disabling WebGL depth testing.
+
+---
+
+## 11. GLOBAL PRODUCT ASSET SYNCHRONISATION
+
+Inspect the complete website for references to the old Calm and Period bottle assets.
+
+Update the corresponding bottle appearances in:
+
+- Hero section.
+- Product Story.
+- Chocolate Discovery.
+- Floating product-family showcase.
+- Individual product collection.
+- Combination collection.
+- Cinematic finale.
+- Product Details pages.
+- Shop page.
+- Product thumbnails.
+- Shopping bag thumbnails.
+- Relevant checkout product thumbnails.
+
+Use a centralised product asset configuration where appropriate.
+
+Ensure future references to the updated bottles use the correct latest assets.
+
+However, do not replace authentic pouch images, individual wrapper images or chocolate assets with bottle images.
+
+Only update representations of the corresponding bottle packaging.
+
+Preserve existing photography that must remain unchanged for factual or historical reasons unless an approved updated equivalent is available.
+
+---
+
+## 12. PRESERVE ALL PACKAGING AND COMBINATION CONFIGURATIONS
+
+The website currently supports three pack-size options for both products:
+
+Trial Pack — 10 bites.
+
+Everyday Pack — 15 bites.
+
+Signature Pack — 28 bites.
+
+Do not replace every pack-size visual with the updated bottle image.
+
+Use the updated bottle only for variants whose verified packaging configuration is a bottle.
+
+Preserve authentic pouch visuals for pouch-based variants.
+
+Do not falsely imply that the 10-bite or 15-bite packs use bottle packaging if that packaging format is unconfirmed.
+
+Preserve the four existing combinations:
+
+A Moment for Me.
+
+10 Calm + 10 Period = 20 bites.
+
+In the Middle of It All.
+
+15 Calm + 15 Period = 30 bites.
+
+A Month of Me.
+
+28 Calm + 28 Period = 56 bites.
+
+All of Me.
+
+One updated Calm Bites bottle containing 28 bites.
+
+Two Period Bites pouches containing 10 bites each.
+
+28 Calm + 20 Period = 48 bites.
+
+For All of Me., update only the Calm bottle appearance.
+
+Preserve both Period pouches.
+
+Do not restore the incorrect 38-bite configuration.
+
+Do not change verified pricing or SKU mappings.
+
+---
+
+## 13. PROFESSIONAL TRANSPARENT IMAGE PROCESSING
+
+Inspect the alpha channels of both uploaded PNG files.
+
+Prepare optimised display derivatives where necessary.
+
+Correct:
+
+- Excessive transparent margins.
+- Isolated background speckles.
+- Unwanted edge artefacts.
+- White or dark cutout halos.
+- Rough outer silhouettes.
+- Unnecessary empty canvas areas.
+
+Preserve legitimate transparent plastic surfaces, natural reflections, fine foil details and semi-transparent packaging edges.
+
+Do not remove genuine transparent bottle material while cleaning the image.
+
+Do not stretch, compress or distort the product proportions.
+
+Maintain the original high-resolution master images unchanged.
+
+Create optimised transparent WebP or PNG derivatives where appropriate.
+
+Do not resize or recompress any existing PNG files that function as encoded GLB or binary asset carriers.
+
+---
+
+## 14. PREMIUM VISUAL QUALITY
+
+The updated bottle appearance should look significantly more authentic and professionally photographed than the older low-fidelity rendering.
+
+Preserve:
+
+- Sharp packaging typography.
+- Accurate HappiMe logo.
+- Natural transparent plastic.
+- Realistic foil materials.
+- Clear sealing strips.
+- Original packaging colours.
+- Physically believable bottle proportions.
+- Original illustrated packaging details.
+
+Avoid:
+
+- Artificial glossy effects.
+- Excessive reflections.
+- Neon lighting.
+- Overexposed labels.
+- Unnatural material colours.
+- Distorted product artwork.
+- Blurry logos.
+- AI-generated replacement packaging.
+- Incorrect bottle shapes.
+
+Use the supplied images as the authoritative packaging appearance.
+
+Do not creatively redesign the products.
+
+---
+
+## 15. SUPER SMOOTH ANIMATION PERFORMANCE
+
+Preserve the existing premium animation experience without introducing avoidable lag.
+
+Reuse:
+
+- Existing animation controller.
+- Existing rendering infrastructure.
+- Existing product state.
+- Existing asset cache.
+- Existing responsive anchor system.
+
+Preload and decode the two primary bottle assets before the hero transition begins.
+
+Avoid unnecessary multiple network requests for the same image.
+
+Cache optimised product textures and display images.
+
+Use GPU-friendly transforms.
+
+Avoid:
+
+- Per-frame React state updates.
+- Continuous image decoding.
+- Repeated texture creation.
+- Unnecessary WebGL canvases.
+- Duplicate animation loops.
+- Continuous DOM measurements.
+- Heavy real-time filters.
+- Expensive unnecessary reflections.
+
+Adapt rendering quality according to device performance.
+
+Pause nonessential animations when outside the viewport.
+
+Respect reduced-motion preferences.
+
+Provide a high-quality static bottle presentation if advanced rendering is unavailable.
+
+Performance targets:
+
+- Near 60 FPS on capable devices.
+- LCP of 2.5 seconds or less.
+- INP of 200 milliseconds or less.
+- CLS of 0.1 or less.
+
+These are optimisation targets, not guaranteed measurements.
+
+Prioritise visual stability, immediate interaction feedback and smooth scrolling.
+
+---
+
+## 16. ALL-DEVICE RESPONSIVENESS
+
+Ensure the updated bottles display beautifully across:
+
+- Small smartphones.
+- Large smartphones.
+- Android devices.
+- iPhones.
+- Foldable smartphones.
+- Tablets.
+- iPads.
+- Laptops.
+- Standard desktop monitors.
+- Ultrawide monitors.
+- Full HD, 2K and 4K displays.
+- Portrait and landscape orientations.
+
+Calculate product sizing using actual visible bottle dimensions rather than the full transparent image canvas.
+
+Maintain consistent perceived product scale between Calm and Period.
+
+Do not assume that both PNG files have identical proportions or transparent margins.
+
+Recalculate product anchors when viewport, orientation or container dimensions change.
+
+Preserve the approved desktop composition.
+
+Maintain the premium mobile App + Website experience.
+
+On mobile:
+
+- Keep the main bottle clearly visible.
+- Keep the secondary bottle selectable.
+- Preserve swipe functionality.
+- Keep both arrow controls accessible.
+- Preserve readable product branding.
+- Prevent products from covering text or purchasing controls.
+
+Do not use global CSS scaling or browser zoom tricks.
+
+---
+
+## 17. ZERO UNINTENDED OVERLAP
+
+Check actual visual bounds throughout every animation state.
+
+Prevent:
+
+- Products covering emotional headlines.
+- Bottles overlapping purchase buttons.
+- Secondary bottles covering essential primary product branding.
+- Products clipping at viewport boundaries.
+- Decorative typography incorrectly appearing in front of products.
+- Product collisions during switching.
+- Duplicate travelling bottles.
+- Horizontal overflow.
+- Fixed mobile navigation covering products.
+- Sudden alignment changes.
+
+Intentional artistic layering is allowed only when it preserves important branding and matches the approved composition.
+
+Validate intermediate animation positions as well as final resting positions.
+
+---
+
+## 18. PRESERVE THE EXISTING BRAND IDENTITY
+
+Maintain the approved website colour environment:
+
+Calm Bites:
+
+Deep Teal — #0B6477.
+
+Period Bites:
+
+Peach Pink — #F7B5AD.
+
+Do not change the website theme merely because the physical product packaging has been updated.
+
+Maintain the official brand spelling:
+
+HappiMe
+
+Only H and M are uppercase.
+
+All remaining letters are lowercase.
+
+No spaces.
+
+Preserve the official product names:
+
+Happy Calm Bites.
+
+Happy Period Bites.
+
+Preserve the official brand signature:
+
+Small Bites. Lasting Happiness.
+
+---
+
+## 19. STRICT FUNCTIONALITY PRESERVATION
+
+Do not modify or break:
+
+- Existing product selection.
+- Pack-size selection.
+- Product quantities.
+- Verified prices.
+- Product details navigation.
+- Add to Bag.
+- Buy Now.
+- Shopping bag count.
+- Combination selection.
+- Cart calculations.
+- Checkout.
+- Existing inventory configuration.
+- Mobile application-style navigation.
+
+Preserve permanent mobile navigation:
+
+Home.
+
+Shop.
+
+Combos.
+
+Bag.
+
+Preserve the existing contextual purchasing controls.
+
+This is a visual product asset update, not a commerce architecture replacement.
+
+---
+
+## 20. MANDATORY VISUAL AND ANIMATION TESTING
+
+Test both updated bottles at the following viewport widths:
+
+320px, 360px, 375px, 390px, 393px, 412px, 430px, 480px, 600px, 768px, 820px, 834px, 1024px, 1280px, 1366px, 1440px, 1536px, 1920px, 2560px, 3440px and 3840px.
+
+Additionally test:
+
+- Portrait and landscape.
+- First page load.
+- Calm-to-Period switching.
+- Period-to-Calm switching.
+- Secondary bottle clicking.
+- Mobile swiping.
+- Desktop dragging.
+- Rapid repeated switching.
+- Slow scrolling.
+- Fast scrolling.
+- Reverse scrolling.
+- Window resizing.
+- Orientation changes.
+- Reduced-motion mode.
+- Slow asset loading.
+- Shopping bag interaction.
+
+Verify:
+
+- Both updated bottle appearances are correct.
+- Old bottle artwork no longer appears in active updated bottle presentations.
+- Packaging artwork remains authentic.
+- Bottle proportions remain correct.
+- Animations remain smooth.
+- Product movement remains continuous.
+- No duplicate bottles appear.
+- No unintended overlapping occurs.
+- No visual clipping occurs.
+- No avoidable lag is introduced.
+- No purchasing functionality is broken.
+
+Report actual testing results and identify any untested environments.
+
+---
+
+## 21. FINAL IMPLEMENTATION DIRECTIVE
+
+Replace the old Calm Bites and Period Bites bottle appearances using the two newly uploaded high-resolution transparent PNG references.
+
+Make the updated products look realistic, premium, sharp and beautifully integrated into the existing website.
+
+Preserve every approved cinematic animation.
+
+Preserve the travelling product architecture.
+
+Preserve the interactive hero experience.
+
+Preserve product-switching arrows, clicking, dragging and swiping.
+
+Preserve all existing layouts, emotional storytelling and shopping functionality.
+
+Do not redesign the website.
+
+Do not generate alternative packaging.
+
+Do not reduce the existing experience to a static image slideshow.
+
+If full updated 3D reconstruction requires additional original label artwork, UV textures or GLB models, clearly report those missing assets.
+
+Implement the highest-fidelity solution supported by the actual available materials.
+
+After implementation, report:
+
+1. Updated product assets.
+2. Components and files modified.
+3. 3D material or photographic integration strategy.
+4. Animation preservation approach.
+5. Responsive adjustments.
+6. Performance optimisations.
+7. Actual tests performed.
+8. Remaining asset or technical limitations.
+
+FINAL QUALITY PRIORITY:
+
+EXACT UPDATED PRODUCT APPEARANCE
++
+AUTHENTIC PACKAGING
++
+EXISTING 3D ANIMATION PRESERVATION
++
+SUPER SMOOTH PRODUCT MOVEMENT
++
+PERFECT RESPONSIVE ALIGNMENT
++
+PRESERVED SHOPPING FUNCTIONALITY
+
+Implement now.

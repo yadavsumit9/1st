@@ -42,7 +42,7 @@ test('mobile app shell shows permanent bottom nav + active homepage product acro
   assert.equal(calmHome.activeTab, 'home');
   assert.equal(calmHome.purchaseMode, 'homepage-product');
   assert.equal(calmHome.targetFlavourId, 'bergamot');
-  assert.equal(calmHome.totalDisplay, '₹499');
+  assert.equal(calmHome.totalDisplay, '₹1,199');
 
   const periodStory = resolveMobileAppShellState({
     ...BASE_MOBILE,
@@ -53,7 +53,7 @@ test('mobile app shell shows permanent bottom nav + active homepage product acro
   assert.equal(periodStory.showPurchaseBar, true);
   assert.equal(periodStory.activeTab, 'home');
   assert.equal(periodStory.targetFlavourId, 'fig');
-  assert.equal(periodStory.totalDisplay, '₹549');
+  assert.equal(periodStory.totalDisplay, '₹1,499');
 
   const collectionView = resolveMobileAppShellState({
     ...BASE_MOBILE,
@@ -79,8 +79,8 @@ test('mobile app shell adapts purchase bar to Product Details product and live q
   assert.equal(pdpState.purchaseMode, 'pdp-product');
   assert.equal(pdpState.targetFlavourId, 'fig');
   assert.equal(pdpState.targetQuantity, 2);
-  assert.equal(pdpState.totalPaise, 109800);
-  assert.equal(pdpState.totalDisplay, '₹1,098');
+  assert.equal(pdpState.totalPaise, 299800);
+  assert.equal(pdpState.totalDisplay, '₹2,998');
 });
 
 test('mobile app shell adapts purchase bar to live Bundle Builder selection and disables empty bundle', () => {
@@ -97,8 +97,8 @@ test('mobile app shell adapts purchase bar to live Bundle Builder selection and 
   assert.equal(bundleState.activeTab, 'combos');
   assert.equal(bundleState.purchaseMode, 'bundle-builder');
   assert.equal(bundleState.totalPacks, 3);
-  assert.equal(bundleState.totalPaise, 154700);
-  assert.equal(bundleState.totalDisplay, '₹1,547');
+  assert.equal(bundleState.totalPaise, 389700);
+  assert.equal(bundleState.totalDisplay, '₹3,897');
   assert.equal(bundleState.actionDisabled, false);
 
   const emptyBundle = resolveMobileAppShellState({
@@ -177,4 +177,50 @@ test('mobile app shell reflects Little Moments combination with honest Price Pen
   assert.equal(lmState.totalDisplay, 'Price Pending');
   assert.equal(lmState.actionDisabled, true);
 });
+
+test('mobile app shell tracks selected boutique pack sizes with confirmed INR totals and pack names', () => {
+  const calmTrial = resolveMobileAppShellState({
+    ...BASE_MOBILE,
+    activeScene: 'collection',
+    activeFlavour: 'bergamot',
+    selectedPackByFlavour: { bergamot: 10, fig: 28 },
+    selectedQtyByFlavour: { bergamot: 2, fig: 1 },
+  });
+  assert.equal(calmTrial.targetVariantId, 'calm-10');
+  assert.equal(calmTrial.targetPackSize, 10);
+  assert.equal(calmTrial.targetPackName, 'Trial Pack');
+  assert.equal(calmTrial.targetQuantity, 2);
+  assert.equal(calmTrial.totalPaise, 90000);
+  assert.equal(calmTrial.totalDisplay, '₹900');
+  assert.equal(calmTrial.actionDisabled, false);
+
+  const calmRitual = resolveMobileAppShellState({
+    ...BASE_MOBILE,
+    activeScene: 'collection',
+    activeFlavour: 'bergamot',
+    selectedPackByFlavour: { bergamot: 15, fig: 28 },
+    selectedQtyByFlavour: { bergamot: 2, fig: 1 },
+  });
+  assert.equal(calmRitual.targetVariantId, 'calm-15');
+  assert.equal(calmRitual.targetPackName, 'Little Ritual Pack');
+  assert.equal(calmRitual.totalPaise, 129800);
+  assert.equal(calmRitual.totalDisplay, '₹1,298');
+  assert.equal(calmRitual.actionDisabled, false);
+
+  const periodEveryday = resolveMobileAppShellState({
+    ...BASE_MOBILE,
+    activeScene: 'collection',
+    activeFlavour: 'fig',
+    selectedPackByFlavour: { bergamot: 10, fig: 28 },
+    selectedQtyByFlavour: { bergamot: 2, fig: 2 },
+  });
+  assert.equal(periodEveryday.targetVariantId, 'period-28');
+  assert.equal(periodEveryday.targetPackSize, 28);
+  assert.equal(periodEveryday.targetPackName, 'Everyday Pack');
+  assert.equal(periodEveryday.targetQuantity, 2);
+  assert.equal(periodEveryday.totalPaise, 299800);
+  assert.equal(periodEveryday.totalDisplay, '₹2,998');
+  assert.equal(periodEveryday.actionDisabled, false);
+});
+
 

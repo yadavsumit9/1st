@@ -5,15 +5,24 @@ import { useHappiMeLocale } from '../data/languageContext';
 import {
   getCartCount,
   getCartSubtotalPaise,
+  getCartTotalIndividualBites,
+  resolveCartItemVariantId,
   type CartItem,
 } from '../utils/cartLogic';
 import {
-  formatLineTotal,
   formatPricePaise,
   formatUnitPrice,
   HAPPIME_PRICING_CONFIG,
   PRICE_COMING_SOON_LABEL,
 } from '../utils/pricing';
+import {
+  calculateVariantTotalBites,
+  formatVariantLineTotal,
+  formatVariantUnitPrice,
+  getProductVariant,
+  getVariantThumbnailSrc,
+  type ProductVariantId,
+} from '../utils/productVariants';
 import { BottleFallbackSvg } from './BottleFallbackSvg';
 
 interface CartDrawerProps {
@@ -22,8 +31,8 @@ interface CartDrawerProps {
   activeFlavour: FlavourId;
   snapshots: Record<FlavourId, string> | null;
   onClose: () => void;
-  onUpdateQuantity: (id: FlavourId, qty: number) => void;
-  onRemoveItem: (id: FlavourId) => void;
+  onUpdateQuantity: (key: FlavourId | ProductVariantId, qty: number) => void;
+  onRemoveItem: (key: FlavourId | ProductVariantId) => void;
   onQuickAdd: (id: FlavourId) => void;
   onProceedToCheckout: () => void;
 }
@@ -39,10 +48,12 @@ export function CartDrawer({
   onProceedToCheckout,
 }: CartDrawerProps) {
   const { language, locale } = useHappiMeLocale();
+  const isHindi = language === 'hi';
   const continueLabel =
-    language === 'hi' ? 'खरीदारी जारी रखें' : 'Continue Shopping';
-  const eachLabel = language === 'hi' ? 'प्रति पैक' : 'each';
+    isHindi ? 'खरीदारी जारी रखें' : 'Continue Shopping';
+  const eachLabel = isHindi ? 'प्रति पैक' : 'per pack';
   const totalCount = getCartCount(items);
+  const totalBites = getCartTotalIndividualBites(items);
   const subtotalPaise = getCartSubtotalPaise(items);
   const subtotalDisplay =
     subtotalPaise === null
@@ -92,7 +103,7 @@ export function CartDrawer({
 
         {/* Header */}
         <div className="px-4 sm:px-6 py-3.5 sm:py-5 lg:py-4 flex items-center justify-between border-b border-[#E2E8F0]">
-          <div className="flex items-baseline gap-2.5">
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
             <h2
               id="cart-drawer-title"
               className="font-display text-xl sm:text-2xl lg:text-xl font-extrabold tracking-[-0.02em] text-[#073D49]"
@@ -104,7 +115,7 @@ export function CartDrawer({
               {totalCount === 1
                 ? locale.collection.packSingular.toLowerCase()
                 : locale.collection.packPlural.toLowerCase()}
-              )
+              {totalBites > 0 ? ` · ${totalBites} ${isHindi ? 'बाइट्स' : 'bites'}` : ''})
             </span>
           </div>
 
@@ -113,7 +124,7 @@ export function CartDrawer({
             type="button"
             onClick={onClose}
             aria-label={locale.cart.closeAria}
-            className="inline-flex items-center justify-center w-11 h-11 border border-[#E2E8F0] text-[#073D49] cursor-pointer hover:bg-[#F7FAFA] transition-colors"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#E2E8F0] text-[#073D49] cursor-pointer hover:bg-[#F7FAFA] transition-colors"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -141,14 +152,14 @@ export function CartDrawer({
                     key={flavour.id}
                     type="button"
                     onClick={() => onQuickAdd(flavour.id)}
-                    className="w-full min-h-[48px] px-4 py-2.5 text-xs font-extrabold tracking-[0.06em] uppercase flex items-center justify-between gap-3 cursor-pointer transition-opacity hover:opacity-90"
+                    className="w-full min-h-[48px] px-5 py-2.5 rounded-full text-xs font-extrabold tracking-[0.06em] uppercase flex items-center justify-between gap-3 cursor-pointer transition-opacity hover:opacity-90"
                     style={{
                       backgroundColor: flavour.theme.posterBg,
                       color: flavour.theme.posterInk,
                     }}
                   >
                     <span className="text-left">
-                      {locale.cart.addPrefix} {locale.products[flavour.id].name}
+                      {locale.cart.addPrefix} {locale.products[flavour.id].name} (28 Bites)
                     </span>
                     <span className="tabular-nums shrink-0">
                       {formatUnitPrice(flavour.id)}
@@ -159,7 +170,7 @@ export function CartDrawer({
                   type="button"
                   data-testid="cart-continue-shopping"
                   onClick={onClose}
-                  className="w-full min-h-[44px] px-4 py-2 text-xs font-bold tracking-[0.08em] uppercase text-[#073D49] border border-[#CBD5E1] hover:bg-[#F7FAFA] transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-4 py-2 rounded-full text-xs font-bold tracking-[0.08em] uppercase text-[#073D49] border border-[#CBD5E1] hover:bg-[#F7FAFA] transition-colors cursor-pointer"
                 >
                   {continueLabel}
                 </button>
@@ -169,19 +180,26 @@ export function CartDrawer({
             <ul className="divide-y divide-[#E2E8F0]">
               {items.map((item) => {
                 const product = FLAVOURS[item.flavourId];
+                const variantId = resolveCartItemVariantId(item);
+                const variant = getProductVariant(variantId);
+                const thumbSrc = getVariantThumbnailSrc(variant, snapshots);
+                const lineBites = calculateVariantTotalBites(variantId, item.quantity);
+                const packTierLabel = isHindi ? variant.packNameHi : variant.packName;
+
                 return (
                   <li
-                    key={item.flavourId}
+                    key={variantId}
+                    data-testid={`cart-line-${variantId}`}
                     className="py-5 first:pt-0 flex gap-4 items-center"
                   >
                     <div
-                      className="w-16 h-24 shrink-0 flex items-center justify-center p-1.5"
+                      className="w-16 h-24 rounded-xl shrink-0 flex items-center justify-center p-1.5"
                       style={{ backgroundColor: product.theme.posterBg }}
                     >
-                      {snapshots ? (
+                      {thumbSrc ? (
                         <img
-                          src={snapshots[item.flavourId]}
-                          alt={`${product.name} thumbnail`}
+                          src={thumbSrc}
+                          alt={`${product.name} — ${variant.packSize} Bites`}
                           className="w-full h-full object-contain"
                         />
                       ) : (
@@ -201,37 +219,35 @@ export function CartDrawer({
                                   : '#632E36',
                             }}
                           >
-                            {locale.products[item.flavourId].editionLabel}
+                            {variant.packSize} {isHindi ? 'बाइट्स' : 'Bites'} · {packTierLabel}
                           </p>
                           <p className="font-display text-[16.5px] sm:text-lg font-extrabold leading-snug text-[#073D49]">
                             {locale.products[item.flavourId].name}
                           </p>
                           <p className="text-[11.5px] font-semibold text-[#475569] tabular-nums mt-0.5">
-                            {formatUnitPrice(item.flavourId)} {eachLabel}
+                            {formatVariantUnitPrice(variantId, language)} {eachLabel} · {lineBites}{' '}
+                            {isHindi ? 'बाइट्स' : 'bites'}
                           </p>
                         </div>
                         <p className="font-display text-base font-extrabold tabular-nums shrink-0 text-[#073D49] pt-0.5">
-                          {formatLineTotal(item.flavourId, item.quantity)}
+                          {formatVariantLineTotal(variantId, item.quantity, language)}
                         </p>
                       </div>
 
                       <div className="flex items-center justify-between gap-2">
-                        <div className="inline-flex items-center border border-[#E2E8F0] bg-[#F7FAFA]">
+                        <div className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#F7FAFA] p-0.5">
                           <button
                             type="button"
                             onClick={() =>
-                              onUpdateQuantity(
-                                item.flavourId,
-                                item.quantity - 1
-                              )
+                              onUpdateQuantity(variantId, item.quantity - 1)
                             }
-                            aria-label={`Decrease ${product.name} quantity`}
-                            className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-[#073D49] hover:bg-[#E5F3F5] transition-colors cursor-pointer"
+                            aria-label={`Decrease ${product.name} ${variant.packSize}-bite pack quantity`}
+                            className="w-10 h-10 rounded-full inline-flex items-center justify-center text-[#073D49] hover:bg-[#E5F3F5] transition-colors cursor-pointer"
                           >
                             <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
                           <span
-                            data-testid={`cart-item-qty-${item.flavourId}`}
+                            data-testid={`cart-item-qty-${variantId}`}
                             className="w-8 text-center text-xs font-extrabold tabular-nums text-[#073D49]"
                           >
                             {item.quantity}
@@ -239,13 +255,10 @@ export function CartDrawer({
                           <button
                             type="button"
                             onClick={() =>
-                              onUpdateQuantity(
-                                item.flavourId,
-                                item.quantity + 1
-                              )
+                              onUpdateQuantity(variantId, item.quantity + 1)
                             }
-                            aria-label={`Increase ${product.name} quantity`}
-                            className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-[#073D49] hover:bg-[#E5F3F5] transition-colors cursor-pointer"
+                            aria-label={`Increase ${product.name} ${variant.packSize}-bite pack quantity`}
+                            className="w-10 h-10 rounded-full inline-flex items-center justify-center text-[#073D49] hover:bg-[#E5F3F5] transition-colors cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
@@ -253,8 +266,8 @@ export function CartDrawer({
 
                         <button
                           type="button"
-                          onClick={() => onRemoveItem(item.flavourId)}
-                          aria-label={`Remove ${product.name} from bag`}
+                          onClick={() => onRemoveItem(variantId)}
+                          aria-label={`Remove ${product.name} ${variant.packSize}-bite pack from bag`}
                           className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-2 text-xs font-semibold text-[#475569] hover:text-[#632E36] transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
