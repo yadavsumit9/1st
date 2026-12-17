@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUp,
   ChevronDown,
+  Lock,
   MapPin,
   Phone,
 } from 'lucide-react';
@@ -32,6 +33,7 @@ interface FooterProps {
   onSelectProductInCollection: (id: FlavourId) => void;
   onOpenProductInfo: (section: ProductInfoAccordionId, flavourId?: FlavourId) => void;
   onScrollToPairing: () => void;
+  onOpenOrderTracking?: () => void;
 }
 
 export function Footer({
@@ -42,6 +44,7 @@ export function Footer({
   onSelectProductInCollection,
   onOpenProductInfo,
   onScrollToPairing,
+  onOpenOrderTracking,
 }: FooterProps) {
   const { language } = useHappiMeLocale();
   const copy = useMemo(() => getSignatureFooterCopy(language), [language]);
@@ -554,6 +557,18 @@ export function Footer({
                     {copy.support.faqsLink}
                   </button>
                 </li>
+                {onOpenOrderTracking && (
+                  <li>
+                    <button
+                      type="button"
+                      data-testid="footer-track-order"
+                      onClick={onOpenOrderTracking}
+                      className="footer-link-item text-left text-[14px] font-medium text-[#E5F3F5] hover:text-[#65C4CF] cursor-pointer"
+                    >
+                      {language === 'hi' ? 'ऑर्डर ट्रैक करें / खाता' : 'Track Order & Account'}
+                    </button>
+                  </li>
+                )}
                 <li className="pt-1 flex items-start gap-2 text-[12.5px] leading-[1.55] text-[#B9DDE2]">
                   <MapPin
                     className="w-3.5 h-3.5 mt-0.5 text-[#F7B5AD] shrink-0"
@@ -752,6 +767,18 @@ export function Footer({
                           {copy.support.faqsLink}
                         </button>
                       </li>
+                      {onOpenOrderTracking && (
+                        <li>
+                          <button
+                            type="button"
+                            tabIndex={openAccordions.support ? 0 : -1}
+                            onClick={onOpenOrderTracking}
+                            className="w-full min-h-[44px] flex items-center text-left text-[14.5px] font-medium text-[#E5F3F5] cursor-pointer"
+                          >
+                            {language === 'hi' ? 'ऑर्डर ट्रैक करें / खाता' : 'Track Order & Account'}
+                          </button>
+                        </li>
+                      )}
                       <li className="pt-2 flex items-start gap-2 text-[13px] leading-[1.55] text-[#B9DDE2]">
                         <MapPin
                           className="w-4 h-4 mt-0.5 text-[#F7B5AD] shrink-0"
@@ -842,10 +869,23 @@ export function Footer({
           className="pt-6 pb-[calc(var(--mobile-shell-bottom-height,128px)+24px)] sm:pt-7 lg:py-7 border-t border-[#65C4CF]/18 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="space-y-1 min-w-0">
-            <p className="text-xs font-semibold text-[#E5F3F5]">
-              © {HAPPIME_VERIFIED_BUSINESS.copyrightYear}{' '}
-              {HAPPIME_VERIFIED_BUSINESS.brandName} · {copy.strip.countryCurrency}
-            </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="text-xs font-semibold text-[#E5F3F5]">
+                © {HAPPIME_VERIFIED_BUSINESS.copyrightYear}{' '}
+                {HAPPIME_VERIFIED_BUSINESS.brandName} · {copy.strip.countryCurrency}
+              </p>
+              <span aria-hidden="true" className="text-[#65C4CF]/35 text-xs select-none">
+                ·
+              </span>
+              <a
+                href="/admin/login"
+                data-testid="footer-admin-login"
+                className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#9AC5CC] hover:text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65C4CF] transition-colors duration-200 rounded-sm"
+              >
+                <Lock className="w-3 h-3 opacity-80" aria-hidden="true" />
+                <span>Admin Login</span>
+              </a>
+            </div>
             {!HAPPIME_PRICING_CONFIG.pricingApproved && (
               <p className="text-[11.5px] leading-[1.5] text-[#8AD1DA]">
                 {copy.strip.previewDisclosure}

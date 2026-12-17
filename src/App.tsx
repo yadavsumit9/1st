@@ -50,7 +50,11 @@ import { BrandFinale } from './components/BrandFinale';
 import { Footer } from './components/Footer';
 import { LanguageProvider } from './data/languageContext';
 import { CartDrawer } from './components/CartDrawer';
-import { CheckoutSheet } from './components/CheckoutSheet';
+import {
+  CheckoutSheet,
+  type StorefrontCommerceCapabilities,
+} from './components/CheckoutSheet';
+import { CustomerAccountAndTrackingModal } from './components/CustomerAccountAndTrackingModal';
 import { AddToBagToast, type BagToastPayload } from './components/AddToBagToast';
 
 function readInitialLegacyTarget() {
@@ -87,6 +91,24 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [trackingModal, setTrackingModal] = useState<{
+    open: boolean;
+    orderNumber?: string;
+    trackingToken?: string;
+  }>({ open: false });
+  const [commerceCapabilities, setCommerceCapabilities] =
+    useState<StorefrontCommerceCapabilities | null>(null);
+
+  useEffect(() => {
+    fetch('/api/storefront/bootstrap')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.commerce) setCommerceCapabilities(data.commerce);
+      })
+      .catch(() => {
+        // Fallback gracefully to confirmed defaults
+      });
+  }, []);
 
   const [productInfoRequest, setProductInfoRequest] =
     useState<ProductInfoSectionRequest | null>(null);
@@ -171,12 +193,18 @@ export default function App() {
     };
 
     const syncViewport = () => {
-      setViewportMetrics({
-        width: window.innerWidth,
-        layoutHeight: window.innerHeight,
-        visualHeight: window.visualViewport?.height ?? window.innerHeight,
-        editableFocused: isEditableElement(document.activeElement),
-      });
+      const width = window.innerWidth;
+      const layoutHeight = window.innerHeight;
+      const visualHeight = window.visualViewport?.height ?? window.innerHeight;
+      const editableFocused = isEditableElement(document.activeElement);
+      setViewportMetrics((prev) =>
+        prev.width === width &&
+        prev.layoutHeight === layoutHeight &&
+        prev.visualHeight === visualHeight &&
+        prev.editableFocused === editableFocused
+          ? prev
+          : { width, layoutHeight, visualHeight, editableFocused },
+      );
     };
     syncViewport();
     window.addEventListener('resize', syncViewport);
@@ -586,6 +614,41 @@ export default function App() {
     );
   }, [handleBuyNowBundle, handleBuyNowSingle, mobileShellState]);
 
+  const handleOpenMobileMenu = useCallback(() => {
+    setMobileMenuOpen(true);
+  }, []);
+
+  const handleCloseMobileMenu = useCallback(() => {
+    setMobileMenuOpen(false);
+  }, []);
+
+  const handleCloseCart = useCallback(() => {
+    setCartOpen(false);
+  }, []);
+
+  const handleCloseCheckout = useCallback(() => {
+    setCheckoutOpen(false);
+  }, []);
+
+  const handleClearCart = useCallback(() => {
+    setCartItems([]);
+  }, []);
+
+  const handleOpenOrderTracking = useCallback(() => {
+    setTrackingModal({ open: true });
+  }, []);
+
+  const handleTrackOrder = useCallback(
+    (orderNumber: string, trackingToken: string) => {
+      setTrackingModal({ open: true, orderNumber, trackingToken });
+    },
+    [],
+  );
+
+  const handleCloseTrackingModal = useCallback(() => {
+    setTrackingModal({ open: false });
+  }, []);
+
   const liftToastForShell =
     mobileShellState.showBottomNav || mobileShellState.showPurchaseBar;
 
@@ -618,7 +681,7 @@ export default function App() {
           cartCount={cartCount}
           scrolled={scrolled}
           onOpenCart={openCartDrawer}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onOpenMobileMenu={handleOpenMobileMenu}
         />
 
         {/* Mobile Navigation Drawer */}
@@ -627,7 +690,7 @@ export default function App() {
           activeFlavour={activeFlavour}
           activeScene={activeScene}
           onSelectFlavour={handleSelectFlavour}
-          onClose={() => setMobileMenuOpen(false)}
+          onClose={handleCloseMobileMenu}
         />
 
         {/* Main Editorial Flagship Flow */}
@@ -718,6 +781,7 @@ export default function App() {
           onSelectProductInCollection={(id) => scrollToProductInCollection(id)}
           onOpenProductInfo={handleOpenProductInfo}
           onScrollToPairing={scrollToPairing}
+          onOpenOrderTracking={handleOpenOrderTracking}
         />
 
         {/* Authoritative Mobile-Only Native Application Shell (Context Purchase Bar + Permanent Bottom Nav) */}
@@ -747,22 +811,33 @@ export default function App() {
           items={cartItems}
           activeFlavour={activeFlavour}
           snapshots={snapshots}
-          onClose={() => setCartOpen(false)}
+          onClose={handleCloseCart}
           onUpdateQuantity={handleUpdateQty}
           onRemoveItem={handleRemoveItem}
           onQuickAdd={(id) => handleAddFromCartDrawer(id, 1)}
           onProceedToCheckout={handleProceedToCheckout}
         />
 
-        {/* Honest Preview Checkout & Order Summary Sheet */}
+        {/* Real Checkout & Order Summary Sheet */}
         <CheckoutSheet
           open={checkoutOpen}
           items={cartItems}
           snapshots={snapshots}
-          onClose={() => setCheckoutOpen(false)}
+          commerceCapabilities={commerceCapabilities}
+          onClose={handleCloseCheckout}
           onBackToBag={handleCheckoutBackToBag}
           onUpdateQty={handleUpdateQty}
           onRemove={handleRemoveItem}
+          onClearCart={handleClearCart}
+          onTrackOrder={handleTrackOrder}
+        />
+
+        {/* Protected Customer Order Tracking & Isolated Customer Account */}
+        <CustomerAccountAndTrackingModal
+          open={trackingModal.open}
+          initialOrderNumber={trackingModal.orderNumber}
+          initialTrackingToken={trackingModal.trackingToken}
+          onClose={handleCloseTrackingModal}
         />
       </div>
     </LanguageProvider>

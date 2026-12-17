@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Bricolage Grotesque", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -986,7 +987,7 @@ body {
   animation-play-state: paused !important;
 }
 
-/* Section 03 — Subtle 280ms synchronized ingredient text transition on Calm <-> Period switch */
+/* Section 03 — Coordinated Logo-Style Ingredient Visual & Typography Choreography */
 @keyframes discoveryHighlightEnter {
   0% {
     opacity: 0;
@@ -998,28 +999,245 @@ body {
   }
 }
 
-.discovery-highlight-enter {
-  animation: discoveryHighlightEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes discoveryCocoaPodReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 12px);
+    transform: translate3d(-10%, -8%, 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0 round 12px);
+    transform: translate3d(-10%, -8%, 0) scale(1);
+  }
 }
 
-/* Section 03 — Minimal viewport-entry highlight for the four ingredient points */
+@keyframes discoveryCocoaBeansReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(8px, 10px, 0) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes discoveryLineDraw {
+  0% {
+    stroke-dashoffset: 102;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes discoveryBridgeDraw {
+  0% {
+    stroke-dashoffset: 102;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes discoveryMonogramMask {
+  0% {
+    opacity: 0;
+    transform: translate3d(-6px, 4px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes discoveryNaEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes discoveryKEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes discoveryNodePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes discoveryHighlightSweep {
+  0% {
+    stroke-dashoffset: 102;
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.92;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.65;
+  }
+}
+
+@keyframes discoveryHeadingReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes discoveryDescReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.discovery-highlight-enter {
+  animation: discoveryHighlightEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.discovery-visual-stage {
+  transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Waiting state before viewport entry */
 .discovery-section-waiting .discovery-point-item {
   opacity: 0;
-  transform: translate3d(0, 10px, 0);
+  transform: translate3d(0, 12px, 0);
 }
 
+.discovery-section-waiting .discovery-cocoa-pod-anim,
+.discovery-section-waiting .discovery-cocoa-beans-anim,
+.discovery-section-waiting .discovery-line-draw,
+.discovery-section-waiting .discovery-bridge-draw,
+.discovery-section-waiting .discovery-monogram-mask,
+.discovery-section-waiting .discovery-na-enter,
+.discovery-section-waiting .discovery-k-enter,
+.discovery-section-waiting .discovery-node-pop,
+.discovery-section-waiting .discovery-highlight-sweep,
+.discovery-section-waiting .discovery-heading-anim,
+.discovery-section-waiting .discovery-desc-anim {
+  animation: none !important;
+  opacity: 0;
+}
+
+/* Revealed state — crisp coordinated logo-style entrance */
 .discovery-section-revealed .discovery-point-item {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--disc-point-delay, 0ms),
-    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--disc-point-delay, 0ms);
+    opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) var(--disc-point-delay, 0ms),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--disc-point-delay, 0ms);
+}
+
+.discovery-section-revealed .discovery-cocoa-pod-anim {
+  animation: discoveryCocoaPodReveal 540ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-visual-delay, 0ms) + 10ms) both;
+}
+
+.discovery-section-revealed .discovery-cocoa-beans-anim {
+  animation: discoveryCocoaBeansReveal 500ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-visual-delay, 0ms) + 95ms) both;
+}
+
+.discovery-section-revealed .discovery-line-draw {
+  stroke-dasharray: 102;
+  animation: discoveryLineDraw 500ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--disc-visual-delay, 0ms) both;
+}
+
+.discovery-section-revealed .discovery-line-draw-delay {
+  animation-delay: calc(var(--disc-visual-delay, 0ms) + 75ms);
+}
+
+.discovery-section-revealed .discovery-bridge-draw {
+  stroke-dasharray: 102;
+  animation: discoveryBridgeDraw 440ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-visual-delay, 0ms) + 110ms) both;
+}
+
+.discovery-section-revealed .discovery-monogram-mask {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: discoveryMonogramMask 460ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-visual-delay, 0ms) + 70ms) both;
+}
+
+.discovery-section-revealed .discovery-na-enter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: discoveryNaEnter 480ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-visual-delay, 0ms) + 10ms) both;
+}
+
+.discovery-section-revealed .discovery-k-enter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: discoveryKEnter 480ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-visual-delay, 0ms) + 65ms) both;
+}
+
+.discovery-section-revealed .discovery-node-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: discoveryNodePop 320ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-visual-delay, 0ms) + 170ms) both;
+}
+
+.discovery-section-revealed .discovery-highlight-sweep {
+  stroke-dasharray: 102;
+  animation: discoveryHighlightSweep 480ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-visual-delay, 0ms) + 150ms) both;
+}
+
+.discovery-section-revealed .discovery-heading-anim {
+  animation: discoveryHeadingReveal 300ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-point-delay, 0ms) + 80ms) both;
+}
+
+.discovery-section-revealed .discovery-desc-anim {
+  animation: discoveryDescReveal 320ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--disc-point-delay, 0ms) + 135ms) both;
 }
 
 .discovery-point-accent {
   transform: scaleX(1);
   transform-origin: left center;
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .discovery-section-waiting .discovery-point-accent {
@@ -1029,16 +1247,28 @@ body {
 .discovery-section-revealed .discovery-point-accent {
   transform: scaleX(1);
   transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1)
-    calc(var(--disc-point-delay, 0ms) + 110ms);
+    calc(var(--disc-point-delay, 0ms) + 150ms);
 }
 
+/* Pause decorative motion outside viewport for smooth scroll performance */
+.discovery-out-of-view .discovery-visual-frame *,
+.discovery-out-of-view .discovery-point-item * {
+  animation-play-state: paused !important;
+}
+
+/* Subtle luxury micro-interaction on desktop hover (180-250ms, no bounce) */
 @media (hover: hover) and (pointer: fine) {
   .discovery-point-item:hover .discovery-point-accent {
-    transform: scaleX(1.4);
+    transform: scaleX(1.38);
     transition-delay: 0ms;
+    transition-duration: 210ms;
+  }
+  .discovery-point-item:hover .discovery-visual-stage {
+    transform: translate3d(0, -3px, 0) scale(1.035);
   }
 }
 
+/* Full reduced-motion compliance */
 .discovery-section-reduced .discovery-point-item,
 .reduced-motion .discovery-point-item {
   opacity: 1 !important;
@@ -1052,6 +1282,18 @@ body {
   transition: none !important;
 }
 
+.discovery-section-reduced .discovery-visual-frame *,
+.reduced-motion .discovery-visual-frame *,
+.discovery-section-reduced .discovery-heading-anim,
+.discovery-section-reduced .discovery-desc-anim,
+.reduced-motion .discovery-heading-anim,
+.reduced-motion .discovery-desc-anim {
+  animation: none !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  stroke-dashoffset: 0 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .discovery-section-waiting .discovery-point-item,
   .discovery-section-revealed .discovery-point-item {
@@ -1063,6 +1305,17 @@ body {
   .discovery-section-revealed .discovery-point-accent {
     transform: scaleX(1) !important;
     transition: none !important;
+  }
+  .discovery-section-waiting .discovery-visual-frame *,
+  .discovery-section-revealed .discovery-visual-frame *,
+  .discovery-section-waiting .discovery-heading-anim,
+  .discovery-section-revealed .discovery-heading-anim,
+  .discovery-section-waiting .discovery-desc-anim,
+  .discovery-section-revealed .discovery-desc-anim {
+    animation: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }
 

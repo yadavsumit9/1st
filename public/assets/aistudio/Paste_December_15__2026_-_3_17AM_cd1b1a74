@@ -1,0 +1,2235 @@
+# HappiMe — ULTRA MASTER PROMPT
+## SUPER ADMIN COMMAND CENTRE & COMPLETE E-COMMERCE BACKEND
+### WooCommerce · Payments · Shiprocket · WhatsApp Business · Customer Management · Business Automation
+
+---
+
+## 01. ROLE & RESPONSIBILITY
+
+Act as an enterprise-level software architect, senior full-stack developer, database engineer, cybersecurity specialist, WooCommerce integration expert, payment gateway specialist, logistics integration engineer, advanced UI/UX designer and business automation architect.
+
+Build a complete, production-oriented Super Admin Panel for the existing HappiMe e-commerce website.
+
+This must be a genuinely functional business management system, not merely a visually attractive dashboard containing dummy data.
+
+The business owner must be able to manage the entire HappiMe e-commerce operation from one central interface without repeatedly accessing different third-party dashboards for routine operations.
+
+The system must prioritise:
+
+- Maximum administrative control.
+- Minimum manual effort.
+- Easy integrations.
+- Simple everyday operations.
+- Maximum automation.
+- Accurate commerce data.
+- Strong security.
+- Low operating costs.
+- Complete data ownership.
+- Future scalability.
+- Exceptional UI/UX.
+
+The technical and creative quality target is 10/10.
+
+---
+
+## 02. EXISTING WEBSITE PRESERVATION — CRITICAL
+
+This is an existing HappiMe website with an extensively developed and approved frontend.
+
+Do not rebuild the customer-facing website.
+
+Do not convert the existing website into a standard WordPress theme or Shopify storefront.
+
+Preserve:
+
+- Existing premium homepage.
+- Deep Teal and Peach Pink brand identity.
+- Authentic updated packaging.
+- Existing 3D product models and animations.
+- Travelling product architecture.
+- Product foreground layering.
+- Hero product-switching functionality.
+- Mobile swiping.
+- Chocolate splash animation.
+- Floating product-family showcase.
+- Emotional headlines and taglines.
+- Six individual product variants.
+- Four emotional combinations.
+- Premium rounded-button design.
+- About HappiMe experience.
+- Existing footer.
+- Mobile App + Website architecture.
+
+Do not recreate the previously removed dedicated Product Details pages.
+
+Connect the existing frontend to a secure, functional commerce backend.
+
+Only make necessary technical changes to product data, inventory, cart, customer authentication, order placement, checkout and other directly dependent functionality.
+
+---
+
+## 03. LOW-COST BACKEND ARCHITECTURE
+
+Use a free and open-source commerce foundation wherever possible.
+
+Preferred architecture:
+
+FRONTEND:
+
+Preserve the existing HappiMe frontend and its current technology stack.
+
+COMMERCE ENGINE:
+
+Self-hosted WordPress + WooCommerce core.
+
+DATABASE:
+
+MySQL or MariaDB through the WooCommerce installation.
+
+CUSTOM ADMIN:
+
+A premium, independently designed HappiMe Super Admin Panel.
+
+SERVER:
+
+A secure backend or server-side integration layer using the existing compatible project technology.
+
+BACKGROUND OPERATIONS:
+
+WooCommerce Action Scheduler or another suitable durable background-job system.
+
+INTEGRATIONS:
+
+- WooCommerce REST API.
+- WooCommerce Store API.
+- Razorpay.
+- Shiprocket.
+- Official Meta WhatsApp Cloud API.
+- Optional future commerce adapters.
+
+Do not introduce paid plugins or mandatory paid third-party software subscriptions when a reliable open-source implementation is sufficient.
+
+Do not create unnecessary duplicate databases for the same authoritative commerce records.
+
+The owner must maintain control of their code, commerce data and integration configuration.
+
+Clearly distinguish free software from hosting costs, transaction fees, shipping fees and messaging charges.
+
+---
+
+## 04. WOOCOMMERCE AS THE CENTRAL COMMERCE ENGINE
+
+Use WooCommerce as the preferred authoritative source for:
+
+- Products.
+- Product variants.
+- SKUs.
+- Selling prices.
+- Customers.
+- Orders.
+- Inventory.
+- Coupons.
+- Taxes.
+- Shipping configuration.
+- Refund records.
+- Commerce status.
+
+The HappiMe Admin Panel should communicate with WooCommerce through secure server-side APIs.
+
+Use the WooCommerce Store API for compatible customer-facing cart and checkout operations.
+
+Never expose privileged WooCommerce REST API credentials to the customer-facing frontend.
+
+Use supported WooCommerce APIs and CRUD mechanisms.
+
+Maintain compatibility with WooCommerce High-Performance Order Storage where enabled.
+
+Do not directly manipulate WooCommerce database tables in ways that bypass commerce validation.
+
+Preserve one authoritative source of truth.
+
+Do not maintain competing order systems that can produce inconsistent prices, inventory or payment status.
+
+---
+
+## 05. OPTIONAL SHOPIFY CONNECTIVITY
+
+Make the commerce integration architecture modular.
+
+Design a clean commerce-provider adapter interface.
+
+Initial provider:
+
+WooCommerce.
+
+Future optional provider:
+
+Shopify.
+
+Allow Shopify connectivity to be implemented later through its supported Admin GraphQL API and customer-facing commerce APIs where appropriate.
+
+Do not require Shopify for the initial system.
+
+Do not require a Shopify subscription to operate HappiMe using WooCommerce.
+
+Do not present Shopify as a completely free commercial backend.
+
+Do not synchronise the same inventory independently between two active commerce platforms without an explicit reconciliation architecture.
+
+Only one provider should act as the authoritative commerce engine at a time.
+
+Clearly identify Shopify connectivity as optional and unavailable until correctly configured and implemented.
+
+---
+
+## 06. SUPER ADMIN PANEL ACCESS
+
+Create a protected administration interface.
+
+Suggested route:
+
+/admin
+
+Alternatively, support deployment on a dedicated admin subdomain.
+
+Create secure administrator authentication.
+
+Support:
+
+- Secure email and password login.
+- Password reset.
+- Multi-factor authentication.
+- Secure session management.
+- Logout.
+- Session revocation.
+- Login attempt rate limiting.
+- Trusted administrative devices.
+- Role-based permissions.
+
+Do not use hardcoded administrator passwords.
+
+Do not create a publicly accessible default admin account.
+
+Provision the initial Super Admin through a secure installation process or protected invitation.
+
+The public website must not contain unnecessary visible Admin Login buttons.
+
+However, do not rely on a hidden URL as a security mechanism.
+
+All administrative routes and API operations must enforce server-side authentication and authorization.
+
+---
+
+## 07. ADMIN ROLE MANAGEMENT
+
+Create a professional role-based permission architecture.
+
+### SUPER ADMIN
+
+Complete administrative control over:
+
+- Commerce operations.
+- Integrations.
+- Products.
+- Customers.
+- Pricing.
+- Payments.
+- Refunds.
+- Shipments.
+- Reports.
+- Staff permissions.
+- Security.
+- Business settings.
+
+### OPERATIONS MANAGER
+
+Manage orders, inventory, packing, shipping and returns according to assigned permissions.
+
+### CUSTOMER SUPPORT
+
+Manage customer inquiries, WhatsApp conversations and permitted order-related actions.
+
+### FINANCE MANAGER
+
+Access payment records, refunds, settlement reports and financial exports.
+
+### PACKING & FULFILMENT STAFF
+
+Access only the orders and fulfilment information required to perform assigned work.
+
+### VIEW-ONLY STAFF
+
+Access approved dashboards and reports without modifying data.
+
+Allow the Super Admin to invite staff members, customise permissions, disable accounts and revoke access.
+
+Enforce permissions on the server for every sensitive operation.
+
+Do not merely hide unauthorized buttons in the interface.
+
+---
+
+## 08. COMPLETE ADMIN UI/UX DESIGN
+
+Create an exceptionally modern administration interface.
+
+The interface should feel like a premium combination of professional SaaS dashboards, modern e-commerce administration systems and thoughtfully designed business applications.
+
+Do not copy another company's dashboard exactly.
+
+Use the HappiMe brand identity:
+
+Primary Deep Teal:
+
+#0B6477
+
+Dark Teal:
+
+#073D49
+
+Peach Pink:
+
+#F7B5AD
+
+Neutral surfaces:
+
+Warm white, soft grey and subtle teal-tinted backgrounds.
+
+Use:
+
+- Collapsible left navigation.
+- Clean top navigation.
+- Global search.
+- Quick actions.
+- Notification centre.
+- Responsive dashboards.
+- Rounded interactive controls.
+- Clear data tables.
+- Elegant status indicators.
+- Modern charts.
+- Professional typography.
+- Smooth micro-interactions.
+- Comfortable spacing.
+
+Support light mode and optional dark mode.
+
+Prioritise information density and everyday usability over unnecessary decoration.
+
+Do not introduce heavy 3D animations inside the administration panel.
+
+---
+
+## 09. COMPLETE ADMIN NAVIGATION
+
+Create the following administrative modules:
+
+1. Dashboard.
+2. Orders.
+3. Products.
+4. Inventory.
+5. Combos.
+6. Customers.
+7. Payments.
+8. Refunds.
+9. Shipping.
+10. Returns & RTO.
+11. WhatsApp.
+12. Coupons & Offers.
+13. Website Content.
+14. Analytics & Reports.
+15. Integration Centre.
+16. Automation Centre.
+17. Team & Permissions.
+18. Business Settings.
+19. Audit Logs.
+20. System Health.
+
+Organise the navigation into logical groups.
+
+Allow frequently used pages to be pinned.
+
+Provide global search for:
+
+- Order number.
+- Customer name.
+- Customer phone number.
+- Product name.
+- SKU.
+- Payment reference.
+- Shipment tracking number.
+
+Search results must respect the logged-in user's permissions.
+
+---
+
+## 10. BUSINESS OVERVIEW DASHBOARD
+
+Create a real-time or recently synchronised business dashboard.
+
+Display:
+
+- Today's sales.
+- Today's orders.
+- Total sales.
+- Net sales.
+- Average order value.
+- New customers.
+- Returning customers.
+- Pending payments.
+- Confirmed orders.
+- Orders awaiting packing.
+- Orders awaiting dispatch.
+- Active shipments.
+- Delivered orders.
+- Cancelled orders.
+- Returns.
+- Refunds.
+- Low-stock products.
+- Pending customer inquiries.
+
+Include date filters:
+
+- Today.
+- Yesterday.
+- Last 7 days.
+- Last 30 days.
+- This month.
+- Last month.
+- Custom date range.
+
+Use meaningful charts for:
+
+- Sales trends.
+- Order volume.
+- Product performance.
+- Payment-method distribution.
+- COD versus prepaid orders.
+- Shipping performance.
+- Customer growth.
+- Returns and RTO rates.
+
+Calculate every metric using actual commerce records.
+
+Clearly distinguish revenue, collected payments, pending COD amounts, refunds and net settlements.
+
+Do not display fabricated revenue or customer statistics.
+
+Use clear empty states when real data is unavailable.
+
+Display last synchronisation time and connection health.
+
+---
+
+## 11. COMPLETE ORDER MANAGEMENT SYSTEM
+
+Create a powerful order management interface.
+
+Each order record should display:
+
+- Order number.
+- Order date and time.
+- Customer name.
+- Contact information.
+- Billing address.
+- Shipping address.
+- Purchased products.
+- Exact selected pack sizes.
+- Number of purchased packs.
+- Individual bite quantities.
+- Combination information.
+- Order subtotal.
+- Discounts.
+- Shipping charges.
+- Taxes where applicable.
+- Final order total.
+- Payment method.
+- Payment status.
+- Shipment status.
+- Tracking number.
+
+Allow authorized administrators to:
+
+- Search orders.
+- Filter orders.
+- View order details.
+- Add internal notes.
+- Confirm eligible orders.
+- Prepare packing.
+- Generate shipment requests.
+- Generate invoices.
+- Download packing slips.
+- Cancel eligible orders.
+- Initiate refunds.
+- Resend permitted notifications.
+- Export order information.
+- Create manual orders.
+- Process approved order modifications.
+
+Provide bulk actions for appropriate operations.
+
+Display a preview and confirmation before bulk financial, cancellation or shipment actions.
+
+Maintain a complete order activity timeline.
+
+---
+
+## 12. PROFESSIONAL ORDER WORKFLOW
+
+Maintain separate state machines for:
+
+ORDER STATUS.
+
+PAYMENT STATUS.
+
+FULFILMENT STATUS.
+
+SHIPMENT STATUS.
+
+RETURN STATUS.
+
+Do not combine these into one unreliable status field.
+
+Present an easy-to-understand order journey:
+
+Order received → Payment confirmed or COD approved → Packing → Ready for dispatch → Shipped → Out for delivery → Delivered.
+
+Support exceptional states:
+
+- Payment pending.
+- Payment failed.
+- On hold.
+- Cancelled.
+- Refund pending.
+- Partially refunded.
+- Refunded.
+- Delivery failed.
+- NDR.
+- Return requested.
+- Return in transit.
+- RTO initiated.
+- RTO completed.
+
+Map external provider statuses carefully to internal display states.
+
+Do not mark an order paid simply because checkout was opened.
+
+Do not mark an order delivered without verified fulfilment information.
+
+Restrict invalid status transitions.
+
+Record who performed manual status changes and why.
+
+---
+
+## 13. OFFICIAL PRODUCT CATALOGUE
+
+Create or synchronise the following HappiMe product catalogue.
+
+### HAPPY CALM BITES
+
+Primary colour:
+
+Deep Teal — #0B6477.
+
+Variant 01:
+
+- Trial Pack.
+- 10 individual bites.
+- Pouch packaging.
+- Selling price: ₹450.
+
+Variant 02:
+
+- Little Ritual Pack.
+- 15 individual bites.
+- Plastic jar packaging.
+- Selling price: ₹649.
+
+Variant 03:
+
+- Everyday Pack.
+- 28 individual bites.
+- Plastic jar packaging.
+- Selling price: ₹1,199.
+
+### HAPPY PERIOD BITES
+
+Primary colour:
+
+Peach Pink — #F7B5AD.
+
+Variant 01:
+
+- Trial Pack.
+- 10 individual bites.
+- Pouch packaging.
+- Selling price: ₹499.
+
+Variant 02:
+
+- Little Ritual Pack.
+- 15 individual bites.
+- Plastic jar packaging.
+- Selling price: ₹749.
+
+Variant 03:
+
+- Everyday Pack.
+- 28 individual bites.
+- Plastic jar packaging.
+- Selling price: ₹1,499.
+
+Use the latest authentic product assets.
+
+Do not restore the outdated royal-blue Calm Bites packaging.
+
+Both 15-bite and 28-bite variants use plastic jars.
+
+Do not restore pouch packaging for the 15-bite variants.
+
+Preserve existing verified SKU identifiers or allow the Super Admin to configure them during setup.
+
+---
+
+## 14. PRODUCT MANAGEMENT MODULE
+
+Allow the Super Admin to manage:
+
+- Product names.
+- Product descriptions.
+- Emotional hooks.
+- Taglines.
+- Pack names.
+- Individual bite counts.
+- Product variants.
+- Selling prices.
+- MRP where verified.
+- SKU.
+- Barcode where available.
+- Product images.
+- Packaging assets.
+- Net weight.
+- Shipping weight.
+- Product dimensions.
+- Tax classification.
+- Inventory.
+- Availability.
+- Product visibility.
+
+Support draft and published states.
+
+Provide a preview before publishing significant changes.
+
+When a product price or availability is updated, synchronise the corresponding customer-facing website components.
+
+Do not require manual code editing to change routine product information.
+
+Do not allow product-image updates to accidentally replace GLB models or incompatible texture assets.
+
+Maintain explicit asset types and approved usage mappings.
+
+Preserve the existing website's design architecture.
+
+---
+
+## 15. ADVANCED INVENTORY MANAGEMENT
+
+Create variant-level inventory management.
+
+Track separately:
+
+- Available stock.
+- Reserved stock.
+- Sold stock.
+- Damaged stock.
+- Returned stock.
+- Low-stock thresholds.
+
+Prevent overselling using atomic inventory updates and appropriate commerce stock reservation.
+
+Support:
+
+- Manual stock adjustments.
+- Stock movement history.
+- Low-stock alerts.
+- Out-of-stock states.
+- Stock replenishment.
+- Inventory exports.
+- Batch and lot tracking.
+- Manufacturing dates.
+- Expiry dates where available.
+- Expiry alerts.
+- Damaged or expired stock adjustments.
+
+For food inventory, support appropriate first-expiry-first-out fulfilment where batch information is maintained.
+
+Do not invent manufacturing dates, expiration dates or batch numbers.
+
+Prevent expired or otherwise unavailable inventory from being sold.
+
+Maintain an audit trail of inventory adjustments.
+
+---
+
+## 16. COMPLETE COMBINATION MANAGEMENT
+
+Preserve exactly the four currently configured HappiMe combinations.
+
+### 01 — A Moment for Me.
+
+- 10 Calm Bites.
+- 10 Period Bites.
+- Total: 20 individual bites.
+
+### 02 — In the Middle of It All.
+
+- 15 Calm Bites.
+- 15 Period Bites.
+- Total: 30 individual bites.
+
+### 03 — A Month of Me.
+
+- 28 Calm Bites.
+- 28 Period Bites.
+- Total: 56 individual bites.
+
+### 04 — All of Me.
+
+- One Calm Bites plastic jar containing 28 bites.
+- Two Period Bites pouches containing 10 bites each.
+- 28 Calm Bites.
+- 20 Period Bites.
+- Total: 48 individual bites.
+
+Never restore the old 38-bite configuration.
+
+Create a combination management interface allowing the Super Admin to configure:
+
+- Combination name.
+- Emotional tagline.
+- Supporting description.
+- Component variants.
+- Quantity of each component.
+- Product imagery.
+- Independent selling price.
+- Availability.
+- Display order.
+
+The combination prices have not yet been supplied.
+
+Do not invent them.
+
+Use a clearly identified unconfigured or draft pricing state until the owner enters the official selling prices.
+
+Implement component-level stock validation and fulfilment.
+
+Purchasing All of Me. must reserve or deduct one 28-bite Calm variant and two 10-bite Period variants, according to the configured fulfilment model.
+
+Do not create phantom inventory by independently counting the same physical products as both combination stock and available individual stock.
+
+Use a free custom WooCommerce extension if required to implement reliable component-based combination functionality without mandatory paid bundle plugins.
+
+---
+
+## 17. CUSTOMER & USER MANAGEMENT
+
+Create a complete customer relationship management module.
+
+Support:
+
+- Registered customers.
+- Guest customers.
+- Customer profiles.
+- Contact information.
+- Saved addresses where applicable.
+- Order history.
+- Total verified spending.
+- Number of orders.
+- Refund history.
+- Support conversations.
+- Communication preferences.
+- WhatsApp consent.
+- Marketing consent.
+- Account status.
+
+Allow authorized administrators to:
+
+- Search and filter customers.
+- Review customer activity.
+- Add internal support notes.
+- Correct permitted customer information.
+- Disable accounts when appropriate.
+- Assist with order-related issues.
+- Export authorized customer information.
+
+Support data-access and deletion requests, subject to legitimate transaction-retention obligations.
+
+Do not display customer passwords.
+
+Do not allow administrators to retrieve authentication secrets.
+
+Do not infer a customer's medical condition, menstrual cycle or health status from their product purchase.
+
+Do not use sensitive inferred health information for marketing segmentation.
+
+---
+
+## 18. CUSTOMER LOGIN & ACCOUNT EXPERIENCE
+
+Where a customer account system already exists, connect it to the authoritative commerce backend.
+
+Support:
+
+- Secure registration.
+- Secure login.
+- Password reset.
+- Guest checkout.
+- Order history.
+- Order tracking.
+- Address management.
+- Account settings.
+- Communication preferences.
+
+Use a secure customer authentication architecture.
+
+Keep customer and administrator permissions completely separate.
+
+Do not trust a client-provided customer ID to authorize access to orders.
+
+Prevent customers from viewing another customer's order or address.
+
+Preserve the existing premium mobile App + Website experience.
+
+Do not recreate the removed product-details pages.
+
+---
+
+## 19. PAYMENT GATEWAY INTEGRATION CENTRE
+
+Create a Payment Gateway module.
+
+Initial supported provider:
+
+Razorpay.
+
+Future optional providers:
+
+- Cashfree.
+- PhonePe Payment Gateway.
+- PayU.
+- Other supported payment services.
+
+Design a modular provider architecture.
+
+Do not require multiple payment gateways initially.
+
+Allow the Super Admin to configure:
+
+- Provider selection.
+- Test mode.
+- Live mode.
+- API Key ID where applicable.
+- API secret.
+- Webhook secret.
+- Supported payment methods.
+- Automatic capture settings where supported.
+- Payment availability.
+- COD availability.
+- Connection testing.
+
+Display provider-specific setup instructions.
+
+Only enable providers with real, tested backend implementations.
+
+Future or unsupported integrations must be clearly marked as Not Configured or Not Implemented.
+
+Do not create fake Connect buttons that display successful integration without validating credentials.
+
+---
+
+## 20. RAZORPAY — COMPLETE PAYMENT IMPLEMENTATION
+
+Integrate Razorpay using an officially supported and secure integration method.
+
+Prefer the official WooCommerce gateway integration where compatible with the current architecture.
+
+For headless checkout, verify actual gateway compatibility with WooCommerce Store API and the existing frontend.
+
+If the gateway requires a supported hosted checkout or WooCommerce checkout handoff, use that secure flow rather than fabricating an unsupported direct integration.
+
+Alternatively, implement a properly designed server-side Razorpay integration that synchronises confirmed payments with authoritative WooCommerce orders.
+
+Use one payment orchestration flow.
+
+Do not process the same payment independently through multiple implementations.
+
+Required payment workflow:
+
+1. Customer selects products.
+2. Server validates current prices, stock, shipping and discounts.
+3. Create or reuse the authoritative commerce order.
+4. Create the corresponding provider payment order securely.
+5. Open the supported payment checkout.
+6. Customer completes payment.
+7. Verify the returned payment signature on the server.
+8. Verify the actual payment amount, currency, order identity and capture status.
+9. Process verified provider webhooks.
+10. Update the commerce order.
+11. Trigger permitted downstream fulfilment and notifications.
+
+Support eligible provider payment methods such as UPI, cards and net banking according to merchant configuration.
+
+Never collect or store raw card numbers, CVV, UPI PINs or banking passwords.
+
+Never mark a payment successful based solely on a browser callback.
+
+---
+
+## 21. PAYMENT MANAGEMENT & RECONCILIATION
+
+Create a dedicated payment management dashboard.
+
+Display:
+
+- Payment reference.
+- Linked commerce order.
+- Customer.
+- Payment amount.
+- Currency.
+- Payment method.
+- Payment provider.
+- Authorization status.
+- Capture status.
+- Payment timestamp.
+- Refund amount.
+- Settlement information where available.
+- Reconciliation status.
+
+Support:
+
+- Payment search.
+- Failed payment investigation.
+- Pending payment reconciliation.
+- Payment verification.
+- Full refunds.
+- Partial refunds.
+- Refund status monitoring.
+- Settlement exports where supported.
+
+Distinguish authorized, captured, refunded, failed and settled funds.
+
+Require appropriate permissions and confirmation for refunds.
+
+Prevent duplicate refunds.
+
+Do not silently change an order total after payment capture.
+
+Maintain a reliable audit trail.
+
+---
+
+## 22. CASH ON DELIVERY MANAGEMENT
+
+Support COD through a configurable commerce payment method.
+
+Allow the Super Admin to manage:
+
+- Enable or disable COD.
+- Eligible serviceable locations.
+- Minimum and maximum eligible order values.
+- COD fees where configured and disclosed.
+- Order confirmation requirements.
+- Manual approval rules.
+- COD fulfilment holds.
+
+Do not treat COD orders as prepaid orders.
+
+Track COD collection and courier remittance separately.
+
+Provide a COD reconciliation report.
+
+Allow suspicious or incomplete orders to be placed on hold for manual review.
+
+Do not introduce discriminatory or unsupported customer risk assessments.
+
+---
+
+## 23. COMPLETE SHIPROCKET INTEGRATION
+
+Create a professional Shiprocket logistics management module.
+
+Connect to the official Shiprocket API using securely stored credentials.
+
+The Super Admin must be able to configure:
+
+- Shiprocket API-user credentials.
+- Pickup locations.
+- Warehouse addresses.
+- Default shipping settings.
+- Courier preferences.
+- Package weights.
+- Package dimensions.
+- Serviceability configuration.
+- COD shipment rules.
+- Automation preferences.
+
+Provide a guided setup wizard.
+
+Display:
+
+- Connection status.
+- Last successful connection.
+- Last shipment synchronisation.
+- Authentication issues.
+- Configuration warnings.
+
+Handle Shiprocket token expiration and renewal securely.
+
+Do not expose Shiprocket credentials or access tokens in the browser.
+
+Do not pretend to connect Shiprocket until the official API confirms the connection.
+
+---
+
+## 24. SHIPROCKET ORDER FULFILMENT
+
+Allow authorized administrators to fulfil eligible HappiMe orders directly through the admin panel.
+
+Support official API capabilities where available:
+
+- Pincode serviceability checking.
+- Shipping-rate estimation.
+- Order creation.
+- Courier selection.
+- Shipment creation.
+- AWB assignment.
+- Pickup scheduling.
+- Shipping-label generation.
+- Manifest generation.
+- Shipment tracking.
+- Shipment cancellation.
+- Returns.
+- NDR management.
+- RTO monitoring.
+
+Provide courier comparison based on returned shipping rates, available delivery estimates and serviceability.
+
+Do not invent delivery times or courier availability.
+
+Use actual package weights and dimensions supplied by the business.
+
+Do not fabricate parcel weight or dimensions to obtain cheaper shipping rates.
+
+Do not create duplicate shipments for the same fulfilment operation.
+
+Maintain the mapping between:
+
+WooCommerce order ID.
+
+Shiprocket order ID.
+
+Shipment ID.
+
+AWB number.
+
+Courier identity.
+
+Tracking status.
+
+---
+
+## 25. SHIPPING WORKFLOW & CUSTOMER TRACKING
+
+Create a fulfilment workflow:
+
+Order approved → Ready to pack → Packed → Shipment created → AWB assigned → Pickup requested → Shipped → Delivered.
+
+Allow the administrator to download and print labels and manifests.
+
+Support verified tracking updates through Shiprocket webhooks where available.
+
+Use periodic reconciliation as a fallback for missed shipment events.
+
+Create a customer-facing tracking experience within the existing website.
+
+Customers should be able to view their shipment status securely using their authenticated account or a protected order-tracking mechanism.
+
+Do not expose customer addresses or order information through publicly enumerable order IDs.
+
+Where a tracking link is generated, use the correct verified shipment reference.
+
+---
+
+## 26. RETURNS, NDR & RTO MANAGEMENT
+
+Create a dedicated returns and delivery-exception dashboard.
+
+Track:
+
+- Customer return requests.
+- Eligible cancellations.
+- Failed delivery attempts.
+- NDR cases.
+- Return shipments.
+- RTO shipments.
+- Refund eligibility.
+- Returned stock inspection.
+
+Allow authorized staff to review and resolve issues.
+
+Use actual business return policies and applicable requirements.
+
+Do not invent a food-product return policy.
+
+Do not automatically refund every returned order without checking eligibility.
+
+Do not automatically return damaged or expired products to available inventory.
+
+Allow inspection and authorized disposition of returned stock.
+
+Synchronise supported return operations with Shiprocket.
+
+---
+
+## 27. OFFICIAL WHATSAPP BUSINESS CLOUD API
+
+Create a complete WhatsApp integration module using the official Meta WhatsApp Business Platform.
+
+Do not use unofficial WhatsApp Web automation, browser-session scraping, QR-based messaging hacks or unsupported bulk-sending tools.
+
+Support direct Cloud API integration to minimise unnecessary third-party platform subscriptions.
+
+Allow the Super Admin to configure the required official account identifiers and credentials, including where applicable:
+
+- Meta App ID.
+- WhatsApp Business Account ID.
+- Phone Number ID.
+- Authorized access token.
+- App secret.
+- Webhook verification token.
+- Configured API version.
+
+Provide a guided setup wizard.
+
+Allow:
+
+- Connection testing.
+- Credential rotation.
+- Webhook configuration.
+- Test messages to authorized recipients.
+- Approved template synchronisation.
+- Connection-health monitoring.
+
+Display official setup links and instructions.
+
+Clearly communicate that Meta approval, business verification, account eligibility, phone-number configuration and applicable messaging charges may be required.
+
+Never claim a WhatsApp connection is active before successful verification.
+
+---
+
+## 28. WHATSAPP MESSAGE TEMPLATE MANAGEMENT
+
+Create a template management interface.
+
+Allow the Super Admin to:
+
+- View available templates.
+- Synchronise approved templates.
+- Prepare new template drafts.
+- Preview message content.
+- Configure variables.
+- Select supported languages.
+- View approval status.
+- Enable or disable automations.
+
+Support template categories according to current Meta requirements.
+
+Use only approved templates when required by WhatsApp policy.
+
+Respect customer service messaging windows.
+
+Suggested order-notification templates:
+
+### ORDER CONFIRMATION
+
+Hi [Customer Name], thank you for choosing HappiMe. Your order [Order Number] has been received. We're getting your little moments of happiness ready.
+
+### PAYMENT CONFIRMATION
+
+Your payment of [Amount] for HappiMe order [Order Number] has been confirmed. Thank you for shopping with us.
+
+### ORDER DISPATCHED
+
+A little happiness is on its way. Your HappiMe order [Order Number] has been shipped.
+
+Track your order: [Tracking Link]
+
+### DELIVERY CONFIRMATION
+
+Your HappiMe order [Order Number] has been delivered. We hope you enjoy your little moments.
+
+### DELIVERY EXCEPTION
+
+We need a little help completing the delivery of your HappiMe order [Order Number]. Please contact us for assistance.
+
+These are proposed template drafts.
+
+Do not automatically submit, approve or send them without the required setup and permissions.
+
+Use the exact official brand spelling: HappiMe.
+
+---
+
+## 29. WHATSAPP CUSTOMER SUPPORT INBOX
+
+Create a modern shared WhatsApp inbox within the admin panel.
+
+Display:
+
+- Incoming conversations.
+- Customer identity where available.
+- Message history.
+- Unread messages.
+- Conversation assignment.
+- Linked orders.
+- Conversation status.
+- Last message time.
+- Delivery and read status where available.
+
+Allow authorized staff to:
+
+- Reply within permitted messaging conditions.
+- Send approved templates when required.
+- Assign conversations.
+- Add internal notes.
+- Mark conversations resolved.
+- Search conversation history.
+- View the linked order timeline.
+
+Securely handle supported attachments.
+
+Do not expose private conversations to staff without permission.
+
+Record message send status accurately.
+
+Do not display Delivered or Read unless confirmed by the provider.
+
+---
+
+## 30. WHATSAPP AUTOMATION CENTRE
+
+Create configurable event-based messaging automations.
+
+Supported business events:
+
+- Order received.
+- Payment confirmed.
+- Order approved.
+- Order packed.
+- Order dispatched.
+- Out for delivery.
+- Delivered.
+- Delivery exception.
+- Order cancelled.
+- Refund initiated.
+- Refund completed.
+
+Optional marketing automations:
+
+- Cart abandonment.
+- Promotional offers.
+- Repeat-purchase reminders.
+- Customer re-engagement.
+
+Keep optional marketing automations disabled by default.
+
+Require appropriate consent and approved templates.
+
+Provide:
+
+- Opt-in records.
+- Opt-out handling.
+- Suppression lists.
+- Message frequency limits.
+- Quiet hours.
+- Scheduled sending.
+- Failed message retries.
+- Duplicate message prevention.
+- Manual approval where appropriate.
+
+Do not send abandoned-cart or promotional messages indiscriminately.
+
+Do not assume all customers have agreed to marketing.
+
+Do not create automated messages based on inferred medical conditions or menstrual information.
+
+---
+
+## 31. MASTER AUTOMATION ENGINE
+
+Create a visual automation configuration interface.
+
+Use a simple structure:
+
+WHEN THIS HAPPENS
+
+IF THESE CONDITIONS ARE TRUE
+
+PERFORM THIS ACTION
+
+Example automation:
+
+WHEN:
+
+Online payment is verified and captured.
+
+IF:
+
+Order stock is reserved and the order is eligible for fulfilment.
+
+THEN:
+
+- Mark payment confirmed.
+- Update the order status.
+- Create a packing task.
+- Send an approved confirmation message when permitted.
+- Notify operations staff.
+
+Another example:
+
+WHEN:
+
+Shiprocket confirms shipment dispatch.
+
+THEN:
+
+- Update shipment status.
+- Store tracking details.
+- Update the customer order timeline.
+- Send the approved shipping message when permitted.
+
+Another example:
+
+WHEN:
+
+Inventory drops below the configured threshold.
+
+THEN:
+
+- Notify the Super Admin.
+- Add the item to the low-stock dashboard.
+
+Use durable background jobs.
+
+Do not rely on browser tabs remaining open.
+
+Every automation must support:
+
+- Enable.
+- Disable.
+- Execution history.
+- Failure details.
+- Retry.
+- Manual review.
+- Duplicate prevention.
+
+Provide safe manual processing when automation is disabled or an external service is unavailable.
+
+Do not automatically purchase shipping services, issue refunds or send marketing campaigns without the configured authorization and appropriate safeguards.
+
+---
+
+## 32. COUPONS, OFFERS & DISCOUNTS
+
+Create a complete promotions management module.
+
+Support:
+
+- Percentage discounts.
+- Fixed-amount discounts.
+- Product-specific coupons.
+- Combination-specific coupons.
+- Minimum order values.
+- Usage limits.
+- Start and expiration dates.
+- Eligibility rules.
+- Free shipping offers where configured.
+
+Provide a preview of the discount calculation.
+
+Use server-side validation.
+
+Prevent expired, invalid or unauthorized coupons from being applied.
+
+Do not invent default promotions.
+
+Do not change confirmed selling prices automatically when introducing a coupon.
+
+---
+
+## 33. WEBSITE CONTENT MANAGEMENT
+
+Create a lightweight content management interface for the existing HappiMe website.
+
+Allow the Super Admin to manage approved editable content without modifying source code.
+
+Support:
+
+- Hero emotional hooks.
+- Product taglines.
+- Section descriptions.
+- Product information.
+- Product imagery.
+- Promotional announcements.
+- Marquee text.
+- Combination descriptions.
+- Contact information.
+- Business policies.
+- Footer information.
+- SEO titles and descriptions.
+
+Provide:
+
+- Draft saving.
+- Preview.
+- Publishing.
+- Revision history.
+- Rollback of individual content records.
+- Required validation.
+
+Do not allow uncontrolled arbitrary script or HTML injection through content fields.
+
+Preserve the existing website layouts and animation structure.
+
+Maintain the exact approved client-supplied ingredient content and its publication-approval status.
+
+Do not automatically publish unverified health claims.
+
+---
+
+## 34. INTEGRATION CENTRE — EASY CONNECTION EXPERIENCE
+
+Create one dedicated Integration Centre.
+
+Display separate professionally designed integration cards for:
+
+WooCommerce.
+
+Razorpay.
+
+Shiprocket.
+
+WhatsApp Cloud API.
+
+Optional future Shopify integration.
+
+Each card must display:
+
+- Provider name.
+- Integration purpose.
+- Connection status.
+- Configure button.
+- Test Connection button.
+- Last successful synchronisation.
+- Webhook health.
+- Applicable errors.
+- Setup guide.
+- Disconnect or disable controls.
+
+Use actual integration states:
+
+Not Configured.
+
+Testing.
+
+Connected.
+
+Action Required.
+
+Degraded.
+
+Disconnected.
+
+Do not show Connected when credentials are missing.
+
+Provide a guided setup experience suitable for a business owner without advanced technical knowledge.
+
+Store credentials securely on the server.
+
+Mask existing sensitive credentials.
+
+Allow rotation or replacement without exposing their full value.
+
+Require appropriate Super Admin authorization for credential changes and integration disconnections.
+
+Before switching or disconnecting an active provider, warn about pending orders and in-progress operations.
+
+---
+
+## 35. DATABASE & DATA OWNERSHIP
+
+Use WooCommerce for authoritative commerce records.
+
+Use a properly structured supporting database or custom tables for additional operational data where necessary.
+
+Supporting records may include:
+
+- Integration configuration.
+- Encrypted credentials or secret references.
+- Staff permission mappings.
+- WhatsApp conversations.
+- Message templates.
+- Communication consent.
+- Automation rules.
+- Automation executions.
+- Webhook events.
+- Shipment mappings.
+- Payment reconciliation metadata.
+- Audit logs.
+- Content revisions.
+- Background jobs.
+
+Use stable identifiers and clear relationships.
+
+Implement:
+
+- Database migrations.
+- Unique constraints.
+- Referential integrity where supported.
+- Transactional updates.
+- Indexed search fields.
+- Data retention policies.
+- Reliable backups.
+
+Do not create unnecessary duplicated copies of customer and order information.
+
+Do not use browser localStorage as the production database.
+
+Demo data must never be mixed with real production records.
+
+---
+
+## 36. SECURE WEBHOOK INFRASTRUCTURE
+
+Create secure webhook handlers for:
+
+- WooCommerce.
+- Razorpay.
+- Shiprocket.
+- Meta WhatsApp.
+
+Use each provider's documented authentication or signature-verification method.
+
+Validate raw request signatures where required.
+
+Implement:
+
+- Event deduplication.
+- Idempotent processing.
+- Replay protection where supported.
+- Durable event storage.
+- Background processing.
+- Retry with backoff.
+- Failed-event queue.
+- Reconciliation jobs.
+- Event monitoring.
+
+Do not trust an incoming webhook merely because it claims to originate from a particular provider.
+
+Never update payment, shipment or order status using unverified events.
+
+Handle out-of-order notifications correctly.
+
+Store only necessary webhook data.
+
+Redact sensitive personal and credential information from logs.
+
+---
+
+## 37. SUPER ADMIN SECURITY — NON-NEGOTIABLE
+
+Implement production-grade security controls.
+
+Required:
+
+- HTTPS.
+- Server-side authentication.
+- Role-based authorization.
+- Multi-factor authentication.
+- Secure password hashing through supported authentication mechanisms.
+- Secure session cookies.
+- CSRF protection where applicable.
+- Restrictive CORS configuration.
+- Input validation.
+- Output encoding.
+- Rate limiting.
+- SQL injection prevention.
+- Cross-site scripting prevention.
+- Object-level authorization.
+- Secure file-upload validation.
+- Credential encryption.
+- Secret rotation.
+- Security audit logging.
+- Dependency security checks.
+
+Do not expose:
+
+- WooCommerce privileged API keys.
+- Razorpay API secrets.
+- Shiprocket credentials.
+- Meta access tokens.
+- WhatsApp app secrets.
+- Database passwords.
+- Encryption keys.
+
+Never store secrets in frontend environment variables, public repositories or client-side code.
+
+Restrict integration URLs to approved destinations or validate them against server-side request forgery risks.
+
+Use least-privilege service accounts.
+
+Require reauthentication for highly sensitive changes where appropriate.
+
+Protect customer personal information and financial records.
+
+---
+
+## 38. AUDIT LOGS & ADMIN ACTIVITY HISTORY
+
+Maintain a tamper-resistant administrative activity history.
+
+Record:
+
+- Administrator login events.
+- Failed authentication attempts.
+- Product updates.
+- Pricing changes.
+- Inventory adjustments.
+- Order status changes.
+- Refund actions.
+- Shipment creation.
+- Staff invitations.
+- Permission changes.
+- Integration configuration changes.
+- Content publication.
+- Automation changes.
+
+Each event should record:
+
+- Authorized actor.
+- Action performed.
+- Affected record.
+- Timestamp.
+- Relevant previous and updated values where appropriate.
+- Outcome.
+
+Do not log passwords, complete access tokens or unnecessary customer data.
+
+Restrict audit-log access.
+
+Do not allow ordinary administrators to silently delete their own audit history.
+
+---
+
+## 39. ANALYTICS & FINANCIAL REPORTING
+
+Create a comprehensive reporting centre.
+
+Support:
+
+- Sales reports.
+- Product performance.
+- Variant performance.
+- Combination performance.
+- Customer reports.
+- Inventory reports.
+- Payment reports.
+- Refund reports.
+- COD reconciliation.
+- Shipping expense reports.
+- Courier performance.
+- Returns and RTO reports.
+- WhatsApp messaging activity.
+- Promotional performance.
+
+Provide CSV and spreadsheet-compatible exports.
+
+Support appropriate access permissions and date filters.
+
+Prevent spreadsheet formula injection in exported user-supplied fields.
+
+Allow the owner to configure verified product costs and operational expenses.
+
+Calculate profit estimates only when the necessary cost data exists.
+
+Distinguish gross revenue, net revenue, gateway fees, shipping expenses, refunds, taxes and estimated profit.
+
+Do not invent profit margins or actual business expenses.
+
+---
+
+## 40. NOTIFICATION CENTRE
+
+Create an in-app administrative notification centre.
+
+Notify appropriate staff about:
+
+- New orders.
+- Payment confirmations.
+- Failed payments.
+- Orders requiring packing.
+- Pending shipment actions.
+- Delivery exceptions.
+- Returns.
+- Refund requests.
+- Low inventory.
+- Upcoming stock expiry.
+- Incoming customer messages.
+- Integration failures.
+- Webhook failures.
+- Backup failures.
+- Important security events.
+
+Allow notifications to be marked read and filtered.
+
+Group repetitive notifications appropriately.
+
+Provide direct links to the relevant administrative record.
+
+Do not expose sensitive customer details in unnecessary notifications.
+
+---
+
+## 41. EASY DAILY OPERATIONS
+
+Optimise the administration panel for minimum manual effort.
+
+Create a dedicated Today or Needs Attention dashboard.
+
+Show:
+
+- New orders to review.
+- Orders to pack.
+- Shipments awaiting pickup.
+- Customer messages awaiting reply.
+- Payments requiring reconciliation.
+- Refunds requiring review.
+- Inventory alerts.
+- Integration problems.
+
+Provide contextual quick actions.
+
+For example:
+
+Confirm Order.
+
+Mark Packed.
+
+Create Shipment.
+
+Download Label.
+
+Reply to Customer.
+
+Review Payment.
+
+Do not force staff to open multiple forms for routine status changes.
+
+Use intelligent defaults based on saved business configuration.
+
+Require additional confirmation only where the operation has meaningful financial, security or fulfilment consequences.
+
+Preserve complete auditability.
+
+---
+
+## 42. ALL-DEVICE ADMIN RESPONSIVENESS
+
+The administration panel must work beautifully across:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android smartphones.
+- iPhones.
+
+Create a native-style mobile administrative experience.
+
+Allow the business owner to manage orders, review customers, monitor shipping and respond to WhatsApp messages directly from a smartphone.
+
+On mobile:
+
+- Use a compact navigation drawer.
+- Provide touch-friendly controls.
+- Adapt wide data tables to readable summaries.
+- Use appropriate filters and search.
+- Keep critical actions accessible.
+- Avoid horizontal page overflow.
+
+Preserve readable text and professional alignment.
+
+Use the latest HappiMe rounded-button design language.
+
+Target lightweight, smooth performance.
+
+Do not introduce unnecessary dashboard animations that interfere with everyday business operations.
+
+---
+
+## 43. BACKUP, RESTORE & SYSTEM HEALTH
+
+Create a system-health dashboard.
+
+Display:
+
+- Commerce backend connectivity.
+- Database status.
+- Payment gateway connectivity.
+- Shiprocket connectivity.
+- WhatsApp connectivity.
+- Webhook health.
+- Background-job health.
+- Pending synchronisation tasks.
+- Recent integration errors.
+- Backup status.
+- Last successful backup.
+
+Implement an appropriate backup strategy.
+
+Include:
+
+- Database backups.
+- Configuration backups.
+- Required media and product assets.
+- Secure backup storage.
+- Documented restoration procedures.
+
+Keep credential backups protected.
+
+Test restoration in a non-production environment.
+
+Do not provide a misleading backup status when no backup system has been configured.
+
+Require strong confirmation before any destructive restore operation.
+
+Do not create a one-click public database reset feature.
+
+---
+
+## 44. BUSINESS SETTINGS
+
+Allow the Super Admin to configure:
+
+- Business name.
+- Contact details.
+- Business address.
+- Support email.
+- Support phone number.
+- WhatsApp support number.
+- Currency.
+- Timezone.
+- Order numbering settings.
+- Invoice information.
+- GST details where applicable.
+- FSSAI and required product disclosures where applicable.
+- Shipping policies.
+- Cancellation policies.
+- Return policies.
+- Payment settings.
+- Notification preferences.
+- Warehouse configuration.
+
+Default currency:
+
+INR.
+
+Default business timezone:
+
+Asia/Kolkata.
+
+Do not fabricate GSTIN, FSSAI registration, business addresses or legal information.
+
+Allow the authorized business owner to enter verified information.
+
+Preserve applicable food-product disclosures and consumer information throughout the shopping experience.
+
+---
+
+## 45. FREE-FIRST DEPLOYMENT STRATEGY
+
+Provide a deployment architecture that minimises recurring software costs.
+
+Prefer:
+
+- Self-hosted WordPress.
+- WooCommerce free core.
+- MySQL or MariaDB.
+- Open-source frontend components.
+- Open-source charting tools.
+- Existing compatible backend framework.
+- Direct official service integrations.
+- Self-hosted administrative software.
+- Free SSL certificates where supported.
+
+Do not make the system dependent on an unnecessary paid SaaS dashboard builder.
+
+Do not require paid WhatsApp middleware if a direct official API integration meets the business requirements.
+
+Do not assume that hosting, logistics, messaging, transaction processing or commercial support are permanently free.
+
+Provide documentation identifying:
+
+- Free software components.
+- Required infrastructure.
+- Potential hosting costs.
+- Payment-processing charges.
+- Shipping charges.
+- WhatsApp messaging charges.
+- Optional paid services.
+
+Support self-hosted deployment using suitable existing hosting or a properly configured server.
+
+Do not activate external paid resources without the owner's authorization.
+
+---
+
+## 46. GOOGLE AI STUDIO IMPLEMENTATION REQUIREMENTS
+
+Inspect the actual existing HappiMe project before implementation.
+
+Identify:
+
+- Frontend framework.
+- Existing state-management architecture.
+- Existing shopping components.
+- Current checkout flow.
+- Available server-side runtime.
+- Existing database configuration.
+- Authentication capabilities.
+- Environment-variable support.
+- Deployment capabilities.
+
+Do not assume the current project already includes a production backend.
+
+If the current Google AI Studio environment cannot host all required infrastructure, generate the required deployable backend code and installation configuration separately.
+
+Clearly explain how to connect the existing frontend to that backend.
+
+Provide the necessary:
+
+- Frontend integration code.
+- Admin application code.
+- Server-side API routes.
+- WooCommerce extension code where needed.
+- Database migrations.
+- Background-job configuration.
+- Webhook handlers.
+- Environment variable template.
+- Deployment documentation.
+- Setup instructions.
+- Security configuration.
+- Test suite.
+
+Use placeholder environment-variable names, not actual secrets.
+
+Do not stop at a dashboard mockup.
+
+Do not falsely claim that external accounts, databases or payment gateways have been connected.
+
+---
+
+## 47. GUIDED INITIAL SETUP WIZARD
+
+When the Super Admin first accesses the system, provide a simple guided setup process.
+
+STEP 01:
+
+Securely create the initial administrator.
+
+STEP 02:
+
+Connect the WordPress and WooCommerce backend.
+
+STEP 03:
+
+Validate or import the six HappiMe individual product variants.
+
+STEP 04:
+
+Configure the four combination records.
+
+STEP 05:
+
+Enter stock, packaging, weight and business information.
+
+STEP 06:
+
+Connect and test Razorpay.
+
+STEP 07:
+
+Connect and test Shiprocket.
+
+STEP 08:
+
+Connect and test WhatsApp Cloud API.
+
+STEP 09:
+
+Configure approved notifications and automation rules.
+
+STEP 10:
+
+Perform complete test-order validation.
+
+STEP 11:
+
+Review security and deployment readiness.
+
+STEP 12:
+
+Allow authorized transition to live operation.
+
+Allow incomplete optional integrations to be configured later.
+
+Do not activate real payments, shipping bookings or customer notifications before the relevant setup and authorization are complete.
+
+---
+
+## 48. DEVELOPMENT, TEST & PRODUCTION ENVIRONMENTS
+
+Maintain clearly separated environments.
+
+Development:
+
+Local or isolated development configuration.
+
+Test:
+
+Provider test modes where available, synthetic customers and test orders.
+
+Production:
+
+Verified live merchant accounts, real inventory and approved business configuration.
+
+Do not mix test transactions with actual sales reports.
+
+Do not send test WhatsApp messages to real customers without authorization.
+
+Do not accidentally generate real chargeable shipping labels during automated testing.
+
+Use test fixtures and provider-supported testing mechanisms.
+
+Clearly label test-mode operations throughout the administration panel.
+
+---
+
+## 49. COMPLETE END-TO-END TESTING
+
+Test the actual complete customer journey.
+
+Required tests:
+
+- Customer registration.
+- Guest checkout.
+- Customer login.
+- Customer order privacy.
+- All six product variants.
+- All four combinations.
+- Correct product pricing.
+- Cart quantity calculations.
+- Inventory reservation.
+- Concurrent checkout requests.
+- Out-of-stock handling.
+- Coupon validation.
+- Online payment success.
+- Online payment failure.
+- Payment cancellation.
+- Duplicate payment webhooks.
+- Partial refunds.
+- Full refunds.
+- COD orders.
+- Shiprocket connection.
+- Shipment creation.
+- Duplicate shipment prevention.
+- Tracking updates.
+- Shipping-label generation.
+- WhatsApp connection.
+- Approved notification sending.
+- Customer opt-outs.
+- WhatsApp delivery-status updates.
+- Failed automation retries.
+- Administrator authentication.
+- Staff permission enforcement.
+- Unauthorized API access prevention.
+- Backup and restoration.
+- Mobile responsiveness.
+
+Distinguish automated tests, simulated provider tests and real provider integration tests.
+
+Do not claim successful testing of external systems that have not been configured.
+
+---
+
+## 50. FINAL IMPLEMENTATION SEQUENCE
+
+Implement the system in a controlled dependency order.
+
+PHASE 01:
+
+Inspect and preserve the existing website.
+
+PHASE 02:
+
+Establish the commerce backend and secure server API.
+
+PHASE 03:
+
+Implement authentication, permissions and database configuration.
+
+PHASE 04:
+
+Synchronise products, variants, combinations and inventory.
+
+PHASE 05:
+
+Implement the core Super Admin interface.
+
+PHASE 06:
+
+Connect customer cart, checkout and order creation.
+
+PHASE 07:
+
+Implement Razorpay and COD workflows.
+
+PHASE 08:
+
+Implement Shiprocket integration and shipment tracking.
+
+PHASE 09:
+
+Implement WhatsApp Cloud API and customer support.
+
+PHASE 10:
+
+Implement automation, analytics, reports and content management.
+
+PHASE 11:
+
+Implement security hardening, logging, backups and deployment documentation.
+
+PHASE 12:
+
+Perform complete testing and identify remaining launch requirements.
+
+Keep the project functional between implementation stages.
+
+Do not destroy the working customer-facing website to build the administration system.
+
+---
+
+## 51. FINAL ACCEPTANCE CRITERIA
+
+The implementation is successful only when:
+
+- The existing HappiMe website remains visually intact.
+- A protected Super Admin Panel exists.
+- Real commerce data can be managed.
+- Orders persist in a reliable backend.
+- Product prices synchronise correctly.
+- Inventory remains accurate.
+- Customer data remains secure.
+- Payment verification works.
+- Refunds are handled correctly.
+- Shiprocket operations work when configured.
+- WhatsApp messaging works when configured.
+- Automated actions are reliable and auditable.
+- Staff permissions are enforced on the server.
+- All six product variants remain accurate.
+- All four combination configurations remain accurate.
+- The administration panel works across desktop and mobile.
+- No unnecessary paid software subscription is mandatory.
+- The system can be deployed and maintained independently.
+
+Do not present incomplete functionality as production-ready.
+
+---
+
+## 52. FINAL DELIVERABLES
+
+Provide:
+
+1. Complete Super Admin application.
+2. Secure commerce backend integration.
+3. WooCommerce connection architecture.
+4. Product and inventory management.
+5. Customer management.
+6. Order management.
+7. Razorpay integration.
+8. COD management.
+9. Shiprocket integration.
+10. WhatsApp Cloud API integration.
+11. Shared WhatsApp inbox.
+12. Automation engine.
+13. Website content management.
+14. Analytics and reporting.
+15. Staff permissions.
+16. Audit logs.
+17. Backup and system health.
+18. Environment configuration template.
+19. Deployment guide.
+20. Owner-friendly setup documentation.
+21. Actual test report.
+22. List of remaining external credentials and approvals required.
+
+FINAL DIRECTIVE:
+
+Build HappiMe into a fully manageable e-commerce business platform.
+
+Give the Super Admin maximum control through one beautifully designed, secure and easy-to-use command centre.
+
+Preserve the existing premium customer-facing experience.
+
+Use WooCommerce as the preferred free and open-source commerce foundation.
+
+Use official integrations for payments, logistics and WhatsApp.
+
+Minimise unnecessary recurring software subscriptions.
+
+Do not create fake functionality.
+
+Do not generate a static dashboard and claim that the backend is complete.
+
+Implement the actual deployable architecture, functional modules and secure integrations.
+
+FINAL QUALITY PRIORITY:
+
+ONE CENTRAL ADMIN PANEL
+
++ MAXIMUM BUSINESS CONTROL
+
++ MINIMUM MANUAL EFFORT
+
++ FREE-FIRST ARCHITECTURE
+
++ SECURE BACKEND
+
++ REAL ORDER MANAGEMENT
+
++ ACCURATE INVENTORY
+
++ VERIFIED PAYMENTS
+
++ SHIPROCKET FULFILMENT
+
++ OFFICIAL WHATSAPP INTEGRATION
+
++ BUSINESS AUTOMATION
+
++ PREMIUM RESPONSIVE UI/UX
+
++ COMPLETE DATA OWNERSHIP
+
+Implement now within the existing HappiMe project.

@@ -1,0 +1,1198 @@
+# HappiMe — ULTRA MASTER PROMPT
+## SECURE SUPER ADMIN LOGIN, EASY INTEGRATION SETUP & COMPLETE WOOCOMMERCE IMPLEMENTATION
+
+### Existing Project Continuation | Zero Unnecessary Setup Barriers | Central Business Management
+
+---
+
+## 01. PRIMARY OBJECTIVE
+
+Act as an enterprise software architect, senior full-stack developer, WordPress and WooCommerce integration specialist, cybersecurity engineer, database architect, advanced UI/UX designer and business automation specialist.
+
+Continue developing the existing HappiMe Super Admin Panel.
+
+The previous implementation currently requests numerous environment variables before allowing the owner to access the application.
+
+This creates an unnecessary setup barrier because WooCommerce, Razorpay, Shiprocket and WhatsApp Business accounts may not yet be configured.
+
+Redesign the configuration architecture so the public website and securely provisioned Super Admin Panel can operate before optional external integrations are connected.
+
+The owner must be able to log in first and subsequently configure external integrations through a beautifully designed Integration Centre inside the administration panel.
+
+Preserve all previously requested administration modules.
+
+Do not rebuild the customer-facing website.
+
+---
+
+## 02. REMOVE THE MANDATORY EXTERNAL INTEGRATION SETUP BARRIER
+
+Inspect the current environment-variable configuration, startup validation and application initialization logic.
+
+The application currently requests variables related to:
+
+- HappiMe application configuration.
+- Database path.
+- Backup directory.
+- Encryption key.
+- Initial administrator provisioning.
+- WooCommerce store URL.
+- WooCommerce consumer key.
+- WooCommerce consumer secret.
+- WooCommerce webhook secret.
+- Razorpay mode.
+- Razorpay API credentials.
+- Razorpay webhook secret.
+- Shiprocket API credentials.
+- Shiprocket webhook token.
+- WhatsApp API version.
+- WhatsApp application identifiers.
+- WhatsApp Business Account ID.
+- WhatsApp phone number ID.
+- WhatsApp access token.
+- WhatsApp application secret.
+- WhatsApp webhook verification token.
+
+Separate mandatory infrastructure configuration from optional external-service configuration.
+
+Do not require every external integration credential before application startup.
+
+WooCommerce, Razorpay, Shiprocket and WhatsApp credentials must become individually configurable after authenticated Super Admin login.
+
+Missing external integration credentials must not prevent the public website from loading.
+
+Missing external integration credentials must not prevent a properly provisioned Super Admin from accessing the administration panel.
+
+Only disable the specific functionality that depends on an unavailable integration.
+
+Do not create fake credentials or fake connected states.
+
+---
+
+## 03. MINIMUM REQUIRED INFRASTRUCTURE CONFIGURATION
+
+Retain only genuinely required infrastructure settings in the server-side environment or secure hosting configuration.
+
+These may include:
+
+- Database connection or durable storage configuration.
+- Encryption master key.
+- Session-signing secret.
+- Trusted application origins.
+- Initial administrator provisioning secret.
+
+Inspect the actual existing server architecture before determining the exact environment-variable names.
+
+For development, use safe defaults for non-sensitive paths where appropriate.
+
+Do not require the owner to manually enter database and backup paths if suitable development defaults can be determined safely.
+
+Do not use ephemeral filesystem storage as the sole production database or backup location.
+
+If the application is deployed in a serverless or ephemeral environment, use a suitable persistent database and durable backup storage.
+
+Generate cryptographically secure infrastructure secrets through an appropriate secure setup process.
+
+Never use predictable encryption keys or hardcoded production secrets.
+
+Keep encryption keys separate from encrypted credential records.
+
+Never expose infrastructure secrets through public APIs, frontend JavaScript or the Integration Centre.
+
+---
+
+## 04. CREATE THE INITIAL SUPER ADMIN ACCOUNT
+
+Create one initial Super Admin account.
+
+Initial login ID:
+
+happime.admin
+
+Account display name:
+
+HappiMe Super Admin
+
+Role:
+
+SUPER_ADMIN
+
+The owner will provide a temporary initial password through the secure server-side bootstrap mechanism.
+
+Do not hardcode the temporary password inside source code.
+
+Do not store the password in frontend JavaScript.
+
+Do not store plaintext passwords in the database.
+
+Use a strong supported password-hashing mechanism such as Argon2id or an appropriately configured bcrypt implementation.
+
+Create the initial administrator only if no authorized initial administrator already exists.
+
+Use a one-time, securely authenticated provisioning process.
+
+After successful initial account creation:
+
+- Disable the bootstrap process.
+- Require the administrator to change the temporary password after the first successful login.
+- Prevent normal administrative operations until the required password change is completed.
+- Allow secure administrator recovery configuration.
+- Support multi-factor authentication.
+
+Do not expose an unrestricted public Create Super Admin endpoint.
+
+Do not recreate or reset the administrator account on every application restart.
+
+Preserve administrator credentials securely across deployments and restarts.
+
+---
+
+## 05. ADD A DISCREET ADMIN LOGIN LINK TO THE FOOTER
+
+Modify only the existing footer's bottom utility area.
+
+Add a small text link:
+
+Admin Login
+
+Include an optional small lock icon.
+
+Position the link near the existing copyright and legal-information area.
+
+The link should feel like a subtle administrative utility, not a primary customer-facing navigation item.
+
+Visual requirements:
+
+- Small, professionally readable typography.
+- Muted brand-compatible text colour.
+- No large filled button.
+- No promotional treatment.
+- No attention-grabbing animation.
+- No unnecessary decoration.
+- No change to the existing footer architecture.
+
+On hover, gently increase the text emphasis.
+
+Maintain sufficient accessibility contrast and visible keyboard focus.
+
+The link should navigate to:
+
+/admin/login
+
+Do not add Admin Login to the main website header.
+
+Do not add it to the permanent mobile customer navigation.
+
+The discreet appearance is only a visual decision and must not be treated as a security mechanism.
+
+---
+
+## 06. PREMIUM ADMIN LOGIN PAGE
+
+Create a beautiful and minimal HappiMe Admin Login interface.
+
+Use the existing HappiMe brand identity:
+
+Deep Teal — #0B6477.
+
+Peach Pink — #F7B5AD.
+
+Dark Teal — #073D49.
+
+Use a clean premium neutral background with a restrained brand accent.
+
+Display:
+
+HappiMe
+
+Super Admin
+
+Your business. One little space.
+
+Create the following input fields:
+
+- Admin Login ID.
+- Password.
+
+Include:
+
+- Show or hide password control.
+- Secure Sign In button.
+- Forgot Password functionality when recovery is configured.
+- Appropriate authentication error messages.
+- Loading feedback.
+- Accessible input labels.
+- Keyboard navigation.
+
+Use premium rounded input fields and a beautifully designed capsule-shaped Sign In button.
+
+Do not display the initial password or administrator credentials as placeholders.
+
+Do not include visible demo login credentials.
+
+Do not display sensitive authentication details in error messages.
+
+The login experience must be beautifully responsive across desktop, tablet and mobile.
+
+---
+
+## 07. AUTHENTICATION AND ADMIN REDIRECTION
+
+When the administrator clicks Sign In:
+
+1. Submit credentials securely to the server.
+2. Validate credentials using the authoritative authentication system.
+3. Enforce authentication rate limits.
+4. Create a secure authenticated session after successful verification.
+5. Require the initial password change if necessary.
+6. Redirect the authenticated administrator to the Super Admin dashboard.
+
+Protected dashboard route:
+
+/admin
+
+If an unauthenticated visitor attempts to access any administrative route, redirect to the secure admin login page.
+
+If an unauthorized user attempts to access an administrative API, return the appropriate authorization error.
+
+Do not rely only on frontend route guards.
+
+Enforce all permissions on the server.
+
+Use secure session cookies and appropriate CSRF protections.
+
+Do not store privileged administrator authentication tokens in insecure browser storage.
+
+After logout, invalidate the authenticated session correctly.
+
+---
+
+## 08. ADMIN DASHBOARD AFTER FIRST LOGIN
+
+After successful authentication and completion of the required password change, display the existing HappiMe Super Admin Command Centre.
+
+Preserve all previously requested modules:
+
+- Dashboard.
+- Orders.
+- Products.
+- Inventory.
+- Combos.
+- Customers.
+- Payments.
+- Refunds.
+- Shipping.
+- Returns and RTO.
+- WhatsApp.
+- Coupons and Offers.
+- Website Content.
+- Analytics.
+- Integration Centre.
+- Automation Centre.
+- Team and Permissions.
+- Business Settings.
+- Audit Logs.
+- System Health.
+
+If WooCommerce has not yet been connected, display a clean onboarding state.
+
+Example:
+
+Welcome to HappiMe.
+
+Let's get your business connected.
+
+Provide a primary action:
+
+Connect WooCommerce
+
+Do not display fabricated orders, customers, revenue, payments or stock records.
+
+Allow the administrator to explore available modules and complete setup without entering all external API credentials immediately.
+
+---
+
+## 09. COMPLETE INTEGRATION CENTRE
+
+Create a dedicated administration page:
+
+/admin/integrations
+
+This page must provide an easy-to-use connection management system.
+
+Create four primary integration cards:
+
+01 — WooCommerce.
+
+02 — Razorpay.
+
+03 — Shiprocket.
+
+04 — WhatsApp Business Cloud API.
+
+Each integration card must include:
+
+- Official provider name.
+- Appropriate provider logo or approved visual identity.
+- Short explanation.
+- Actual connection status.
+- Configure action.
+- Test Connection action.
+- Setup instructions.
+- Last successful connection time.
+- Last synchronisation time.
+- Relevant error information.
+- Enable or disable functionality.
+- Credential replacement functionality.
+
+Use actual status values:
+
+Not Configured.
+
+Testing Connection.
+
+Connected.
+
+Action Required.
+
+Connection Failed.
+
+Disabled.
+
+Never mark a service connected without a successful authenticated provider API request.
+
+Use modern rounded cards, refined typography, beautifully designed controls and clear visual hierarchy.
+
+---
+
+## 10. SECURE DYNAMIC INTEGRATION CREDENTIAL MANAGEMENT
+
+Implement server-side encrypted storage for external-service integration credentials.
+
+The Super Admin must be able to enter and update credentials through the Integration Centre without modifying source code or redeploying the website.
+
+Store sensitive values using authenticated encryption with a securely managed server-side encryption key.
+
+Store only appropriate encrypted credential records or secure secret references in the database.
+
+Do not store credentials in:
+
+- Browser localStorage.
+- Browser sessionStorage.
+- Frontend source code.
+- Public configuration endpoints.
+- Public Git repositories.
+- Unencrypted database records.
+- Application logs.
+
+When existing credentials are displayed, show only masked values.
+
+Provide replacement and rotation controls rather than returning the original complete secret to the browser.
+
+Require Super Admin permission and appropriate reauthentication for sensitive integration changes.
+
+Record integration modifications in the audit log without recording the secret values.
+
+Changes should become effective through the server-side integration configuration without requiring a complete website rebuild.
+
+---
+
+## 11. OPTIONAL ENVIRONMENT VARIABLES
+
+Retain support for server-side environment-variable configuration where useful for deployment and infrastructure management.
+
+However, optional external integration variables must not trigger application startup failure.
+
+Treat the following categories as optional until configured:
+
+WooCommerce credentials.
+
+Razorpay credentials.
+
+Shiprocket credentials.
+
+WhatsApp credentials.
+
+Establish a clear configuration precedence between securely stored administrator configuration and environment-provided configuration.
+
+Avoid conflicting credentials from multiple sources.
+
+Display the active configuration source without exposing sensitive values.
+
+Do not repeatedly open the mandatory environment-variable entry dialog for optional integration services.
+
+If Google AI Studio has generated mandatory secret declarations for these optional services, update the relevant declarations and application logic accordingly.
+
+Do not bypass the hosting environment's actual security requirements.
+
+---
+
+## 12. WOOCOMMERCE — PRIMARY COMMERCE BACKEND
+
+WooCommerce is the preferred and primary commerce engine for HappiMe.
+
+Implement WooCommerce as the authoritative system for:
+
+- Products.
+- Product variations.
+- Prices.
+- Stock.
+- Customers.
+- Orders.
+- Coupons.
+- Commerce taxes.
+- Shipping configuration.
+- Refund records.
+- Commerce order statuses.
+
+Use a real WordPress and WooCommerce installation.
+
+Do not create a fake WooCommerce dashboard.
+
+Do not simulate WooCommerce connection success.
+
+Do not rebuild WooCommerce unnecessarily.
+
+Do not require the owner to purchase Shopify or a paid e-commerce platform subscription.
+
+The existing HappiMe website must remain the premium custom frontend.
+
+WooCommerce must operate as a headless commerce backend where compatible.
+
+---
+
+## 13. EASY WOOCOMMERCE CONNECTION WIZARD
+
+When the owner clicks Configure WooCommerce, open a professionally designed guided connection interface.
+
+Required fields:
+
+1. WooCommerce Store URL.
+
+2. Consumer Key.
+
+3. Consumer Secret.
+
+4. Webhook configuration where applicable.
+
+Example store URL:
+
+https://store.example.com
+
+The example is a placeholder only.
+
+Use an existing real WooCommerce installation supplied by the owner.
+
+Include a step-by-step guide for obtaining WooCommerce API credentials.
+
+Step 1:
+
+Log in to WordPress Admin.
+
+Step 2:
+
+Open WooCommerce.
+
+Step 3:
+
+Open Settings.
+
+Step 4:
+
+Open Advanced.
+
+Step 5:
+
+Open REST API.
+
+Step 6:
+
+Create a new API key.
+
+Step 7:
+
+Use HappiMe Super Admin Integration as its description.
+
+Step 8:
+
+Select an appropriate dedicated integration user with the required minimum permissions.
+
+Step 9:
+
+Select Read/Write access where required.
+
+Step 10:
+
+Generate the Consumer Key and Consumer Secret.
+
+Step 11:
+
+Enter those credentials securely into the HappiMe Integration Centre.
+
+Provide a Test Connection button.
+
+Validate the store URL using HTTPS and appropriate server-side request forgery protections.
+
+Do not allow arbitrary private-network destinations through the integration connection form.
+
+---
+
+## 14. REAL WOOCOMMERCE CONNECTION VALIDATION
+
+When the Super Admin clicks Test Connection:
+
+- Validate the entered store URL.
+- Establish a secure HTTPS connection.
+- Authenticate using the WooCommerce REST API credentials.
+- Verify that the supported WooCommerce API is available.
+- Verify required permissions.
+- Retrieve appropriate store information.
+- Test the required commerce capabilities safely.
+
+Use supported WooCommerce REST API endpoints such as the current wc/v3 endpoints where appropriate.
+
+Do not expose Consumer Key or Consumer Secret values in browser network responses or request URLs.
+
+Use secure server-to-server authentication.
+
+Do not create real orders or change live inventory merely to test the connection.
+
+Only display Connected after actual verification.
+
+If the connection fails, display understandable guidance.
+
+Examples:
+
+Invalid API credentials.
+
+WooCommerce is not installed.
+
+Store URL is incorrect.
+
+API permissions are insufficient.
+
+HTTPS configuration requires attention.
+
+Store server is unavailable.
+
+Never expose raw secrets or sensitive server internals in error messages.
+
+---
+
+## 15. WOOCOMMERCE STORE INSTALLATION GUIDANCE
+
+If the owner does not yet have a WooCommerce installation, display a separate setup checklist.
+
+Explain how to:
+
+1. Prepare suitable hosting with PHP and MySQL or MariaDB.
+
+2. Install WordPress.
+
+3. Install the free WooCommerce plugin.
+
+4. Complete basic store configuration.
+
+5. Configure India and INR.
+
+6. Generate the required API credentials.
+
+7. Connect the WooCommerce installation to HappiMe.
+
+8. Configure products and integrations.
+
+If the current application hosting environment cannot directly run WordPress and PHP, explain that WooCommerce must be deployed on a separate compatible hosting environment.
+
+Provide deployable installation documentation.
+
+Do not claim that WooCommerce has been installed without a functioning WordPress server.
+
+Do not require paid WooCommerce extensions unless explicitly approved and genuinely necessary.
+
+---
+
+## 16. SYNCHRONISE THE OFFICIAL HAPPIME PRODUCT CATALOGUE
+
+After WooCommerce connects successfully, provide a product synchronization wizard.
+
+The official HappiMe product configuration is:
+
+### Happy Calm Bites
+
+Trial Pack:
+
+- 10 Bites.
+- Pouch packaging.
+- ₹450.
+
+Little Ritual Pack:
+
+- 15 Bites.
+- Plastic jar packaging.
+- ₹649.
+
+Everyday Pack:
+
+- 28 Bites.
+- Plastic jar packaging.
+- ₹1,199.
+
+### Happy Period Bites
+
+Trial Pack:
+
+- 10 Bites.
+- Pouch packaging.
+- ₹499.
+
+Little Ritual Pack:
+
+- 15 Bites.
+- Plastic jar packaging.
+- ₹749.
+
+Everyday Pack:
+
+- 28 Bites.
+- Plastic jar packaging.
+- ₹1,499.
+
+Create or map two WooCommerce variable products, each containing three corresponding pack-size variations.
+
+Use stable variant and SKU mappings.
+
+Inspect existing WooCommerce products before creating new products.
+
+Do not create duplicate product records during repeated synchronization.
+
+Provide a preview showing:
+
+- Products to create.
+- Existing products to connect.
+- Variations to create.
+- Price differences.
+- Missing stock information.
+- Missing shipping dimensions.
+- Missing SKU mappings.
+
+Require administrator confirmation before importing or overwriting existing commerce data.
+
+Do not invent inventory quantities, product weights or other unconfirmed commercial data.
+
+---
+
+## 17. PRESERVE THE LATEST AUTHENTIC PRODUCT ASSETS
+
+Use the latest approved HappiMe packaging.
+
+Calm Bites:
+
+- Authentic Deep Teal jar.
+- Updated authentic Deep Teal pouch.
+- Approved silver foil wrappers.
+
+Period Bites:
+
+- Authentic pink jar.
+- Authentic pink pouch.
+- Approved silver foil wrappers.
+
+Both 15-bite and 28-bite products use plastic jar packaging.
+
+The 10-bite products use pouch packaging.
+
+Do not restore the old royal-blue Calm Bites packaging.
+
+Do not replace existing 3D models, animation textures or travelling-product assets with incompatible WooCommerce thumbnail images.
+
+Maintain separate asset mappings for commercial thumbnails and advanced frontend visualizations where necessary.
+
+---
+
+## 18. PRESERVE ALL FOUR COMBINATIONS
+
+Create or map the four existing HappiMe combinations.
+
+A Moment for Me.
+
+10 Calm + 10 Period = 20 individual bites.
+
+In the Middle of It All.
+
+15 Calm + 15 Period = 30 individual bites.
+
+A Month of Me.
+
+28 Calm + 28 Period = 56 individual bites.
+
+All of Me.
+
+One Calm jar containing 28 bites.
+
+Two Period pouches containing 10 bites each.
+
+28 Calm + 20 Period = 48 individual bites.
+
+Do not restore the incorrect 38-bite configuration.
+
+Keep combination prices independently configurable.
+
+Do not invent combination selling prices.
+
+Support component-level inventory management through a reliable free custom WooCommerce extension where required.
+
+Prevent the same physical stock from being counted twice.
+
+---
+
+## 19. REAL CUSTOMER WEBSITE CONNECTION
+
+Connect the existing HappiMe shopping experience to WooCommerce.
+
+Synchronise:
+
+- Product availability.
+- Current prices.
+- Pack-size selection.
+- Quantity selection.
+- Cart items.
+- Combination products.
+- Discounts.
+- Shipping information.
+- Taxes where configured.
+- Checkout.
+- Customer order records.
+
+Use supported WooCommerce Store API functionality where compatible.
+
+Use the secure server-side integration layer for privileged operations.
+
+Never expose privileged WooCommerce credentials to customers.
+
+Validate checkout totals on the server.
+
+Prevent overselling and invalid stock purchases.
+
+Preserve the existing premium visual shopping experience.
+
+Do not redirect customers to an ordinary WooCommerce storefront merely to browse products.
+
+Where payment gateway compatibility requires a secure checkout handoff, use the supported checkout mechanism and preserve correct order identity.
+
+---
+
+## 20. WOOCOMMERCE ORDER SYNCHRONISATION
+
+When a real customer places an order, the authoritative WooCommerce order must be accessible from the HappiMe Super Admin Panel.
+
+Display:
+
+- Order number.
+- Customer information.
+- Purchased products.
+- Pack sizes.
+- Quantities.
+- Order total.
+- Payment method.
+- Payment status.
+- Fulfilment status.
+- Shipment status.
+
+Allow authorized administrative actions through supported WooCommerce APIs.
+
+Synchronise eligible order updates back to WooCommerce.
+
+Use authenticated webhooks and periodic reconciliation where appropriate.
+
+Implement idempotent event processing.
+
+Prevent duplicated orders and repeated fulfilment actions.
+
+Do not create a separate competing commerce system.
+
+---
+
+## 21. RAZORPAY CONFIGURATION FROM ADMIN PANEL
+
+Create an easy Razorpay configuration form containing:
+
+- Mode: Test or Live.
+- Razorpay Key ID.
+- Razorpay Key Secret.
+- Webhook Secret.
+- Payment availability settings.
+
+Provide:
+
+- Setup instructions.
+- Save Configuration.
+- Test Connection.
+- Connection status.
+- Credential replacement.
+- Enable or disable payment gateway.
+
+Store sensitive credentials securely on the server.
+
+Keep Razorpay disabled until successfully configured.
+
+Do not block admin access because Razorpay credentials are missing.
+
+Integrate the supported WooCommerce-compatible payment flow.
+
+Verify payment amounts, order references, signatures and capture status on the server.
+
+Do not mark an order paid based solely on browser callbacks.
+
+Do not store raw card information or sensitive banking credentials.
+
+---
+
+## 22. SHIPROCKET CONFIGURATION FROM ADMIN PANEL
+
+Create an easy Shiprocket configuration form containing:
+
+- Shiprocket API user email.
+- Shiprocket API user password.
+- Webhook authentication token where supported.
+- Pickup location.
+- Warehouse information.
+- Default shipping settings.
+
+Provide:
+
+- Setup guide.
+- Test Connection.
+- Save Configuration.
+- Connection status.
+- Token management.
+- Credential replacement.
+
+Use the actual Shiprocket API.
+
+Handle token expiry securely.
+
+Once correctly connected, enable supported functionality for:
+
+- Pincode serviceability.
+- Courier comparison.
+- Shipping charges.
+- Shipment creation.
+- AWB assignment.
+- Pickup scheduling.
+- Shipping labels.
+- Manifests.
+- Tracking.
+- Returns.
+- NDR.
+- RTO.
+
+Do not generate real chargeable shipments without the configured authorization.
+
+Keep Shiprocket-dependent operations disabled until the integration is configured.
+
+The rest of the administration panel must remain accessible.
+
+---
+
+## 23. WHATSAPP BUSINESS CONFIGURATION FROM ADMIN PANEL
+
+Create a complete Meta WhatsApp Cloud API configuration interface.
+
+Allow the Super Admin to enter the required official account details:
+
+- Supported WhatsApp API version.
+- Meta App ID.
+- WhatsApp Business Account ID.
+- Phone Number ID.
+- Access Token.
+- App Secret.
+- Webhook Verification Token.
+
+Provide:
+
+- Guided setup.
+- Save Configuration.
+- Test Connection.
+- Webhook configuration instructions.
+- Approved template synchronization.
+- Test messaging to authorized recipients.
+- Connection health.
+- Credential replacement.
+
+Use official WhatsApp Business Cloud API functionality.
+
+Do not use unauthorized WhatsApp Web automation.
+
+Keep WhatsApp disabled until correctly configured.
+
+Preserve the previously requested WhatsApp inbox, customer support features and automation architecture.
+
+Respect customer consent, messaging policies and approved template requirements.
+
+Do not send test or promotional messages automatically.
+
+---
+
+## 24. INTEGRATION SETUP PROGRESS
+
+Add a beautiful Setup Progress interface inside the Super Admin dashboard.
+
+Show individually completed or incomplete setup steps:
+
+- Administrator account secured.
+- Database configured.
+- WooCommerce connected.
+- Product catalogue synchronized.
+- Inventory configured.
+- Payment gateway connected.
+- Shipping provider connected.
+- WhatsApp connected.
+- Business information configured.
+- Test order completed.
+- Production readiness reviewed.
+
+Allow optional services to be skipped and configured later.
+
+Do not require WhatsApp integration to operate the store.
+
+Do not require Shiprocket if an authorized alternative fulfilment process is configured.
+
+Only allow live order placement when an appropriate real commerce, payment and fulfilment configuration is ready.
+
+---
+
+## 25. SAFE BEHAVIOUR WHEN INTEGRATIONS ARE DISCONNECTED
+
+The public HappiMe website must continue displaying the approved brand experience.
+
+If WooCommerce is not connected:
+
+- Continue displaying the existing informational product catalogue.
+- Clearly distinguish locally configured catalogue content from live commerce data.
+- Do not accept unverified live orders.
+- Do not create fake payment confirmations.
+- Display an appropriate purchasing-unavailable message when required.
+
+If Razorpay is not connected:
+
+- Disable online payment methods.
+- Allow COD only when properly configured and authorized.
+
+If Shiprocket is not connected:
+
+- Disable Shiprocket-specific fulfilment operations.
+- Allow authorized manual fulfilment only when supported.
+
+If WhatsApp is not connected:
+
+- Disable WhatsApp API messaging and related automations.
+- Preserve all other administrative operations.
+
+Missing integrations must never crash the application.
+
+---
+
+## 26. PRODUCTION SECURITY
+
+Implement robust server-side security.
+
+Required protections:
+
+- Authentication.
+- Role-based authorization.
+- Secure password hashing.
+- Secure session management.
+- Multi-factor authentication.
+- Login rate limiting.
+- CSRF protection.
+- Input validation.
+- Object-level authorization.
+- Secure credential encryption.
+- Secret rotation.
+- Verified webhooks.
+- Audit logs.
+- Secure password recovery.
+- Restricted integration destinations.
+
+Do not expose environment-variable values through debug endpoints.
+
+Do not print secrets in Google AI Studio execution logs.
+
+Never make the admin route publicly writable.
+
+Never implement a universal bypass password.
+
+Never create a hidden permanent developer backdoor.
+
+Keep all integration APIs protected by appropriate administrative permissions.
+
+---
+
+## 27. RESPONSIVE ADMIN UI/UX
+
+Maintain the premium HappiMe administrative design language.
+
+Use:
+
+- Rounded buttons.
+- Modern input fields.
+- Beautiful integration cards.
+- Clear setup forms.
+- Refined status indicators.
+- Smooth micro-interactions.
+- Accessible typography.
+- Comfortable mobile touch targets.
+- Clean dashboard navigation.
+
+Ensure the Super Admin can configure integrations and manage business operations from a smartphone or laptop.
+
+Avoid excessive animations that interfere with administrative work.
+
+---
+
+## 28. PRESERVE THE COMPLETE EXISTING CUSTOMER WEBSITE
+
+Do not modify or redesign:
+
+- Existing hero.
+- Product-switching arrows.
+- Existing cinematic 3D animations.
+- Chocolate splash.
+- Travelling product architecture.
+- Ingredient information.
+- Custom ingredient illustrations.
+- Latest authentic packaging.
+- Primary product boutique.
+- Four combination cards.
+- About HappiMe.
+- Existing footer design, except the discreet Admin Login link.
+- Premium rounded-button system.
+- Mobile App + Website experience.
+- Emotional headlines.
+- Product taglines.
+
+Do not recreate the removed dedicated Product Details pages.
+
+Preserve the official brand spelling:
+
+HappiMe
+
+This task concerns administration, authentication, configuration management and functional commerce integration.
+
+---
+
+## 29. MANDATORY TESTING
+
+Verify the following scenarios:
+
+1. Website starts without WooCommerce credentials.
+
+2. Website starts without Razorpay credentials.
+
+3. Website starts without Shiprocket credentials.
+
+4. Website starts without WhatsApp credentials.
+
+5. Secure initial administrator provisioning works.
+
+6. Incorrect administrator credentials are rejected.
+
+7. First-login password change works.
+
+8. Unauthorized visitors cannot access administrative pages.
+
+9. Unauthorized visitors cannot access administrative APIs.
+
+10. Footer Admin Login link opens the correct page.
+
+11. Authenticated administrator can access the Integration Centre.
+
+12. External credentials are encrypted and persisted securely.
+
+13. Integration configuration survives server restarts.
+
+14. Missing credentials display Not Configured.
+
+15. Invalid credentials display accurate connection errors.
+
+16. Real WooCommerce credentials can establish an authenticated connection.
+
+17. Product synchronization preserves all six official variants.
+
+18. Repeated synchronization does not create duplicate products.
+
+19. Actual orders can synchronize correctly after commerce configuration.
+
+20. No secret is exposed in frontend code or API responses.
+
+21. All administrative interfaces remain responsive.
+
+22. Existing customer-facing website remains intact.
+
+Clearly distinguish completed tests from tests requiring external accounts or deployment.
+
+---
+
+## 30. FINAL IMPLEMENTATION DIRECTIVE
+
+Immediately correct the current mandatory environment-variable setup barrier.
+
+Create one securely provisioned Super Admin account using:
+
+Login ID: happime.admin
+
+Use a temporary password supplied separately through the secure server-side setup process.
+
+Add a small, discreet Admin Login text link to the existing website footer.
+
+Create a premium login page.
+
+After successful authentication, provide access to the complete HappiMe Super Admin dashboard.
+
+Allow the owner to configure WooCommerce, Razorpay, Shiprocket and WhatsApp directly from the Integration Centre.
+
+Implement WooCommerce as the real, preferred commerce backend.
+
+Do not require all optional external credentials before allowing application access.
+
+Do not create fake integrations.
+
+Do not hardcode passwords.
+
+Do not compromise security for convenience.
+
+Do not rebuild the existing website.
+
+If external hosting or persistent storage is required, provide complete deployment instructions and clearly identify what remains to be configured.
+
+FINAL QUALITY PRIORITY:
+
+SECURE ADMIN LOGIN
+
++ DISCREET FOOTER ACCESS
+
++ ONE CENTRAL INTEGRATION CENTRE
+
++ EASY CREDENTIAL CONFIGURATION
+
++ REAL WOOCOMMERCE BACKEND
+
++ RAZORPAY INTEGRATION
+
++ SHIPROCKET INTEGRATION
+
++ OFFICIAL WHATSAPP API
+
++ MINIMUM MANUAL SETUP
+
++ SECURE PERSISTENT CONFIGURATION
+
++ COMPLETE DATA OWNERSHIP
+
++ PRESERVED PREMIUM WEBSITE EXPERIENCE
+
+Implement the actual changes now.
+
+Do not return only a dashboard design or implementation proposal.
+
+Report the modified components, remaining essential infrastructure variables, initial administrator provisioning instructions, integration capabilities and actual test results.

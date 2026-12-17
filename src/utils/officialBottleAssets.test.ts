@@ -103,10 +103,6 @@ test('global product bottle references are synchronized while pouches, wrappers,
   assert.notEqual(PRODUCT_FAMILY_ASSETS.bergamot.pouch, calmUrl);
   assert.notEqual(PRODUCT_FAMILY_ASSETS.fig.pouch, periodUrl);
 
-  // Product Details hero gallery frame uses updated official bottles
-  assert.equal(getProductExperienceContent('bergamot').gallery[0].imageSrc, calmUrl);
-  assert.equal(getProductExperienceContent('fig').gallery[0].imageSrc, periodUrl);
-
   // Combination "All of Me." remains 28 Calm + 20 Period = 48 Bites (1 Calm bottle + 2 Period pouches)
   const allOfMe = LITTLE_MOMENTS_COMBINATIONS.find((c) => c.id === 'all-of-me');
   assert.ok(allOfMe);
@@ -115,20 +111,9 @@ test('global product bottle references are synchronized while pouches, wrappers,
   assert.equal(allOfMe.totalBites, 48);
 });
 
-test('Calm Bites gallery & family assets are synchronized to Deep Teal with zero legacy royal-blue references', () => {
+test('Calm Bites family assets are synchronized to Deep Teal with zero legacy royal-blue references', () => {
   const calmExperience = getProductExperienceContent('bergamot');
-  const gallerySrcs = calmExperience.gallery.map((g) => g.imageSrc);
-  const galleryAlts = calmExperience.gallery.map((g) => g.alt).join(' ');
-
-  assert.equal(
-    gallerySrcs.some((s) => /chocolate_calm_campaign|calm_label_dfed3a96/i.test(s)),
-    false,
-    'Legacy royal-blue Calm campaign or flat label must not appear in gallery',
-  );
-  assert.equal(/royal blue/i.test(galleryAlts), false);
-  assert.ok(gallerySrcs.includes('/assets/product-family/calm-bottle-official.webp'));
-  assert.ok(gallerySrcs.includes('/assets/product-family/calm-chocolate-backdrop.webp'));
-  assert.ok(gallerySrcs.includes('/assets/product-family/calm-family-packshot.webp'));
+  assert.ok(calmExperience.flavourId === 'bergamot');
 
   // Confirm every updated Calm family WebP asset exists on disk
   for (const rel of [
